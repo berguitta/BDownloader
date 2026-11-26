@@ -27,7 +27,8 @@ export global Icons {
     out property <string> dl: "M12 4v11m-5-5 5 5 5-5M5 20h14";
     out property <string> link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1";
     out property <string> key: "M4 15a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 12l8-8m-3 3 2 2m-4 0 1.5 1.5";
-    out property <string> gear: "M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1";
+    // Eight-tooth gear with a round hub.
+    out property <string> gear: "M10.2 5.2L10.7 2.6L13.3 2.6L13.8 5.2L15.5 5.9L17.7 4.4L19.6 6.3L18.1 8.5L18.8 10.2L21.4 10.7L21.4 13.3L18.8 13.8L18.1 15.5L19.6 17.7L17.7 19.6L15.5 18.1L13.8 18.8L13.3 21.4L10.7 21.4L10.2 18.8L8.5 18.1L6.3 19.6L4.4 17.7L5.9 15.5L5.2 13.8L2.6 13.3L2.6 10.7L5.2 10.2L5.9 8.5L4.4 6.3L6.3 4.4L8.5 5.9zM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0";
     out property <string> play: "M7 5v14l11-7z";
     out property <string> pause: "M8 5v14M16 5v14";
     out property <string> plus: "M12 5v14M5 12h14";
@@ -53,6 +54,18 @@ export global Icons {
     out property <string> chevron-down: "M6 9l6 6 6-6";
     out property <string> trash: "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13";
     out property <string> shield: "M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6zM9 12l2 2 4-4";
+    out property <string> copy: "M9 9h11v11H9zM5 15H4V4h11v1";
+    out property <string> edit: "M4 20h4L19 9l-4-4L4 16zM13 7l4 4";
+    out property <string> stop: "M6 6h12v12H6z";
+    out property <string> file: "M6 3h8l4 4v14H6zM14 3v4h4";
+    out property <string> bolt: "M13 3 5 14h6l-1 7 8-11h-6z";
+    out property <string> arrows: "M8 4v16m0-16-3 3m3-3 3 3M16 20V4m0 16-3-3m3 3 3-3";
+    out property <string> filter: "M4 5h16l-6 7.5V19l-4 1v-7.5z";
+    out property <string> x-circle: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 9l6 6m0-6-6 6";
+    out property <string> check-circle: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12.5l3 3 5-6";
+    out property <string> question: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17v.5";
+    out property <string> alert: "M12 3 2 20h20zM12 10v4M12 17v.5";
+    out property <string> clock: "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2";
 }
 
 export component Icon inherits Path {
@@ -64,4 +77,5 @@ export component Icon inherits Path {
     stroke: Theme.mut;
     stroke-width: 1.8px;
     stroke-line-cap: round;
+    stroke-line-join: round;
 }

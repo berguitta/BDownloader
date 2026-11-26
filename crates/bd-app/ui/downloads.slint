@@ -14,6 +14,8 @@ export struct JobRow {
     has-icon: bool,
     size: string,
     segs: [float],
+    // Overall progress, 0 to 1.
+    fraction: float,
     // 0 active, 1 finished, 2 idle, 3 hoster wait timer
     bar-kind: int,
     // Text drawn in the bar (wait countdown).
@@ -89,32 +91,22 @@ export global DownloadsState {
     callback pause-resume(int);
     callback row-action(int, string);
     callback toggle-column(string);
-}
-
-component ColumnsMenu inherits ContextMenuArea {
-    Menu {
-        MenuItem { title: @tr("Hoster"); checkable: true; checked: DownloadsState.columns.hoster; activated => { DownloadsState.toggle-column("hoster"); } }
-        MenuItem { title: @tr("Size"); checkable: true; checked: DownloadsState.columns.size; activated => { DownloadsState.toggle-column("size"); } }
-        MenuItem { title: @tr("Progress"); checkable: true; checked: DownloadsState.columns.progress; activated => { DownloadsState.toggle-column("progress"); } }
-        MenuItem { title: @tr("Downloaded"); checkable: true; checked: DownloadsState.columns.downloaded; activated => { DownloadsState.toggle-column("downloaded"); } }
-        MenuItem { title: @tr("Speed"); checkable: true; checked: DownloadsState.columns.speed; activated => { DownloadsState.toggle-column("speed"); } }
-        MenuItem { title: @tr("ETA"); checkable: true; checked: DownloadsState.columns.eta; activated => { DownloadsState.toggle-column("eta"); } }
-        MenuItem { title: @tr("Status"); checkable: true; checked: DownloadsState.columns.status; activated => { DownloadsState.toggle-column("status"); } }
-        MenuItem { title: @tr("Package"); checkable: true; checked: DownloadsState.columns.package; activated => { DownloadsState.toggle-column("package"); } }
-        MenuItem { title: @tr("Connections"); checkable: true; checked: DownloadsState.columns.connections; activated => { DownloadsState.toggle-column("connections"); } }
-        MenuItem { title: @tr("Added"); checkable: true; checked: DownloadsState.columns.added; activated => { DownloadsState.toggle-column("added"); } }
-        MenuSeparator {}
-        MenuItem { title: @tr("Reset columns"); activated => { DownloadsState.toggle-column("reset"); } }
-    }
+    // Right click: row (or -1 for the column header) and pointer position.
+    callback open-menu(int, length, length);
 }
 
 component DownloadRow inherits Rectangle {
     in property <JobRow> job;
     in property <bool> compact;
+    // Columns shown, after hiding some when the window is narrow.
+    in property <Columns> shown;
+    in property <length> progress-width: 170px;
+    in property <length> status-width: 190px;
     callback select();
     callback activate();
     callback pause-resume();
     callback action(string);
+    callback menu(length, length);
 
     height: compact ? 26px : 34px;
     background: job.selected ? Theme.accs : ta.has-hover ? Theme.hov : transparent;
@@ -126,64 +118,16 @@ component DownloadRow inherits Rectangle {
         return Theme.mut;
     }
 
-    ContextMenuArea {
-        Menu {
-            MenuItem { title: @tr("Start"); enabled: job.status-kind == 0 || job.status-kind == 6 || job.status-kind == 5; activated => { root.action("start"); } }
-            MenuItem { title: @tr("Force start"); enabled: job.status-kind != 1 && job.status-kind != 4; activated => { root.action("force-start"); } }
-            MenuItem { title: @tr("Pause"); enabled: job.status-kind == 0 || job.status-kind == 1; activated => { root.action("pause"); } }
-            MenuItem { title: @tr("Stop and reset"); enabled: job.status-kind != 4; activated => { root.action("reset"); } }
-            MenuItem { title: @tr("Restart from zero"); activated => { root.action("restart"); } }
-            MenuSeparator {}
-            Menu {
-                title: @tr("Priority");
-                MenuItem { title: @tr("Highest"); checkable: true; checked: job.priority == 2; activated => { root.action("priority:2"); } }
-                MenuItem { title: @tr("High"); checkable: true; checked: job.priority == 1; activated => { root.action("priority:1"); } }
-                MenuItem { title: @tr("Normal"); checkable: true; checked: job.priority == 0; activated => { root.action("priority:0"); } }
-                MenuItem { title: @tr("Low"); checkable: true; checked: job.priority == -1; activated => { root.action("priority:-1"); } }
-                MenuItem { title: @tr("Lowest"); checkable: true; checked: job.priority == -2; activated => { root.action("priority:-2"); } }
+    ta := TouchArea {
+        clicked => { root.select(); }
+        double-clicked => { root.activate(); }
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.right {
+                root.select();
+                root.menu(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
             }
-            Menu {
-                title: @tr("Move");
-                MenuItem { title: @tr("To the top"); activated => { root.action("move:top"); } }
-                MenuItem { title: @tr("Move up"); activated => { root.action("move:up"); } }
-                MenuItem { title: @tr("Move down"); activated => { root.action("move:down"); } }
-                MenuItem { title: @tr("To the bottom"); activated => { root.action("move:bottom"); } }
-            }
-            Menu {
-                title: @tr("Connections");
-                MenuItem { title: "1"; activated => { root.action("connections:1"); } }
-                MenuItem { title: "2"; activated => { root.action("connections:2"); } }
-                MenuItem { title: "4"; activated => { root.action("connections:4"); } }
-                MenuItem { title: "8"; activated => { root.action("connections:8"); } }
-                MenuItem { title: "16"; activated => { root.action("connections:16"); } }
-            }
-            MenuItem { title: @tr("Speed limit for this file…"); activated => { root.action("file-limit"); } }
-            MenuItem { title: @tr("Remove speed limit"); enabled: job.has-limit; activated => { root.action("file-limit:0"); } }
-            MenuSeparator {}
-            MenuItem { title: @tr("Open file"); enabled: job.status-kind == 4; activated => { root.action("open-file"); } }
-            MenuItem { title: @tr("Open folder"); activated => { root.action("open-folder"); } }
-            MenuItem { title: @tr("Extract now"); enabled: job.status-kind == 4 && job.is-archive; activated => { root.action("extract"); } }
-            Menu {
-                title: @tr("Copy");
-                MenuItem { title: @tr("Link"); activated => { root.action("copy-link"); } }
-                MenuItem { title: @tr("File name"); activated => { root.action("copy-name"); } }
-                MenuItem { title: @tr("File path"); activated => { root.action("copy-path"); } }
-            }
-            MenuItem { title: @tr("Rename…"); activated => { root.action("rename"); } }
-            MenuItem { title: @tr("Change folder…"); activated => { root.action("change-folder"); } }
-            MenuItem { title: @tr("Properties"); activated => { root.action("properties"); } }
-            MenuSeparator {}
-            MenuItem { title: @tr("Remove from list"); activated => { root.action("remove"); } }
-            MenuItem { title: @tr("Delete with files"); activated => { root.action("delete"); } }
-            MenuItem { title: @tr("Remove all finished"); activated => { root.action("clear-finished"); } }
-        }
-
-        ta := TouchArea {
-            clicked => { root.select(); }
-            double-clicked => { root.activate(); }
         }
     }
-
     HLine { y: parent.height - 1px; }
 
     HorizontalLayout {
@@ -218,31 +162,31 @@ component DownloadRow inherits Rectangle {
             if job.priority < 0: VerticalLayout { alignment: center; Icon { width: 12px; height: 12px; commands: Icons.chevron-down; stroke: Theme.mut; stroke-width: 2.4px; } }
             Cell { text: job.name; horizontal-stretch: 1; min-width: 0; }
         }
-        if DownloadsState.columns.hoster: HorizontalLayout {
+        if root.shown.hoster: HorizontalLayout {
             width: 160px;
             spacing: 6px;
             if job.has-icon: VerticalLayout { alignment: center; Image { width: 16px; height: 16px; source: job.icon; } }
             Cell { text: job.host; font-size: 13px; color: Theme.mut; }
         }
-        if DownloadsState.columns.package: Cell { text: job.package; width: 140px; font-size: 13px; color: Theme.mut; }
-        if DownloadsState.columns.size: Cell { text: job.size; width: 82px; horizontal-alignment: right; }
-        if DownloadsState.columns.downloaded: Cell { text: job.downloaded; width: 82px; horizontal-alignment: right; color: Theme.mut; }
-        if DownloadsState.columns.progress: HorizontalLayout {
-            width: 170px;
+        if root.shown.package: Cell { text: job.package; width: 140px; font-size: 13px; color: Theme.mut; }
+        if root.shown.size: Cell { text: job.size; width: 82px; horizontal-alignment: right; }
+        if root.shown.downloaded: Cell { text: job.downloaded; width: 82px; horizontal-alignment: right; color: Theme.mut; }
+        if root.shown.progress: HorizontalLayout {
+            width: root.progress-width;
             spacing: 6px;
             VerticalLayout {
                 alignment: center;
                 horizontal-stretch: 1;
-                SegBar { segs: job.segs; kind: job.bar-kind; label: job.bar-label; bar-height: job.bar-label != "" ? 16px : 12px; }
+                SegBar { segs: job.segs; fraction: job.fraction; kind: job.bar-kind; label: job.bar-label; bar-height: job.bar-label != "" ? 16px : 12px; }
             }
             Cell { text: job.percent; width: 38px; font-size: 12px; color: Theme.mut; horizontal-alignment: right; }
         }
-        if DownloadsState.columns.speed: Cell { text: job.speed; width: 92px; horizontal-alignment: right; }
-        if DownloadsState.columns.eta: Cell { text: job.eta; width: 76px; horizontal-alignment: right; }
-        if DownloadsState.columns.connections: Cell { text: job.conns; width: 56px; horizontal-alignment: right; color: Theme.mut; }
-        if DownloadsState.columns.added: Cell { text: job.added; width: 120px; color: Theme.mut; font-size: 12.5px; }
-        if DownloadsState.columns.status: HorizontalLayout {
-            width: 190px;
+        if root.shown.speed: Cell { text: job.speed; width: 92px; horizontal-alignment: right; }
+        if root.shown.eta: Cell { text: job.eta; width: 76px; horizontal-alignment: right; }
+        if root.shown.connections: Cell { text: job.conns; width: 56px; horizontal-alignment: right; color: Theme.mut; }
+        if root.shown.added: Cell { text: job.added; width: 120px; color: Theme.mut; font-size: 12.5px; }
+        if root.shown.status: HorizontalLayout {
+            width: root.status-width;
             spacing: 6px;
             if job.status-kind == 1 || job.status-kind == 4 || job.status-kind == 5: VerticalLayout {
                 alignment: center;
@@ -270,6 +214,26 @@ component DownloadRow inherits Rectangle {
 
 export component DownloadsPage inherits VerticalLayout {
     in property <bool> compact;
+    // Width the window gives the page (not the page's own width, which
+    // depends on its content).
+    in property <length> avail: 1160px;
+    // Optional columns step aside when the window gets narrow (snapped to
+    // half a screen, small zones), so the name stays readable.
+    property <Columns> shown: {
+        hoster: DownloadsState.columns.hoster && root.avail >= 900px,
+        size: DownloadsState.columns.size && root.avail >= 520px,
+        progress: DownloadsState.columns.progress,
+        speed: DownloadsState.columns.speed && root.avail >= 800px,
+        eta: DownloadsState.columns.eta && root.avail >= 900px,
+        status: DownloadsState.columns.status && root.avail >= 460px,
+        package: DownloadsState.columns.package && root.avail >= 1060px,
+        added: DownloadsState.columns.added && root.avail >= 1160px,
+        downloaded: DownloadsState.columns.downloaded && root.avail >= 980px,
+        connections: DownloadsState.columns.connections && root.avail >= 1020px,
+    };
+    property <bool> narrow: root.avail < 820px;
+    property <length> progress-width: root.avail < 900px ? 130px : 170px;
+    property <length> status-width: root.avail < 760px ? 130px : root.shown.hoster ? 190px : 150px;
 
     // Toolbar.
     Rectangle {
@@ -280,11 +244,11 @@ export component DownloadsPage inherits VerticalLayout {
             padding-right: 12px;
             spacing: 6px;
             VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { primary: true; icon: Icons.plus; text: @tr("Add links"); clicked => { DownloadsState.add-links(); } } }
-            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { icon: Icons.play; text: @tr("Start all"); clicked => { DownloadsState.start-all(); } } }
-            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { icon: Icons.pause; text: @tr("Pause all"); clicked => { DownloadsState.pause-all(); } } }
-            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { icon: Icons.trash; text: @tr("Remove finished"); clicked => { DownloadsState.clear-finished(); } } }
+            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { icon: Icons.play; text: root.narrow ? "" : @tr("Start all"); tooltip: @tr("Start all"); clicked => { DownloadsState.start-all(); } } }
+            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { icon: Icons.pause; text: root.narrow ? "" : @tr("Pause all"); tooltip: @tr("Pause all"); clicked => { DownloadsState.pause-all(); } } }
+            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { icon: Icons.trash; text: root.narrow ? "" : @tr("Remove finished"); tooltip: @tr("Remove finished"); clicked => { DownloadsState.clear-finished(); } } }
             VerticalLayout { alignment: center; Rectangle { width: 1px; height: 24px; background: Theme.ln; } }
-            Text { text: @tr("Parallel"); font-size: 13px; color: Theme.mut; vertical-alignment: center; }
+            if !root.narrow: Text { text: @tr("Parallel"); font-size: 13px; color: Theme.mut; vertical-alignment: center; }
             VerticalLayout {
                 alignment: center;
                 SpinBox {
@@ -296,7 +260,7 @@ export component DownloadsPage inherits VerticalLayout {
                 }
             }
             Rectangle { horizontal-stretch: 1; }
-            VerticalLayout {
+            if root.avail >= 700px: VerticalLayout {
                 alignment: center;
                 Rectangle {
                     width: 150px;
@@ -339,17 +303,30 @@ export component DownloadsPage inherits VerticalLayout {
             padding-left: 12px;
             padding-right: 12px;
             spacing: 6px;
-            VerticalLayout { alignment: center; Chip { text: @tr("All"); count: DownloadsState.count-all; active: DownloadsState.filter == 0; clicked => { DownloadsState.filter = 0; DownloadsState.filter-changed(); } } }
-            VerticalLayout { alignment: center; Chip { text: @tr("Active"); count: DownloadsState.count-active; active: DownloadsState.filter == 1; clicked => { DownloadsState.filter = 1; DownloadsState.filter-changed(); } } }
-            VerticalLayout { alignment: center; Chip { text: @tr("Queued"); count: DownloadsState.count-queued; active: DownloadsState.filter == 2; clicked => { DownloadsState.filter = 2; DownloadsState.filter-changed(); } } }
-            VerticalLayout { alignment: center; Chip { text: @tr("Paused"); count: DownloadsState.count-paused; active: DownloadsState.filter == 3; clicked => { DownloadsState.filter = 3; DownloadsState.filter-changed(); } } }
-            VerticalLayout { alignment: center; Chip { text: @tr("Finished"); count: DownloadsState.count-finished; active: DownloadsState.filter == 4; clicked => { DownloadsState.filter = 4; DownloadsState.filter-changed(); } } }
-            VerticalLayout { alignment: center; Chip { text: @tr("Errors"); count: DownloadsState.count-failed; active: DownloadsState.filter == 5; clicked => { DownloadsState.filter = 5; DownloadsState.filter-changed(); } } }
-            Rectangle { horizontal-stretch: 1; }
+            // Filter chips scroll sideways in a narrow window instead of
+            // widening it.
+            Flickable {
+                horizontal-stretch: 1;
+                min-width: 0;
+                content-width: max(self.width, chip-row.preferred-width);
+                interactive: chip-row.preferred-width > self.width;
+                chip-row := HorizontalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    VerticalLayout { alignment: center; Chip { text: @tr("All"); count: DownloadsState.count-all; active: DownloadsState.filter == 0; clicked => { DownloadsState.filter = 0; DownloadsState.filter-changed(); } } }
+                    VerticalLayout { alignment: center; Chip { text: @tr("Active"); count: DownloadsState.count-active; active: DownloadsState.filter == 1; clicked => { DownloadsState.filter = 1; DownloadsState.filter-changed(); } } }
+                    VerticalLayout { alignment: center; Chip { text: @tr("Queued"); count: DownloadsState.count-queued; active: DownloadsState.filter == 2; clicked => { DownloadsState.filter = 2; DownloadsState.filter-changed(); } } }
+                    VerticalLayout { alignment: center; Chip { text: @tr("Paused"); count: DownloadsState.count-paused; active: DownloadsState.filter == 3; clicked => { DownloadsState.filter = 3; DownloadsState.filter-changed(); } } }
+                    VerticalLayout { alignment: center; Chip { text: @tr("Finished"); count: DownloadsState.count-finished; active: DownloadsState.filter == 4; clicked => { DownloadsState.filter = 4; DownloadsState.filter-changed(); } } }
+                    VerticalLayout { alignment: center; Chip { text: @tr("Errors"); count: DownloadsState.count-failed; active: DownloadsState.filter == 5; clicked => { DownloadsState.filter = 5; DownloadsState.filter-changed(); } } }
+
+                }
+            }
+
             VerticalLayout {
                 alignment: center;
                 LineEdit {
-                    width: 240px;
+                    width: root.narrow ? 150px : 240px;
                     placeholder-text: @tr("Filter by name or hoster");
                     text <=> DownloadsState.query;
                     edited => { DownloadsState.filter-changed(); }
@@ -363,26 +340,36 @@ export component DownloadsPage inherits VerticalLayout {
         height: 30px;
         background: Theme.chr;
         HLine { y: parent.height - 1px; }
-        ColumnsMenu {
-            HorizontalLayout {
-                padding-left: 12px;
-                padding-right: 12px;
-                spacing: 10px;
-                HeaderCell { text: @tr("Name"); horizontal-stretch: 1; }
-                if DownloadsState.columns.hoster: HeaderCell { text: @tr("Hoster"); width: 160px; }
-                if DownloadsState.columns.package: HeaderCell { text: @tr("Package"); width: 140px; }
-                if DownloadsState.columns.size: HeaderCell { text: @tr("Size"); width: 82px; horizontal-alignment: right; }
-                if DownloadsState.columns.downloaded: HeaderCell { text: @tr("Downloaded"); width: 82px; horizontal-alignment: right; }
-                if DownloadsState.columns.progress: HeaderCell { text: @tr("Progress"); width: 170px; }
-                if DownloadsState.columns.speed: HeaderCell { text: @tr("Speed"); width: 92px; horizontal-alignment: right; }
-                if DownloadsState.columns.eta: HeaderCell { text: @tr("ETA"); width: 76px; horizontal-alignment: right; }
-                if DownloadsState.columns.connections: HeaderCell { text: @tr("Conn."); width: 56px; horizontal-alignment: right; }
-                if DownloadsState.columns.added: HeaderCell { text: @tr("Added"); width: 120px; }
-                if DownloadsState.columns.status: HeaderCell { text: @tr("Status"); width: 190px; }
-                VerticalLayout {
-                    width: 40px;
-                    alignment: center;
-                    IconBtn { size: 24px; icon: Icons.columns; tooltip: @tr("Choose columns (right-click)"); }
+        header-ta := TouchArea {
+            pointer-event(e) => {
+                if e.kind == PointerEventKind.down && e.button == PointerEventButton.right {
+                    DownloadsState.open-menu(-1, self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
+                }
+            }
+        }
+        HorizontalLayout {
+            padding-left: 12px;
+            padding-right: 12px;
+            spacing: 10px;
+            HeaderCell { text: @tr("Name"); horizontal-stretch: 1; }
+            if root.shown.hoster: HeaderCell { text: @tr("Hoster"); width: 160px; }
+            if root.shown.package: HeaderCell { text: @tr("Package"); width: 140px; }
+            if root.shown.size: HeaderCell { text: @tr("Size"); width: 82px; horizontal-alignment: right; }
+            if root.shown.downloaded: HeaderCell { text: @tr("Downloaded"); width: 82px; horizontal-alignment: right; }
+            if root.shown.progress: HeaderCell { text: @tr("Progress"); width: root.progress-width; }
+            if root.shown.speed: HeaderCell { text: @tr("Speed"); width: 92px; horizontal-alignment: right; }
+            if root.shown.eta: HeaderCell { text: @tr("ETA"); width: 76px; horizontal-alignment: right; }
+            if root.shown.connections: HeaderCell { text: @tr("Conn."); width: 56px; horizontal-alignment: right; }
+            if root.shown.added: HeaderCell { text: @tr("Added"); width: 120px; }
+            if root.shown.status: HeaderCell { text: @tr("Status"); width: root.status-width; }
+            VerticalLayout {
+                width: 40px;
+                alignment: center;
+                columns-btn := IconBtn {
+                    size: 24px;
+                    icon: Icons.columns;
+                    tooltip: @tr("Choose columns");
+                    clicked => { DownloadsState.open-menu(-1, self.absolute-position.x, self.absolute-position.y + self.height); }
                 }
             }
         }
@@ -411,6 +398,10 @@ export component DownloadsPage inherits VerticalLayout {
             for job[i] in DownloadsState.rows: DownloadRow {
                 job: job;
                 compact: root.compact;
+                shown: root.shown;
+                progress-width: root.progress-width;
+                status-width: root.status-width;
+                menu(x, y) => { DownloadsState.open-menu(i, x, y); }
                 select => { DownloadsState.select(i); }
                 activate => { DownloadsState.activate(i); }
                 pause-resume => { DownloadsState.pause-resume(i); }
@@ -462,7 +453,7 @@ export component DownloadsPage inherits VerticalLayout {
                             VerticalLayout {
                                 alignment: center;
                                 horizontal-stretch: 1;
-                                SegBar { segs: [c.progress]; kind: c.progress >= 1 ? 1 : 0; bar-height: 10px; }
+                                SegBar { segs: [c.progress]; fraction: c.progress; kind: c.progress >= 1 ? 1 : 0; bar-height: 10px; }
                             }
                             Text { text: c.percent; width: 48px; font-size: 12px; color: Theme.mut; horizontal-alignment: right; vertical-alignment: center; }
                         }

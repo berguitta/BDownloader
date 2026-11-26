@@ -3,7 +3,7 @@
 
 import { ComboBox, SpinBox, LineEdit, Switch, ScrollView } from "std-widgets.slint";
 import { Theme, Icons, Icon } from "theme.slint";
-import { Btn, Pill, HLine } from "widgets.slint";
+import { Btn, Pill, HLine, TipArea } from "widgets.slint";
 
 export struct SettingItem {
     id: string,
@@ -95,9 +95,37 @@ component CategoryItem inherits Rectangle {
     }
 }
 
+// Text field that takes the width it is given and shows the whole value in
+// a tooltip when it does not fit.
+component WideField inherits TipArea {
+    in property <string> value;
+    in property <bool> field-enabled: true;
+    callback edited(string);
+    tip: root.value;
+    tip-enabled: measure.preferred-width > root.width - 24px;
+    horizontal-stretch: 1;
+    min-width: 160px;
+    // Only measures the value; min-width 0 keeps it from widening the row.
+    measure := Text { text: root.value; visible: false; min-width: 0px; min-height: 0px; }
+    VerticalLayout {
+        width: parent.width;
+        height: parent.height;
+        alignment: center;
+        LineEdit {
+            // A long value must not widen the window.
+            min-width: 80px;
+            text: root.value;
+            enabled: root.field-enabled;
+            edited(t) => { root.edited(t); }
+        }
+    }
+}
+
 component ItemRow inherits Rectangle {
     in property <SettingItem> item;
     property <bool> show-info;
+    // Text and folder options get a field as wide as the row allows.
+    property <bool> wide: item.kind == 3 || item.kind == 4;
     min-height: 58px;
     HLine { y: parent.height - 1px; }
     HorizontalLayout {
@@ -107,6 +135,7 @@ component ItemRow inherits Rectangle {
         VerticalLayout {
             alignment: center;
             horizontal-stretch: 1;
+            min-width: 180px;
             spacing: 2px;
             HorizontalLayout {
                 spacing: 6px;
@@ -137,10 +166,12 @@ component ItemRow inherits Rectangle {
                 }
             }
         }
+        // Controls: text fields take a share of the row, the others only
+        // what they need.
         HorizontalLayout {
-            alignment: end;
+            alignment: root.wide ? stretch : end;
             spacing: 8px;
-            width: 300px;
+            horizontal-stretch: root.wide ? 1.3 : 0;
             if item.kind == 0 || item.kind == 5: VerticalLayout {
                 alignment: center;
                 Switch {
@@ -155,7 +186,7 @@ component ItemRow inherits Rectangle {
                 VerticalLayout {
                     alignment: center;
                     SpinBox {
-                        width: 150px;
+                        width: 130px;
                         minimum: item.min;
                         maximum: item.max;
                         value: item.number;
@@ -163,26 +194,22 @@ component ItemRow inherits Rectangle {
                         edited(v) => { SettingsState.item-changed(item.id, v); }
                     }
                 }
-                Text { text: item.unit; color: Theme.mut; font-size: 13px; vertical-alignment: center; min-width: 40px; }
+                Text { text: item.unit; color: Theme.mut; font-size: 13px; vertical-alignment: center; min-width: 32px; }
             }
             if item.kind == 2: VerticalLayout {
                 alignment: center;
                 ComboBox {
-                    width: 260px;
+                    width: 230px;
                     model: item.options;
                     current-index: item.option-index;
                     enabled: item.status != 2;
                     selected => { SettingsState.item-changed(item.id, self.current-index); }
                 }
             }
-            if item.kind == 3: VerticalLayout {
-                alignment: center;
-                LineEdit {
-                    width: 260px;
-                    text: item.text;
-                    enabled: item.status != 2;
-                    edited(t) => { SettingsState.item-changed(item.id, t); }
-                }
+            if item.kind == 3: WideField {
+                value: item.text;
+                field-enabled: item.status != 2;
+                edited(t) => { SettingsState.item-changed(item.id, t); }
             }
             if item.kind == 6: VerticalLayout {
                 alignment: center;
@@ -190,13 +217,10 @@ component ItemRow inherits Rectangle {
             }
             if item.kind == 4: HorizontalLayout {
                 spacing: 6px;
-                VerticalLayout {
-                    alignment: center;
-                    LineEdit {
-                        width: 220px;
-                        text: item.text;
-                        edited(t) => { SettingsState.item-changed(item.id, t); }
-                    }
+                horizontal-stretch: 1;
+                WideField {
+                    value: item.text;
+                    edited(t) => { SettingsState.item-changed(item.id, t); }
                 }
                 VerticalLayout { alignment: center; Btn { small: true; text: @tr("Browse…"); clicked => { SettingsState.browse(item.id); } } }
             }
@@ -235,9 +259,11 @@ component ToolRow inherits Rectangle {
 }
 
 export component SettingsPage inherits HorizontalLayout {
+    in property <length> avail: 1160px;
+    property <bool> narrow: root.avail < 860px;
     // Sections.
     Rectangle {
-        width: 230px;
+        width: root.narrow ? 170px : 230px;
         Rectangle { x: parent.width - 1px; width: 1px; background: Theme.ln; }
         VerticalLayout {
             padding: 8px;
@@ -269,7 +295,7 @@ export component SettingsPage inherits HorizontalLayout {
                 VerticalLayout {
                     alignment: center;
                     LineEdit {
-                        width: 320px;
+                        width: root.narrow ? 160px : 260px;
                         placeholder-text: @tr("Search all settings");
                         text <=> SettingsState.search;
                         edited => { SettingsState.search-changed(); }
@@ -277,12 +303,13 @@ export component SettingsPage inherits HorizontalLayout {
                 }
                 HorizontalLayout {
                     spacing: 8px;
+                    min-width: 0;
+                    horizontal-stretch: 1;
                     VerticalLayout { alignment: center; Switch { checked <=> SettingsState.show-advanced; toggled => { SettingsState.show-advanced-changed(self.checked); } } }
-                    Text { text: @tr("Show advanced"); vertical-alignment: center; color: Theme.ink; }
+                    Text { text: @tr("Show advanced"); vertical-alignment: center; color: Theme.ink; overflow: elide; min-width: 0; horizontal-stretch: 1; }
                 }
-                Rectangle { horizontal-stretch: 1; }
-                VerticalLayout { alignment: center; Btn { small: true; text: @tr("Reset this page"); clicked => { SettingsState.reset-page(); } } }
-                VerticalLayout { alignment: center; Btn { small: true; text: @tr("Copy as JSON"); clicked => { SettingsState.copy-json(); } } }
+                VerticalLayout { alignment: center; Btn { small: true; icon: root.narrow ? Icons.retry : ""; text: root.narrow ? "" : @tr("Reset this page"); tooltip: @tr("Reset this page"); clicked => { SettingsState.reset-page(); } } }
+                VerticalLayout { alignment: center; Btn { small: true; icon: root.narrow ? Icons.copy : ""; text: root.narrow ? "" : @tr("Copy as JSON"); tooltip: @tr("Copy as JSON"); clicked => { SettingsState.copy-json(); } } }
             }
         }
 
