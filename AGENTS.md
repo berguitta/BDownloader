@@ -47,7 +47,8 @@ runs in one process; there is no web server.
 | A new setting | `crates/bd-app/src/schema.rs` (UI is generated from it), value read from `Settings::options` |
 | UI layout | `crates/bd-app/ui/*.slint`, tokens in `theme.slint` |
 | UI callbacks / state | `crates/bd-app/src/wiring.rs`, `app.rs` |
-| Translations | `crates/bd-app/translations/fr/LC_MESSAGES/bd-app.po`, `src/i18n.rs`, French strings in `schema.rs` |
+| Translations | `crates/bd-app/translations/<lang>/LC_MESSAGES/bd-app.po` (20 languages), `src/i18n.rs` (`t`, `tf`), checks in `src/i18n/tests.rs` |
+| Context menus | `crates/bd-app/src/menu.rs` (entries), `ui/menu.slint` (drawing) |
 
 ## Commands
 
@@ -89,10 +90,28 @@ not build or test.
 - **Status for the UI** while resolving: `slot.set_status(Some("…"))`, then
   `slot.set_status(None)`. Countdown: handled by `wait_seconds`.
 - **Locks**: `lock().unwrap_or_else(|e| e.into_inner())`.
-- **User-facing strings**: short plain English. Add the French text where the
-  surrounding code has one.
+- **User-facing strings**: short plain English, through `@tr("…")` in Slint and
+  `t("…")` / `tf("… {}", &[&x])` in Rust. Add the text to every catalogue and
+  regenerate the template (`cargo test -p bd-app write_template -- --ignored`);
+  `cargo test -p bd-app` fails when a language misses a text or a text is
+  hardcoded. See [docs/translations.md](docs/translations.md).
+- **Narrow windows**: pages must stay usable near 600 px wide (Windows Snap,
+  FancyZones). Decide layout from the `avail` width passed by the window, not
+  from a page's own width, and keep long texts from setting a minimum width.
 - **Module headers**: every file starts with a `//!` comment explaining its
   purpose; keep it accurate when you change the file.
+
+## Git workflow
+
+- Work on a feature branch and open a pull request to `main`; never commit to
+  `main`, never force-push, never push without the maintainer's approval.
+- [Conventional Commits](https://www.conventionalcommits.org):
+  `feat(scope): …`, `fix(ui): …`, `docs: …`, `refactor: …`, `test: …`,
+  `chore: …`.
+- Add user-visible changes to `CHANGELOG.md` under `[Unreleased]`. Releases
+  follow SemVer and are tagged `vX.Y.Z`.
+- Before reporting done, scan the diff for secrets, tokens, credentials,
+  personal emails and personal absolute paths.
 
 ## Before you finish
 

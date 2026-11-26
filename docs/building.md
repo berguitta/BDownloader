@@ -82,9 +82,16 @@ cargo run --release -p bd-app --features snapshot
 ```
 
 Other variables: `BD_SNAPSHOT_SECONDS`, `BD_SNAPSHOT_LINKS`,
-`BD_SNAPSHOT_SELECT`, `BD_SNAPSHOT_SIZE` (`1440x900`). See
-`crates/bd-app/src/snapshot.rs`. Use a temporary settings file
-(`BD_SETTINGS`) so screenshots do not show your own folders.
+`BD_SNAPSHOT_SELECT`, `BD_SNAPSHOT_SIZE` (`1440x900`), `BD_SNAPSHOT_LANG`
+(`de`, `ja`…), `BD_SNAPSHOT_CATEGORY` (settings section),
+`BD_SNAPSHOT_MENU` (`row,x,y`: open the context menu of a download row, `-1`
+for the column header) with `BD_SNAPSHOT_SUBMENU` (entry index), and
+`BD_SNAPSHOT_TIP` (`x,y,text`: show the tooltip). The log line
+`snapshot layout min_width=…` gives the narrowest width the page allows;
+keep it near 600 px so the window still fits half a screen and FancyZones
+zones. See `crates/bd-app/src/snapshot.rs` and `apply_snapshot_options` in
+`main.rs`. Use a temporary settings file (`BD_SETTINGS`) so screenshots do
+not show your own folders.
 
 ## Icons
 

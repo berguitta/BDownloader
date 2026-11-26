@@ -10,12 +10,13 @@ One small executable. No Java, no Python, no web server, no browser extension.
 [![CI](https://github.com/berguitta/BDownloader/actions/workflows/ci.yml/badge.svg)](https://github.com/berguitta/BDownloader/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6.svg)
-![Status: early preview](https://img.shields.io/badge/status-early%20preview-orange.svg)
+![Version: 0.1](https://img.shields.io/badge/version-0.1-blue.svg)
 
 [Features](#features) ·
 [Getting started](#getting-started) ·
 [Full-auto downloads](#full-auto-downloads-what-works-today) ·
 [Roadmap](docs/roadmap.md) ·
+[Changelog](CHANGELOG.md) ·
 [Contributing](CONTRIBUTING.md) ·
 [Documentation](docs/README.md)
 
@@ -58,8 +59,11 @@ the ideas that made them great and drops the weight:
 
 **Links**
 - **Link grabber**: links from the clipboard, a paste or Click'n'Load are
-  checked online, grouped into packages with their mirrors, and start only
-  when you pick them. A web page link becomes a pool of the files it lists.
+  checked online right away (online, offline, unknown when a site hides the
+  file behind a captcha, with name and size), grouped into packages with their
+  mirrors, and start only when you pick them. Filter by hoster and status,
+  check links again, and choose the save folder (per package too, with recent
+  folders). A web page link becomes a pool of the files it lists.
 - **Folder decrypters** for 1fichier, Gofile, Mediafire and Pixeldrain lists.
 - **Video sites** through yt-dlp (installed on demand): pick the quality, or
   audio only (original or MP3 with ffmpeg).
@@ -84,13 +88,21 @@ the ideas that made them great and drops the weight:
 - **Checksum verification**, event scripts, Discord and Telegram notifications.
 
 **Interface**
-- Light and dark themes, English and French, tray icon with a quick menu,
-  Windows notifications, mini window, portable mode.
+- **20 languages**: English, French, German, Spanish, Italian, Portuguese
+  (Brazil), Dutch, Polish, Czech, Swedish, Romanian, Hungarian, Turkish,
+  Russian, Ukrainian, Indonesian, Japanese, Korean, Simplified and Traditional
+  Chinese.
+- Light and dark themes, context menus in the app's style with keyboard
+  navigation, tray icon with a quick menu, Windows notifications, mini window,
+  portable mode.
+- Works with Windows Snap and PowerToys FancyZones: the window shrinks to
+  about 600 px wide, optional columns step aside and the sidebar becomes an
+  icon bar.
 
 ## Getting started
 
-> **Status: early preview (v0.1).** There are no prebuilt releases yet; build
-> from source. Windows 10/11 only for now.
+> **Status: v0.1.** There are no prebuilt releases yet; build from source.
+> Windows 10/11 only for now.
 
 1. Install [Rust](https://rustup.rs) (stable, MSVC toolchain) and the
    Visual Studio Build Tools with the **Desktop development with C++**
