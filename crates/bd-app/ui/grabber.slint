@@ -1,9 +1,10 @@
-// Link grabber: links land here, get checked and grouped, and start only
-// once the user picked them.
+// Link grabber: links land here, get checked online right away and grouped,
+// and start only once the user picked them, filtered them by hoster or
+// status, and chose where to save them.
 
 import { ListView, ComboBox, LineEdit, Switch, CheckBox } from "std-widgets.slint";
 import { Theme, Icons, Icon } from "theme.slint";
-import { Btn, IconBtn, Dot, Cell, HeaderCell, HLine, Pill } from "widgets.slint";
+import { Btn, IconBtn, Dot, Cell, HeaderCell, HLine, Pill, TipArea } from "widgets.slint";
 
 export struct GrabRow {
     is-package: bool,
@@ -16,7 +17,9 @@ export struct GrabRow {
     size: string,
     // Package: "3 files · 2 online". Link: status text.
     status: string,
-    // 0 checking, 1 online, 2 unchecked (hoster), 3 offline
+    // Why: the reason behind "Unknown", "Offline" or "Error".
+    status-tip: string,
+    // 0 checking, 1 online, 2 unknown, 3 offline, 4 error
     status-kind: int,
     checked: bool,
     mirrors: string,
@@ -30,6 +33,21 @@ export struct GrabRow {
     archive: bool,
     files: int,
     online: int,
+    // Package saved to its own folder: short name and full path.
+    folder: string,
+    folder-path: string,
+}
+
+// One line of the filter panel (a hoster or a status).
+export struct FilterItem {
+    key: string,
+    label: string,
+    count: int,
+    shown: bool,
+    icon: image,
+    has-icon: bool,
+    // Status lines: same codes as GrabRow.status-kind. Hoster lines: -1.
+    kind: int,
 }
 
 export global GrabberState {
@@ -42,52 +60,77 @@ export global GrabberState {
     in property <string> clicknload-status;
     in-out property <bool> auto-start;
 
+    // Filters: links of hidden hosters or statuses are not shown and not
+    // started.
+    in property <[FilterItem]> hosts;
+    in property <[FilterItem]> statuses;
+    in property <int> shown-count;
+    in property <int> hidden-count;
+    in property <int> checking-count;
+    in-out property <bool> filter-open: true;
+
+    // Save folder for the links being added.
+    in-out property <string> folder;
+    in property <[string]> recent-folders;
+
     callback add-links();
     callback start-selected();
     callback select-all(bool);
     callback remove-offline();
+    callback recheck-visible();
     callback clear();
     callback toggle-package(string);
     callback check-package(string, bool);
     callback check-link(int, bool);
     callback choose-format(int, int);
     callback package-password(string, string);
-    callback remove-link(int);
-    callback remove-package(string);
-    callback use-mirror(int);
+    callback package-folder(string);
     callback clipboard-toggled(bool);
     callback clicknload-toggled(bool);
     callback auto-start-toggled(bool);
+    callback toggle-host(string);
+    callback only-host(string);
+    callback all-hosts(bool);
+    callback toggle-status(int);
+    callback folder-edited(string);
+    callback browse-folder();
+    // Shows every hoster and every status again.
+    callback show-all();
+    // Right click on a row of the list (index in `rows`), or -2 for the
+    // recent folders menu.
+    callback open-menu(int, length, length);
+}
+
+global StatusLook {
+    public pure function color(kind: int) -> color {
+        if kind == 1 { return Theme.ok; }
+        if kind == 2 { return Theme.wa; }
+        if kind == 3 { return Theme.er; }
+        if kind == 4 { return Theme.er; }
+        return Theme.mut;
+    }
+    public pure function icon(kind: int) -> string {
+        if kind == 1 { return Icons.check-circle; }
+        if kind == 2 { return Icons.question; }
+        if kind == 3 { return Icons.x-circle; }
+        if kind == 4 { return Icons.alert; }
+        return Icons.clock;
+    }
 }
 
 component GrabRowView inherits Rectangle {
     in property <GrabRow> item;
+    in property <int> index;
+    in property <bool> narrow;
     height: 36px;
     background: item.is-package ? Theme.chr : ta.has-hover ? Theme.hov : transparent;
 
-    function status-color() -> color {
-        if item.status-kind == 1 { return Theme.ok; }
-        if item.status-kind == 2 { return Theme.acc; }
-        if item.status-kind == 3 { return Theme.er; }
-        return Theme.mut;
-    }
-
-    ContextMenuArea {
-        Menu {
-            MenuItem {
-                title: item.is-package ? @tr("Remove package") : @tr("Remove link");
-                activated => {
-                    if item.is-package { GrabberState.remove-package(item.package); } else { GrabberState.remove-link(item.id); }
-                }
+    ta := TouchArea {
+        double-clicked => { if item.is-package { GrabberState.toggle-package(item.package); } }
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down && e.button == PointerEventButton.right {
+                GrabberState.open-menu(root.index, self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
             }
-            MenuItem {
-                title: @tr("Use next mirror");
-                enabled: !item.is-package && item.mirrors != "";
-                activated => { GrabberState.use-mirror(item.id); }
-            }
-        }
-        ta := TouchArea {
-            double-clicked => { if item.is-package { GrabberState.toggle-package(item.package); } }
         }
     }
     HLine { y: parent.height - 1px; }
@@ -107,7 +150,7 @@ component GrabRowView inherits Rectangle {
                 IconBtn {
                     size: 20px;
                     icon: item.open ? Icons.chevron-down : Icons.chevron;
-                    tooltip: @tr("Expand");
+                    tooltip: item.open ? @tr("Collapse") : @tr("Expand");
                     clicked => { GrabberState.toggle-package(item.package); }
                 }
             }
@@ -135,13 +178,13 @@ component GrabRowView inherits Rectangle {
                 }
             }
             Cell { text: item.name; font-weight: item.is-package ? 600 : 400; horizontal-stretch: 1; min-width: 0; }
-            if item.is-package: Cell { text: @tr("{} files · {} online", item.files, item.online); font-size: 12px; color: Theme.mut; overflow: clip; }
+            if item.is-package && !root.narrow: Cell { text: @tr("{n} file" | "{n} files" % item.files) + " · " + @tr("{} online", item.online); font-size: 12px; color: Theme.mut; overflow: clip; }
         }
 
-        if item.is-package && !item.archive: Rectangle { width: 190px; }
+        if item.is-package && !item.archive: Rectangle { width: root.narrow ? 150px : 190px; }
         if item.is-package && item.archive: VerticalLayout {
             alignment: center;
-            width: 190px;
+            width: root.narrow ? 150px : 190px;
             LineEdit {
                 placeholder-text: @tr("Archive password");
                 text: item.password;
@@ -149,7 +192,7 @@ component GrabRowView inherits Rectangle {
             }
         }
         if !item.is-package: HorizontalLayout {
-            width: 190px;
+            width: root.narrow ? 150px : 190px;
             spacing: 4px;
             if item.has-icon: VerticalLayout { alignment: center; Image { width: 16px; height: 16px; source: item.icon; } }
             Cell { text: item.host; font-size: 13px; color: Theme.mut; }
@@ -158,26 +201,182 @@ component GrabRowView inherits Rectangle {
 
         Cell { text: item.size; width: 82px; horizontal-alignment: right; font-weight: item.is-package ? 600 : 400; }
 
-        if item.is-package: Rectangle { width: 230px; }
+        // Package: where it will be saved.
+        if item.is-package: VerticalLayout {
+            alignment: center;
+            width: root.narrow ? 180px : 230px;
+            folder-btn := Rectangle {
+                height: 26px;
+                border-radius: 6px;
+                background: folder-ta.pressed ? Theme.ln : folder-ta.has-hover ? Theme.trk : transparent;
+                folder-ta := TipArea {
+                    tip: item.folder-path;
+                    mouse-cursor: pointer;
+                    clicked => { GrabberState.package-folder(item.package); }
+                }
+                HorizontalLayout {
+                    width: parent.width;
+                    height: parent.height;
+                    padding-left: 6px;
+                    padding-right: 6px;
+                    spacing: 6px;
+                    VerticalLayout { alignment: center; Icon { width: 15px; height: 15px; commands: Icons.folder; stroke: item.folder != "" ? Theme.acc : Theme.mut; } }
+                    Text {
+                        text: item.folder != "" ? item.folder : @tr("Save folder: default");
+                        font-size: 12.5px;
+                        color: item.folder != "" ? Theme.ink : Theme.mut;
+                        vertical-alignment: center;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                    }
+                }
+            }
+        }
         if !item.is-package && item.is-video: VerticalLayout {
             alignment: center;
-            width: 230px;
+            width: root.narrow ? 180px : 230px;
             ComboBox {
                 model: item.formats;
                 current-index: item.format-index;
                 selected => { GrabberState.choose-format(item.id, self.current-index); }
             }
         }
-        if !item.is-package && !item.is-video: HorizontalLayout {
-            width: 230px;
-            spacing: 6px;
-            VerticalLayout { alignment: center; Dot { background: root.status-color(); } }
-            Cell { text: item.status; font-size: 13px; color: root.status-color(); horizontal-stretch: 1; }
+        if !item.is-package && !item.is-video: TipArea {
+            width: root.narrow ? 180px : 230px;
+            tip: item.status-tip;
+            HorizontalLayout {
+                width: parent.width;
+                height: parent.height;
+                spacing: 6px;
+                VerticalLayout {
+                    alignment: center;
+                    Icon { width: 15px; height: 15px; commands: StatusLook.icon(item.status-kind); stroke: StatusLook.color(item.status-kind); }
+                }
+                Cell { text: item.status; font-size: 13px; color: StatusLook.color(item.status-kind); horizontal-stretch: 1; }
+            }
+        }
+    }
+}
+
+// A line of the filter panel: check square, icon or dot, label, count.
+component FilterLine inherits Rectangle {
+    in property <FilterItem> item;
+    in property <bool> can-solo;
+    callback toggled();
+    callback solo();
+    height: 30px;
+    border-radius: 6px;
+    background: ta.pressed ? Theme.ln : ta.has-hover ? Theme.trk : transparent;
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.toggled(); }
+        double-clicked => { if root.can-solo { root.solo(); } }
+    }
+    HorizontalLayout {
+        padding-left: 6px;
+        padding-right: 6px;
+        spacing: 8px;
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 16px;
+                height: 16px;
+                border-radius: 4px;
+                border-width: 1.5px;
+                border-color: item.shown ? Theme.acc : Theme.mut;
+                background: item.shown ? Theme.acc : transparent;
+                if item.shown: Icon { width: 12px; height: 12px; commands: Icons.check; stroke: white; stroke-width: 2.6px; }
+            }
+        }
+        if item.kind < 0 && item.has-icon: VerticalLayout { alignment: center; Image { width: 16px; height: 16px; source: item.icon; } }
+        if item.kind >= 0: VerticalLayout {
+            alignment: center;
+            Icon { width: 15px; height: 15px; commands: StatusLook.icon(item.kind); stroke: StatusLook.color(item.kind); }
+        }
+        Text {
+            text: item.label;
+            font-size: 13px;
+            color: item.shown ? Theme.ink : Theme.mut;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+            overflow: elide;
+        }
+        if root.can-solo && ta.has-hover: VerticalLayout {
+            alignment: center;
+            Rectangle {
+                height: 20px;
+                border-radius: 4px;
+                background: solo-ta.has-hover ? Theme.accs : transparent;
+                solo-ta := TouchArea { mouse-cursor: pointer; clicked => { root.solo(); } }
+                HorizontalLayout {
+                    padding-left: 5px;
+                    padding-right: 5px;
+                    Text { text: @tr("only"); font-size: 11.5px; color: Theme.acc; vertical-alignment: center; }
+                }
+            }
+        }
+        Text { text: item.count; font-size: 12px; color: Theme.mut; vertical-alignment: center; horizontal-alignment: right; min-width: 22px; }
+    }
+}
+
+component TextLink inherits Rectangle {
+    in property <string> text;
+    callback clicked;
+    height: 22px;
+    border-radius: 4px;
+    background: ta.has-hover ? Theme.accs : transparent;
+    ta := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
+    HorizontalLayout {
+        padding-left: 5px;
+        padding-right: 5px;
+        Text { text: root.text; font-size: 12px; color: Theme.acc; vertical-alignment: center; }
+    }
+}
+
+component FilterPanel inherits Rectangle {
+    width: 240px;
+    background: Theme.chr;
+    Rectangle { x: 0; width: 1px; background: Theme.ln; }
+    Flickable {
+        VerticalLayout {
+            padding: 10px;
+            padding-left: 12px;
+            spacing: 2px;
+            alignment: start;
+            HorizontalLayout {
+                spacing: 4px;
+                Text { text: @tr("Hosters"); font-size: 12px; font-weight: 600; color: Theme.mut; vertical-alignment: center; horizontal-stretch: 1; }
+                TextLink { text: @tr("All"); clicked => { GrabberState.all-hosts(true); } }
+                TextLink { text: @tr("None"); clicked => { GrabberState.all-hosts(false); } }
+            }
+            for host in GrabberState.hosts: FilterLine {
+                item: host;
+                can-solo: GrabberState.hosts.length > 1;
+                toggled => { GrabberState.toggle-host(host.key); }
+                solo => { GrabberState.only-host(host.key); }
+            }
+            Rectangle { height: 10px; }
+            Text { text: @tr("Status"); font-size: 12px; font-weight: 600; color: Theme.mut; height: 22px; vertical-alignment: center; }
+            for status in GrabberState.statuses: FilterLine {
+                item: status;
+                toggled => { GrabberState.toggle-status(status.kind); }
+            }
+            Rectangle { height: 10px; }
+            Text {
+                text: @tr("Only checked links that are shown are started. Double-click a hoster to show only that one.");
+                font-size: 12px;
+                color: Theme.mut;
+                wrap: word-wrap;
+            }
         }
     }
 }
 
 export component GrabberPage inherits VerticalLayout {
+    in property <length> avail: 1160px;
+    property <bool> narrow: root.avail < 980px;
+    property <bool> panel: GrabberState.filter-open && root.avail >= 720px;
+
     // Toolbar.
     Rectangle {
         height: 52px;
@@ -186,23 +385,80 @@ export component GrabberPage inherits VerticalLayout {
             padding-left: 12px;
             padding-right: 12px;
             spacing: 6px;
-            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { icon: Icons.plus; text: @tr("Add links"); clicked => { GrabberState.add-links(); } } }
+            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { icon: Icons.plus; text: root.narrow ? "" : @tr("Add links"); tooltip: @tr("Add links"); clicked => { GrabberState.add-links(); } } }
             VerticalLayout {
                 alignment: center;
                 horizontal-stretch: 0;
                 Btn {
                     primary: true;
                     icon: Icons.play;
-                    text: GrabberState.selected-count == 0 ? @tr("Start selected") : @tr("Start {} files ({})", GrabberState.selected-count, GrabberState.selected-size);
+                    enabled: GrabberState.selected-count > 0;
+                    text: GrabberState.selected-count == 0 ? @tr("Start selected") : root.narrow ? @tr("Start {}", GrabberState.selected-count) : @tr("Start {} files ({})", GrabberState.selected-count, GrabberState.selected-size);
+                    tooltip: @tr("Starts the checked links that are shown");
                     clicked => { GrabberState.start-selected(); }
                 }
             }
             VerticalLayout { alignment: center; Rectangle { width: 1px; height: 24px; background: Theme.ln; } }
-            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { small: true; text: @tr("Select all"); clicked => { GrabberState.select-all(true); } } }
-            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { small: true; text: @tr("Select none"); clicked => { GrabberState.select-all(false); } } }
-            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { small: true; text: @tr("Remove offline"); clicked => { GrabberState.remove-offline(); } } }
-            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { small: true; text: @tr("Clear"); clicked => { GrabberState.clear(); } } }
+            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { small: true; icon: root.narrow ? Icons.check : ""; text: root.narrow ? "" : @tr("Select all"); tooltip: @tr("Select all"); clicked => { GrabberState.select-all(true); } } }
+            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { small: true; icon: root.narrow ? Icons.win-close : ""; text: root.narrow ? "" : @tr("Select none"); tooltip: @tr("Select none"); clicked => { GrabberState.select-all(false); } } }
+            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { small: true; icon: Icons.retry; text: root.narrow ? "" : @tr("Check again"); tooltip: @tr("Check the shown links that are offline, unknown or failed again"); clicked => { GrabberState.recheck-visible(); } } }
+            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { small: true; icon: root.narrow ? Icons.x-circle : ""; text: root.narrow ? "" : @tr("Remove offline"); tooltip: @tr("Remove offline"); clicked => { GrabberState.remove-offline(); } } }
+            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { small: true; icon: root.narrow ? Icons.trash : ""; text: root.narrow ? "" : @tr("Clear"); tooltip: @tr("Clear"); clicked => { GrabberState.clear(); } } }
             Rectangle { horizontal-stretch: 1; }
+            VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 0;
+                Btn {
+                    small: true;
+                    icon: Icons.filter;
+                    text: root.narrow ? (GrabberState.hidden-count > 0 ? "" + GrabberState.hidden-count : "") : GrabberState.hidden-count > 0 ? @tr("Filters · {} hidden", GrabberState.hidden-count) : @tr("Filters");
+                    tooltip: @tr("Filters");
+                    clicked => { GrabberState.filter-open = !GrabberState.filter-open; }
+                }
+            }
+        }
+    }
+
+    // Save folder for these links.
+    Rectangle {
+        height: 46px;
+        HLine { y: parent.height - 1px; }
+        HorizontalLayout {
+            padding-left: 12px;
+            padding-right: 12px;
+            spacing: 8px;
+            VerticalLayout { alignment: center; Icon { width: 16px; height: 16px; commands: Icons.folder; stroke: Theme.mut; } }
+            if !root.narrow: Text { text: @tr("Save to"); vertical-alignment: center; color: Theme.ink; }
+            folder-tip := TipArea {
+                horizontal-stretch: 1;
+                tip: GrabberState.folder;
+                tip-enabled: folder-measure.preferred-width > self.width - 20px;
+                // Only measures the path; it takes no room (min-width 0 keeps it from widening the bar).
+                folder-measure := Text { text: GrabberState.folder; visible: false; min-width: 0px; min-height: 0px; }
+                VerticalLayout {
+                    width: parent.width;
+                    height: parent.height;
+                    alignment: center;
+                    LineEdit {
+                        // A long path must not widen the window.
+                        min-width: 80px;
+                        text <=> GrabberState.folder;
+                        edited(t) => { GrabberState.folder-edited(t); }
+                    }
+                }
+            }
+            VerticalLayout { alignment: center; horizontal-stretch: 0; Btn { small: true; text: @tr("Browse…"); clicked => { GrabberState.browse-folder(); } } }
+            if GrabberState.recent-folders.length > 0: VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 0;
+                recent-btn := Btn {
+                    small: true;
+                    icon: Icons.clock;
+                    text: root.narrow ? "" : @tr("Recent");
+                    tooltip: @tr("Recent folders");
+                    clicked => { GrabberState.open-menu(-2, self.absolute-position.x, self.absolute-position.y + self.height + 4px); }
+                }
+            }
         }
     }
 
@@ -216,65 +472,113 @@ export component GrabberPage inherits VerticalLayout {
             spacing: 18px;
             HorizontalLayout {
                 spacing: 8px;
+                min-width: 0;
                 VerticalLayout { alignment: center; Switch { checked <=> GrabberState.clipboard-on; toggled => { GrabberState.clipboard-toggled(self.checked); } } }
-                Text { text: @tr("Watch clipboard"); vertical-alignment: center; color: Theme.ink; }
+                Text { text: @tr("Watch clipboard"); vertical-alignment: center; color: Theme.ink; overflow: elide; min-width: 0; }
             }
             HorizontalLayout {
                 spacing: 8px;
+                min-width: 0;
                 VerticalLayout { alignment: center; Switch { checked <=> GrabberState.clicknload-on; toggled => { GrabberState.clicknload-toggled(self.checked); } } }
-                Text { text: @tr("Click'n'Load"); vertical-alignment: center; color: Theme.ink; }
-                Text { text: GrabberState.clicknload-status; vertical-alignment: center; font-size: 12px; color: Theme.mut; }
+                Text { text: @tr("Click'n'Load"); vertical-alignment: center; color: Theme.ink; overflow: elide; min-width: 0; }
+                if !root.narrow: Text { text: GrabberState.clicknload-status; vertical-alignment: center; font-size: 12px; color: Theme.mut; }
             }
             HorizontalLayout {
                 spacing: 8px;
+                min-width: 0;
                 VerticalLayout { alignment: center; Switch { checked <=> GrabberState.auto-start; toggled => { GrabberState.auto-start-toggled(self.checked); } } }
-                Text { text: @tr("Start new links automatically"); vertical-alignment: center; color: Theme.ink; }
+                Text { text: @tr("Start new links automatically"); vertical-alignment: center; color: Theme.ink; overflow: elide; min-width: 0; }
             }
             Rectangle { horizontal-stretch: 1; }
         }
     }
 
-    // Column header.
-    Rectangle {
-        height: 30px;
-        background: Theme.chr;
-        HLine { y: parent.height - 1px; }
-        HorizontalLayout {
-            padding-left: 12px;
-            padding-right: 12px;
-            spacing: 10px;
-            HeaderCell { text: @tr("Package / file"); horizontal-stretch: 1; }
-            HeaderCell { text: @tr("Hoster · password"); width: 190px; }
-            HeaderCell { text: @tr("Size"); width: 82px; horizontal-alignment: right; }
-            HeaderCell { text: @tr("Status · format"); width: 230px; }
-        }
-    }
-
-    Rectangle {
+    HorizontalLayout {
         vertical-stretch: 1;
-        if GrabberState.total == 0: VerticalLayout {
-            alignment: center;
-            spacing: 10px;
-            HorizontalLayout {
-                alignment: center;
-                Icon { width: 40px; height: 40px; commands: Icons.link; stroke: Theme.mut; stroke-width: 1.4px; }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            // Column header.
+            Rectangle {
+                height: 30px;
+                background: Theme.chr;
+                HLine { y: parent.height - 1px; }
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 12px;
+                    spacing: 10px;
+                    HeaderCell { text: @tr("Package / file"); horizontal-stretch: 1; }
+                    HeaderCell { text: @tr("Hoster · password"); width: root.narrow ? 150px : 190px; }
+                    HeaderCell { text: @tr("Size"); width: 82px; horizontal-alignment: right; }
+                    HeaderCell { text: @tr("Status · format · folder"); width: root.narrow ? 180px : 230px; }
+                }
             }
-            Text { text: @tr("The link grabber is empty"); font-size: 16px; font-weight: 600; horizontal-alignment: center; color: Theme.ink; }
-            Text {
-                text: @tr("Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped.");
-                horizontal-alignment: center;
-                color: Theme.mut;
-                wrap: word-wrap;
+
+            Rectangle {
+                vertical-stretch: 1;
+                if GrabberState.total == 0: VerticalLayout {
+                    alignment: center;
+                    spacing: 10px;
+                    padding: 20px;
+                    HorizontalLayout {
+                        alignment: center;
+                        Icon { width: 40px; height: 40px; commands: Icons.link; stroke: Theme.mut; stroke-width: 1.4px; }
+                    }
+                    Text { text: @tr("The link grabber is empty"); font-size: 16px; font-weight: 600; horizontal-alignment: center; color: Theme.ink; }
+                    Text {
+                        text: @tr("Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped.");
+                        horizontal-alignment: center;
+                        color: Theme.mut;
+                        wrap: word-wrap;
+                    }
+                    HorizontalLayout {
+                        alignment: center;
+                        Btn { primary: true; icon: Icons.plus; text: @tr("Add links"); clicked => { GrabberState.add-links(); } }
+                    }
+                }
+                if GrabberState.total > 0 && GrabberState.shown-count == 0: VerticalLayout {
+                    alignment: center;
+                    spacing: 10px;
+                    Text { text: @tr("Every link is hidden by the filters"); font-size: 15px; font-weight: 600; horizontal-alignment: center; color: Theme.ink; }
+                    HorizontalLayout {
+                        alignment: center;
+                        Btn { small: true; text: @tr("Show all"); clicked => { GrabberState.show-all(); } }
+                    }
+                }
+                if GrabberState.total > 0 && GrabberState.shown-count > 0: ListView {
+                    width: 100%;
+                    height: 100%;
+                    for row[i] in GrabberState.rows: GrabRowView { item: row; index: i; narrow: root.narrow; }
+                }
             }
-            HorizontalLayout {
-                alignment: center;
-                Btn { primary: true; icon: Icons.plus; text: @tr("Add links"); clicked => { GrabberState.add-links(); } }
+
+            // What will be started.
+            if GrabberState.total > 0: Rectangle {
+                height: 28px;
+                background: Theme.chr;
+                HLine { y: 0; }
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 12px;
+                    spacing: 12px;
+                    Text {
+                        text: GrabberState.hidden-count > 0
+                            ? @tr("{} of {} links shown, {} hidden by the filters", GrabberState.shown-count, GrabberState.total, GrabberState.hidden-count)
+                            : @tr("{n} link" | "{n} links" % GrabberState.total);
+                        font-size: 12px;
+                        color: Theme.mut;
+                        vertical-alignment: center;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                    }
+                    if GrabberState.checking-count > 0: Text {
+                        text: @tr("Checking {} links…", GrabberState.checking-count);
+                        font-size: 12px;
+                        color: Theme.acc;
+                        vertical-alignment: center;
+                    }
+                }
             }
         }
-        if GrabberState.total > 0: ListView {
-            width: 100%;
-            height: 100%;
-            for row in GrabberState.rows: GrabRowView { item: row; }
-        }
+        if root.panel: FilterPanel {}
     }
 }

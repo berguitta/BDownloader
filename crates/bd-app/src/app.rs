@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 use bd_core::accounts::{service, AccountStore, ServiceKind};
 use bd_core::clicknload::Received;
 use bd_core::extract::{ExtractOptions, ExtractReport};
-use bd_core::grabber::{Grabber, LinkStatus};
+use bd_core::grabber::{GrabbedLink, Grabber, LinkStatus};
 use bd_core::hosters::{AccountCheck, CaptchaMode, HosterResolver, ResolverOptions};
 use bd_core::manager::{save_records, ManagerConfig, ManagerEvent};
 use bd_core::task::ControlSlot;
@@ -21,10 +21,11 @@ use tokio::runtime::Handle;
 use tokio_util::sync::CancellationToken;
 use url::Url;
 
-use crate::i18n::t;
+use crate::i18n::{t, tf};
 use crate::tray::Tray;
 use crate::{
-    format, platform, AccountRow, AppWindow, Connection, DownloadsState, GrabRow, GrabberState, JobRow, KeyValue,
+    format, platform, AccountRow, AppWindow, Connection, DownloadsState, FilterItem, GrabRow, GrabberState, JobRow,
+    KeyValue,
 };
 use crate::{AccountsState, ExtractRow, ExtractionState, SettingsState};
 
@@ -53,7 +54,8 @@ pub enum UiMsg {
         host: String,
         image: Option<(Vec<u8>, u32, u32)>,
     },
-    Toast(String),
+    /// A toast; `true` for an error.
+    Toast(String, bool),
     /// Free mode asks the user to type a captcha.
     Captcha(bd_core::free::CaptchaRequest, tokio::sync::oneshot::Sender<Option<String>>),
     Checksums {
@@ -88,10 +90,19 @@ pub struct App {
     pub selected: Option<JobId>,
     pub history: VecDeque<f64>,
     pub last_history: Instant,
-    pub toast: Option<(String, Instant)>,
+    /// Text, error style, when shown.
+    pub toast: Option<(String, bool, Instant)>,
     pub grab_rows: std::rc::Rc<VecModel<GrabRow>>,
     pub grab_revision: u64,
     pub closed_packages: HashSet<String>,
+    /// What each row of the grabber list stands for (link id or package).
+    pub grab_targets: Vec<crate::menu::Target>,
+    /// Grabber filters: hidden hoster names and status kinds.
+    pub hidden_hosts: HashSet<String>,
+    pub hidden_statuses: HashSet<i32>,
+    /// Save folder chosen in the grabber, `None` for the default folder.
+    pub grab_folder: Option<PathBuf>,
+    pub menu: crate::menu::Open,
     pub saved_revision: u64,
     pub last_save: Instant,
     pub events: Option<Receiver<ManagerEvent>>,
@@ -139,7 +150,35 @@ impl App {
     }
 
     pub fn toast(&mut self, text: impl Into<String>) {
-        self.toast = Some((text.into(), Instant::now()));
+        self.toast = Some((text.into(), false, Instant::now()));
+    }
+
+    pub fn toast_error(&mut self, text: impl Into<String>) {
+        self.toast = Some((text.into(), true, Instant::now()));
+    }
+
+    /// Folder the grabber saves to: the one chosen there, else the default.
+    pub fn grab_root(&self) -> PathBuf {
+        self.grab_folder.clone().unwrap_or_else(|| self.settings.download_dir.clone())
+    }
+
+    /// Save folders used lately in the grabber, newest first.
+    pub fn recent_folders(&self) -> Vec<PathBuf> {
+        self.settings.text("recent-folders", "").lines().filter(|l| !l.trim().is_empty()).map(PathBuf::from).collect()
+    }
+
+    pub fn remember_folder(&mut self, folder: &std::path::Path) {
+        let mut list = self.recent_folders();
+        list.retain(|p| p != folder);
+        list.insert(0, folder.to_path_buf());
+        list.truncate(8);
+        let text = list.iter().map(|p| p.display().to_string()).collect::<Vec<_>>().join("\n");
+        self.settings.set_option("recent-folders", text);
+    }
+
+    /// Whether the grabber filters let this link through.
+    pub fn grab_visible(&self, link: &GrabbedLink) -> bool {
+        !self.hidden_hosts.contains(&link.host()) && !self.hidden_statuses.contains(&status_kind(&link.status))
     }
 
     pub fn manager_config(settings: &Settings, modules: &ModuleRegistry) -> ManagerConfig {
@@ -356,8 +395,8 @@ impl App {
                 let name = j.archive.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
                 let format = j.archive.extension().map(|e| e.to_string_lossy().to_uppercase()).unwrap_or_default();
                 let (status, kind) = match &j.outcome {
-                    None => ("Extracting…".to_owned(), 1),
-                    Some(Ok(n)) => (format!("Done · {n} files"), 2),
+                    None => (t("Extracting…"), 1),
+                    Some(Ok(n)) => (tf("Done · {} files", &[n]), 2),
                     Some(Err(e)) => (e.clone(), 3),
                 };
                 ExtractRow {
@@ -389,8 +428,8 @@ impl App {
             }) {
                 if free < min_gb * 1_000_000_000 {
                     self.manager.pause_all();
-                    let text = format!("Disk almost full: {} left, downloads paused", format::bytes(free));
-                    self.toast(text.clone());
+                    let text = tf("Disk almost full: {} left, downloads paused", &[&format::bytes(free)]);
+                    self.toast_error(text.clone());
                     self.notify(true, "BDownloader", &text);
                 }
             }
@@ -470,9 +509,9 @@ impl App {
             self.save_queue();
         }
         match &self.toast {
-            Some((text, at)) if at.elapsed() < TOAST_DURATION => {
+            Some((text, error, at)) if at.elapsed() < TOAST_DURATION => {
                 ui.set_toast_text(text.as_str().into());
-                ui.set_toast_error(is_error_text(text));
+                ui.set_toast_error(*error);
                 ui.set_toast_visible(true);
             }
             _ => ui.set_toast_visible(false),
@@ -572,7 +611,7 @@ impl App {
         };
         state.set_has_selection(true);
         state.set_detail_title(job.name.as_str().into());
-        let kv = |k: &str, v: String| KeyValue { key: k.into(), value: v.into() };
+        let kv = |k: String, v: String| KeyValue { key: k.into(), value: v.into() };
         let progress = match job.total {
             Some(total) if total > 0 => format!(
                 "{} / {} · {:.1}%",
@@ -584,26 +623,26 @@ impl App {
         };
         let saved = job.path.clone().unwrap_or_else(|| job.dest_dir.join(&job.name));
         let mut info = vec![
-            kv("Link", job.url.to_string()),
-            kv("Progress", progress),
-            kv("Saved as", saved.display().to_string()),
+            kv(t("Link"), job.url.to_string()),
+            kv(t("Progress"), progress),
+            kv(t("Saved as"), saved.display().to_string()),
         ];
         if let Some(package) = &job.spec.package {
-            info.push(kv("Package", package.clone()));
+            info.push(kv(t("Package"), package.clone()));
         }
         if let JobKind::Video { format } = &job.spec.kind {
-            info.push(kv("Format", format.label()));
+            info.push(kv(t("Format"), t(&format.label())));
         }
         if let JobState::Failed(error) = &job.state {
-            info.push(kv("Error", error.clone()));
+            info.push(kv(t("Error"), t(error)));
         }
         state.set_detail_info(ModelRc::new(VecModel::from(info)));
         state.set_detail_right_title(
             match (job.segments.len(), &job.spec.kind) {
-                (_, JobKind::Video { .. }) => "Streams".to_owned(),
-                (0, _) => "Waiting for the server".to_owned(),
-                (1, _) => "1 connection".to_owned(),
-                (n, _) => format!("{n} connections ({} active)", job.connections),
+                (_, JobKind::Video { .. }) => t("Streams"),
+                (0, _) => t("Waiting for the server"),
+                (1, _) => t("1 connection"),
+                (n, _) => tf("{} connections ({} active)", &[&n, &job.connections]),
             }
             .into(),
         );
@@ -614,7 +653,7 @@ impl App {
             .enumerate()
             .map(|(i, s)| {
                 let progress = s.len.map(|len| if len == 0 { 1.0 } else { s.done as f64 / len as f64 }).unwrap_or(0.0);
-                let label = if video { format!("Stream {}", i + 1) } else { format!("Conn {}", i + 1) };
+                let label = if video { tf("Stream {}", &[&(i + 1)]) } else { tf("Conn. {}", &[&(i + 1)]) };
                 Connection {
                     label: label.into(),
                     progress: progress as f32,
@@ -641,59 +680,112 @@ impl App {
             self.favicon(&favicon_host(&link.url));
         }
         let state = ui.global::<GrabberState>();
-        let mut packages: Vec<String> = Vec::new();
+        let icon_of = |app: &App, url: &Url| app.favicons.get(&favicon_host(url)).cloned().flatten();
+
+        // Filter panel: every hoster and status, with counts over all links.
+        let mut hosts: Vec<(String, usize, Url)> = Vec::new();
         for link in &links {
+            let host = link.host();
+            match hosts.iter_mut().find(|(h, _, _)| *h == host) {
+                Some(entry) => entry.1 += 1,
+                None => hosts.push((host, 1, link.url.clone())),
+            }
+        }
+        hosts.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.to_lowercase().cmp(&b.0.to_lowercase())));
+        let host_items: Vec<FilterItem> = hosts
+            .iter()
+            .map(|(host, count, url)| {
+                let icon = icon_of(self, url);
+                FilterItem {
+                    key: host.as_str().into(),
+                    label: host.as_str().into(),
+                    count: *count as i32,
+                    shown: !self.hidden_hosts.contains(host),
+                    has_icon: icon.is_some(),
+                    icon: icon.unwrap_or_default(),
+                    kind: -1,
+                }
+            })
+            .collect();
+        let status_items: Vec<FilterItem> =
+            [(1, t("Online")), (2, t("Unknown")), (3, t("Offline")), (4, t("Check failed")), (0, t("Checking…"))]
+                .into_iter()
+                .filter_map(|(kind, label)| {
+                    let count = links.iter().filter(|l| status_kind(&l.status) == kind).count();
+                    let shown = !self.hidden_statuses.contains(&kind);
+                    (count > 0 || !shown).then(|| FilterItem {
+                        key: kind.to_string().into(),
+                        label: label.into(),
+                        count: count as i32,
+                        shown,
+                        kind,
+                        ..Default::default()
+                    })
+                })
+                .collect();
+
+        let visible: Vec<&GrabbedLink> = links.iter().filter(|l| self.grab_visible(l)).collect();
+        let mut packages: Vec<String> = Vec::new();
+        for link in &visible {
             if !packages.contains(&link.package) {
                 packages.push(link.package.clone());
             }
         }
+        let default_folder = self.grab_root();
         let mut rows = Vec::new();
+        let mut targets = Vec::new();
         let mut selected = 0;
         let mut selected_size = 0u64;
         for package in &packages {
-            let members: Vec<_> = links.iter().filter(|l| &l.package == package).collect();
-            let online =
-                members.iter().filter(|l| matches!(l.status, LinkStatus::Online | LinkStatus::Unchecked)).count();
+            let members: Vec<&GrabbedLink> = visible.iter().copied().filter(|l| &l.package == package).collect();
+            let online = members.iter().filter(|l| matches!(l.status, LinkStatus::Online)).count();
             let size: u64 = members.iter().filter_map(|l| l.size).sum();
             let open = !self.closed_packages.contains(package);
-            let all_checked = members.iter().all(|l| l.selected || matches!(l.status, LinkStatus::Offline(_)));
+            let all_checked = members.iter().all(|l| l.selected || l.status.is_offline());
             let name = if package == "Videos" { t("Videos") } else { package.clone() };
+            let own_folder = self.grabber.package_folder(package);
             rows.push(GrabRow {
                 is_package: true,
                 id: -1,
                 package: package.as_str().into(),
                 name: name.into(),
-                host: SharedString::new(),
-                has_icon: false,
-                icon: Default::default(),
                 size: if size > 0 { format::bytes(size) } else { String::new() }.into(),
-                status: format!("{} · {} ✓", members.len(), online).into(),
                 status_kind: 1,
                 checked: all_checked && members.iter().any(|l| l.selected),
-                mirrors: SharedString::new(),
-                is_video: false,
-                formats: ModelRc::default(),
-                format_index: 0,
                 open,
                 password: self.grabber.package_password(package).unwrap_or_default().into(),
                 source: members.first().map(|l| l.source.clone()).unwrap_or_default().into(),
                 archive: members.iter().any(|l| bd_core::packages::is_archive_part(&l.name)),
                 files: members.len() as i32,
                 online: online as i32,
+                folder: own_folder
+                    .as_ref()
+                    .map(|f| f.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or(f.display().to_string()))
+                    .unwrap_or_default()
+                    .into(),
+                folder_path: match &own_folder {
+                    Some(folder) => folder.display().to_string(),
+                    None => tf("Default folder: {}", &[&default_folder.display()]),
+                }
+                .into(),
+                ..Default::default()
             });
+            targets.push(crate::menu::Target::GrabPackage(package.clone()));
             for link in &members {
-                if link.selected && !matches!(link.status, LinkStatus::Offline(_) | LinkStatus::Checking) {
+                if Grabber::is_startable(link) {
                     selected += 1;
                     selected_size += link.size.unwrap_or(0);
                 }
                 if !open {
                     continue;
                 }
-                let (status, kind) = match &link.status {
-                    LinkStatus::Checking => (t("Checking…"), 0),
-                    LinkStatus::Online => (t("Online"), 1),
-                    LinkStatus::Unchecked => (t("Checked when downloading"), 2),
-                    LinkStatus::Offline(reason) => (reason.clone(), 3),
+                let can_start = t("It can still be started: the download checks the link.");
+                let (status, tip) = match &link.status {
+                    LinkStatus::Checking => (t("Checking…"), String::new()),
+                    LinkStatus::Online => (t("Online"), String::new()),
+                    LinkStatus::Unknown(reason) => (t("Unknown"), format!("{}\n{can_start}", t(reason))),
+                    LinkStatus::Offline(reason) => (t("Offline"), t(reason)),
+                    LinkStatus::Error(reason) => (t("Check failed"), format!("{}\n{can_start}", t(reason))),
                 };
                 let formats: Vec<SharedString> = link
                     .video
@@ -704,44 +796,51 @@ impl App {
                             .map(|c| {
                                 let size = c.size.map(|s| format!(" · {}", format::bytes(s))).unwrap_or_default();
                                 let missing = if c.available { "" } else { " (ffmpeg)" };
-                                SharedString::from(format!("{}{size}{missing}", c.label))
+                                SharedString::from(format!("{}{size}{missing}", t(&c.label)))
                             })
                             .collect()
                     })
                     .unwrap_or_default();
+                let icon = icon_of(self, &link.url);
                 rows.push(GrabRow {
                     is_package: false,
                     id: link.id as i32,
                     package: package.as_str().into(),
                     name: link.name.as_str().into(),
                     host: link.host().into(),
-                    has_icon: self.favicons.get(&favicon_host(&link.url)).is_some_and(|i| i.is_some()),
-                    icon: self.favicons.get(&favicon_host(&link.url)).cloned().flatten().unwrap_or_default(),
+                    has_icon: icon.is_some(),
+                    icon: icon.unwrap_or_default(),
                     size: link.size.map(format::bytes).unwrap_or_default().into(),
                     status: status.into(),
-                    status_kind: kind,
+                    status_tip: tip.into(),
+                    status_kind: status_kind(&link.status),
                     checked: link.selected,
                     mirrors: if link.mirrors.is_empty() { String::new() } else { format!("+{}", link.mirrors.len()) }
                         .into(),
                     is_video: link.video.is_some(),
                     formats: ModelRc::new(VecModel::from(formats)),
                     format_index: link.video_choice as i32,
-                    open: false,
-                    password: SharedString::new(),
                     source: link.source.as_str().into(),
-                    archive: false,
-                    files: 0,
-                    online: 0,
+                    ..Default::default()
                 });
+                targets.push(crate::menu::Target::GrabLink(link.id));
             }
         }
         state.set_total(links.len() as i32);
+        state.set_shown_count(visible.len() as i32);
+        state.set_hidden_count((links.len() - visible.len()) as i32);
+        state.set_checking_count(links.iter().filter(|l| l.status == LinkStatus::Checking).count() as i32);
+        state.set_hosts(ModelRc::new(VecModel::from(host_items)));
+        state.set_statuses(ModelRc::new(VecModel::from(status_items)));
         state.set_selected_count(selected);
         state.set_selected_size(format::bytes(selected_size).into());
+        state.set_recent_folders(ModelRc::new(VecModel::from(
+            self.recent_folders().iter().map(|p| SharedString::from(p.display().to_string())).collect::<Vec<_>>(),
+        )));
         ui.set_grab_badge(if links.is_empty() { String::new() } else { links.len().to_string() }.into());
+        self.grab_targets = targets;
         self.grab_rows.set_vec(rows);
     }
-
     pub fn refresh_accounts(&self, ui: &AppWindow) {
         let state = ui.global::<AccountsState>();
         let rows: Vec<AccountRow> = self
@@ -752,8 +851,8 @@ impl App {
                 let svc = service(&a.service);
                 let (status, kind) =
                     match self.account_status.iter().find(|(s, u, _)| s == &a.service && u == &a.username) {
-                        Some((_, _, Ok(check))) => (check.summary.clone(), if check.premium { 1 } else { 2 }),
-                        Some((_, _, Err(e))) => (e.clone(), 3),
+                        Some((_, _, Ok(check))) => (t(&check.summary), if check.premium { 1 } else { 2 }),
+                        Some((_, _, Err(e))) => (t(e), 3),
                         None => (t("Saved"), 0),
                     };
                 AccountRow {
@@ -894,7 +993,7 @@ impl App {
                     self.tool_slot = None;
                     match result {
                         Ok(path) => self.toast(format!("{} · {}", t("Installed"), path.display())),
-                        Err(e) => self.toast(format!("{}: {e}", tool.exe_name())),
+                        Err(e) => self.toast_error(format!("{}: {e}", tool.exe_name())),
                     }
                     self.apply_config();
                     self.refresh_tool_status(ui);
@@ -951,11 +1050,16 @@ impl App {
                     } else {
                         (t("Extraction failed"), format!("{package}\n{}", errors.join("\n")))
                     };
-                    self.toast(format!("{title}: {package}"));
+                    if errors.is_empty() {
+                        self.toast(format!("{title}: {package}"));
+                    } else {
+                        self.toast_error(format!("{title}: {package}"));
+                    }
                     self.notify(!errors.is_empty(), &title, &body);
                     crate::actions::send_event(self, "extracted", &package, "", &package, false);
                 }
-                UiMsg::Toast(text) => self.toast(text),
+                UiMsg::Toast(text, false) => self.toast(text),
+                UiMsg::Toast(text, true) => self.toast_error(text),
                 UiMsg::Captcha(request, reply) => crate::captcha::push(self, ui, request, reply),
                 UiMsg::Checksums { package, results } => {
                     let bad: Vec<String> = results
@@ -965,11 +1069,11 @@ impl App {
                         .collect();
                     let good = results.iter().filter(|r| r.ok == Some(true)).count();
                     if !bad.is_empty() {
-                        let text = format!("Checksum error: {}", bad.join(", "));
-                        self.toast(text.clone());
+                        let text = tf("Checksum error: {}", &[&bad.join(", ")]);
+                        self.toast_error(text.clone());
                         self.notify(true, &package, &text);
                     } else if good > 0 {
-                        self.toast(format!("Checksums OK · {package} · {good}"));
+                        self.toast(tf("Checksums OK: {} ({} files)", &[&package, &good]));
                     }
                 }
             }
@@ -993,7 +1097,7 @@ impl App {
                 let token = cancel.clone();
                 self.runtime.spawn(async move {
                     if let Err(e) = bd_core::clicknload::serve(port, on_links, token).await {
-                        let _ = sender.send(UiMsg::ClickNLoadStopped(format!("port {port}: {e}")));
+                        let _ = sender.send(UiMsg::ClickNLoadStopped(tf("Port {}: {}", &[&port, &e])));
                     }
                 });
                 self.clicknload = Some(cancel);
@@ -1071,7 +1175,7 @@ impl App {
             JobState::Downloading if job.connections == 0 => (t("Waiting for a connection"), 1),
             JobState::Downloading => (
                 if job.connections > 1 {
-                    format!("{} · {} conn", t("Downloading"), job.connections)
+                    tf("Downloading · {} connections", &[&job.connections])
                 } else {
                     t("Downloading")
                 },
@@ -1100,6 +1204,10 @@ impl App {
                 .unwrap_or_else(|| job.url.host_str().unwrap_or_default().to_owned())
                 .into(),
             size: job.total.map(format::bytes).unwrap_or_default().into(),
+            fraction: match wait {
+                Some((left, total)) => 1.0 - left as f32 / total.max(1) as f32,
+                None => fraction as f32,
+            },
             segs: ModelRc::new(VecModel::from(segs)),
             bar_kind: match job.state {
                 _ if wait.is_some() => 3,
@@ -1162,14 +1270,20 @@ fn short_error(error: &str) -> String {
     } else if error.starts_with("network error") {
         t("Network error")
     } else {
-        error.to_owned()
+        t(error)
     }
 }
 
-/// Toasts about problems get the error style.
-fn is_error_text(text: &str) -> bool {
-    let lower = text.to_lowercase();
-    ["error", "failed", "cannot", "échec", "erreur", "impossible", "captcha"].iter().any(|w| lower.contains(w))
+/// Status of a grabbed link as the UI codes it: 0 checking, 1 online,
+/// 2 unknown, 3 offline, 4 error.
+pub fn status_kind(status: &LinkStatus) -> i32 {
+    match status {
+        LinkStatus::Checking => 0,
+        LinkStatus::Online => 1,
+        LinkStatus::Unknown(_) => 2,
+        LinkStatus::Offline(_) => 3,
+        LinkStatus::Error(_) => 4,
+    }
 }
 
 /// Sparkline paths in a 150x34 viewbox.
