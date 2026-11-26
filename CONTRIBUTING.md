@@ -51,8 +51,11 @@ Then check that:
 
 - [ ] the change is focused (one hoster, one feature, one fix);
 - [ ] new parsing logic has unit tests with small, anonymised HTML or JSON;
-- [ ] user-visible texts are in English, and French is added where the
-      surrounding code has it (`schema.rs`, `i18n.rs`, `.po` file);
+- [ ] user-visible texts are in English and go through the translation
+      system (`@tr` in Slint, `t`/`tf` in Rust), and every catalogue has them
+      (`cargo test -p bd-app` checks it, see
+      [docs/translations.md](docs/translations.md));
+- [ ] `CHANGELOG.md` has a line under `[Unreleased]` for user-visible changes;
 - [ ] new settings are added to `crates/bd-app/src/schema.rs`, with a
       sensible default, and stored in `Settings::options`;
 - [ ] docs are updated when behaviour changes (README feature list, docs
@@ -80,10 +83,23 @@ Then check that:
 
 ## Commits and pull requests
 
-- Write commit messages in the imperative mood with a short summary line
-  ("Add Examplehost free mode", "Fix DataNodes countdown parsing"), and a body
-  explaining *why* when it is not obvious.
+- **Branches**: work on a feature branch (`feat/examplehost`, `fix/datanodes-countdown`)
+  and open a pull request to `main`. Nobody commits to `main` directly and
+  nobody force-pushes shared branches.
+- **Conventional Commits**: `type(scope): summary` in the imperative mood,
+  for example `feat(hosters): add Examplehost free mode`,
+  `fix(grabber): keep package folders on re-check`, `docs: explain link checks`.
+  Types: `feat`, `fix`, `docs`, `refactor`, `test`, `perf`, `build`, `ci`,
+  `chore`. Add a body explaining *why* when it is not obvious, and
+  `BREAKING CHANGE:` in the footer when needed.
 - One logical change per commit when practical.
+- **Changelog**: user-visible changes get a line in `CHANGELOG.md` under
+  `[Unreleased]` ([Keep a Changelog](https://keepachangelog.com)).
+- **Versions**: releases follow [Semantic Versioning](https://semver.org) and
+  are tagged `vX.Y.Z` on `main`; the `[Unreleased]` section becomes the
+  release section.
+- **Before pushing**: run the three checks above, and read your diff for
+  secrets, tokens, private links and personal paths.
 - Fill in the pull request template: what, why, how you tested.
 - AI-assisted contributions are welcome. You are responsible for the code you
   submit: review it, run the checks, and make sure it follows these rules.

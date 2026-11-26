@@ -50,7 +50,7 @@ Dependencies only point down: `bd-net` knows nothing about hosters,
 | `settings.rs` | `Settings` persisted as TOML; extra options live in a string map so new options never break old files |
 | `manager.rs` | `DownloadManager`: the queue (HTTP, video, torrent jobs), priorities, pause/resume, saved between sessions |
 | `task.rs` | `LinkResolver`, `Resolved`, `ControlSlot` (progress, status text, wait countdown, cancel) |
-| `grabber.rs` | Link grabber: online check, packages, mirrors, selection |
+| `grabber.rs` | Link grabber: online check (limited per host), packages, mirrors, package folders, selection |
 | `links.rs` | Finding links in any text (URL lists, forum posts, HTML), including `hxxp://` obfuscations |
 | `packages.rs` | Package names for multi-part archives, archive detection, file links in web pages |
 | `hosters.rs` | `HOSTERS` table, `HosterResolver` (debrid → premium → free), link checks, debrid and premium API clients |
@@ -74,10 +74,11 @@ Dependencies only point down: `bd-net` knows nothing about hosters,
 | `src/wiring.rs` | All UI callbacks |
 | `src/schema.rs` | Every option shown in Settings (English and French text, defaults, ranges). The Settings UI is generated from this table |
 | `src/captcha.rs` | In-app dialog for code and image captchas |
-| `src/i18n.rs` | Language selection and the few texts built in Rust |
+| `src/i18n.rs`, `src/i18n/tests.rs` | Languages, `t`/`tf` for texts built in Rust (same gettext catalogues as Slint), translation checks |
+| `src/menu.rs`, `ui/menu.slint` | Context menus drawn by the app (entries built in Rust, keyboard navigation) |
 | `src/tray.rs`, `mini.rs`, `platform.rs`, `scheduler.rs` | Tray icon, mini window, Windows specifics, scheduler |
 | `src/snapshot.rs` | Headless screenshots (`snapshot` feature) |
-| `translations/` | gettext `.po` files bundled at build time |
+| `translations/` | gettext `.po` files (one per language) bundled at build time, and the `bd-app.pot` template |
 
 ### `bd-cli`
 
@@ -90,7 +91,8 @@ transfer bugs.
    Click'n'Load or drag and drop (`App::add_links`).
 2. **Grabber.** Unless "start automatically" is on, it goes to the
    `Grabber`: `decrypt::expand` turns folders into files,
-   `hosters::check_link` gets name / size / online status, and files are
+   `HosterResolver::check_link` (the hoster check, then a debrid link check)
+   gets name / size / online status, and files are
    grouped into packages with their mirrors.
 3. **Queue.** The user starts a selection: `Grabber::take_selected` produces
    `JobSpec`s that `DownloadManager` schedules (`max_parallel`, priorities).
@@ -122,3 +124,30 @@ transfer bugs.
   [free-mode-and-captchas.md](free-mode-and-captchas.md).
 - **Settings are forward compatible**: new options go into
   `Settings::options` and `bd-app/src/schema.rs`, stored as text.
+
+## Window frame and narrow windows
+
+The main window draws its own title bar (`no-frame: true` in `app.slint`).
+winit still gives it the standard Windows styles (`WS_CAPTION`,
+`WS_THICKFRAME`, `WS_MINIMIZEBOX`, `WS_MAXIMIZEBOX`) and handles the
+non-client area itself, so Aero Snap and PowerToys FancyZones can move and
+size it; dragging the title bar starts the system move loop
+(`frame::drag`), which FancyZones listens to (Shift+drag).
+
+What blocked snapping was the minimum size: Slint gives the window the
+minimum size of its layout, and a page that needed 960 px could not fit half a
+screen or a FancyZones zone. The minimum is now 600 × 420 and every page stays
+usable near that width:
+
+- the window copies its width into `win-width` from a `changed width`
+  handler and passes the available width (`avail`) to the pages; deciding the
+  layout from a page's own width would create a binding loop with the
+  layout's minimum size;
+- below 1000 px the sidebar becomes an icon bar with tooltips; pages hide
+  optional columns, show toolbar buttons as icons and scroll the filter chips;
+- long texts (paths, labels) have `min-width: 0` or elide, so they never set
+  the window's minimum width.
+
+The snapshot mode logs `snapshot layout min_width=…` to check it. FancyZones
+cannot move windows of programs running as administrator unless PowerToys
+also runs as administrator.
