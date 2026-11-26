@@ -6,6 +6,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use bd_core::accounts::{Account, SERVICES};
+use bd_core::grabber::LinkStatus;
 use bd_core::links::extract_links;
 use bd_core::task::ControlSlot;
 use bd_core::tools::{self, Tool};
@@ -13,10 +14,11 @@ use bd_core::{JobSnapshot, JobState, ThemeMode};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use crate::app::{App, UiMsg};
-use crate::i18n::t;
+use crate::i18n::{t, tf};
+use crate::menu::{self, Target};
 use crate::{
     platform, settings_view, AccountsState, AppWindow, Columns, DownloadsState, ExtractionState, GrabberState,
-    SettingsState,
+    MenuState, SettingsState,
 };
 
 type Shared = Rc<RefCell<App>>;
@@ -49,6 +51,8 @@ pub fn init_ui(ui: &AppWindow, app: &Shared) {
     e.set_try_passwords(app.settings.flag("try-passwords", true));
     ui.global::<DownloadsState>().set_parallel(app.settings.max_parallel as i32);
     ui.global::<GrabberState>().set_auto_start(app.settings.auto_start_grabbed);
+    ui.global::<GrabberState>().set_folder(app.grab_root().display().to_string().into());
+    ui.set_version(env!("CARGO_PKG_VERSION").into());
 
     let a = ui.global::<AccountsState>();
     a.set_services(ModelRc::new(VecModel::from(
@@ -57,14 +61,24 @@ pub fn init_ui(ui: &AppWindow, app: &Shared) {
     a.set_service_needs_username(ModelRc::new(VecModel::from(
         SERVICES.iter().map(|s| s.needs_username).collect::<Vec<_>>(),
     )));
-    a.set_service_secret_labels(ModelRc::new(VecModel::from(
-        SERVICES.iter().map(|s| SharedString::from(s.secret_label)).collect::<Vec<_>>(),
-    )));
-    a.set_service_help(ModelRc::new(VecModel::from(
-        SERVICES.iter().map(|s| SharedString::from(s.help)).collect::<Vec<_>>(),
-    )));
+    set_service_texts(ui);
     app.refresh_accounts(ui);
     app.refresh_modules(ui);
+}
+
+/// Account form texts that depend on the language.
+pub fn set_service_texts(ui: &AppWindow) {
+    let a = ui.global::<AccountsState>();
+    a.set_service_secret_labels(ModelRc::new(VecModel::from(
+        SERVICES.iter().map(|s| SharedString::from(t(s.secret_label))).collect::<Vec<_>>(),
+    )));
+    // Help is a web address, or a sentence to translate.
+    a.set_service_help(ModelRc::new(VecModel::from(
+        SERVICES
+            .iter()
+            .map(|s| SharedString::from(if s.help.contains(' ') { t(s.help) } else { s.help.to_owned() }))
+            .collect::<Vec<_>>(),
+    )));
 }
 
 pub fn wire_all(ui: &AppWindow, app: &Shared) {
@@ -75,6 +89,7 @@ pub fn wire_all(ui: &AppWindow, app: &Shared) {
     wire_settings(ui, app);
     wire_extraction(ui, app);
     wire_window(ui, app);
+    wire_menu(ui, app);
 }
 
 pub const DEFAULT_COLUMNS: &str = "hoster,size,progress,speed,eta,status";
@@ -174,112 +189,9 @@ fn wire_downloads(ui: &AppWindow, app: &Shared) {
     let run = with(ui, app);
     state.on_row_action(move |row, action| {
         run(&|app, ui| {
-            let Some(job) = app.job_at(row).cloned() else { return };
-            match action.as_str() {
-                "open-file" => {
-                    if let Some(path) = &job.path {
-                        platform::open(path);
-                    }
-                }
-                "open-folder" => {
-                    // The finished file, else the partial file, else the folder.
-                    let part = job.dest_dir.join(format!("{}.part", job.name));
-                    let target = job
-                        .path
-                        .clone()
-                        .filter(|p| p.exists())
-                        .or_else(|| part.exists().then_some(part))
-                        .unwrap_or_else(|| job.dest_dir.clone());
-                    platform::reveal(&target);
-                }
-                "copy-link" => {
-                    app.ignore_clipboard = Some(job.url.to_string());
-                    if platform::copy_text(job.url.as_str()) {
-                        app.toast(t("Link copied"));
-                    }
-                }
-                "copy-name" => {
-                    app.ignore_clipboard = Some(job.name.clone());
-                    platform::copy_text(&job.name);
-                }
-                "copy-path" => {
-                    let path = job.path.clone().unwrap_or_else(|| job.dest_dir.join(&job.name)).display().to_string();
-                    app.ignore_clipboard = Some(path.clone());
-                    platform::copy_text(&path);
-                }
-                "remove" | "delete" => {
-                    app.manager.remove(job.id, action == "delete");
-                    if app.selected == Some(job.id) {
-                        app.selected = None;
-                    }
-                    app.toast(format!("− {}", job.name));
-                }
-                "clear-finished" => app.manager.clear_finished(),
-                "start" => app.manager.resume(job.id),
-                "force-start" => app.manager.force_start(job.id),
-                "pause" => app.manager.pause(job.id),
-                "reset" => app.manager.reset(job.id, false),
-                "restart" => app.manager.reset(job.id, true),
-                "extract" => {
-                    if let Some(path) = job.path.clone() {
-                        let package = job.spec.package.clone().unwrap_or_else(|| job.name.clone());
-                        let files: Vec<PathBuf> = app
-                            .jobs
-                            .iter()
-                            .filter(|j| j.spec.package.is_some() && j.spec.package == job.spec.package)
-                            .filter_map(|j| j.path.clone())
-                            .chain(std::iter::once(path))
-                            .collect();
-                        app.start_extraction(package, job.dest_dir.clone(), files, job.spec.password.clone());
-                        ui.set_page(3);
-                    }
-                }
-                "rename" => {
-                    app.input_action = Some((job.id, "rename".to_owned()));
-                    ui.set_input_title(t("Rename").into());
-                    ui.set_input_hint(job.name.as_str().into());
-                    ui.set_input_value(job.name.as_str().into());
-                    ui.set_input_open(true);
-                }
-                "file-limit" => {
-                    app.input_action = Some((job.id, "file-limit".to_owned()));
-                    ui.set_input_title(t("Speed limit for this file").into());
-                    ui.set_input_hint(t("In MB/s, any value. 0 removes the limit.").into());
-                    let current = job.spec.rate_limit as f64 / 1_048_576.0;
-                    ui.set_input_value(if current > 0.0 { format!("{current:.2}") } else { String::new() }.into());
-                    ui.set_input_open(true);
-                }
-                "file-limit:0" => app.manager.set_job_limit(job.id, 0),
-                "change-folder" => {
-                    if let Some(dir) = rfd::FileDialog::new().set_directory(&job.dest_dir).pick_folder() {
-                        if let Err(e) = app.manager.change_folder(job.id, &dir) {
-                            app.toast(e);
-                        }
-                    }
-                }
-                "properties" => {
-                    app.selected = Some(job.id);
-                }
-                other => {
-                    if let Some(p) = other.strip_prefix("priority:") {
-                        app.manager.set_priority(job.id, p.parse().unwrap_or(0));
-                    } else if let Some(n) = other.strip_prefix("connections:") {
-                        app.manager.set_job_connections(job.id, n.parse().unwrap_or(8));
-                        app.toast(t("Applies at the next start"));
-                    } else if let Some(to) = other.strip_prefix("move:") {
-                        let to = match to {
-                            "top" => bd_core::manager::Move::Top,
-                            "up" => bd_core::manager::Move::Up,
-                            "down" => bd_core::manager::Move::Down,
-                            _ => bd_core::manager::Move::Bottom,
-                        };
-                        app.manager.move_job(job.id, to);
-                    } else {
-                        tracing::debug!(action = other, "unknown row action");
-                    }
-                }
+            if let Some(job) = app.job_at(row).cloned() {
+                job_action(app, ui, &job, &action);
             }
-            app.refresh(ui);
         })
     });
 
@@ -329,7 +241,7 @@ fn wire_add_dialog(ui: &AppWindow, app: &Shared) {
         run(&|app, ui| {
             let links = extract_links(&text);
             if links.is_empty() {
-                app.toast(t("No link found in the text"));
+                app.toast_error(t("No link found in the text"));
                 return;
             }
             let count = app.add_links(links, "Paste", false);
@@ -356,13 +268,16 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
     let run = with(ui, app);
     g.on_start_selected(move || {
         run(&|app, ui| {
-            let specs =
-                app.grabber.take_selected(&app.settings.download_dir, app.settings.flag("folder-per-package", true));
+            let root = app.grab_root();
+            let visible = |link: &bd_core::grabber::GrabbedLink| app.grab_visible(link);
+            let specs = app.grabber.take_selected(&root, app.settings.flag("folder-per-package", true), &visible);
             let count = specs.len();
             for spec in specs {
                 app.manager.add_spec(spec);
             }
             if count > 0 {
+                app.remember_folder(&root);
+                app.save_settings();
                 app.toast(format!("▶ {count}"));
                 ui.set_page(0);
             }
@@ -373,7 +288,10 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
     let run = with(ui, app);
     g.on_select_all(move |on| {
         run(&|app, ui| {
-            app.grabber.select_all(on);
+            // Only the links the filters show.
+            for link in app.grabber.snapshot().iter().filter(|l| app.grab_visible(l)) {
+                app.grabber.set_selected(link.id, on);
+            }
             app.refresh_grabber(ui, true);
         })
     });
@@ -381,6 +299,22 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
     g.on_remove_offline(move || {
         run(&|app, ui| {
             app.grabber.remove_offline();
+            app.refresh_grabber(ui, true);
+        })
+    });
+    let run = with(ui, app);
+    g.on_recheck_visible(move || {
+        run(&|app, ui| {
+            let ids: Vec<u64> = app
+                .grabber
+                .snapshot()
+                .iter()
+                .filter(|l| app.grab_visible(l))
+                .filter(|l| !matches!(l.status, LinkStatus::Online | LinkStatus::Checking))
+                .map(|l| l.id)
+                .collect();
+            let started = app.grabber.recheck(&ids);
+            app.toast(tf("Checking {} links again", &[&started]));
             app.refresh_grabber(ui, true);
         })
     });
@@ -404,7 +338,9 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
     let run = with(ui, app);
     g.on_check_package(move |package, on| {
         run(&|app, ui| {
-            app.grabber.set_package_selected(&package, on);
+            for link in app.grabber.snapshot().iter().filter(|l| l.package == *package && app.grab_visible(l)) {
+                app.grabber.set_selected(link.id, on);
+            }
             app.refresh_grabber(ui, true);
         })
     });
@@ -427,26 +363,96 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
         run(&|app, _| app.grabber.set_package_password(&package, &password))
     });
     let run = with(ui, app);
-    g.on_remove_link(move |id| {
+    g.on_package_folder(move |package| run(&|app, ui| choose_package_folder(app, ui, &package)));
+
+    // Filters.
+    let run = with(ui, app);
+    g.on_toggle_host(move |host| {
         run(&|app, ui| {
-            app.grabber.remove(&[id as u64]);
+            let host = host.to_string();
+            if !app.hidden_hosts.remove(&host) {
+                app.hidden_hosts.insert(host);
+            }
             app.refresh_grabber(ui, true);
         })
     });
     let run = with(ui, app);
-    g.on_remove_package(move |package| {
+    g.on_only_host(move |host| {
         run(&|app, ui| {
-            app.grabber.remove_package(&package);
+            app.hidden_hosts = app.grabber.snapshot().iter().map(|l| l.host()).filter(|h| *h != *host).collect();
             app.refresh_grabber(ui, true);
         })
     });
     let run = with(ui, app);
-    g.on_use_mirror(move |id| {
+    g.on_all_hosts(move |on| {
         run(&|app, ui| {
-            app.grabber.use_mirror(id as u64, 0);
+            app.hidden_hosts =
+                if on { Default::default() } else { app.grabber.snapshot().iter().map(|l| l.host()).collect() };
             app.refresh_grabber(ui, true);
         })
     });
+    let run = with(ui, app);
+    g.on_toggle_status(move |kind| {
+        run(&|app, ui| {
+            if !app.hidden_statuses.remove(&kind) {
+                app.hidden_statuses.insert(kind);
+            }
+            app.refresh_grabber(ui, true);
+        })
+    });
+    let run = with(ui, app);
+    g.on_show_all(move || {
+        run(&|app, ui| {
+            app.hidden_hosts.clear();
+            app.hidden_statuses.clear();
+            app.refresh_grabber(ui, true);
+        })
+    });
+
+    // Save folder.
+    let run = with(ui, app);
+    g.on_folder_edited(move |text| {
+        run(&|app, _| {
+            let text = text.trim();
+            app.grab_folder = (!text.is_empty()).then(|| PathBuf::from(text));
+        })
+    });
+    let run = with(ui, app);
+    g.on_browse_folder(move || {
+        run(&|app, ui| {
+            if let Some(folder) = rfd::FileDialog::new().set_directory(app.grab_root()).pick_folder() {
+                set_grab_folder(app, ui, folder);
+            }
+        })
+    });
+
+    let run = with(ui, app);
+    g.on_open_menu(move |row, x, y| {
+        run(&|app, ui| {
+            if row == -2 {
+                let items = menu::recent_items(ui, &app.recent_folders());
+                menu::show(app, ui, Target::RecentFolders, items, x, y);
+                return;
+            }
+            let Some(target) = usize::try_from(row).ok().and_then(|i| app.grab_targets.get(i)).cloned() else {
+                return;
+            };
+            let items = match &target {
+                Target::GrabLink(id) => {
+                    let Some(link) = app.grabber.snapshot().into_iter().find(|l| l.id == *id) else { return };
+                    menu::grab_link_items(ui, &link)
+                }
+                Target::GrabPackage(package) => menu::grab_package_items(
+                    ui,
+                    !app.closed_packages.contains(package),
+                    app.grabber.package_folder(package).is_some(),
+                ),
+                _ => return,
+            };
+            menu::show(app, ui, target, items, x, y);
+        })
+    });
+
     let run = with(ui, app);
     g.on_clipboard_toggled(move |on| run(&|app, ui| set_module(app, ui, "clipboard", on)));
     let run = with(ui, app);
@@ -460,14 +466,124 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
     });
 }
 
+fn set_grab_folder(app: &mut App, ui: &AppWindow, folder: PathBuf) {
+    ui.global::<GrabberState>().set_folder(folder.display().to_string().into());
+    app.grab_folder = Some(folder);
+    app.refresh_grabber(ui, true);
+}
+
+fn choose_package_folder(app: &mut App, ui: &AppWindow, package: &str) {
+    let start = app.grabber.package_folder(package).unwrap_or_else(|| app.grab_root());
+    if let Some(folder) = rfd::FileDialog::new().set_directory(start).pick_folder() {
+        app.grabber.set_package_folder(package, Some(folder));
+        app.refresh_grabber(ui, true);
+    }
+}
+
+/// Runs the entry picked in a context menu.
+fn menu_activated(app: &mut App, ui: &AppWindow, id: &str) {
+    let target = app.menu.target.clone();
+    menu::close(app, ui);
+    match target {
+        Some(Target::Job(job_id)) => {
+            if let Some(job) = app.jobs.iter().find(|j| j.id == job_id).cloned() {
+                job_action(app, ui, &job, id);
+            }
+        }
+        Some(Target::Columns) => ui.global::<DownloadsState>().invoke_toggle_column(id.into()),
+        Some(Target::GrabLink(link_id)) => {
+            match id {
+                "recheck" => {
+                    app.grabber.recheck(&[link_id]);
+                }
+                "mirror" => app.grabber.use_mirror(link_id, 0),
+                "copy-link" => {
+                    if let Some(link) = app.grabber.snapshot().into_iter().find(|l| l.id == link_id) {
+                        app.ignore_clipboard = Some(link.url.to_string());
+                        if platform::copy_text(link.url.as_str()) {
+                            app.toast(t("Link copied"));
+                        }
+                    }
+                }
+                "remove" => app.grabber.remove(&[link_id]),
+                _ => {}
+            }
+            app.refresh_grabber(ui, true);
+        }
+        Some(Target::GrabPackage(package)) => {
+            match id {
+                "folder" => choose_package_folder(app, ui, &package),
+                "folder-default" => app.grabber.set_package_folder(&package, None),
+                "recheck" => {
+                    let ids: Vec<u64> =
+                        app.grabber.snapshot().iter().filter(|l| l.package == package).map(|l| l.id).collect();
+                    app.grabber.recheck(&ids);
+                }
+                "toggle" => {
+                    if !app.closed_packages.remove(&package) {
+                        app.closed_packages.insert(package.clone());
+                    }
+                }
+                "remove" => app.grabber.remove_package(&package),
+                _ => {}
+            }
+            app.refresh_grabber(ui, true);
+        }
+        Some(Target::RecentFolders) => {
+            if id == "recent-clear" {
+                app.settings.set_option("recent-folders", "");
+                app.save_settings();
+                app.refresh_grabber(ui, true);
+            } else if let Some(i) = id.strip_prefix("recent:").and_then(|i| i.parse::<usize>().ok()) {
+                if let Some(folder) = app.recent_folders().get(i).cloned() {
+                    set_grab_folder(app, ui, folder);
+                }
+            }
+        }
+        None => {}
+    }
+}
+
+fn wire_menu(ui: &AppWindow, app: &Shared) {
+    let m = ui.global::<MenuState>();
+    let run = with(ui, app);
+    m.on_activated(move |id| run(&|app, ui| menu_activated(app, ui, &id)));
+    let run = with(ui, app);
+    m.on_open_sub(move |index| run(&|app, ui| menu::open_sub(app, ui, index)));
+    let run = with(ui, app);
+    m.on_key(move |key| {
+        run(&|app, ui| {
+            if let Some(id) = menu::key(app, ui, &key) {
+                menu_activated(app, ui, &id);
+            }
+        })
+    });
+    let run = with(ui, app);
+    m.on_closed(move || run(&|app, ui| menu::close(app, ui)));
+
+    let run = with(ui, app);
+    ui.global::<DownloadsState>().on_open_menu(move |row, x, y| {
+        run(&|app, ui| {
+            if row < 0 {
+                let items = menu::column_items(ui);
+                menu::show(app, ui, Target::Columns, items, x, y);
+            } else if let Some(job) = app.job_at(row).cloned() {
+                app.selected = Some(job.id);
+                let items = menu::job_items(ui, &job);
+                menu::show(app, ui, Target::Job(job.id), items, x, y);
+                app.refresh(ui);
+            }
+        })
+    });
+}
 pub fn set_module(app: &mut App, ui: &AppWindow, id: &str, on: bool) {
     match app.modules.set_enabled(id, on) {
         Ok(changed) if !changed.is_empty() => {
-            let names: Vec<&str> = changed.iter().filter_map(|c| app.modules.get(c)).map(|m| m.name).collect();
+            let names: Vec<String> = changed.iter().filter_map(|c| app.modules.get(c)).map(|m| t(m.name)).collect();
             app.toast(format!("{} {}", if on { "+" } else { "−" }, names.join(", ")));
         }
         Ok(_) => {}
-        Err(e) => app.toast(e.to_string()),
+        Err(e) => app.toast_error(e.to_string()),
     }
     app.apply_config();
     app.sync_clicknload();
@@ -500,7 +616,7 @@ fn wire_accounts(ui: &AppWindow, app: &Shared) {
             };
             if secret.is_empty() || username.is_empty() {
                 state.set_form_error(true);
-                state.set_form_message(format!("{} ?", service.secret_label).into());
+                state.set_form_message(format!("{} ?", t(service.secret_label)).into());
                 return;
             }
             state.set_form_busy(true);
@@ -524,7 +640,7 @@ fn wire_accounts(ui: &AppWindow, app: &Shared) {
     a.on_remove(move |service, username| {
         run(&|app, ui| {
             if let Err(e) = app.accounts.remove(&service, &username) {
-                app.toast(e);
+                app.toast_error(e);
             }
             app.apply_config();
             app.refresh_accounts(ui);
@@ -760,7 +876,7 @@ fn wire_window(ui: &AppWindow, app: &Shared) {
             match action.as_str() {
                 "rename" => {
                     if let Err(e) = app.manager.rename(id, &value) {
-                        app.toast(e);
+                        app.toast_error(e);
                     }
                 }
                 "file-limit" => {
@@ -772,4 +888,113 @@ fn wire_window(ui: &AppWindow, app: &Shared) {
             app.refresh(ui);
         })
     });
+}
+
+/// Runs an action from the menu or the row buttons on a download.
+pub fn job_action(app: &mut App, ui: &AppWindow, job: &JobSnapshot, action: &str) {
+    match action {
+        "open-file" => {
+            if let Some(path) = &job.path {
+                platform::open(path);
+            }
+        }
+        "open-folder" => {
+            // The finished file, else the partial file, else the folder.
+            let part = job.dest_dir.join(format!("{}.part", job.name));
+            let target = job
+                .path
+                .clone()
+                .filter(|p| p.exists())
+                .or_else(|| part.exists().then_some(part))
+                .unwrap_or_else(|| job.dest_dir.clone());
+            platform::reveal(&target);
+        }
+        "copy-link" => {
+            app.ignore_clipboard = Some(job.url.to_string());
+            if platform::copy_text(job.url.as_str()) {
+                app.toast(t("Link copied"));
+            }
+        }
+        "copy-name" => {
+            app.ignore_clipboard = Some(job.name.clone());
+            platform::copy_text(&job.name);
+        }
+        "copy-path" => {
+            let path = job.path.clone().unwrap_or_else(|| job.dest_dir.join(&job.name)).display().to_string();
+            app.ignore_clipboard = Some(path.clone());
+            platform::copy_text(&path);
+        }
+        "remove" | "delete" => {
+            app.manager.remove(job.id, action == "delete");
+            if app.selected == Some(job.id) {
+                app.selected = None;
+            }
+            app.toast(format!("− {}", job.name));
+        }
+        "clear-finished" => app.manager.clear_finished(),
+        "start" => app.manager.resume(job.id),
+        "force-start" => app.manager.force_start(job.id),
+        "pause" => app.manager.pause(job.id),
+        "reset" => app.manager.reset(job.id, false),
+        "restart" => app.manager.reset(job.id, true),
+        "extract" => {
+            if let Some(path) = job.path.clone() {
+                let package = job.spec.package.clone().unwrap_or_else(|| job.name.clone());
+                let files: Vec<PathBuf> = app
+                    .jobs
+                    .iter()
+                    .filter(|j| j.spec.package.is_some() && j.spec.package == job.spec.package)
+                    .filter_map(|j| j.path.clone())
+                    .chain(std::iter::once(path))
+                    .collect();
+                app.start_extraction(package, job.dest_dir.clone(), files, job.spec.password.clone());
+                ui.set_page(3);
+            }
+        }
+        "rename" => {
+            app.input_action = Some((job.id, "rename".to_owned()));
+            ui.set_input_title(t("Rename").into());
+            ui.set_input_hint(job.name.as_str().into());
+            ui.set_input_value(job.name.as_str().into());
+            ui.set_input_open(true);
+        }
+        "file-limit" => {
+            app.input_action = Some((job.id, "file-limit".to_owned()));
+            ui.set_input_title(t("Speed limit for this file").into());
+            ui.set_input_hint(t("In MB/s, any value. 0 removes the limit.").into());
+            let current = job.spec.rate_limit as f64 / 1_048_576.0;
+            ui.set_input_value(if current > 0.0 { format!("{current:.2}") } else { String::new() }.into());
+            ui.set_input_open(true);
+        }
+        "file-limit:0" => app.manager.set_job_limit(job.id, 0),
+        "change-folder" => {
+            if let Some(dir) = rfd::FileDialog::new().set_directory(&job.dest_dir).pick_folder() {
+                if let Err(e) = app.manager.change_folder(job.id, &dir) {
+                    app.toast_error(e);
+                }
+            }
+        }
+        "properties" => {
+            app.selected = Some(job.id);
+        }
+        other => {
+            if let Some(p) = other.strip_prefix("priority:") {
+                app.manager.set_priority(job.id, p.parse().unwrap_or(0));
+            } else if let Some(n) = other.strip_prefix("connections:") {
+                app.manager.set_job_connections(job.id, n.parse().unwrap_or(8));
+                app.toast(t("Applies at the next start"));
+            } else if let Some(to) = other.strip_prefix("move:") {
+                let to = match to {
+                    "top" => bd_core::manager::Move::Top,
+                    "up" => bd_core::manager::Move::Up,
+                    "down" => bd_core::manager::Move::Down,
+                    _ => bd_core::manager::Move::Bottom,
+                };
+                app.manager.move_job(job.id, to);
+            } else {
+                tracing::debug!(action = other, "unknown row action");
+            }
+        }
+    }
+    app.refresh(ui);
 }
