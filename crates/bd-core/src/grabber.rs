@@ -1,16 +1,22 @@
 //! Link grabber: links land here first (paste, clipboard, Click'n'Load), get
-//! checked online, grouped into packages with their mirrors, and only start
-//! once the user picked which files to download.
+//! checked online right away (name, size, online or offline), grouped into
+//! packages with their mirrors, and only start once the user picked which
+//! files to download and where to save them.
+//!
+//! Checks run in the background with a global limit and a smaller limit per
+//! host, so a big paste does not hammer one hoster.
 
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use bd_net::{sanitize_file_name, Engine};
 use futures_util::StreamExt;
 use tokio::runtime::Handle;
+use tokio::sync::Semaphore;
 use url::Url;
 
-use crate::hosters::hoster_of;
+use crate::hosters::{hoster_of, HosterResolver, LinkCheck};
 use crate::manager::{JobKind, JobSpec};
 use crate::packages::{links_in_page, package_name};
 use crate::video::{is_video_url, VideoBackend, VideoInfo};
@@ -18,14 +24,26 @@ use crate::video::{is_video_url, VideoBackend, VideoInfo};
 pub type GrabId = u64;
 
 const MAX_PAGE_BYTES: usize = 2 * 1024 * 1024;
+/// Links checked at the same time, in total and per host.
+const CHECKS_AT_ONCE: usize = 8;
+const CHECKS_PER_HOST: usize = 2;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum LinkStatus {
     Checking,
     Online,
-    /// Hoster link that cannot be checked without an account.
-    Unchecked,
     Offline(String),
+    /// The hoster cannot tell before downloading (captcha, browser check,
+    /// session needed). The text says why. The link can still be added.
+    Unknown(String),
+    /// The check failed (network, server error). Check again later.
+    Error(String),
+}
+
+impl LinkStatus {
+    pub fn is_offline(&self) -> bool {
+        matches!(self, LinkStatus::Offline(_))
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -62,6 +80,14 @@ struct Inner {
     next_id: GrabId,
     revision: u64,
     passwords: Vec<(String, String)>,
+    /// Save folder chosen for a package in the grabber.
+    folders: Vec<(String, PathBuf)>,
+}
+
+/// Limits for the background checks.
+struct Limits {
+    all: Semaphore,
+    hosts: Mutex<HashMap<String, Arc<Semaphore>>>,
 }
 
 #[derive(Clone)]
@@ -71,6 +97,8 @@ pub struct Grabber {
     runtime: Handle,
     video: Arc<Mutex<Option<VideoBackend>>>,
     page_scan: Arc<std::sync::atomic::AtomicBool>,
+    resolver: Arc<Mutex<Option<Arc<HosterResolver>>>>,
+    limits: Arc<Limits>,
 }
 
 impl Grabber {
@@ -81,7 +109,15 @@ impl Grabber {
             runtime,
             video: Arc::default(),
             page_scan: Arc::new(std::sync::atomic::AtomicBool::new(true)),
+            resolver: Arc::default(),
+            limits: Arc::new(Limits { all: Semaphore::new(CHECKS_AT_ONCE), hosts: Mutex::default() }),
         }
+    }
+
+    /// Lets hoster checks fall back on the link-check API of the user's
+    /// debrid services.
+    pub fn set_resolver(&self, resolver: Arc<HosterResolver>) {
+        *self.resolver.lock().unwrap_or_else(|e| e.into_inner()) = Some(resolver);
     }
 
     fn lock(&self) -> MutexGuard<'_, Inner> {
@@ -142,11 +178,48 @@ impl Grabber {
             ids
         };
         for id in &ids {
-            let grabber = self.clone();
-            let id = *id;
-            self.runtime.spawn(async move { grabber.check(id).await });
+            self.spawn_check(*id);
         }
         ids.len()
+    }
+
+    fn spawn_check(&self, id: GrabId) {
+        let grabber = self.clone();
+        self.runtime.spawn(async move { grabber.check_limited(id).await });
+    }
+
+    /// Checks links again (offline, unknown or failed ones, or any the user
+    /// picked). Returns how many checks started.
+    pub fn recheck(&self, ids: &[GrabId]) -> usize {
+        let started: Vec<GrabId> = {
+            let mut inner = self.lock();
+            let mut started = Vec::new();
+            for link in inner.links.iter_mut().filter(|l| ids.contains(&l.id) && l.status != LinkStatus::Checking) {
+                link.status = LinkStatus::Checking;
+                started.push(link.id);
+            }
+            inner.revision += 1;
+            started
+        };
+        for id in &started {
+            self.spawn_check(*id);
+        }
+        started.len()
+    }
+
+    async fn check_limited(&self, id: GrabId) {
+        let Some(host) = self.lock().links.iter().find(|l| l.id == id).map(|l| l.host()) else { return };
+        let host_limit = self
+            .limits
+            .hosts
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .entry(host)
+            .or_insert_with(|| Arc::new(Semaphore::new(CHECKS_PER_HOST)))
+            .clone();
+        let Ok(_host) = host_limit.acquire().await else { return };
+        let Ok(_all) = self.limits.all.acquire().await else { return };
+        self.check(id).await;
     }
 
     async fn check(&self, id: GrabId) {
@@ -185,11 +258,17 @@ impl Grabber {
 
         if hoster_of(&url).is_some() {
             // Hoster pages answer with HTML: read name and size from the
-            // hoster's check API or its page.
-            let update = match crate::hosters::check_link(&url).await {
-                crate::hosters::LinkCheck::Online { name, size } => Update::Online { name, size },
-                crate::hosters::LinkCheck::Offline(why) => Update::Offline(why),
-                crate::hosters::LinkCheck::Unknown => Update::Unchecked,
+            // hoster's check API or its page, else from a debrid service.
+            let resolver = self.resolver.lock().unwrap_or_else(|e| e.into_inner()).clone();
+            let check = match resolver {
+                Some(resolver) => resolver.check_link(&url).await,
+                None => crate::hosters::check_link(&url).await,
+            };
+            let update = match check {
+                LinkCheck::Online { name, size } => Update::Online { name, size },
+                LinkCheck::Offline(why) => Update::Offline(why),
+                LinkCheck::Unknown(why) => Update::Unknown(why),
+                LinkCheck::Error(why) => Update::Error(why),
             };
             self.apply(id, update);
             return;
@@ -213,6 +292,10 @@ impl Grabber {
                     Ok(info) if !info.offline && (info.name.is_some() || info.size.is_some()) => {
                         Update::Online { name: info.name, size: info.size }
                     }
+                    Err(crate::free::FreeError::Captcha(_)) => {
+                        Update::Unknown(crate::hosters::UNKNOWN_CAPTCHA.to_owned())
+                    }
+                    _ if is_temporary(&e) => Update::Error(short_error(&e)),
                     _ => Update::Offline(short_error(&e)),
                 };
                 self.apply(id, update);
@@ -274,7 +357,8 @@ impl Grabber {
                 link.size = size;
                 link.status = LinkStatus::Online;
             }
-            Update::Unchecked => link.status = LinkStatus::Unchecked,
+            Update::Unknown(reason) => link.status = LinkStatus::Unknown(reason),
+            Update::Error(reason) => link.status = LinkStatus::Error(reason),
             Update::Video(info) => {
                 link.name = info.title.clone();
                 link.size = info.choices.first().and_then(|c| c.size);
@@ -365,6 +449,20 @@ impl Grabber {
         self.lock().passwords.iter().find(|(p, _)| p == package).map(|(_, pw)| pw.clone())
     }
 
+    /// Save folder of one package; `None` goes back to the grabber's folder.
+    pub fn set_package_folder(&self, package: &str, folder: Option<PathBuf>) {
+        let mut inner = self.lock();
+        inner.folders.retain(|(p, _)| p != package);
+        if let Some(folder) = folder {
+            inner.folders.push((package.to_owned(), folder));
+        }
+        inner.revision += 1;
+    }
+
+    pub fn package_folder(&self, package: &str) -> Option<PathBuf> {
+        self.lock().folders.iter().find(|(p, _)| p == package).map(|(_, f)| f.clone())
+    }
+
     pub fn remove(&self, ids: &[GrabId]) {
         let mut inner = self.lock();
         inner.links.retain(|l| !ids.contains(&l.id));
@@ -389,21 +487,36 @@ impl Grabber {
         inner.revision += 1;
     }
 
-    /// Takes the selected links out of the grabber as jobs. Packages with
+    /// Whether a link would be taken by [`Grabber::take_selected`] (filters
+    /// aside).
+    pub fn is_startable(link: &GrabbedLink) -> bool {
+        link.selected && !matches!(link.status, LinkStatus::Offline(_) | LinkStatus::Checking)
+    }
+
+    /// Takes the selected links that `visible` keeps out of the grabber as
+    /// jobs. A package with its own folder goes there; otherwise packages with
     /// several files get their own sub-folder of `root`.
-    pub fn take_selected(&self, root: &Path, folder_per_package: bool) -> Vec<JobSpec> {
+    pub fn take_selected(
+        &self,
+        root: &Path,
+        folder_per_package: bool,
+        visible: &dyn Fn(&GrabbedLink) -> bool,
+    ) -> Vec<JobSpec> {
         let mut inner = self.lock();
         let counts = |package: &str, links: &[GrabbedLink]| links.iter().filter(|l| l.package == package).count();
         let mut specs = Vec::new();
         let mut taken = Vec::new();
         for link in inner.links.iter() {
-            if !link.selected || matches!(link.status, LinkStatus::Offline(_) | LinkStatus::Checking) {
+            if !Self::is_startable(link) || !visible(link) {
                 continue;
             }
-            let dir: PathBuf = if folder_per_package && counts(&link.package, &inner.links) > 1 {
-                root.join(sanitize_file_name(&link.package))
-            } else {
-                root.to_path_buf()
+            let own = inner.folders.iter().find(|(p, _)| p == &link.package).map(|(_, f)| f.clone());
+            let dir: PathBuf = match own {
+                Some(folder) => folder,
+                None if folder_per_package && counts(&link.package, &inner.links) > 1 => {
+                    root.join(sanitize_file_name(&link.package))
+                }
+                None => root.to_path_buf(),
             };
             let kind = match &link.video {
                 Some(info) => JobKind::Video { format: info.choices[link.video_choice].format.clone() },
@@ -426,7 +539,8 @@ impl Grabber {
 
 enum Update {
     Online { name: Option<String>, size: Option<u64> },
-    Unchecked,
+    Unknown(String),
+    Error(String),
     Video(VideoInfo),
     Offline(String),
 }
@@ -473,6 +587,15 @@ async fn fetch_text(engine: &Engine, url: &Url) -> Result<String, String> {
         }
     }
     Ok(String::from_utf8_lossy(&body).into_owned())
+}
+
+/// Errors that say nothing about the file itself: check again later.
+fn is_temporary(e: &bd_net::Error) -> bool {
+    match e {
+        bd_net::Error::Status(code) => *code == 429 || *code >= 500,
+        bd_net::Error::Http(_) => true,
+        _ => false,
+    }
 }
 
 fn short_error(e: &bd_net::Error) -> String {
@@ -533,11 +656,31 @@ mod tests {
             inner.links[3].selected = false;
         }
         grabber.set_package_password("Movie", "secret");
-        let specs = grabber.take_selected(Path::new("D:/dl"), true);
+        let specs = grabber.take_selected(Path::new("D:/dl"), true, &|_| true);
         assert_eq!(specs.len(), 3);
         assert_eq!(specs[0].dest_dir, Path::new("D:/dl").join("Movie"));
         assert_eq!(specs[0].password.as_deref(), Some("secret"));
         assert_eq!(specs[2].dest_dir, Path::new("D:/dl"));
         assert_eq!(grabber.snapshot().len(), 1, "unselected link stays in the grabber");
+    }
+
+    #[tokio::test]
+    async fn takes_only_visible_links_into_their_package_folder() {
+        let grabber = Grabber::new(Engine::new().unwrap(), Handle::current());
+        {
+            let mut inner = grabber.lock();
+            inner.links = vec![
+                link(1, "https://a.example/Show.part1.rar", "Show.part1.rar", Some(1)),
+                link(2, "https://b.example/Show.part2.rar", "Show.part2.rar", Some(1)),
+                link(3, "https://a.example/maybe.iso", "maybe.iso", Some(1)),
+            ];
+            inner.links[2].status = LinkStatus::Unknown("captcha".into());
+        }
+        grabber.set_package_folder("Show", Some(PathBuf::from("E:/series")));
+        let specs = grabber.take_selected(Path::new("D:/dl"), true, &|l| l.url.host_str() == Some("a.example"));
+        assert_eq!(specs.len(), 2, "hidden hoster stays, unknown links can start");
+        assert_eq!(specs[0].dest_dir, Path::new("E:/series"));
+        assert_eq!(specs[1].dest_dir, Path::new("D:/dl"));
+        assert_eq!(grabber.snapshot().len(), 1);
     }
 }

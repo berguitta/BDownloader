@@ -34,7 +34,7 @@ pub fn file_name_from_url(url: &Url) -> Option<String> {
 
 /// Extracts the file name from a `Content-Disposition` header value.
 /// Supports both `filename="a.zip"` and RFC 5987 `filename*=UTF-8''a%20b.zip`.
-pub(crate) fn file_name_from_disposition(value: &str) -> Option<String> {
+pub fn file_name_from_disposition(value: &str) -> Option<String> {
     let mut plain = None;
     for part in value.split(';').map(str::trim) {
         let Some((key, val)) = part.split_once('=') else { continue };

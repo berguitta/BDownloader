@@ -48,6 +48,50 @@ That is enough for the link grabber to recognise the hoster, check links
 (`free::page_info` reads name, size and offline state from the page), and for
 debrid services to be tried on it.
 
+## Link checks (the check hook)
+
+As soon as links enter the link grabber, each one is checked in the
+background: online or offline, file name and size. Checks run concurrently
+(8 at a time, 2 per host). The hook for hoster modules is
+`hosters::check_link(url) -> LinkCheck` in `crates/bd-core/src/hosters.rs`:
+
+```rust
+pub async fn check_link(url: &Url) -> LinkCheck {
+    let result = match free_mode_of(url) {
+        Some(Free::OneFichier) => free::onefichier_check(url).await,   // free check API
+        Some(Free::Pixeldrain) => free::pixeldrain_check(url).await,   // public file API
+        Some(Free::Examplehost) => free::examplehost_check(url).await, // ← your hoster
+        Some(_) => free::page_info(url).await,                         // the file page
+        None => return LinkCheck::Unknown(UNKNOWN_HOSTER.to_owned()),
+    };
+    link_check_of(result)
+}
+```
+
+Return a `PageInfo { name, size, offline }` (or a `FreeError`) and
+`link_check_of` turns it into what the user sees:
+
+| Result | Status in the grabber |
+|---|---|
+| `Ok(PageInfo { offline: true, .. })`, `Err(FreeError::Offline(why))` | Offline, with the reason |
+| `Ok(PageInfo { name, size, .. })` with a name or a size | Online, name and size updated |
+| `Ok(PageInfo::default())` (nothing found) | Unknown: "the page shows no file name or size" |
+| `Err(FreeError::Captcha(_))` | Unknown: "the site shows the file only after a captcha or a browser check" |
+| `Err(FreeError::Other(why))` | Check failed (network, server error), can be checked again |
+
+Rules for checks:
+
+- **Never solve a captcha to check a link.** When the page is a browser check
+  or hides the file behind a captcha, return `FreeError::Captcha`; the link is
+  shown as "Unknown" and can still be started. `free::page_info` already does
+  this for Cloudflare checks and captcha pages without a file name.
+- **Prefer an official or public API** (like 1fichier's `check_links.pl`) over
+  reading the page. Put the parsing in a pure function with a unit test.
+- **Keep it cheap**: one request, no wait timers, no form posts.
+- When the hoster check cannot tell, `HosterResolver::check_link` asks the
+  link-check API of the user's debrid services (Real-Debrid
+  `unrestrict/check`, AllDebrid `link/infos`) before showing "Unknown".
+
 ## 2. A custom free flow
 
 Add a variant to `enum Free`, then a function in `free.rs`:
@@ -78,7 +122,7 @@ Wire it in `hosters.rs`:
 - in `HosterResolver::resolve_inner`, the `match free_mode` block:
   `Free::Examplehost => free::examplehost(url, &slot).await,`
 - in `check_link`, if the hoster has a cheaper way to check a link than its
-  page (an API), use it there.
+  page (an API), use it there (see [Link checks](#link-checks-the-check-hook)).
 
 ### Rules for free flows
 
