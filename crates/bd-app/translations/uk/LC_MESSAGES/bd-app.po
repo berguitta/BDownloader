@@ -1,0 +1,1575 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "0 means unlimited."
+msgstr "0 — без обмежень."
+
+msgid "1 connection"
+msgstr "1 з'єднання"
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr "1 означає, що ви віддаєте стільки ж, скільки завантажили. 0 зупиняє одразу."
+
+msgid "9666 is the standard port used by link sites."
+msgstr "9666 — стандартний порт, який використовують сайти з посиланнями."
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr "Контрольна сума — це відбиток файлу. Якщо автор додав файли .sfv або .md5, BDownloader звіряє їх, щоб знайти пошкоджені завантаження."
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr "Файл ділиться на частини, які завантажуються одночасно, — часто це значно швидше. Безкоштовні хостинги зазвичай дозволяють лише одне з'єднання."
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr "Посилання на веб-сторінку перетворюється на набір посилань на файли та хостинги з цієї сторінки."
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr "Проксі пропускає весь трафік через інший сервер. Залиште «Системні налаштування», якщо не впевнені, що він потрібен."
+
+msgid "API key"
+msgstr "Ключ API"
+
+msgid "API token"
+msgstr "Токен API"
+
+msgid "Access denied (403)"
+msgstr "Доступ заборонено (403)"
+
+msgid "Account"
+msgstr "Обліковий запис"
+
+msgid "Accounts"
+msgstr "Облікові записи"
+
+msgid "Active"
+msgstr "Активні"
+
+msgid "Add"
+msgstr "Додати"
+
+msgid "Add a rule"
+msgstr "Додати правило"
+
+msgid "Add an account"
+msgstr "Додати обліковий запис"
+
+msgid "Add links"
+msgstr "Додати посилання"
+
+msgid "Add links from clipboard"
+msgstr "Додати посилання з буфера обміну"
+
+msgid "Add {} links"
+msgstr "Додати посилання: {}"
+
+msgid "Added"
+msgstr "Додано"
+
+msgid "Advanced"
+msgstr "Додатково"
+
+msgid "After a successful extraction"
+msgstr "Після успішного розпакування"
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr "Після завантаження BDownloader продовжує роздачу, доки не віддасть стільки розмірів торента, а потім зупиняється. Роздача підтримує торенти живими."
+
+msgid "After that, the download is retried later."
+msgstr "Після цього завантаження буде повторено пізніше."
+
+msgid "All"
+msgstr "Усі"
+
+msgid "All downloads are finished"
+msgstr "Усі завантаження завершено"
+
+msgid "All downloads paused"
+msgstr "Усі завантаження призупинено"
+
+msgid "Anti-standby"
+msgstr "Заборона сну"
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr "Модуль заборони сну. Типово не засинає лише комп'ютер."
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr "Будь-яка програма чи скрипт, що запускається після вибраних подій. Наприклад, скрипт, який конвертує відео через ffmpeg або переміщує файли."
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr "Будь-яке значення, 0 — без обмежень. Також через кнопку швидкості внизу праворуч."
+
+msgid "Any value, for all downloads together."
+msgstr "Будь-яке значення, для всіх завантажень разом."
+
+msgid "Applies at the next start"
+msgstr "Набуде чинності під час наступного запуску"
+
+msgid "Apply"
+msgstr "Застосувати"
+
+msgid "Archive"
+msgstr "Архів"
+
+msgid "Archive password"
+msgstr "Пароль архіву"
+
+msgid "Archive queue"
+msgstr "Черга архівів"
+
+msgid "Audio only"
+msgstr "Лише звук"
+
+msgid "Audio only (MP3)"
+msgstr "Лише звук (MP3)"
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr "Лише звук (оригінал, M4A/Opus)"
+
+msgid "Automatic extraction"
+msgstr "Автоматичне розпакування"
+
+msgid "Avoids fragmentation on hard drives."
+msgstr "Запобігає фрагментації на жорстких дисках."
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr "BDownloader ніколи не розв'язує капчу за вас. Коди й зображення для введення показуються в BDownloader. Прапорці «Я не робот» (reCAPTCHA, hCaptcha, Turnstile) працюють лише в браузері: BDownloader відкриває сторінку, сповіщає вас або пропускає файл. Обліковий запис debrid дозволяє їх уникнути."
+
+msgid "Best available"
+msgstr "Найкраща доступна"
+
+msgid "Best quality (video + audio)"
+msgstr "Найкраща якість (відео + звук)"
+
+msgid "Best up to 1080p"
+msgstr "Найкраща до 1080p"
+
+msgid "Best up to 2160p"
+msgstr "Найкраща до 2160p"
+
+msgid "Best up to 720p"
+msgstr "Найкраща до 720p"
+
+msgid "BitTorrent and magnet links"
+msgstr "BitTorrent і magnet-посилання"
+
+msgid "Bottom left"
+msgstr "Внизу ліворуч"
+
+msgid "Bottom right"
+msgstr "Внизу праворуч"
+
+msgid "Bring the window to the front"
+msgstr "Виводити вікно на передній план"
+
+msgid "Browse…"
+msgstr "Огляд…"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Captcha"
+msgstr "Капча"
+
+msgid "Captcha for {}"
+msgstr "Капча для {}"
+
+msgid "Captcha: waiting for your answer"
+msgstr "Капча: чекає на вашу відповідь"
+
+msgid "Change folder…"
+msgstr "Змінити теку…"
+
+msgid "Check again"
+msgstr "Перевірити знову"
+
+msgid "Check and save"
+msgstr "Перевірити й зберегти"
+
+msgid "Check failed"
+msgstr "Перевірка не вдалася"
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr "Знову перевірити показані посилання: недоступні, невідомі або з помилкою"
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr "Перевіряється на диску теки завантажень. 0 вимикає."
+
+msgid "Checking {} links again"
+msgstr "Повторна перевірка посилань: {}"
+
+msgid "Checking {} links…"
+msgstr "Перевірка посилань: {}…"
+
+msgid "Checking…"
+msgstr "Перевірка…"
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr "Перевіряє завершені пакети за їхніми файлами .sfv, .md5, .sha1 або .sha256."
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr "Перевіряє наявність нової версії під час запуску BDownloader."
+
+msgid "Checksum error: {}"
+msgstr "Помилка контрольної суми: {}"
+
+msgid "Checksum verification"
+msgstr "Перевірка контрольних сум"
+
+msgid "Checksums"
+msgstr "Контрольні суми"
+
+msgid "Checksums OK: {} ({} files)"
+msgstr "Контрольні суми в нормі: {} (файлів: {})"
+
+msgid "Choose columns"
+msgstr "Вибрати стовпці"
+
+msgid "Clear"
+msgstr "Очистити"
+
+msgid "Clear finished"
+msgstr "Прибрати завершені"
+
+msgid "Clear the list"
+msgstr "Очистити список"
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr "Натисніть «Додати посилання» і вставте одне чи кілька посилань або цілий блок тексту."
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr "Click'n'Load дозволяє сайтам із файлами надсилати посилання прямо в BDownloader: коли ви натискаєте кнопку Click'n'Load на сайті, посилання з'являються у збирачі посилань. BDownloader слухає лише на вашому комп'ютері (127.0.0.1), ніколи в мережі."
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr "Посилання з Click'n'Load завжди потрапляють до збирача посилань."
+
+msgid "Click'n'Load port"
+msgstr "Порт Click'n'Load"
+
+msgid "Clipboard & Click'n'Load"
+msgstr "Буфер обміну та Click'n'Load"
+
+msgid "Clipboard watcher"
+msgstr "Стеження за буфером обміну"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Close BDownloader"
+msgstr "Закрити BDownloader"
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr "Кнопка закриття залишає BDownloader в області сповіщень"
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr "Закриває BDownloader, переводить комп'ютер у сон або вимикає його, коли черга завершена."
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr "Коди й зображення для введення завжди вводяться в BDownloader."
+
+msgid "Collapse"
+msgstr "Згорнути"
+
+msgid "Comfortable"
+msgstr "Вільна"
+
+msgid "Comma separated, e.g. en, fr."
+msgstr "Через кому, наприклад en, fr."
+
+msgid "Command to run"
+msgstr "Команда для запуску"
+
+msgid "Compact"
+msgstr "Компактна"
+
+msgid "Conn."
+msgstr "З'єдн."
+
+msgid "Conn. {}"
+msgstr "З'єдн. {}"
+
+msgid "Connecting…"
+msgstr "Підключення…"
+
+msgid "Connection"
+msgstr "З'єднання"
+
+msgid "Connection timeout"
+msgstr "Тайм-аут з'єднання"
+
+msgid "Connections"
+msgstr "З'єднання"
+
+msgid "Connections per file"
+msgstr "З'єднань на файл"
+
+msgid "Connections per host"
+msgstr "З'єднань на сервер"
+
+msgid "Container"
+msgstr "Контейнер"
+
+msgid "Copy"
+msgstr "Копіювати"
+
+msgid "Copy as JSON"
+msgstr "Копіювати як JSON"
+
+msgid "Copy link"
+msgstr "Копіювати посилання"
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr "Копіюйте посилання будь-де, вставте блок тексту або скористайтеся Click'n'Load: вони з'являться тут, перевірені й згруповані."
+
+msgid "Core"
+msgstr "Ядро"
+
+msgid "Create a folder per package"
+msgstr "Створювати теку для кожного пакета"
+
+msgid "Custom command"
+msgstr "Власна команда"
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr "Адреса DNS через HTTPS, наприклад https://dns.example/dns-query"
+
+msgid "Dark"
+msgstr "Темна"
+
+msgid "Debug"
+msgstr "Налагодження"
+
+msgid "Default download folder"
+msgstr "Тека завантажень за замовчуванням"
+
+msgid "Default folder: {}"
+msgstr "Тека за замовчуванням: {}"
+
+msgid "Delete archives"
+msgstr "Видаляти архіви"
+
+msgid "Delete archives after success"
+msgstr "Видаляти архіви після успіху"
+
+msgid "Delete with files"
+msgstr "Видалити разом із файлами"
+
+msgid "Direct HTTP/HTTPS links"
+msgstr "Прямі посилання HTTP/HTTPS"
+
+msgid "Discord webhook URL"
+msgstr "URL вебхука Discord"
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr "Диск майже заповнений: лишилося {}, завантаження призупинено"
+
+msgid "Do nothing"
+msgstr "Нічого не робити"
+
+msgid "Documentation coming soon"
+msgstr "Документація незабаром"
+
+msgid "Done · {} files"
+msgstr "Готово · файлів: {}"
+
+msgid "Down"
+msgstr "Прийом"
+
+msgid "Download failed"
+msgstr "Помилка завантаження"
+
+msgid "Download finished"
+msgstr "Завантаження завершено"
+
+msgid "Download subtitles"
+msgstr "Завантажувати субтитри"
+
+msgid "Downloaded"
+msgstr "Завантажено"
+
+msgid "Downloaded: {}"
+msgstr "Завантажено: {}"
+
+msgid "Downloading"
+msgstr "Завантаження"
+
+msgid "Downloading · {} connections"
+msgstr "Завантаження · з'єднань: {}"
+
+msgid "Downloads"
+msgstr "Завантаження"
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr "Завантаження тривають. Вихід — з меню в області сповіщень."
+
+msgid "Downloads plain web links."
+msgstr "Завантажує звичайні веб-посилання."
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr "Завантажує торенти поруч із чергою DDL, потім роздає до вибраного рейтингу."
+
+msgid "ETA"
+msgstr "Залишилося"
+
+msgid "Embed thumbnail and metadata"
+msgstr "Вбудовувати мініатюру й метадані"
+
+msgid "Error"
+msgstr "Помилка"
+
+msgid "Errors"
+msgstr "Помилки"
+
+msgid "Errors only"
+msgstr "Лише помилки"
+
+msgid "Event scripts"
+msgstr "Скрипти подій"
+
+msgid "Every day"
+msgstr "Щодня"
+
+msgid "Every link is hidden by the filters"
+msgstr "Усі посилання приховано фільтрами"
+
+msgid "Everything"
+msgstr "Усе"
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr "Усе (налаштування, черга, список облікових записів) зберігається в теці data поруч із BDownloader.exe, щоб носити це на флешці."
+
+msgid "Expand"
+msgstr "Розгорнути"
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr "Розкриває теки 1fichier, теки MediaFire і списки Pixeldrain на окремі файли."
+
+msgid "Extract archives automatically"
+msgstr "Розпаковувати архіви автоматично"
+
+msgid "Extract archives inside archives"
+msgstr "Розпаковувати архіви всередині архівів"
+
+msgid "Extract into"
+msgstr "Розпаковувати в"
+
+msgid "Extract now"
+msgstr "Розпакувати зараз"
+
+msgid "Extracted: {}"
+msgstr "Розпаковано: {}"
+
+msgid "Extracting…"
+msgstr "Розпакування…"
+
+msgid "Extraction"
+msgstr "Розпакування"
+
+msgid "Extraction failed"
+msgstr "Помилка розпакування"
+
+msgid "Extraction finished"
+msgstr "Розпакування завершено"
+
+msgid "Failed: {}"
+msgstr "Помилка: {}"
+
+msgid "Fall back to free mode"
+msgstr "Переходити на безкоштовний режим"
+
+msgid "File name"
+msgstr "Ім'я файлу"
+
+msgid "File not found (404)"
+msgstr "Файл не знайдено (404)"
+
+msgid "File path"
+msgstr "Шлях до файлу"
+
+msgid "File removed (410)"
+msgstr "Файл видалено (410)"
+
+msgid "Files downloading at the same time."
+msgstr "Файлів, що завантажуються одночасно."
+
+msgid "Filter by name or hoster"
+msgstr "Фільтр за ім'ям або хостингом"
+
+msgid "Filters"
+msgstr "Фільтри"
+
+msgid "Filters · {} hidden"
+msgstr "Фільтри · приховано: {}"
+
+msgid "Finished"
+msgstr "Завершені"
+
+msgid "Finished and errors"
+msgstr "Завершені та помилки"
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr "Завершені пакети розпаковуються автоматично: RAR (v4, v5, багатотомні), ZIP і 7z. Паролі пробуються з пакета, потім із вашого списку."
+
+msgid "Folder and list decrypters"
+msgstr "Розшифрувальники тек і списків"
+
+msgid "Follow Windows"
+msgstr "Як у Windows"
+
+msgid "For packages with several files."
+msgstr "Для пакетів із кількох файлів."
+
+msgid "Force start"
+msgstr "Примусовий запуск"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Free account"
+msgstr "Безкоштовний обліковий запис"
+
+msgid "Free account · {}"
+msgstr "Безкоштовний обліковий запис · {}"
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr "Безкоштовні хостинги рахують завантаження за IP-адресою. Нова IP від роутера дозволяє пропустити їхнє очікування. На роутері має бути ввімкнено UPnP."
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr "Безкоштовний режим, 1fichier просить зачекати: {} с"
+
+msgid "Free mode, {} wait: {} s"
+msgstr "Безкоштовний режим, очікування {}: {} с"
+
+msgid "Free mode…"
+msgstr "Безкоштовний режим…"
+
+msgid "Friday"
+msgstr "П'ятниця"
+
+msgid "GB"
+msgstr "ГБ"
+
+msgid "General"
+msgstr "Загальні"
+
+msgid "Get a new IP"
+msgstr "Отримати нову IP"
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr "Отримує нову IP від роутера (UPnP або команда), щоб пропустити очікування безкоштовних хостингів."
+
+msgid "Getting a new IP…"
+msgstr "Отримання нової IP…"
+
+msgid "Given by @BotFather."
+msgstr "Видає @BotFather."
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr "Загальне обмеження смуги, також із меню в області сповіщень."
+
+msgid "Global speed limit"
+msgstr "Загальне обмеження швидкості"
+
+msgid "Help and documentation"
+msgstr "Довідка й документація"
+
+msgid "Hibernate"
+msgstr "Глибокий сон"
+
+msgid "High"
+msgstr "Високий"
+
+msgid "Highest"
+msgstr "Найвищий"
+
+msgid "Hoster"
+msgstr "Хостинг"
+
+msgid "Hoster · password"
+msgstr "Хостинг · пароль"
+
+msgid "Hosters"
+msgstr "Хостинги"
+
+msgid "Hosters & accounts"
+msgstr "Хостинги та облікові записи"
+
+msgid "How to get a new IP"
+msgstr "Як отримувати нову IP"
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr "Значок в області сповіщень зі швидким меню. Закриття або згортання в нього."
+
+msgid "If the file already exists"
+msgstr "Якщо файл уже існує"
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr "У МБ/с, будь-яке значення. 0 знімає обмеження."
+
+msgid "In the link grabber you choose per video."
+msgstr "У збирачі посилань ви вибираєте для кожного відео."
+
+msgid "Info"
+msgstr "Відомості"
+
+msgid "Install"
+msgstr "Установити"
+
+msgid "Installed"
+msgstr "Установлено"
+
+msgid "Interface"
+msgstr "Інтерфейс"
+
+msgid "Interface language"
+msgstr "Мова інтерфейсу"
+
+msgid "Internet box (UPnP)"
+msgstr "Інтернет-роутер (UPnP)"
+
+msgid "It can still be started: the download checks the link."
+msgstr "Його все одно можна запустити: завантаження перевірить посилання."
+
+msgid "KB/s"
+msgstr "КБ/с"
+
+msgid "Keep archives"
+msgstr "Зберігати архіви"
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr "Зберігати налаштування й дані поруч із .exe, для флешки."
+
+msgid "Keep the screen on during downloads"
+msgstr "Не вимикати екран під час завантажень"
+
+msgid "Keep yt-dlp up to date"
+msgstr "Оновлювати yt-dlp"
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr "Не дає комп'ютеру заснути, поки тривають завантаження чи розпакування."
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr "Підтримує актуальними статус преміуму та термін дії."
+
+msgid "Language"
+msgstr "Мова"
+
+msgid "Launch with Windows"
+msgstr "Запускати разом із Windows"
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr "Дозволяє сайтам надсилати посилання в BDownloader кнопкою Click'n'Load. Слухає лише на цьому комп'ютері."
+
+msgid "Light"
+msgstr "Світла"
+
+msgid "Limit the speed to"
+msgstr "Обмежити швидкість до"
+
+msgid "Link"
+msgstr "Посилання"
+
+msgid "Link copied"
+msgstr "Посилання скопійовано"
+
+msgid "Link grabber"
+msgstr "Збирач посилань"
+
+msgid "Link sources"
+msgstr "Джерела посилань"
+
+msgid "Links added:"
+msgstr "Додано посилань:"
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr "Скопійовані посилання з'являються у збирачі посилань. Реагує на зміни буфера обміну, не опитуючи його вміст."
+
+msgid "List density"
+msgstr "Щільність списків"
+
+msgid "Listening port"
+msgstr "Порт прослуховування"
+
+msgid "Log level"
+msgstr "Рівень журналу"
+
+msgid "Low"
+msgstr "Низький"
+
+msgid "Lowest"
+msgstr "Найнижчий"
+
+msgid "Mini mode"
+msgstr "Міні-режим"
+
+msgid "Mini window corner"
+msgstr "Кут міні-вікна"
+
+msgid "Minimize hides the window to the tray"
+msgstr "Згортання ховає вікно в область сповіщень"
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr "Бракує слів або є помилки? Переклади — це звичайні текстові файли: див. docs/translations.md."
+
+msgid "Modules"
+msgstr "Модулі"
+
+msgid "Monday"
+msgstr "Понеділок"
+
+msgid "Move"
+msgstr "Перемістити"
+
+msgid "Move down"
+msgstr "Униз"
+
+msgid "Move up"
+msgstr "Угору"
+
+msgid "Multi-connection downloads"
+msgstr "Завантаження в кілька з'єднань"
+
+msgid "My own server"
+msgstr "Мій сервер"
+
+msgid "Name"
+msgstr "Ім'я"
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr "Потрібен для YouTube та інших відеосайтів. Завантажується з офіційних релізів на GitHub."
+
+msgid "Needs ffmpeg."
+msgstr "Потрібен ffmpeg."
+
+msgid "Network error"
+msgstr "Помилка мережі"
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr "Облікових записів ще немає. BDownloader працює без них із прямими посиланнями, Pixeldrain, Dropbox і відеосайтами."
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr "Для цього хостингу перевірки немає: перевіряється під час завантаження"
+
+msgid "No downloads yet"
+msgstr "Завантажень ще немає"
+
+msgid "No link detected yet"
+msgstr "Посилань ще не знайдено"
+
+msgid "No link found in the text"
+msgstr "У тексті не знайдено посилань"
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr "Відповідних налаштувань немає. Спробуйте «швидкість», «капча» або «тека»."
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Normal"
+msgstr "Звичайний"
+
+msgid "Not installed"
+msgstr "Не встановлено"
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr "Ще нічого не розпаковано. Архіви з'являться тут, коли їхній пакет завершиться."
+
+msgid "Notifications"
+msgstr "Сповіщення"
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr "Повідомляє, коли пакет завершено, не вдався або розпаковано."
+
+msgid "Notify me only"
+msgstr "Лише сповіщати"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off (DNS of the network card)"
+msgstr "Вимкнено (DNS мережевої карти)"
+
+msgid "Offline"
+msgstr "Недоступне"
+
+msgid "One level deep."
+msgstr "На один рівень."
+
+msgid "Online"
+msgstr "Доступне"
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr "Запускаються лише позначені й показані посилання. Двічі клацніть хостинг, щоб показати лише його."
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr "Лише для BDownloader. Windows та інші програми не змінюються."
+
+msgid "Only when every archive of the package extracted fine."
+msgstr "Лише якщо всі архіви пакета розпаковано без помилок."
+
+msgid "Open BDownloader"
+msgstr "Відкрити BDownloader"
+
+msgid "Open file"
+msgstr "Відкрити файл"
+
+msgid "Open folder"
+msgstr "Відкрити теку"
+
+msgid "Open the page"
+msgstr "Відкрити сторінку"
+
+msgid "Open the page in my browser"
+msgstr "Відкривати сторінку в моєму браузері"
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr "Необов'язково: найкраща якість (відео й звук разом) і конвертація в MP3. Близько 100 МБ."
+
+msgid "Options"
+msgstr "Параметри"
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr "Інакше збережена черга повернеться на паузі."
+
+msgid "Overwrite"
+msgstr "Перезаписати"
+
+msgid "Own secure DNS server"
+msgstr "Власний сервер захищеного DNS"
+
+msgid "Package"
+msgstr "Пакет"
+
+msgid "Package / file"
+msgstr "Пакет / файл"
+
+msgid "Package finished"
+msgstr "Пакет завершено"
+
+msgid "Package finished: {}"
+msgstr "Пакет завершено: {}"
+
+msgid "Package folder"
+msgstr "Тека пакета"
+
+msgid "Parallel"
+msgstr "Паралельно"
+
+msgid "Parallel downloads"
+msgstr "Паралельні завантаження"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Password list"
+msgstr "Список паролів"
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr "Вставте посилання, список або будь-який текст із посиланнями: BDownloader їх знайде."
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Pause all"
+msgstr "Призупинити все"
+
+msgid "Pause all downloads"
+msgstr "Призупинити всі завантаження"
+
+msgid "Pause everything"
+msgstr "Призупинити все"
+
+msgid "Pause when free disk space is under"
+msgstr "Пауза, коли вільного місця менше"
+
+msgid "Paused"
+msgstr "На паузі"
+
+msgid "Planned"
+msgstr "Заплановано"
+
+msgid "Port {}: {}"
+msgstr "Порт {}: {}"
+
+msgid "Portable mode"
+msgstr "Портативний режим"
+
+msgid "Post-processing"
+msgstr "Післяобробка"
+
+msgid "Power actions"
+msgstr "Дії живлення"
+
+msgid "Power actions module."
+msgstr "Модуль «Дії живлення»."
+
+msgid "Prefer debrid services over premium accounts"
+msgstr "Надавати перевагу сервісам debrid над преміум-обліковими записами"
+
+msgid "Premium"
+msgstr "Преміум"
+
+msgid "Premium until {}"
+msgstr "Преміум до {}"
+
+msgid "Premium until {} · {}"
+msgstr "Преміум до {} · {}"
+
+msgid "Premium · {}"
+msgstr "Преміум · {}"
+
+msgid "Priority"
+msgstr "Пріоритет"
+
+msgid "Progress"
+msgstr "Прогрес"
+
+msgid "Properties"
+msgstr "Властивості"
+
+msgid "Protocols"
+msgstr "Протоколи"
+
+msgid "Proxy"
+msgstr "Проксі"
+
+msgid "Proxy address"
+msgstr "Адреса проксі"
+
+msgid "Queue started"
+msgstr "Чергу запущено"
+
+msgid "Queued"
+msgstr "У черзі"
+
+msgid "Quit"
+msgstr "Вихід"
+
+msgid "Re-check accounts every"
+msgstr "Повторно перевіряти облікові записи кожні"
+
+msgid "Recent"
+msgstr "Нещодавні"
+
+msgid "Recent folders"
+msgstr "Нещодавні теки"
+
+msgid "Reconnect"
+msgstr "Перепідключення"
+
+msgid "Reconnect failed: {}"
+msgstr "Не вдалося перепідключитися: {}"
+
+msgid "Reconnect now"
+msgstr "Перепідключитися зараз"
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr "Перепідключатися, якщо хостинг змушує чекати щонайменше"
+
+msgid "Reconnected: {}"
+msgstr "Перепідключено: {}"
+
+msgid "Reconnecting…"
+msgstr "Перепідключення…"
+
+msgid "Remove"
+msgstr "Видалити"
+
+msgid "Remove all finished"
+msgstr "Прибрати всі завершені"
+
+msgid "Remove finished"
+msgstr "Прибрати завершені"
+
+msgid "Remove from list"
+msgstr "Прибрати зі списку"
+
+msgid "Remove link"
+msgstr "Прибрати посилання"
+
+msgid "Remove offline"
+msgstr "Прибрати недоступні"
+
+msgid "Remove package"
+msgstr "Прибрати пакет"
+
+msgid "Remove speed limit"
+msgstr "Зняти обмеження швидкості"
+
+msgid "Rename"
+msgstr "Перейменувати"
+
+msgid "Rename the new file"
+msgstr "Перейменувати новий файл"
+
+msgid "Rename…"
+msgstr "Перейменувати…"
+
+msgid "Reserve disk space before downloading"
+msgstr "Резервувати місце на диску перед завантаженням"
+
+msgid "Reset columns"
+msgstr "Скинути стовпці"
+
+msgid "Reset this page"
+msgstr "Скинути цю сторінку"
+
+msgid "Restart from zero"
+msgstr "Почати з нуля"
+
+msgid "Resume"
+msgstr "Продовжити"
+
+msgid "Resume all"
+msgstr "Продовжити все"
+
+msgid "Resume interrupted downloads"
+msgstr "Докачування перерваних завантажень"
+
+msgid "Retries before an error"
+msgstr "Спроб до помилки"
+
+msgid "Retry"
+msgstr "Повторити"
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr "Правила діють у кожен відповідний день. Обмеження швидкості й паузи діють між двома часами; запуск, зупинка, перепідключення й вимкнення відбуваються в перший час."
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr "Запускається через cmd /C, наприклад скрипт, що перезапускає ваше підключення."
+
+msgid "Saturday"
+msgstr "Субота"
+
+msgid "Save folder: default"
+msgstr "Тека: за замовчуванням"
+
+msgid "Save package to…"
+msgstr "Зберегти пакет у…"
+
+msgid "Save to"
+msgstr "Зберігати в"
+
+msgid "Saved"
+msgstr "Збережено"
+
+msgid "Saved as"
+msgstr "Збережено як"
+
+msgid "Saved, checked on first download"
+msgstr "Збережено, перевіриться під час першого завантаження"
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr "Зберігає прогрес поруч із частковим файлом і продовжує точно з потрібного байта."
+
+msgid "Saving to"
+msgstr "Збереження в"
+
+msgid "Scheduler"
+msgstr "Планувальник"
+
+msgid "Search all settings"
+msgstr "Пошук у всіх налаштуваннях"
+
+msgid "Secure DNS"
+msgstr "Захищений DNS"
+
+msgid "Select all"
+msgstr "Вибрати все"
+
+msgid "Select none"
+msgstr "Зняти вибір"
+
+msgid "Send a test message"
+msgstr "Надіслати тестове повідомлення"
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr "Надсилає повідомлення в Discord або Telegram і запускає вашу команду, коли завантаження завершуються або не вдаються."
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr "Налаштування сервера › Інтеграції › Вебхуки."
+
+msgid "Server unreachable"
+msgstr "Сервер недоступний"
+
+msgid "Service"
+msgstr "Сервіс"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "Settings copied as JSON"
+msgstr "Налаштування скопійовано як JSON"
+
+msgid "Settings file: {}"
+msgstr "Файл налаштувань: {}"
+
+msgid "Show advanced"
+msgstr "Показати додаткові"
+
+msgid "Show all"
+msgstr "Показати все"
+
+msgid "Show speed in the window title"
+msgstr "Показувати швидкість у заголовку вікна"
+
+msgid "Shut down"
+msgstr "Вимкнути"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "Skip"
+msgstr "Пропустити"
+
+msgid "Skip the file (no captcha at all)"
+msgstr "Пропустити файл (жодної капчі)"
+
+msgid "Sleep"
+msgstr "Сон"
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr "Деякі сервери відхиляють забагато одночасних з'єднань. BDownloader починає з цього ліміту й сам знижує його, коли сервер відповідає «забагато запитів»."
+
+msgid "Speed"
+msgstr "Швидкість"
+
+msgid "Speed limit"
+msgstr "Обмеження швидкості"
+
+msgid "Speed limit for this file"
+msgstr "Обмеження швидкості для цього файлу"
+
+msgid "Speed limit for this file…"
+msgstr "Обмеження швидкості для цього файлу…"
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr "Ділить файли на частини, що завантажуються паралельно, якщо сервер це дозволяє."
+
+msgid "Start"
+msgstr "Запустити"
+
+msgid "Start all"
+msgstr "Запустити все"
+
+msgid "Start all downloads"
+msgstr "Запустити всі завантаження"
+
+msgid "Start downloads when BDownloader opens"
+msgstr "Запускати завантаження під час відкриття BDownloader"
+
+msgid "Start new links automatically"
+msgstr "Запускати нові посилання автоматично"
+
+msgid "Start new links without the link grabber"
+msgstr "Запускати нові посилання без збирача посилань"
+
+msgid "Start selected"
+msgstr "Запустити вибране"
+
+msgid "Start {} files ({})"
+msgstr "Запустити файли: {} ({})"
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr "Початковий ліміт, знижується автоматично, коли сервер відмовляє."
+
+msgid "Starts minimized in the tray."
+msgstr "Запускається згорнутим в область сповіщень."
+
+msgid "Starts the checked links that are shown"
+msgstr "Запускає позначені посилання, які показано"
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr "Запускає, призупиняє, обмежує швидкість, перепідключається або вимикає комп'ютер за розкладом."
+
+msgid "Status"
+msgstr "Стан"
+
+msgid "Status · format · folder"
+msgstr "Стан · формат · тека"
+
+msgid "Stop and reset"
+msgstr "Зупинити й скинути"
+
+msgid "Stop seeding at ratio"
+msgstr "Зупинити роздачу при рейтингу"
+
+msgid "Stream {}"
+msgstr "Потік {}"
+
+msgid "Streams"
+msgstr "Потоки"
+
+msgid "Sub-folder per archive"
+msgstr "Підтека для кожного архіву"
+
+msgid "Subtitle languages"
+msgstr "Мови субтитрів"
+
+msgid "Sunday"
+msgstr "Неділя"
+
+msgid "Switch to dark theme"
+msgstr "Перемкнути на темну тему"
+
+msgid "Switch to light theme"
+msgstr "Перемкнути на світлу тему"
+
+msgid "System settings"
+msgstr "Системні налаштування"
+
+msgid "Telegram bot token"
+msgstr "Токен бота Telegram"
+
+msgid "Telegram chat id"
+msgstr "ID чату Telegram"
+
+msgid "Test"
+msgstr "Перевірити"
+
+msgid "Test failed: {}"
+msgstr "Тест не вдався: {}"
+
+msgid "Test message from BDownloader"
+msgstr "Тестове повідомлення від BDownloader"
+
+msgid "Test sent"
+msgstr "Тест надіслано"
+
+msgid "Test the reconnection"
+msgstr "Перевірити перепідключення"
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr "Формат об'єднаних відео. mp4 відтворюється скрізь; mkv підтримує більше звукових доріжок і субтитрів."
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr "Повний розмір файлу резервується на диску на початку: файл не фрагментується, і одразу видно, чи вистачить місця."
+
+msgid "The link grabber is empty"
+msgstr "Збирач посилань порожній"
+
+msgid "The list is on the Extraction screen."
+msgstr "Список розташовано на екрані «Розпакування»."
+
+msgid "The page shows no file name or size"
+msgstr "Сторінка не показує ім'я чи розмір файлу"
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr "Сайт показує файл лише після капчі або перевірки браузера"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr "Цьому хостингу потрібна сесія, щоб показати файли: перевіряється під час завантаження"
+
+msgid "Thursday"
+msgstr "Четвер"
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr "Щоб відкрити сайт, BDownloader спершу запитує його адресу в DNS-сервера. Деякі провайдери відповідають сторінкою блокування для деяких файлообмінників. Із захищеним DNS BDownloader у зашифрованому вигляді запитує вибраний вами сервер (DNS через HTTPS). Його використовують лише завантаження BDownloader: Windows, мережева карта та інші програми зберігають свій DNS. Вимкніть, щоб повернутися. Відео (yt-dlp) і торенти використовують системний DNS."
+
+msgid "To the bottom"
+msgstr "У самий низ"
+
+msgid "To the top"
+msgstr "У самий верх"
+
+msgid "Too many requests"
+msgstr "Забагато запитів"
+
+msgid "Top left"
+msgstr "Угорі ліворуч"
+
+msgid "Top right"
+msgstr "Угорі праворуч"
+
+msgid "TorBox is preparing the file…"
+msgstr "TorBox готує файл…"
+
+msgid "Torrent"
+msgstr "Торент"
+
+msgid "Tray icon"
+msgstr "Значок в області сповіщень"
+
+msgid "Try passwords from the list"
+msgstr "Пробувати паролі зі списку"
+
+msgid "Tuesday"
+msgstr "Вівторок"
+
+msgid "Turn off the computer"
+msgstr "Вимкнути комп'ютер"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Type the code to continue the download"
+msgstr "Введіть код, щоб продовжити завантаження"
+
+msgid "Type the code you see. The download continues by itself."
+msgstr "Введіть код, який бачите. Завантаження продовжиться саме."
+
+msgid "Unknown"
+msgstr "Невідомо"
+
+msgid "Unlimited"
+msgstr "Без обмежень"
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr "Розпаковує завершені пакети RAR, ZIP і 7z, пробує пароль пакета та ваш список."
+
+msgid "Update"
+msgstr "Оновити"
+
+msgid "Upload limit"
+msgstr "Обмеження віддачі"
+
+msgid "Use"
+msgstr "Використовувати"
+
+msgid "Use next mirror"
+msgstr "Використати наступне дзеркало"
+
+msgid "Use the default folder"
+msgstr "Використовувати теку за замовчуванням"
+
+msgid "Used when the hoster or account allows it."
+msgstr "Використовується, якщо хостинг або обліковий запис це дозволяють."
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr "Використовується під час об'єднання відео й звуку (потрібен ffmpeg)."
+
+msgid "User name or e-mail"
+msgstr "Ім'я користувача або e-mail"
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr "Використовує файли .sfv, .md5, .sha1 і .sha256, знайдені поруч із завантаженнями."
+
+msgid "VIDEO"
+msgstr "ВІДЕО"
+
+msgid "Verify packages with their checksum files"
+msgstr "Перевіряти пакети за їхніми файлами контрольних сум"
+
+msgid "Video (yt-dlp)"
+msgstr "Відео (yt-dlp)"
+
+msgid "Video quality for automatic starts"
+msgstr "Якість відео для автоматичного запуску"
+
+msgid "Video sites (yt-dlp)"
+msgstr "Відеосайти (yt-dlp)"
+
+msgid "Videos"
+msgstr "Відео"
+
+msgid "Wait"
+msgstr "Очікування"
+
+msgid "Wait for my answer"
+msgstr "Чекати на мою відповідь"
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr "Очікування та кроки сайту виконуються у фоні, коли не можна використати жоден обліковий запис."
+
+msgid "Waiting for a connection"
+msgstr "Очікування з'єднання"
+
+msgid "Waiting for the server"
+msgstr "Очікування сервера"
+
+msgid "Warning"
+msgstr "Попередження"
+
+msgid "Watch clipboard"
+msgstr "Стежити за буфером обміну"
+
+msgid "Web page scan"
+msgstr "Сканування веб-сторінок"
+
+msgid "Wednesday"
+msgstr "Середа"
+
+msgid "Weekdays"
+msgstr "Будні"
+
+msgid "Weekends"
+msgstr "Вихідні"
+
+msgid "When a download fails"
+msgstr "Коли завантаження не вдалося"
+
+msgid "When a download finishes"
+msgstr "Коли завантаження завершено"
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr "Якщо в теці вже є файл із таким ім'ям: залишити обидва (новий стане «ім'я (1)»), пропустити завантаження або замінити старий файл."
+
+msgid "When a package finishes"
+msgstr "Коли пакет завершено"
+
+msgid "When a site asks \"I am not a robot\""
+msgstr "Коли сайт питає «Я не робот»"
+
+msgid "When an extraction ends"
+msgstr "Коли розпакування завершено"
+
+msgid "When the queue is finished"
+msgstr "Коли черга завершена"
+
+msgid "Where to find it: {}"
+msgstr "Де знайти: {}"
+
+msgid "Windows notifications"
+msgstr "Сповіщення Windows"
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr "Із сервісом debrid один обліковий запис відкриває більшість хостингів. Преміум-облікові записи використовують офіційний API хостингу. Секрети зберігаються в диспетчері облікових даних Windows."
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr "Якщо для одного хостингу є і преміум-обліковий запис, і сервіс debrid, спершу використовувати debrid."
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr "Без облікового запису BDownloader завантажує у фоні як відвідувач сайту: проходить сторінки безкоштовного завантаження й вичікує нав'язані сайтом паузи (зворотний відлік видно в списку). Коли сайт просить ввести код, у маленькому вікні його можна ввести просто в BDownloader."
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr "YouTube і подібні сайти: виберіть якість або лише звук. yt-dlp завантажується за потреби."
+
+msgid "Your LinkSnappy login"
+msgstr "Ваш логін LinkSnappy"
+
+msgid "Your Mega-Debrid login"
+msgstr "Ваш логін Mega-Debrid"
+
+msgid "Your Rapidgator login"
+msgstr "Ваш логін Rapidgator"
+
+msgid "Your internet is cut for a few seconds."
+msgstr "Інтернет зникне на кілька секунд."
+
+msgid "advanced"
+msgstr "додатково"
+
+msgid "after restart"
+msgstr "після перезапуску"
+
+msgid "e.g. 2.5"
+msgstr "наприклад 2,5"
+
+msgid "empty folder"
+msgstr "порожня тека"
+
+msgid "file offline: {}"
+msgstr "файл недоступний: {}"
+
+msgid "file removed"
+msgstr "файл видалено"
+
+msgid "files"
+msgstr "файлів"
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr "хост:порт, для HTTP або SOCKS5."
+
+msgid "hours"
+msgstr "год"
+
+msgid "last 60 s"
+msgstr "за 60 с"
+
+msgid "max"
+msgstr "макс."
+
+msgid "min"
+msgstr "хв"
+
+msgid "not shared publicly"
+msgstr "немає публічного доступу"
+
+msgid "one per line, tried in order"
+msgstr "по одному в рядку, по черзі"
+
+msgid "only"
+msgstr "лише"
+
+msgid "removed"
+msgstr "видалено"
+
+msgid "s"
+msgstr "с"
+
+msgid "times"
+msgstr "разів"
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr "відеопосилання: увімкніть модуль відео та встановіть yt-dlp у налаштуваннях"
+
+msgid "web page without file links"
+msgstr "веб-сторінка без посилань на файли"
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr "веб-сторінка, а не файл (увімкніть сканування веб-сторінок)"
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr "{event}, {name}, {path} і {package} замінюються значеннями."
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} файл"
+msgstr[1] "{n} файли"
+msgstr[2] "{n} файлів"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} посилання"
+msgstr[1] "{n} посилання"
+msgstr[2] "{n} посилань"
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] "Знайдено {n} посилання"
+msgstr[1] "Знайдено {n} посилання"
+msgstr[2] "Знайдено {n} посилань"
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr "Приховано додаткових параметрів: {}. Увімкніть «Показати додаткові»."
+
+msgid "{} connections ({} active)"
+msgstr "З'єднань: {} (активних: {})"
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr "Безкоштовному режиму {} потрібна перевірка в браузері: пропущено"
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr "Безкоштовному режиму {} потрібна перевірка у вашому браузері: відкрийте там посилання"
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr "Безкоштовному режиму {} потрібна перевірка у вашому браузері: сторінку відкрито там"
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr "Показано {} з {} посилань, {} приховано фільтрами"
+
+msgid "{} online"
+msgstr "доступно: {}"
+
+msgid "{} s left"
+msgstr "лишилося {} с"
+
+msgid "{} s left · {} more waiting"
+msgstr "лишилося {} с · чекають ще {}"
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr "{}: додайте преміум- або debrid-обліковий запис чи ввімкніть безкоштовний режим"
+
+msgid "{}: file offline: {}"
+msgstr "{}: файл недоступний: {}"
+
+msgid "{}p video + audio"
+msgstr "{}p відео + звук"
+
+msgid "Start {}"
+msgstr "Запустити: {}"
+

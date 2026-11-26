@@ -5,18 +5,25 @@ use bd_core::modules::ModuleStatus;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use crate::app::App;
+use crate::i18n::{self, t};
 use crate::schema::{self, Kind, Status, CATEGORIES, DEFS, MODULES_CATEGORY};
-use crate::{i18n, platform, wiring, AppWindow, GrabberState, SettingItem, SettingsState};
+use crate::{platform, wiring, AppWindow, GrabberState, SettingItem, SettingsState};
 
 fn matches(query: &str, parts: &[&str]) -> bool {
     query.is_empty() || parts.iter().any(|p| p.to_lowercase().contains(query))
 }
 
+/// Labels shown in a select, and the values stored for each.
 fn options_of(kind: Kind) -> (Vec<SharedString>, Vec<&'static str>) {
     match kind {
         Kind::Select { options, .. } => (
-            options.iter().map(|(_, en, fr)| SharedString::from(if i18n::is_french() { *fr } else { *en })).collect(),
-            options.iter().map(|(v, _, _)| *v).collect(),
+            options.iter().map(|(_, label)| SharedString::from(t(label))).collect(),
+            options.iter().map(|(v, _)| *v).collect(),
+        ),
+        // Language names are always shown in their own language.
+        Kind::Language => (
+            i18n::LANGUAGES.iter().map(|l| SharedString::from(l.name)).collect(),
+            i18n::LANGUAGES.iter().map(|l| l.code).collect(),
         ),
         _ => (Vec::new(), Vec::new()),
     }
@@ -44,17 +51,18 @@ pub fn refresh(app: &App, ui: &AppWindow) {
         let group = schema::category_name(cat);
         if cat == MODULES_CATEGORY {
             for (info, enabled) in app.modules.list() {
-                if !matches(&query, &[info.name, info.description, group, info.category.label()]) {
+                let (name, description, category) = (t(info.name), t(info.description), t(info.category.label()));
+                if !matches(&query, &[&name, &description, &group, &category, info.name]) {
                     continue;
                 }
                 items.push(SettingItem {
                     id: format!("module:{}", info.id).into(),
-                    label: format!("{} · {}", info.category.label(), info.name).into(),
-                    hint: info.description.into(),
+                    label: format!("{category} · {name}").into(),
+                    hint: description.into(),
                     kind: 5,
                     flag: enabled,
                     status: if info.status == ModuleStatus::Available { 0 } else { 2 },
-                    group: group.into(),
+                    group: group.as_str().into(),
                     first_in_group: last_group != cat,
                     ..Default::default()
                 });
@@ -63,7 +71,8 @@ pub fn refresh(app: &App, ui: &AppWindow) {
             continue;
         }
         for def in DEFS.iter().filter(|d| d.cat == cat) {
-            if !matches(&query, &[def.label(), def.hint(), def.en, group]) {
+            let (label, hint) = (def.label(), def.hint());
+            if !matches(&query, &[&label, &hint, def.en, &group]) {
                 continue;
             }
             if def.advanced && !show_advanced {
@@ -75,26 +84,26 @@ pub fn refresh(app: &App, ui: &AppWindow) {
             let (kind, min, max, unit) = match def.kind {
                 Kind::Toggle(_) => (0, 0, 0, ""),
                 Kind::Number { min, max, unit, .. } => (1, min, max, unit),
-                Kind::Select { .. } => (2, 0, 0, ""),
+                Kind::Select { .. } | Kind::Language => (2, 0, 0, ""),
                 Kind::Text(_) => (3, 0, 0, ""),
                 Kind::Path => (4, 0, 0, ""),
                 Kind::Button(..) => (6, 0, 0, ""),
             };
             items.push(SettingItem {
                 id: def.id.into(),
-                label: def.label().into(),
-                hint: def.hint().into(),
+                label: label.into(),
+                hint: hint.into(),
                 info: def.info().into(),
                 kind,
                 flag: value == "true",
                 number: value.parse::<i64>().unwrap_or(0).clamp(i32::MIN as i64, i32::MAX as i64) as i32,
                 text: match def.kind {
-                    Kind::Button(en, fr) => if i18n::is_french() { fr } else { en }.into(),
+                    Kind::Button(label) => t(label).into(),
                     _ => value.as_str().into(),
                 },
                 option_index: values.iter().position(|v| *v == value).unwrap_or(0) as i32,
                 options: ModelRc::new(VecModel::from(options)),
-                unit: unit.into(),
+                unit: if unit.is_empty() { SharedString::new() } else { t(unit).into() },
                 min: min.clamp(i32::MIN as i64, i32::MAX as i64) as i32,
                 max: max.clamp(i32::MIN as i64, i32::MAX as i64) as i32,
                 status: match def.status {
@@ -102,7 +111,7 @@ pub fn refresh(app: &App, ui: &AppWindow) {
                     Status::Restart => 1,
                 },
                 advanced: def.advanced,
-                group: group.into(),
+                group: group.as_str().into(),
                 first_in_group: last_group != cat,
             });
             last_group = cat;
@@ -127,9 +136,10 @@ pub fn changed(app: &mut App, ui: &AppWindow, id: &str, value: &str) {
         return;
     }
     let stored = match def.kind {
-        Kind::Select { options, .. } => {
-            let index = value.parse::<usize>().unwrap_or(0).min(options.len() - 1);
-            options[index].0.to_owned()
+        Kind::Select { .. } | Kind::Language => {
+            let (_, values) = options_of(def.kind);
+            let index = value.parse::<usize>().unwrap_or(0).min(values.len() - 1);
+            values[index].to_owned()
         }
         _ => value.to_owned(),
     };
@@ -141,7 +151,12 @@ pub fn changed(app: &mut App, ui: &AppWindow, id: &str, value: &str) {
             _ => 0,
         }),
         "language" => {
-            i18n::select(i18n::index_of(&stored));
+            let code = i18n::select(i18n::index_of(&stored));
+            ui.set_font_family(i18n::font_of(code).into());
+            if let Some(mini) = &app.mini {
+                mini.set_font_family(i18n::font_of(code).into());
+            }
+            wiring::set_service_texts(ui);
             app.refresh_accounts(ui);
             app.refresh_grabber(ui, true);
             app.rebuild_tray();
@@ -150,13 +165,13 @@ pub fn changed(app: &mut App, ui: &AppWindow, id: &str, value: &str) {
         "clicknload-port" => app.restart_clicknload(),
         "launch-with-windows" => platform::set_launch_with_windows(stored == "true"),
         "density" => ui.set_compact(stored == "compact"),
-        "portable" => app.toast(crate::i18n::t("Applies at the next start")),
+        "portable" => app.toast(t("Applies at the next start")),
         _ => {}
     }
     app.apply_config();
     app.save_settings();
     // Only rebuild the list when the shape changes, not on every keystroke.
-    if matches!(def.kind, Kind::Select { .. } | Kind::Toggle(_)) || id == "language" {
+    if matches!(def.kind, Kind::Select { .. } | Kind::Language | Kind::Toggle(_)) {
         refresh(app, ui);
     }
 }
@@ -175,7 +190,7 @@ pub fn copy_json(app: &mut App) {
         Ok(json) => {
             if platform::copy_text(&json) {
                 app.ignore_clipboard = Some(json);
-                app.toast("JSON ✓");
+                app.toast(t("Settings copied as JSON"));
             }
         }
         Err(e) => app.toast(e.to_string()),

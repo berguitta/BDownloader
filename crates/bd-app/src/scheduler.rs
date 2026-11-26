@@ -160,11 +160,11 @@ pub fn tick(app: &mut App) {
     if wanted.pause && !app.schedule.paused {
         app.schedule.paused = true;
         app.manager.pause_all();
-        app.toast("Scheduler: paused");
+        app.toast(crate::i18n::t("Scheduler: downloads paused"));
     } else if !wanted.pause && app.schedule.paused {
         app.schedule.paused = false;
         app.manager.resume_all();
-        app.toast("Scheduler: resumed");
+        app.toast(crate::i18n::t("Scheduler: downloads resumed"));
     }
     for index in wanted.fire {
         let key = (index, now.ordinal(), now.hour() * 60 + now.minute());

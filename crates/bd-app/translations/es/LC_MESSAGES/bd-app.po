@@ -1,0 +1,1572 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "0 means unlimited."
+msgstr "0 significa sin límite."
+
+msgid "1 connection"
+msgstr "1 conexión"
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr "1 significa que devuelves tanto como descargaste. 0 para enseguida."
+
+msgid "9666 is the standard port used by link sites."
+msgstr "9666 es el puerto estándar que usan los sitios de enlaces."
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr "Una suma de verificación es la huella de un archivo. Cuando quien lo sube añade archivos .sfv o .md5, BDownloader los compara para detectar descargas dañadas."
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr "El archivo se divide en partes que se descargan a la vez, a menudo mucho más rápido. Los servidores gratuitos suelen permitir solo una."
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr "Un enlace a una página web se convierte en un lote con los enlaces de archivos y servidores que contiene."
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr "Un proxy envía todo el tráfico a través de otro servidor. Deja «Configuración del sistema» salvo que sepas que lo necesitas."
+
+msgid "API key"
+msgstr "Clave API"
+
+msgid "API token"
+msgstr "Token API"
+
+msgid "Access denied (403)"
+msgstr "Acceso denegado (403)"
+
+msgid "Account"
+msgstr "Cuenta"
+
+msgid "Accounts"
+msgstr "Cuentas"
+
+msgid "Active"
+msgstr "Activas"
+
+msgid "Add"
+msgstr "Añadir"
+
+msgid "Add a rule"
+msgstr "Añadir una regla"
+
+msgid "Add an account"
+msgstr "Añadir una cuenta"
+
+msgid "Add links"
+msgstr "Añadir enlaces"
+
+msgid "Add links from clipboard"
+msgstr "Añadir enlaces del portapapeles"
+
+msgid "Add {} links"
+msgstr "Añadir {} enlaces"
+
+msgid "Added"
+msgstr "Añadido"
+
+msgid "Advanced"
+msgstr "Avanzado"
+
+msgid "After a successful extraction"
+msgstr "Tras una extracción correcta"
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr "Después de descargar, BDownloader sigue compartiendo hasta enviar ese múltiplo del tamaño del torrent y luego para. Compartir mantiene vivos los torrents."
+
+msgid "After that, the download is retried later."
+msgstr "Después, la descarga se reintentará más tarde."
+
+msgid "All"
+msgstr "Todas"
+
+msgid "All downloads are finished"
+msgstr "Todas las descargas han terminado"
+
+msgid "All downloads paused"
+msgstr "Todas las descargas en pausa"
+
+msgid "Anti-standby"
+msgstr "Anti-suspensión"
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr "Módulo anti-suspensión. Por defecto solo el equipo permanece despierto."
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr "Cualquier programa o script, lanzado tras los eventos elegidos. Ejemplo: un script que convierte vídeos con ffmpeg o que mueve archivos."
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr "Cualquier valor, 0 significa sin límite. También desde el botón de velocidad abajo a la derecha."
+
+msgid "Any value, for all downloads together."
+msgstr "Cualquier valor, para todas las descargas juntas."
+
+msgid "Applies at the next start"
+msgstr "Se aplica en el próximo inicio"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Archive"
+msgstr "Archivo comprimido"
+
+msgid "Archive password"
+msgstr "Contraseña del archivo"
+
+msgid "Archive queue"
+msgstr "Cola de archivos"
+
+msgid "Audio only"
+msgstr "Solo audio"
+
+msgid "Audio only (MP3)"
+msgstr "Solo audio (MP3)"
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr "Solo audio (original, M4A/Opus)"
+
+msgid "Automatic extraction"
+msgstr "Extracción automática"
+
+msgid "Avoids fragmentation on hard drives."
+msgstr "Evita la fragmentación en discos duros."
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr "BDownloader nunca resuelve un captcha por ti. Los códigos e imágenes que hay que copiar se muestran en BDownloader. Las casillas «No soy un robot» (reCAPTCHA, hCaptcha, Turnstile) solo funcionan en un navegador: BDownloader abre la página, te avisa u omite el archivo. Una cuenta debrid las evita."
+
+msgid "Best available"
+msgstr "La mejor disponible"
+
+msgid "Best quality (video + audio)"
+msgstr "Mejor calidad (vídeo + audio)"
+
+msgid "Best up to 1080p"
+msgstr "La mejor hasta 1080p"
+
+msgid "Best up to 2160p"
+msgstr "La mejor hasta 2160p"
+
+msgid "Best up to 720p"
+msgstr "La mejor hasta 720p"
+
+msgid "BitTorrent and magnet links"
+msgstr "BitTorrent y enlaces magnet"
+
+msgid "Bottom left"
+msgstr "Abajo a la izquierda"
+
+msgid "Bottom right"
+msgstr "Abajo a la derecha"
+
+msgid "Bring the window to the front"
+msgstr "Traer la ventana al frente"
+
+msgid "Browse…"
+msgstr "Examinar…"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "Captcha for {}"
+msgstr "Captcha de {}"
+
+msgid "Captcha: waiting for your answer"
+msgstr "Captcha: esperando tu respuesta"
+
+msgid "Change folder…"
+msgstr "Cambiar carpeta…"
+
+msgid "Check again"
+msgstr "Volver a comprobar"
+
+msgid "Check and save"
+msgstr "Comprobar y guardar"
+
+msgid "Check failed"
+msgstr "Error de comprobación"
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr "Volver a comprobar los enlaces mostrados sin conexión, desconocidos o con error"
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr "Se comprueba en la unidad de la carpeta de descargas. 0 lo desactiva."
+
+msgid "Checking {} links again"
+msgstr "Volviendo a comprobar {} enlaces"
+
+msgid "Checking {} links…"
+msgstr "Comprobando {} enlaces…"
+
+msgid "Checking…"
+msgstr "Comprobando…"
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr "Comprueba los paquetes terminados con sus archivos .sfv, .md5, .sha1 o .sha256."
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr "Busca una versión nueva al iniciar BDownloader."
+
+msgid "Checksum error: {}"
+msgstr "Error de suma de verificación: {}"
+
+msgid "Checksum verification"
+msgstr "Verificación de sumas"
+
+msgid "Checksums"
+msgstr "Sumas de verificación"
+
+msgid "Checksums OK: {} ({} files)"
+msgstr "Sumas correctas: {} ({} archivos)"
+
+msgid "Choose columns"
+msgstr "Elegir columnas"
+
+msgid "Clear"
+msgstr "Vaciar"
+
+msgid "Clear finished"
+msgstr "Quitar terminados"
+
+msgid "Clear the list"
+msgstr "Vaciar la lista"
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr "Pulsa Añadir enlaces y pega uno o varios enlaces, o un bloque de texto entero."
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr "Click'n'Load permite que los sitios de descarga envíen sus enlaces directamente a BDownloader: al pulsar el botón Click'n'Load del sitio, los enlaces aparecen en el capturador de enlaces. BDownloader solo escucha en tu propio equipo (127.0.0.1), nunca en la red."
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr "Los enlaces de Click'n'Load siempre van al capturador de enlaces."
+
+msgid "Click'n'Load port"
+msgstr "Puerto de Click'n'Load"
+
+msgid "Clipboard & Click'n'Load"
+msgstr "Portapapeles y Click'n'Load"
+
+msgid "Clipboard watcher"
+msgstr "Vigilante del portapapeles"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Close BDownloader"
+msgstr "Cerrar BDownloader"
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr "El botón cerrar deja BDownloader en la bandeja"
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr "Cierra BDownloader, suspende el equipo o lo apaga cuando la cola termina."
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr "Los códigos e imágenes que hay que copiar siempre se escriben en BDownloader."
+
+msgid "Collapse"
+msgstr "Contraer"
+
+msgid "Comfortable"
+msgstr "Cómoda"
+
+msgid "Comma separated, e.g. en, fr."
+msgstr "Separados por comas, p. ej. en, fr."
+
+msgid "Command to run"
+msgstr "Comando a ejecutar"
+
+msgid "Compact"
+msgstr "Compacta"
+
+msgid "Conn."
+msgstr "Con."
+
+msgid "Conn. {}"
+msgstr "Con. {}"
+
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgid "Connection"
+msgstr "Conexión"
+
+msgid "Connection timeout"
+msgstr "Tiempo de espera de conexión"
+
+msgid "Connections"
+msgstr "Conexiones"
+
+msgid "Connections per file"
+msgstr "Conexiones por archivo"
+
+msgid "Connections per host"
+msgstr "Conexiones por servidor"
+
+msgid "Container"
+msgstr "Contenedor"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Copy as JSON"
+msgstr "Copiar como JSON"
+
+msgid "Copy link"
+msgstr "Copiar enlace"
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr "Copia enlaces en cualquier sitio, pega un bloque de texto o usa Click'n'Load: aparecen aquí, comprobados y agrupados."
+
+msgid "Core"
+msgstr "Núcleo"
+
+msgid "Create a folder per package"
+msgstr "Crear una carpeta por paquete"
+
+msgid "Custom command"
+msgstr "Comando personalizado"
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr "Dirección DNS sobre HTTPS, como https://dns.example/dns-query"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "Debug"
+msgstr "Depuración"
+
+msgid "Default download folder"
+msgstr "Carpeta de descargas predeterminada"
+
+msgid "Default folder: {}"
+msgstr "Carpeta predeterminada: {}"
+
+msgid "Delete archives"
+msgstr "Eliminar archivos comprimidos"
+
+msgid "Delete archives after success"
+msgstr "Eliminar archivos tras el éxito"
+
+msgid "Delete with files"
+msgstr "Eliminar con los archivos"
+
+msgid "Direct HTTP/HTTPS links"
+msgstr "Enlaces HTTP/HTTPS directos"
+
+msgid "Discord webhook URL"
+msgstr "URL del webhook de Discord"
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr "Disco casi lleno: quedan {}, descargas en pausa"
+
+msgid "Do nothing"
+msgstr "No hacer nada"
+
+msgid "Documentation coming soon"
+msgstr "Documentación próximamente"
+
+msgid "Done · {} files"
+msgstr "Hecho · {} archivos"
+
+msgid "Down"
+msgstr "Bajada"
+
+msgid "Download failed"
+msgstr "Descarga fallida"
+
+msgid "Download finished"
+msgstr "Descarga terminada"
+
+msgid "Download subtitles"
+msgstr "Descargar subtítulos"
+
+msgid "Downloaded"
+msgstr "Descargado"
+
+msgid "Downloaded: {}"
+msgstr "Descargado: {}"
+
+msgid "Downloading"
+msgstr "Descargando"
+
+msgid "Downloading · {} connections"
+msgstr "Descargando · {} conexiones"
+
+msgid "Downloads"
+msgstr "Descargas"
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr "Las descargas continúan. Sal desde el menú de la bandeja."
+
+msgid "Downloads plain web links."
+msgstr "Descarga enlaces web simples."
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr "Descarga torrents junto a tu cola DDL y comparte hasta el ratio elegido."
+
+msgid "ETA"
+msgstr "Restante"
+
+msgid "Embed thumbnail and metadata"
+msgstr "Incrustar miniatura y metadatos"
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Errors"
+msgstr "Errores"
+
+msgid "Errors only"
+msgstr "Solo errores"
+
+msgid "Event scripts"
+msgstr "Scripts de eventos"
+
+msgid "Every day"
+msgstr "Todos los días"
+
+msgid "Every link is hidden by the filters"
+msgstr "Todos los enlaces están ocultos por los filtros"
+
+msgid "Everything"
+msgstr "Todo"
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr "Todo (ajustes, cola, lista de cuentas) se guarda en una carpeta data junto a BDownloader.exe, para llevarlo en una memoria USB."
+
+msgid "Expand"
+msgstr "Expandir"
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr "Expande carpetas de 1fichier, carpetas de MediaFire y listas de Pixeldrain en sus archivos."
+
+msgid "Extract archives automatically"
+msgstr "Extraer archivos automáticamente"
+
+msgid "Extract archives inside archives"
+msgstr "Extraer archivos dentro de archivos"
+
+msgid "Extract into"
+msgstr "Extraer en"
+
+msgid "Extract now"
+msgstr "Extraer ahora"
+
+msgid "Extracted: {}"
+msgstr "Extraído: {}"
+
+msgid "Extracting…"
+msgstr "Extrayendo…"
+
+msgid "Extraction"
+msgstr "Extracción"
+
+msgid "Extraction failed"
+msgstr "Extracción fallida"
+
+msgid "Extraction finished"
+msgstr "Extracción terminada"
+
+msgid "Failed: {}"
+msgstr "Fallido: {}"
+
+msgid "Fall back to free mode"
+msgstr "Recurrir al modo gratuito"
+
+msgid "File name"
+msgstr "Nombre del archivo"
+
+msgid "File not found (404)"
+msgstr "Archivo no encontrado (404)"
+
+msgid "File path"
+msgstr "Ruta del archivo"
+
+msgid "File removed (410)"
+msgstr "Archivo eliminado (410)"
+
+msgid "Files downloading at the same time."
+msgstr "Archivos que se descargan a la vez."
+
+msgid "Filter by name or hoster"
+msgstr "Filtrar por nombre o servidor"
+
+msgid "Filters"
+msgstr "Filtros"
+
+msgid "Filters · {} hidden"
+msgstr "Filtros · {} ocultos"
+
+msgid "Finished"
+msgstr "Terminadas"
+
+msgid "Finished and errors"
+msgstr "Terminadas y errores"
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr "Los paquetes terminados se descomprimen automáticamente: RAR (v4, v5, multiparte), ZIP y 7z. Se prueban las contraseñas del paquete y luego las de tu lista."
+
+msgid "Folder and list decrypters"
+msgstr "Descifradores de carpetas y listas"
+
+msgid "Follow Windows"
+msgstr "Igual que Windows"
+
+msgid "For packages with several files."
+msgstr "Para paquetes de varios archivos."
+
+msgid "Force start"
+msgstr "Forzar inicio"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "Free account"
+msgstr "Cuenta gratuita"
+
+msgid "Free account · {}"
+msgstr "Cuenta gratuita · {}"
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr "Los servidores gratuitos cuentan las descargas por dirección IP. Obtener una IP nueva de tu router permite saltar su tiempo de espera. UPnP debe estar activado en el router."
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr "Modo gratuito, 1fichier pide esperar: {} s"
+
+msgid "Free mode, {} wait: {} s"
+msgstr "Modo gratuito, espera de {}: {} s"
+
+msgid "Free mode…"
+msgstr "Modo gratuito…"
+
+msgid "Friday"
+msgstr "Viernes"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "General"
+msgstr "General"
+
+msgid "Get a new IP"
+msgstr "Obtener una IP nueva"
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr "Obtiene una IP nueva de tu router (UPnP o un comando) para saltar las esperas de los servidores gratuitos."
+
+msgid "Getting a new IP…"
+msgstr "Obteniendo una IP nueva…"
+
+msgid "Given by @BotFather."
+msgstr "La da @BotFather."
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr "Límite de ancho de banda global, también desde el menú de la bandeja."
+
+msgid "Global speed limit"
+msgstr "Límite de velocidad global"
+
+msgid "Help and documentation"
+msgstr "Ayuda y documentación"
+
+msgid "Hibernate"
+msgstr "Hibernar"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "Highest"
+msgstr "Máxima"
+
+msgid "Hoster"
+msgstr "Servidor"
+
+msgid "Hoster · password"
+msgstr "Servidor · contraseña"
+
+msgid "Hosters"
+msgstr "Servidores"
+
+msgid "Hosters & accounts"
+msgstr "Servidores y cuentas"
+
+msgid "How to get a new IP"
+msgstr "Cómo obtener una IP nueva"
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr "Icono en el área de notificación con un menú rápido. Cerrar o minimizar hacia él."
+
+msgid "If the file already exists"
+msgstr "Si el archivo ya existe"
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr "En MB/s, cualquier valor. 0 quita el límite."
+
+msgid "In the link grabber you choose per video."
+msgstr "En el capturador de enlaces eliges por vídeo."
+
+msgid "Info"
+msgstr "Información"
+
+msgid "Install"
+msgstr "Instalar"
+
+msgid "Installed"
+msgstr "Instalado"
+
+msgid "Interface"
+msgstr "Interfaz"
+
+msgid "Interface language"
+msgstr "Idioma de la interfaz"
+
+msgid "Internet box (UPnP)"
+msgstr "Router de Internet (UPnP)"
+
+msgid "It can still be started: the download checks the link."
+msgstr "Aún puede iniciarse: la descarga comprueba el enlace."
+
+msgid "KB/s"
+msgstr "KB/s"
+
+msgid "Keep archives"
+msgstr "Conservar archivos"
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr "Guardar ajustes y datos junto al .exe, para una memoria USB."
+
+msgid "Keep the screen on during downloads"
+msgstr "Mantener la pantalla encendida durante las descargas"
+
+msgid "Keep yt-dlp up to date"
+msgstr "Mantener yt-dlp actualizado"
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr "Mantiene el equipo despierto mientras haya descargas o extracciones en curso."
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr "Mantiene al día el estado premium y la caducidad."
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Launch with Windows"
+msgstr "Iniciar con Windows"
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr "Permite que los sitios de descarga envíen enlaces a BDownloader con su botón Click'n'Load. Solo escucha en este equipo."
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Limit the speed to"
+msgstr "Limitar la velocidad a"
+
+msgid "Link"
+msgstr "Enlace"
+
+msgid "Link copied"
+msgstr "Enlace copiado"
+
+msgid "Link grabber"
+msgstr "Capturador de enlaces"
+
+msgid "Link sources"
+msgstr "Fuentes de enlaces"
+
+msgid "Links added:"
+msgstr "Enlaces añadidos:"
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr "Los enlaces que copias aparecen en el capturador de enlaces. Reacciona a los cambios del portapapeles, sin leer su contenido sin parar."
+
+msgid "List density"
+msgstr "Densidad de las listas"
+
+msgid "Listening port"
+msgstr "Puerto de escucha"
+
+msgid "Log level"
+msgstr "Nivel de registro"
+
+msgid "Low"
+msgstr "Baja"
+
+msgid "Lowest"
+msgstr "Mínima"
+
+msgid "Mini mode"
+msgstr "Modo mini"
+
+msgid "Mini window corner"
+msgstr "Esquina de la mini ventana"
+
+msgid "Minimize hides the window to the tray"
+msgstr "Minimizar oculta la ventana en la bandeja"
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr "¿Faltan palabras o hay errores? Las traducciones son archivos de texto simples: consulta docs/translations.md."
+
+msgid "Modules"
+msgstr "Módulos"
+
+msgid "Monday"
+msgstr "Lunes"
+
+msgid "Move"
+msgstr "Mover"
+
+msgid "Move down"
+msgstr "Bajar"
+
+msgid "Move up"
+msgstr "Subir"
+
+msgid "Multi-connection downloads"
+msgstr "Descargas multiconexión"
+
+msgid "My own server"
+msgstr "Mi propio servidor"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr "Necesario para YouTube y otros sitios de vídeo. Se descarga de sus versiones oficiales en GitHub."
+
+msgid "Needs ffmpeg."
+msgstr "Requiere ffmpeg."
+
+msgid "Network error"
+msgstr "Error de red"
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr "Aún no hay cuentas. BDownloader funciona sin ellas para enlaces directos, Pixeldrain, Dropbox y sitios de vídeo."
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr "No hay comprobación para este servidor: se comprueba al descargar"
+
+msgid "No downloads yet"
+msgstr "Aún no hay descargas"
+
+msgid "No link detected yet"
+msgstr "Aún no se ha detectado ningún enlace"
+
+msgid "No link found in the text"
+msgstr "No se encontró ningún enlace en el texto"
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr "Ningún ajuste coincide. Prueba «velocidad», «captcha» o «carpeta»."
+
+msgid "None"
+msgstr "Ninguno"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Not installed"
+msgstr "No instalado"
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr "Aún no se ha extraído nada. Los archivos aparecen aquí cuando su paquete termina."
+
+msgid "Notifications"
+msgstr "Notificaciones"
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr "Avisa cuando un paquete termina, falla o se extrae."
+
+msgid "Notify me only"
+msgstr "Solo avisarme"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "Off (DNS of the network card)"
+msgstr "Desactivado (DNS de la tarjeta de red)"
+
+msgid "Offline"
+msgstr "Sin conexión"
+
+msgid "One level deep."
+msgstr "Un nivel de profundidad."
+
+msgid "Online"
+msgstr "En línea"
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr "Solo se inician los enlaces marcados y mostrados. Haz doble clic en un servidor para mostrar solo ese."
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr "Solo para BDownloader. Windows y tus otros programas no cambian."
+
+msgid "Only when every archive of the package extracted fine."
+msgstr "Solo cuando todos los archivos del paquete se extrajeron bien."
+
+msgid "Open BDownloader"
+msgstr "Abrir BDownloader"
+
+msgid "Open file"
+msgstr "Abrir archivo"
+
+msgid "Open folder"
+msgstr "Abrir carpeta"
+
+msgid "Open the page"
+msgstr "Abrir la página"
+
+msgid "Open the page in my browser"
+msgstr "Abrir la página en mi navegador"
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr "Opcional: mejor calidad (vídeo y audio unidos) y conversión a MP3. Unos 100 MB."
+
+msgid "Options"
+msgstr "Opciones"
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr "Si no, la cola guardada vuelve en pausa."
+
+msgid "Overwrite"
+msgstr "Sobrescribir"
+
+msgid "Own secure DNS server"
+msgstr "Mi servidor DNS seguro"
+
+msgid "Package"
+msgstr "Paquete"
+
+msgid "Package / file"
+msgstr "Paquete / archivo"
+
+msgid "Package finished"
+msgstr "Paquete terminado"
+
+msgid "Package finished: {}"
+msgstr "Paquete terminado: {}"
+
+msgid "Package folder"
+msgstr "Carpeta del paquete"
+
+msgid "Parallel"
+msgstr "En paralelo"
+
+msgid "Parallel downloads"
+msgstr "Descargas en paralelo"
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Password list"
+msgstr "Lista de contraseñas"
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr "Pega enlaces, una lista o cualquier texto que contenga enlaces: BDownloader los encuentra."
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Pause all"
+msgstr "Pausar todo"
+
+msgid "Pause all downloads"
+msgstr "Pausar todas las descargas"
+
+msgid "Pause everything"
+msgstr "Pausar todo"
+
+msgid "Pause when free disk space is under"
+msgstr "Pausar cuando el espacio libre baje de"
+
+msgid "Paused"
+msgstr "En pausa"
+
+msgid "Planned"
+msgstr "Previsto"
+
+msgid "Port {}: {}"
+msgstr "Puerto {}: {}"
+
+msgid "Portable mode"
+msgstr "Modo portátil"
+
+msgid "Post-processing"
+msgstr "Posprocesado"
+
+msgid "Power actions"
+msgstr "Acciones de energía"
+
+msgid "Power actions module."
+msgstr "Módulo Acciones de energía."
+
+msgid "Prefer debrid services over premium accounts"
+msgstr "Preferir servicios debrid a cuentas premium"
+
+msgid "Premium"
+msgstr "Premium"
+
+msgid "Premium until {}"
+msgstr "Premium hasta {}"
+
+msgid "Premium until {} · {}"
+msgstr "Premium hasta {} · {}"
+
+msgid "Premium · {}"
+msgstr "Premium · {}"
+
+msgid "Priority"
+msgstr "Prioridad"
+
+msgid "Progress"
+msgstr "Progreso"
+
+msgid "Properties"
+msgstr "Propiedades"
+
+msgid "Protocols"
+msgstr "Protocolos"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Proxy address"
+msgstr "Dirección del proxy"
+
+msgid "Queue started"
+msgstr "Cola iniciada"
+
+msgid "Queued"
+msgstr "En cola"
+
+msgid "Quit"
+msgstr "Salir"
+
+msgid "Re-check accounts every"
+msgstr "Volver a comprobar las cuentas cada"
+
+msgid "Recent"
+msgstr "Recientes"
+
+msgid "Recent folders"
+msgstr "Carpetas recientes"
+
+msgid "Reconnect"
+msgstr "Reconectar"
+
+msgid "Reconnect failed: {}"
+msgstr "Error al reconectar: {}"
+
+msgid "Reconnect now"
+msgstr "Reconectar ahora"
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr "Reconectar cuando un servidor haga esperar al menos"
+
+msgid "Reconnected: {}"
+msgstr "Reconectado: {}"
+
+msgid "Reconnecting…"
+msgstr "Reconectando…"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Remove all finished"
+msgstr "Quitar todos los terminados"
+
+msgid "Remove finished"
+msgstr "Quitar terminados"
+
+msgid "Remove from list"
+msgstr "Quitar de la lista"
+
+msgid "Remove link"
+msgstr "Quitar enlace"
+
+msgid "Remove offline"
+msgstr "Quitar sin conexión"
+
+msgid "Remove package"
+msgstr "Quitar paquete"
+
+msgid "Remove speed limit"
+msgstr "Quitar el límite de velocidad"
+
+msgid "Rename"
+msgstr "Renombrar"
+
+msgid "Rename the new file"
+msgstr "Renombrar el archivo nuevo"
+
+msgid "Rename…"
+msgstr "Renombrar…"
+
+msgid "Reserve disk space before downloading"
+msgstr "Reservar espacio en disco antes de descargar"
+
+msgid "Reset columns"
+msgstr "Restablecer columnas"
+
+msgid "Reset this page"
+msgstr "Restablecer esta página"
+
+msgid "Restart from zero"
+msgstr "Empezar de cero"
+
+msgid "Resume"
+msgstr "Reanudar"
+
+msgid "Resume all"
+msgstr "Reanudar todo"
+
+msgid "Resume interrupted downloads"
+msgstr "Reanudar descargas interrumpidas"
+
+msgid "Retries before an error"
+msgstr "Reintentos antes de un error"
+
+msgid "Retry"
+msgstr "Reintentar"
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr "Las reglas se aplican cada día que coinciden. Los límites de velocidad y las pausas rigen entre las dos horas; iniciar, detener, reconectar y apagar ocurren a la primera hora."
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr "Se ejecuta con cmd /C, p. ej. un script que reinicia tu conexión."
+
+msgid "Saturday"
+msgstr "Sábado"
+
+msgid "Save folder: default"
+msgstr "Carpeta: predeterminada"
+
+msgid "Save package to…"
+msgstr "Guardar el paquete en…"
+
+msgid "Save to"
+msgstr "Guardar en"
+
+msgid "Saved"
+msgstr "Guardado"
+
+msgid "Saved as"
+msgstr "Guardado como"
+
+msgid "Saved, checked on first download"
+msgstr "Guardado, se comprueba en la primera descarga"
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr "Guarda el progreso junto al archivo parcial y continúa en el byte exacto."
+
+msgid "Saving to"
+msgstr "Guardando en"
+
+msgid "Scheduler"
+msgstr "Programador"
+
+msgid "Search all settings"
+msgstr "Buscar en todos los ajustes"
+
+msgid "Secure DNS"
+msgstr "DNS seguro"
+
+msgid "Select all"
+msgstr "Seleccionar todo"
+
+msgid "Select none"
+msgstr "No seleccionar nada"
+
+msgid "Send a test message"
+msgstr "Enviar un mensaje de prueba"
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr "Envía mensajes de Discord o Telegram y ejecuta tu propio comando cuando las descargas terminan o fallan."
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr "Ajustes del servidor › Integraciones › Webhooks."
+
+msgid "Server unreachable"
+msgstr "Servidor inaccesible"
+
+msgid "Service"
+msgstr "Servicio"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Settings copied as JSON"
+msgstr "Ajustes copiados como JSON"
+
+msgid "Settings file: {}"
+msgstr "Archivo de ajustes: {}"
+
+msgid "Show advanced"
+msgstr "Mostrar avanzados"
+
+msgid "Show all"
+msgstr "Mostrar todo"
+
+msgid "Show speed in the window title"
+msgstr "Mostrar la velocidad en el título de la ventana"
+
+msgid "Shut down"
+msgstr "Apagar"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Skip"
+msgstr "Omitir"
+
+msgid "Skip the file (no captcha at all)"
+msgstr "Omitir el archivo (ningún captcha)"
+
+msgid "Sleep"
+msgstr "Suspender"
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr "Algunos servidores rechazan demasiadas conexiones simultáneas. BDownloader empieza con este límite y lo baja solo cuando un servidor responde «demasiadas solicitudes»."
+
+msgid "Speed"
+msgstr "Velocidad"
+
+msgid "Speed limit"
+msgstr "Límite de velocidad"
+
+msgid "Speed limit for this file"
+msgstr "Límite de velocidad para este archivo"
+
+msgid "Speed limit for this file…"
+msgstr "Límite de velocidad para este archivo…"
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr "Divide los archivos en segmentos descargados en paralelo cuando el servidor lo permite."
+
+msgid "Start"
+msgstr "Iniciar"
+
+msgid "Start all"
+msgstr "Iniciar todo"
+
+msgid "Start all downloads"
+msgstr "Iniciar todas las descargas"
+
+msgid "Start downloads when BDownloader opens"
+msgstr "Iniciar las descargas al abrir BDownloader"
+
+msgid "Start new links automatically"
+msgstr "Iniciar los enlaces nuevos automáticamente"
+
+msgid "Start new links without the link grabber"
+msgstr "Iniciar los enlaces nuevos sin el capturador"
+
+msgid "Start selected"
+msgstr "Iniciar selección"
+
+msgid "Start {} files ({})"
+msgstr "Iniciar {} archivos ({})"
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr "Límite inicial, reducido automáticamente cuando un servidor rechaza."
+
+msgid "Starts minimized in the tray."
+msgstr "Se inicia minimizado en la bandeja."
+
+msgid "Starts the checked links that are shown"
+msgstr "Inicia los enlaces marcados que se muestran"
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr "Inicia, pausa, limita la velocidad, reconecta o apaga el equipo según un horario."
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Status · format · folder"
+msgstr "Estado · formato · carpeta"
+
+msgid "Stop and reset"
+msgstr "Detener y reiniciar"
+
+msgid "Stop seeding at ratio"
+msgstr "Dejar de compartir en el ratio"
+
+msgid "Stream {}"
+msgstr "Flujo {}"
+
+msgid "Streams"
+msgstr "Flujos"
+
+msgid "Sub-folder per archive"
+msgstr "Subcarpeta por archivo"
+
+msgid "Subtitle languages"
+msgstr "Idiomas de subtítulos"
+
+msgid "Sunday"
+msgstr "Domingo"
+
+msgid "Switch to dark theme"
+msgstr "Cambiar al tema oscuro"
+
+msgid "Switch to light theme"
+msgstr "Cambiar al tema claro"
+
+msgid "System settings"
+msgstr "Configuración del sistema"
+
+msgid "Telegram bot token"
+msgstr "Token del bot de Telegram"
+
+msgid "Telegram chat id"
+msgstr "ID del chat de Telegram"
+
+msgid "Test"
+msgstr "Probar"
+
+msgid "Test failed: {}"
+msgstr "Prueba fallida: {}"
+
+msgid "Test message from BDownloader"
+msgstr "Mensaje de prueba de BDownloader"
+
+msgid "Test sent"
+msgstr "Prueba enviada"
+
+msgid "Test the reconnection"
+msgstr "Probar la reconexión"
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr "El formato de los vídeos unidos. mp4 se reproduce en todas partes; mkv admite más pistas de audio y subtítulos."
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr "Se reserva en el disco el tamaño completo del archivo al empezar: el archivo no se fragmenta y sabes enseguida si hay espacio suficiente."
+
+msgid "The link grabber is empty"
+msgstr "El capturador de enlaces está vacío"
+
+msgid "The list is on the Extraction screen."
+msgstr "La lista está en la pantalla Extracción."
+
+msgid "The page shows no file name or size"
+msgstr "La página no muestra nombre ni tamaño de archivo"
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr "El sitio solo muestra el archivo tras un captcha o una comprobación del navegador"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr "Este servidor necesita una sesión para listar archivos: se comprueba al descargar"
+
+msgid "Thursday"
+msgstr "Jueves"
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr "Para abrir un sitio, BDownloader pregunta primero su dirección a un servidor DNS. Algunos proveedores de Internet responden con una página de bloqueo para ciertos servidores de archivos. Con DNS seguro, BDownloader pregunta cifrado al servidor que elijas (DNS sobre HTTPS). Solo lo usan las descargas de BDownloader: Windows, tu tarjeta de red y tus otros programas mantienen su DNS. Desactívalo para volver atrás. Los vídeos (yt-dlp) y los torrents usan el DNS del sistema."
+
+msgid "To the bottom"
+msgstr "Al final"
+
+msgid "To the top"
+msgstr "Al principio"
+
+msgid "Too many requests"
+msgstr "Demasiadas solicitudes"
+
+msgid "Top left"
+msgstr "Arriba a la izquierda"
+
+msgid "Top right"
+msgstr "Arriba a la derecha"
+
+msgid "TorBox is preparing the file…"
+msgstr "TorBox está preparando el archivo…"
+
+msgid "Torrent"
+msgstr "Torrent"
+
+msgid "Tray icon"
+msgstr "Icono de la bandeja"
+
+msgid "Try passwords from the list"
+msgstr "Probar contraseñas de la lista"
+
+msgid "Tuesday"
+msgstr "Martes"
+
+msgid "Turn off the computer"
+msgstr "Apagar el equipo"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Type the code to continue the download"
+msgstr "Escribe el código para continuar la descarga"
+
+msgid "Type the code you see. The download continues by itself."
+msgstr "Escribe el código que ves. La descarga continúa sola."
+
+msgid "Unknown"
+msgstr "Desconocido"
+
+msgid "Unlimited"
+msgstr "Sin límite"
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr "Descomprime los paquetes RAR, ZIP y 7z terminados, prueba la contraseña del paquete y tu lista."
+
+msgid "Update"
+msgstr "Actualizar"
+
+msgid "Upload limit"
+msgstr "Límite de subida"
+
+msgid "Use"
+msgstr "Usar"
+
+msgid "Use next mirror"
+msgstr "Usar el siguiente espejo"
+
+msgid "Use the default folder"
+msgstr "Usar la carpeta predeterminada"
+
+msgid "Used when the hoster or account allows it."
+msgstr "Se usa cuando el servidor o la cuenta lo permiten."
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr "Se usa cuando se unen vídeo y audio (requiere ffmpeg)."
+
+msgid "User name or e-mail"
+msgstr "Usuario o correo"
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr "Usa los archivos .sfv, .md5, .sha1 y .sha256 que encuentra junto a las descargas."
+
+msgid "VIDEO"
+msgstr "VÍDEO"
+
+msgid "Verify packages with their checksum files"
+msgstr "Verificar los paquetes con sus archivos de sumas"
+
+msgid "Video (yt-dlp)"
+msgstr "Vídeo (yt-dlp)"
+
+msgid "Video quality for automatic starts"
+msgstr "Calidad de vídeo para inicios automáticos"
+
+msgid "Video sites (yt-dlp)"
+msgstr "Sitios de vídeo (yt-dlp)"
+
+msgid "Videos"
+msgstr "Vídeos"
+
+msgid "Wait"
+msgstr "Espera"
+
+msgid "Wait for my answer"
+msgstr "Esperar mi respuesta"
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr "Esperas y pasos del sitio gestionados en segundo plano cuando no se puede usar ninguna cuenta."
+
+msgid "Waiting for a connection"
+msgstr "Esperando una conexión"
+
+msgid "Waiting for the server"
+msgstr "Esperando al servidor"
+
+msgid "Warning"
+msgstr "Advertencia"
+
+msgid "Watch clipboard"
+msgstr "Vigilar el portapapeles"
+
+msgid "Web page scan"
+msgstr "Análisis de páginas web"
+
+msgid "Wednesday"
+msgstr "Miércoles"
+
+msgid "Weekdays"
+msgstr "Días laborables"
+
+msgid "Weekends"
+msgstr "Fines de semana"
+
+msgid "When a download fails"
+msgstr "Cuando una descarga falla"
+
+msgid "When a download finishes"
+msgstr "Cuando una descarga termina"
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr "Cuando ya hay un archivo con el mismo nombre en la carpeta: conservar ambos (el nuevo pasa a ser «nombre (1)»), omitir la descarga o reemplazar el antiguo."
+
+msgid "When a package finishes"
+msgstr "Cuando un paquete termina"
+
+msgid "When a site asks \"I am not a robot\""
+msgstr "Cuando un sitio pide «No soy un robot»"
+
+msgid "When an extraction ends"
+msgstr "Cuando termina una extracción"
+
+msgid "When the queue is finished"
+msgstr "Cuando la cola termina"
+
+msgid "Where to find it: {}"
+msgstr "Dónde encontrarlo: {}"
+
+msgid "Windows notifications"
+msgstr "Notificaciones de Windows"
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr "Con un servicio debrid, una sola cuenta desbloquea la mayoría de servidores. Las cuentas premium usan la API oficial del servidor. Los secretos se guardan en el Administrador de credenciales de Windows."
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr "Con una cuenta premium y un servicio debrid para el mismo servidor, usar primero el servicio debrid."
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr "Sin cuenta, BDownloader descarga como un visitante del sitio, en segundo plano: recorre las páginas de descarga gratuita y espera los tiempos que impone el sitio (la cuenta atrás aparece en la lista). Cuando el sitio pide copiar un código, una ventanita te deja escribirlo en BDownloader."
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr "YouTube y sitios similares: elige la calidad o solo el audio. yt-dlp se obtiene cuando hace falta."
+
+msgid "Your LinkSnappy login"
+msgstr "Tu usuario de LinkSnappy"
+
+msgid "Your Mega-Debrid login"
+msgstr "Tu usuario de Mega-Debrid"
+
+msgid "Your Rapidgator login"
+msgstr "Tu usuario de Rapidgator"
+
+msgid "Your internet is cut for a few seconds."
+msgstr "Tu conexión a Internet se corta unos segundos."
+
+msgid "advanced"
+msgstr "avanzado"
+
+msgid "after restart"
+msgstr "tras reiniciar"
+
+msgid "e.g. 2.5"
+msgstr "p. ej. 2,5"
+
+msgid "empty folder"
+msgstr "carpeta vacía"
+
+msgid "file offline: {}"
+msgstr "archivo sin conexión: {}"
+
+msgid "file removed"
+msgstr "archivo eliminado"
+
+msgid "files"
+msgstr "archivos"
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr "host:puerto, para HTTP o SOCKS5."
+
+msgid "hours"
+msgstr "horas"
+
+msgid "last 60 s"
+msgstr "últimos 60 s"
+
+msgid "max"
+msgstr "máx."
+
+msgid "min"
+msgstr "min"
+
+msgid "not shared publicly"
+msgstr "no compartido públicamente"
+
+msgid "one per line, tried in order"
+msgstr "una por línea, probadas en orden"
+
+msgid "only"
+msgstr "solo"
+
+msgid "removed"
+msgstr "eliminado"
+
+msgid "s"
+msgstr "s"
+
+msgid "times"
+msgstr "veces"
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr "enlace de vídeo: activa el módulo de vídeo e instala yt-dlp en Ajustes"
+
+msgid "web page without file links"
+msgstr "página web sin enlaces de archivos"
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr "página web, no un archivo (activa el Análisis de páginas web)"
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr "{event}, {name}, {path} y {package} se sustituyen."
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} archivo"
+msgstr[1] "{n} archivos"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} enlace"
+msgstr[1] "{n} enlaces"
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] "{n} enlace detectado"
+msgstr[1] "{n} enlaces detectados"
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr "{} opciones avanzadas ocultas. Activa Mostrar avanzados para verlas."
+
+msgid "{} connections ({} active)"
+msgstr "{} conexiones ({} activas)"
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr "El modo gratuito de {} necesita una comprobación en un navegador: omitido"
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr "El modo gratuito de {} necesita una comprobación en tu navegador: abre allí el enlace"
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr "El modo gratuito de {} necesita una comprobación en tu navegador: la página se abrió allí"
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr "{} de {} enlaces mostrados, {} ocultos por los filtros"
+
+msgid "{} online"
+msgstr "{} en línea"
+
+msgid "{} s left"
+msgstr "quedan {} s"
+
+msgid "{} s left · {} more waiting"
+msgstr "quedan {} s · {} más en espera"
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr "{}: añade una cuenta premium o debrid, o activa el modo gratuito"
+
+msgid "{}: file offline: {}"
+msgstr "{}: archivo sin conexión: {}"
+
+msgid "{}p video + audio"
+msgstr "{}p vídeo + audio"
+
+msgid "Start {}"
+msgstr "Iniciar {}"
+

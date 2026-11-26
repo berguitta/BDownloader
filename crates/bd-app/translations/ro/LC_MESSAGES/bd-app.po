@@ -1,0 +1,1575 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+
+msgid "0 means unlimited."
+msgstr "0 înseamnă nelimitat."
+
+msgid "1 connection"
+msgstr "1 conexiune"
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr "1 înseamnă că dai înapoi cât ai descărcat. 0 se oprește imediat."
+
+msgid "9666 is the standard port used by link sites."
+msgstr "9666 este portul standard folosit de site-urile de linkuri."
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr "O sumă de control este amprenta unui fișier. Când cel care încarcă adaugă fișiere .sfv sau .md5, BDownloader le compară pentru a detecta descărcările deteriorate."
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr "Fișierul este împărțit în bucăți descărcate simultan, adesea mult mai repede. Serviciile gratuite permit de obicei doar una."
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr "Un link către o pagină web devine un set cu linkurile de fișiere și servicii pe care le conține."
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr "Un proxy trimite tot traficul printr-un alt server. Păstrează „Setările sistemului” dacă nu știi că ai nevoie de unul."
+
+msgid "API key"
+msgstr "Cheie API"
+
+msgid "API token"
+msgstr "Token API"
+
+msgid "Access denied (403)"
+msgstr "Acces refuzat (403)"
+
+msgid "Account"
+msgstr "Cont"
+
+msgid "Accounts"
+msgstr "Conturi"
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Add"
+msgstr "Adaugă"
+
+msgid "Add a rule"
+msgstr "Adaugă o regulă"
+
+msgid "Add an account"
+msgstr "Adaugă un cont"
+
+msgid "Add links"
+msgstr "Adaugă linkuri"
+
+msgid "Add links from clipboard"
+msgstr "Adaugă linkuri din clipboard"
+
+msgid "Add {} links"
+msgstr "Adaugă {} linkuri"
+
+msgid "Added"
+msgstr "Adăugat"
+
+msgid "Advanced"
+msgstr "Avansat"
+
+msgid "After a successful extraction"
+msgstr "După o extragere reușită"
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr "După descărcare, BDownloader continuă să partajeze până trimite de atâtea ori mărimea torrentului, apoi se oprește. Partajarea ține torrentele în viață."
+
+msgid "After that, the download is retried later."
+msgstr "După aceea, descărcarea va fi reîncercată mai târziu."
+
+msgid "All"
+msgstr "Toate"
+
+msgid "All downloads are finished"
+msgstr "Toate descărcările s-au terminat"
+
+msgid "All downloads paused"
+msgstr "Toate descărcările sunt în pauză"
+
+msgid "Anti-standby"
+msgstr "Anti-repaus"
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr "Modulul anti-repaus. Implicit doar computerul rămâne treaz."
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr "Orice program sau script, pornit după evenimentele alese. Exemplu: un script care convertește videoclipuri cu ffmpeg sau care mută fișiere."
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr "Orice valoare, 0 înseamnă nelimitat. Și din butonul de viteză din dreapta jos."
+
+msgid "Any value, for all downloads together."
+msgstr "Orice valoare, pentru toate descărcările împreună."
+
+msgid "Applies at the next start"
+msgstr "Se aplică la următoarea pornire"
+
+msgid "Apply"
+msgstr "Aplică"
+
+msgid "Archive"
+msgstr "Arhivă"
+
+msgid "Archive password"
+msgstr "Parola arhivei"
+
+msgid "Archive queue"
+msgstr "Coada de arhive"
+
+msgid "Audio only"
+msgstr "Doar audio"
+
+msgid "Audio only (MP3)"
+msgstr "Doar audio (MP3)"
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr "Doar audio (original, M4A/Opus)"
+
+msgid "Automatic extraction"
+msgstr "Extragere automată"
+
+msgid "Avoids fragmentation on hard drives."
+msgstr "Evită fragmentarea pe hard diskuri."
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr "BDownloader nu rezolvă niciodată un captcha în locul tău. Codurile și imaginile de copiat apar în BDownloader. Casetele „Nu sunt robot” (reCAPTCHA, hCaptcha, Turnstile) funcționează doar într-un browser: BDownloader deschide pagina, te anunță sau sare peste fișier. Un cont debrid le evită."
+
+msgid "Best available"
+msgstr "Cea mai bună disponibilă"
+
+msgid "Best quality (video + audio)"
+msgstr "Cea mai bună calitate (video + audio)"
+
+msgid "Best up to 1080p"
+msgstr "Cea mai bună până la 1080p"
+
+msgid "Best up to 2160p"
+msgstr "Cea mai bună până la 2160p"
+
+msgid "Best up to 720p"
+msgstr "Cea mai bună până la 720p"
+
+msgid "BitTorrent and magnet links"
+msgstr "BitTorrent și linkuri magnet"
+
+msgid "Bottom left"
+msgstr "Stânga jos"
+
+msgid "Bottom right"
+msgstr "Dreapta jos"
+
+msgid "Bring the window to the front"
+msgstr "Adu fereastra în față"
+
+msgid "Browse…"
+msgstr "Răsfoiește…"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "Captcha for {}"
+msgstr "Captcha pentru {}"
+
+msgid "Captcha: waiting for your answer"
+msgstr "Captcha: se așteaptă răspunsul tău"
+
+msgid "Change folder…"
+msgstr "Schimbă folderul…"
+
+msgid "Check again"
+msgstr "Verifică din nou"
+
+msgid "Check and save"
+msgstr "Verifică și salvează"
+
+msgid "Check failed"
+msgstr "Verificare eșuată"
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr "Verifică din nou linkurile afișate care sunt offline, necunoscute sau eșuate"
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr "Verificat pe unitatea folderului de descărcare. 0 dezactivează."
+
+msgid "Checking {} links again"
+msgstr "Se verifică din nou {} linkuri"
+
+msgid "Checking {} links…"
+msgstr "Se verifică {} linkuri…"
+
+msgid "Checking…"
+msgstr "Se verifică…"
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr "Verifică pachetele terminate cu fișierele lor .sfv, .md5, .sha1 sau .sha256."
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr "Caută o versiune nouă la pornirea BDownloader."
+
+msgid "Checksum error: {}"
+msgstr "Eroare de sumă de control: {}"
+
+msgid "Checksum verification"
+msgstr "Verificarea sumelor de control"
+
+msgid "Checksums"
+msgstr "Sume de control"
+
+msgid "Checksums OK: {} ({} files)"
+msgstr "Sume de control OK: {} ({} fișiere)"
+
+msgid "Choose columns"
+msgstr "Alege coloanele"
+
+msgid "Clear"
+msgstr "Golește"
+
+msgid "Clear finished"
+msgstr "Elimină terminatele"
+
+msgid "Clear the list"
+msgstr "Golește lista"
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr "Apasă Adaugă linkuri și lipește unul sau mai multe linkuri, sau un bloc întreg de text."
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr "Click'n'Load permite site-urilor de descărcare să trimită linkurile direct în BDownloader: când apeși butonul Click'n'Load al site-ului, linkurile apar în colectorul de linkuri. BDownloader ascultă doar pe computerul tău (127.0.0.1), niciodată în rețea."
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr "Linkurile Click'n'Load ajung mereu în colectorul de linkuri."
+
+msgid "Click'n'Load port"
+msgstr "Port Click'n'Load"
+
+msgid "Clipboard & Click'n'Load"
+msgstr "Clipboard și Click'n'Load"
+
+msgid "Clipboard watcher"
+msgstr "Supraveghere clipboard"
+
+msgid "Close"
+msgstr "Închide"
+
+msgid "Close BDownloader"
+msgstr "Închide BDownloader"
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr "Butonul de închidere păstrează BDownloader în zona de notificare"
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr "Închide BDownloader, pune computerul în repaus sau îl oprește când coada s-a terminat."
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr "Codurile și imaginile de copiat se tastează mereu în BDownloader."
+
+msgid "Collapse"
+msgstr "Restrânge"
+
+msgid "Comfortable"
+msgstr "Confortabilă"
+
+msgid "Comma separated, e.g. en, fr."
+msgstr "Separate prin virgulă, de ex. en, fr."
+
+msgid "Command to run"
+msgstr "Comanda de rulat"
+
+msgid "Compact"
+msgstr "Compactă"
+
+msgid "Conn."
+msgstr "Con."
+
+msgid "Conn. {}"
+msgstr "Con. {}"
+
+msgid "Connecting…"
+msgstr "Conectare…"
+
+msgid "Connection"
+msgstr "Conexiune"
+
+msgid "Connection timeout"
+msgstr "Timp limită de conectare"
+
+msgid "Connections"
+msgstr "Conexiuni"
+
+msgid "Connections per file"
+msgstr "Conexiuni pe fișier"
+
+msgid "Connections per host"
+msgstr "Conexiuni pe server"
+
+msgid "Container"
+msgstr "Container"
+
+msgid "Copy"
+msgstr "Copiază"
+
+msgid "Copy as JSON"
+msgstr "Copiază ca JSON"
+
+msgid "Copy link"
+msgstr "Copiază linkul"
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr "Copiază linkuri oriunde, lipește un bloc de text sau folosește Click'n'Load: apar aici, verificate și grupate."
+
+msgid "Core"
+msgstr "Nucleu"
+
+msgid "Create a folder per package"
+msgstr "Creează un folder pentru fiecare pachet"
+
+msgid "Custom command"
+msgstr "Comandă personalizată"
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr "Adresă DNS prin HTTPS, de ex. https://dns.example/dns-query"
+
+msgid "Dark"
+msgstr "Întunecată"
+
+msgid "Debug"
+msgstr "Depanare"
+
+msgid "Default download folder"
+msgstr "Folderul implicit de descărcare"
+
+msgid "Default folder: {}"
+msgstr "Folder implicit: {}"
+
+msgid "Delete archives"
+msgstr "Șterge arhivele"
+
+msgid "Delete archives after success"
+msgstr "Șterge arhivele după succes"
+
+msgid "Delete with files"
+msgstr "Șterge împreună cu fișierele"
+
+msgid "Direct HTTP/HTTPS links"
+msgstr "Linkuri HTTP/HTTPS directe"
+
+msgid "Discord webhook URL"
+msgstr "URL webhook Discord"
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr "Disc aproape plin: au rămas {}, descărcări în pauză"
+
+msgid "Do nothing"
+msgstr "Nu face nimic"
+
+msgid "Documentation coming soon"
+msgstr "Documentația vine curând"
+
+msgid "Done · {} files"
+msgstr "Gata · {} fișiere"
+
+msgid "Down"
+msgstr "Descărcare"
+
+msgid "Download failed"
+msgstr "Descărcare eșuată"
+
+msgid "Download finished"
+msgstr "Descărcare terminată"
+
+msgid "Download subtitles"
+msgstr "Descarcă subtitrările"
+
+msgid "Downloaded"
+msgstr "Descărcat"
+
+msgid "Downloaded: {}"
+msgstr "Descărcat: {}"
+
+msgid "Downloading"
+msgstr "Se descarcă"
+
+msgid "Downloading · {} connections"
+msgstr "Se descarcă · {} conexiuni"
+
+msgid "Downloads"
+msgstr "Descărcări"
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr "Descărcările continuă. Ieși din meniul din zona de notificare."
+
+msgid "Downloads plain web links."
+msgstr "Descarcă linkuri web simple."
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr "Descarcă torrente alături de coada DDL, apoi partajează până la raportul ales."
+
+msgid "ETA"
+msgstr "Rămas"
+
+msgid "Embed thumbnail and metadata"
+msgstr "Încorporează miniatura și metadatele"
+
+msgid "Error"
+msgstr "Eroare"
+
+msgid "Errors"
+msgstr "Erori"
+
+msgid "Errors only"
+msgstr "Doar erori"
+
+msgid "Event scripts"
+msgstr "Scripturi de evenimente"
+
+msgid "Every day"
+msgstr "În fiecare zi"
+
+msgid "Every link is hidden by the filters"
+msgstr "Toate linkurile sunt ascunse de filtre"
+
+msgid "Everything"
+msgstr "Tot"
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr "Totul (setări, coadă, lista de conturi) este păstrat într-un folder data lângă BDownloader.exe, ca să-l poți lua pe un stick USB."
+
+msgid "Expand"
+msgstr "Extinde"
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr "Desface folderele 1fichier, folderele MediaFire și listele Pixeldrain în fișierele lor."
+
+msgid "Extract archives automatically"
+msgstr "Extrage arhivele automat"
+
+msgid "Extract archives inside archives"
+msgstr "Extrage arhivele din arhive"
+
+msgid "Extract into"
+msgstr "Extrage în"
+
+msgid "Extract now"
+msgstr "Extrage acum"
+
+msgid "Extracted: {}"
+msgstr "Extras: {}"
+
+msgid "Extracting…"
+msgstr "Se extrage…"
+
+msgid "Extraction"
+msgstr "Extragere"
+
+msgid "Extraction failed"
+msgstr "Extragere eșuată"
+
+msgid "Extraction finished"
+msgstr "Extragere terminată"
+
+msgid "Failed: {}"
+msgstr "Eșuat: {}"
+
+msgid "Fall back to free mode"
+msgstr "Revino la modul gratuit"
+
+msgid "File name"
+msgstr "Numele fișierului"
+
+msgid "File not found (404)"
+msgstr "Fișier negăsit (404)"
+
+msgid "File path"
+msgstr "Calea fișierului"
+
+msgid "File removed (410)"
+msgstr "Fișier eliminat (410)"
+
+msgid "Files downloading at the same time."
+msgstr "Fișiere descărcate simultan."
+
+msgid "Filter by name or hoster"
+msgstr "Filtrează după nume sau serviciu"
+
+msgid "Filters"
+msgstr "Filtre"
+
+msgid "Filters · {} hidden"
+msgstr "Filtre · {} ascunse"
+
+msgid "Finished"
+msgstr "Terminate"
+
+msgid "Finished and errors"
+msgstr "Terminate și erori"
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr "Pachetele terminate sunt extrase automat: RAR (v4, v5, multi-volum), ZIP și 7z. Parolele sunt încercate din pachet, apoi din lista ta."
+
+msgid "Folder and list decrypters"
+msgstr "Decodoare de foldere și liste"
+
+msgid "Follow Windows"
+msgstr "Ca Windows"
+
+msgid "For packages with several files."
+msgstr "Pentru pachete cu mai multe fișiere."
+
+msgid "Force start"
+msgstr "Forțează pornirea"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Free account"
+msgstr "Cont gratuit"
+
+msgid "Free account · {}"
+msgstr "Cont gratuit · {}"
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr "Serviciile gratuite numără descărcările pe adresă IP. Un IP nou de la router îți permite să sari peste așteptare. UPnP trebuie activat pe router."
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr "Mod gratuit, 1fichier cere așteptare: {} s"
+
+msgid "Free mode, {} wait: {} s"
+msgstr "Mod gratuit, așteptare {}: {} s"
+
+msgid "Free mode…"
+msgstr "Mod gratuit…"
+
+msgid "Friday"
+msgstr "Vineri"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "General"
+msgstr "General"
+
+msgid "Get a new IP"
+msgstr "Obține un IP nou"
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr "Obține un IP nou de la router (UPnP sau o comandă) pentru a sări peste așteptările serviciilor gratuite."
+
+msgid "Getting a new IP…"
+msgstr "Se obține un IP nou…"
+
+msgid "Given by @BotFather."
+msgstr "Primit de la @BotFather."
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr "Limită globală de lățime de bandă, și din meniul zonei de notificare."
+
+msgid "Global speed limit"
+msgstr "Limită globală de viteză"
+
+msgid "Help and documentation"
+msgstr "Ajutor și documentație"
+
+msgid "Hibernate"
+msgstr "Hibernare"
+
+msgid "High"
+msgstr "Ridicată"
+
+msgid "Highest"
+msgstr "Cea mai ridicată"
+
+msgid "Hoster"
+msgstr "Serviciu"
+
+msgid "Hoster · password"
+msgstr "Serviciu · parolă"
+
+msgid "Hosters"
+msgstr "Servicii"
+
+msgid "Hosters & accounts"
+msgstr "Servicii și conturi"
+
+msgid "How to get a new IP"
+msgstr "Cum se obține un IP nou"
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr "Pictogramă în zona de notificare cu un meniu rapid. Închide sau minimizează în ea."
+
+msgid "If the file already exists"
+msgstr "Dacă fișierul există deja"
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr "În MB/s, orice valoare. 0 elimină limita."
+
+msgid "In the link grabber you choose per video."
+msgstr "În colectorul de linkuri alegi pentru fiecare videoclip."
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Install"
+msgstr "Instalează"
+
+msgid "Installed"
+msgstr "Instalat"
+
+msgid "Interface"
+msgstr "Interfață"
+
+msgid "Interface language"
+msgstr "Limba interfeței"
+
+msgid "Internet box (UPnP)"
+msgstr "Router de internet (UPnP)"
+
+msgid "It can still be started: the download checks the link."
+msgstr "Tot poate fi pornit: descărcarea verifică linkul."
+
+msgid "KB/s"
+msgstr "KB/s"
+
+msgid "Keep archives"
+msgstr "Păstrează arhivele"
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr "Păstrează setările și datele lângă .exe, pentru un stick USB."
+
+msgid "Keep the screen on during downloads"
+msgstr "Ține ecranul pornit în timpul descărcărilor"
+
+msgid "Keep yt-dlp up to date"
+msgstr "Ține yt-dlp la zi"
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr "Ține computerul treaz cât timp rulează descărcări sau extrageri."
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr "Ține la zi starea premium și data expirării."
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Launch with Windows"
+msgstr "Pornește cu Windows"
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr "Permite site-urilor de descărcare să trimită linkuri către BDownloader cu butonul lor Click'n'Load. Ascultă doar pe acest computer."
+
+msgid "Light"
+msgstr "Luminoasă"
+
+msgid "Limit the speed to"
+msgstr "Limitează viteza la"
+
+msgid "Link"
+msgstr "Link"
+
+msgid "Link copied"
+msgstr "Link copiat"
+
+msgid "Link grabber"
+msgstr "Colector de linkuri"
+
+msgid "Link sources"
+msgstr "Surse de linkuri"
+
+msgid "Links added:"
+msgstr "Linkuri adăugate:"
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr "Linkurile pe care le copiezi apar în colectorul de linkuri. Reacționează la schimbările clipboardului, fără a-i citi continuu conținutul."
+
+msgid "List density"
+msgstr "Densitatea listelor"
+
+msgid "Listening port"
+msgstr "Port de ascultare"
+
+msgid "Log level"
+msgstr "Nivel de jurnal"
+
+msgid "Low"
+msgstr "Scăzută"
+
+msgid "Lowest"
+msgstr "Cea mai scăzută"
+
+msgid "Mini mode"
+msgstr "Mod mini"
+
+msgid "Mini window corner"
+msgstr "Colțul ferestrei mini"
+
+msgid "Minimize hides the window to the tray"
+msgstr "Minimizarea ascunde fereastra în zona de notificare"
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr "Cuvinte lipsă sau greșite? Traducerile sunt fișiere text simple: vezi docs/translations.md."
+
+msgid "Modules"
+msgstr "Module"
+
+msgid "Monday"
+msgstr "Luni"
+
+msgid "Move"
+msgstr "Mută"
+
+msgid "Move down"
+msgstr "Mută în jos"
+
+msgid "Move up"
+msgstr "Mută în sus"
+
+msgid "Multi-connection downloads"
+msgstr "Descărcări cu mai multe conexiuni"
+
+msgid "My own server"
+msgstr "Serverul meu"
+
+msgid "Name"
+msgstr "Nume"
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr "Necesar pentru YouTube și alte site-uri video. Descărcat din versiunile oficiale de pe GitHub."
+
+msgid "Needs ffmpeg."
+msgstr "Necesită ffmpeg."
+
+msgid "Network error"
+msgstr "Eroare de rețea"
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr "Niciun cont încă. BDownloader funcționează fără cont pentru linkuri directe, Pixeldrain, Dropbox și site-uri video."
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr "Nicio verificare pentru acest serviciu: se verifică la descărcare"
+
+msgid "No downloads yet"
+msgstr "Nicio descărcare încă"
+
+msgid "No link detected yet"
+msgstr "Niciun link detectat încă"
+
+msgid "No link found in the text"
+msgstr "Niciun link găsit în text"
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr "Nicio setare nu se potrivește. Încearcă „viteză”, „captcha” sau „folder”."
+
+msgid "None"
+msgstr "Niciunul"
+
+msgid "Normal"
+msgstr "Normală"
+
+msgid "Not installed"
+msgstr "Neinstalat"
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr "Nimic extras încă. Arhivele apar aici când pachetul lor se termină."
+
+msgid "Notifications"
+msgstr "Notificări"
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr "Anunță când un pachet se termină, eșuează sau este extras."
+
+msgid "Notify me only"
+msgstr "Doar anunță-mă"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off (DNS of the network card)"
+msgstr "Dezactivat (DNS-ul plăcii de rețea)"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "One level deep."
+msgstr "Un singur nivel."
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr "Pornesc doar linkurile bifate care sunt afișate. Fă dublu clic pe un serviciu pentru a afișa doar acel serviciu."
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr "Doar pentru BDownloader. Windows și celelalte programe nu se schimbă."
+
+msgid "Only when every archive of the package extracted fine."
+msgstr "Doar când fiecare arhivă a pachetului s-a extras corect."
+
+msgid "Open BDownloader"
+msgstr "Deschide BDownloader"
+
+msgid "Open file"
+msgstr "Deschide fișierul"
+
+msgid "Open folder"
+msgstr "Deschide folderul"
+
+msgid "Open the page"
+msgstr "Deschide pagina"
+
+msgid "Open the page in my browser"
+msgstr "Deschide pagina în browserul meu"
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr "Opțional: cea mai bună calitate (video și audio combinate) și conversie MP3. Aproximativ 100 MB."
+
+msgid "Options"
+msgstr "Opțiuni"
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr "Altfel, coada salvată revine în pauză."
+
+msgid "Overwrite"
+msgstr "Suprascrie"
+
+msgid "Own secure DNS server"
+msgstr "Serverul meu DNS securizat"
+
+msgid "Package"
+msgstr "Pachet"
+
+msgid "Package / file"
+msgstr "Pachet / fișier"
+
+msgid "Package finished"
+msgstr "Pachet terminat"
+
+msgid "Package finished: {}"
+msgstr "Pachet terminat: {}"
+
+msgid "Package folder"
+msgstr "Folderul pachetului"
+
+msgid "Parallel"
+msgstr "În paralel"
+
+msgid "Parallel downloads"
+msgstr "Descărcări în paralel"
+
+msgid "Password"
+msgstr "Parolă"
+
+msgid "Password list"
+msgstr "Lista de parole"
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr "Lipește linkuri, o listă sau orice text cu linkuri: BDownloader le găsește."
+
+msgid "Pause"
+msgstr "Pauză"
+
+msgid "Pause all"
+msgstr "Pune totul pe pauză"
+
+msgid "Pause all downloads"
+msgstr "Pune toate descărcările pe pauză"
+
+msgid "Pause everything"
+msgstr "Pune totul pe pauză"
+
+msgid "Pause when free disk space is under"
+msgstr "Pauză când spațiul liber scade sub"
+
+msgid "Paused"
+msgstr "În pauză"
+
+msgid "Planned"
+msgstr "Planificat"
+
+msgid "Port {}: {}"
+msgstr "Portul {}: {}"
+
+msgid "Portable mode"
+msgstr "Mod portabil"
+
+msgid "Post-processing"
+msgstr "Post-procesare"
+
+msgid "Power actions"
+msgstr "Acțiuni de alimentare"
+
+msgid "Power actions module."
+msgstr "Modulul Acțiuni de alimentare."
+
+msgid "Prefer debrid services over premium accounts"
+msgstr "Preferă serviciile debrid conturilor premium"
+
+msgid "Premium"
+msgstr "Premium"
+
+msgid "Premium until {}"
+msgstr "Premium până la {}"
+
+msgid "Premium until {} · {}"
+msgstr "Premium până la {} · {}"
+
+msgid "Premium · {}"
+msgstr "Premium · {}"
+
+msgid "Priority"
+msgstr "Prioritate"
+
+msgid "Progress"
+msgstr "Progres"
+
+msgid "Properties"
+msgstr "Proprietăți"
+
+msgid "Protocols"
+msgstr "Protocoale"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Proxy address"
+msgstr "Adresa proxy"
+
+msgid "Queue started"
+msgstr "Coadă pornită"
+
+msgid "Queued"
+msgstr "În coadă"
+
+msgid "Quit"
+msgstr "Ieșire"
+
+msgid "Re-check accounts every"
+msgstr "Reverifică conturile la fiecare"
+
+msgid "Recent"
+msgstr "Recente"
+
+msgid "Recent folders"
+msgstr "Foldere recente"
+
+msgid "Reconnect"
+msgstr "Reconectare"
+
+msgid "Reconnect failed: {}"
+msgstr "Reconectare eșuată: {}"
+
+msgid "Reconnect now"
+msgstr "Reconectează acum"
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr "Reconectează când un serviciu impune o așteptare de cel puțin"
+
+msgid "Reconnected: {}"
+msgstr "Reconectat: {}"
+
+msgid "Reconnecting…"
+msgstr "Se reconectează…"
+
+msgid "Remove"
+msgstr "Elimină"
+
+msgid "Remove all finished"
+msgstr "Elimină toate terminatele"
+
+msgid "Remove finished"
+msgstr "Elimină terminatele"
+
+msgid "Remove from list"
+msgstr "Elimină din listă"
+
+msgid "Remove link"
+msgstr "Elimină linkul"
+
+msgid "Remove offline"
+msgstr "Elimină offline"
+
+msgid "Remove package"
+msgstr "Elimină pachetul"
+
+msgid "Remove speed limit"
+msgstr "Elimină limita de viteză"
+
+msgid "Rename"
+msgstr "Redenumește"
+
+msgid "Rename the new file"
+msgstr "Redenumește fișierul nou"
+
+msgid "Rename…"
+msgstr "Redenumește…"
+
+msgid "Reserve disk space before downloading"
+msgstr "Rezervă spațiu pe disc înainte de descărcare"
+
+msgid "Reset columns"
+msgstr "Resetează coloanele"
+
+msgid "Reset this page"
+msgstr "Resetează această pagină"
+
+msgid "Restart from zero"
+msgstr "Repornește de la zero"
+
+msgid "Resume"
+msgstr "Reia"
+
+msgid "Resume all"
+msgstr "Reia tot"
+
+msgid "Resume interrupted downloads"
+msgstr "Reluarea descărcărilor întrerupte"
+
+msgid "Retries before an error"
+msgstr "Reîncercări înainte de o eroare"
+
+msgid "Retry"
+msgstr "Reîncearcă"
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr "Regulile se aplică în fiecare zi care se potrivește. Limitele de viteză și pauzele se aplică între cele două ore; pornirea, oprirea, reconectarea și închiderea au loc la prima oră."
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr "Rulat cu cmd /C, de ex. un script care repornește conexiunea."
+
+msgid "Saturday"
+msgstr "Sâmbătă"
+
+msgid "Save folder: default"
+msgstr "Folder: implicit"
+
+msgid "Save package to…"
+msgstr "Salvează pachetul în…"
+
+msgid "Save to"
+msgstr "Salvează în"
+
+msgid "Saved"
+msgstr "Salvat"
+
+msgid "Saved as"
+msgstr "Salvat ca"
+
+msgid "Saved, checked on first download"
+msgstr "Salvat, verificat la prima descărcare"
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr "Salvează progresul lângă fișierul parțial și continuă exact de la octetul potrivit."
+
+msgid "Saving to"
+msgstr "Se salvează în"
+
+msgid "Scheduler"
+msgstr "Planificator"
+
+msgid "Search all settings"
+msgstr "Caută în toate setările"
+
+msgid "Secure DNS"
+msgstr "DNS securizat"
+
+msgid "Select all"
+msgstr "Selectează tot"
+
+msgid "Select none"
+msgstr "Deselectează tot"
+
+msgid "Send a test message"
+msgstr "Trimite un mesaj de test"
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr "Trimite mesaje Discord sau Telegram și rulează comanda ta când descărcările se termină sau eșuează."
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr "Setări server › Integrări › Webhookuri."
+
+msgid "Server unreachable"
+msgstr "Server inaccesibil"
+
+msgid "Service"
+msgstr "Serviciu"
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "Settings copied as JSON"
+msgstr "Setări copiate ca JSON"
+
+msgid "Settings file: {}"
+msgstr "Fișier de setări: {}"
+
+msgid "Show advanced"
+msgstr "Arată avansate"
+
+msgid "Show all"
+msgstr "Arată tot"
+
+msgid "Show speed in the window title"
+msgstr "Arată viteza în titlul ferestrei"
+
+msgid "Shut down"
+msgstr "Oprește"
+
+msgid "Size"
+msgstr "Mărime"
+
+msgid "Skip"
+msgstr "Sari"
+
+msgid "Skip the file (no captcha at all)"
+msgstr "Sari peste fișier (fără captcha)"
+
+msgid "Sleep"
+msgstr "Repaus"
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr "Unele servere refuză prea multe conexiuni simultane. BDownloader pornește cu această limită și o coboară singur când un server răspunde „prea multe cereri”."
+
+msgid "Speed"
+msgstr "Viteză"
+
+msgid "Speed limit"
+msgstr "Limită de viteză"
+
+msgid "Speed limit for this file"
+msgstr "Limită de viteză pentru acest fișier"
+
+msgid "Speed limit for this file…"
+msgstr "Limită de viteză pentru acest fișier…"
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr "Împarte fișierele în segmente descărcate în paralel când serverul permite."
+
+msgid "Start"
+msgstr "Pornește"
+
+msgid "Start all"
+msgstr "Pornește tot"
+
+msgid "Start all downloads"
+msgstr "Pornește toate descărcările"
+
+msgid "Start downloads when BDownloader opens"
+msgstr "Pornește descărcările la deschiderea BDownloader"
+
+msgid "Start new links automatically"
+msgstr "Pornește automat linkurile noi"
+
+msgid "Start new links without the link grabber"
+msgstr "Pornește linkurile noi fără colectorul de linkuri"
+
+msgid "Start selected"
+msgstr "Pornește selecția"
+
+msgid "Start {} files ({})"
+msgstr "Pornește {} fișiere ({})"
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr "Limită de pornire, coborâtă automat când un server refuză."
+
+msgid "Starts minimized in the tray."
+msgstr "Pornește minimizat în zona de notificare."
+
+msgid "Starts the checked links that are shown"
+msgstr "Pornește linkurile bifate care sunt afișate"
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr "Pornește, pune pe pauză, limitează viteza, reconectează sau oprește computerul după un program."
+
+msgid "Status"
+msgstr "Stare"
+
+msgid "Status · format · folder"
+msgstr "Stare · format · folder"
+
+msgid "Stop and reset"
+msgstr "Oprește și resetează"
+
+msgid "Stop seeding at ratio"
+msgstr "Oprește partajarea la raportul"
+
+msgid "Stream {}"
+msgstr "Flux {}"
+
+msgid "Streams"
+msgstr "Fluxuri"
+
+msgid "Sub-folder per archive"
+msgstr "Subfolder pentru fiecare arhivă"
+
+msgid "Subtitle languages"
+msgstr "Limbile subtitrărilor"
+
+msgid "Sunday"
+msgstr "Duminică"
+
+msgid "Switch to dark theme"
+msgstr "Comută la tema întunecată"
+
+msgid "Switch to light theme"
+msgstr "Comută la tema luminoasă"
+
+msgid "System settings"
+msgstr "Setările sistemului"
+
+msgid "Telegram bot token"
+msgstr "Token bot Telegram"
+
+msgid "Telegram chat id"
+msgstr "ID chat Telegram"
+
+msgid "Test"
+msgstr "Testează"
+
+msgid "Test failed: {}"
+msgstr "Test eșuat: {}"
+
+msgid "Test message from BDownloader"
+msgstr "Mesaj de test de la BDownloader"
+
+msgid "Test sent"
+msgstr "Test trimis"
+
+msgid "Test the reconnection"
+msgstr "Testează reconectarea"
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr "Formatul videoclipurilor combinate. mp4 rulează oriunde; mkv acceptă mai multe piste audio și de subtitrare."
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr "Mărimea completă a fișierului este rezervată pe disc de la început: fișierul nu se fragmentează și știi imediat dacă ai destul spațiu."
+
+msgid "The link grabber is empty"
+msgstr "Colectorul de linkuri este gol"
+
+msgid "The list is on the Extraction screen."
+msgstr "Lista este pe ecranul Extragere."
+
+msgid "The page shows no file name or size"
+msgstr "Pagina nu arată nici numele, nici mărimea fișierului"
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr "Site-ul arată fișierul doar după un captcha sau o verificare a browserului"
+
+msgid "Theme"
+msgstr "Temă"
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr "Acest serviciu are nevoie de o sesiune pentru a lista fișierele: se verifică la descărcare"
+
+msgid "Thursday"
+msgstr "Joi"
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr "Pentru a deschide un site, BDownloader întreabă mai întâi un server DNS adresa lui. Unii furnizori de internet răspund cu o pagină de blocare pentru anumite servicii de fișiere. Cu DNS securizat, BDownloader întreabă criptat serverul ales de tine (DNS prin HTTPS). Doar descărcările BDownloader îl folosesc: Windows, placa de rețea și celelalte programe își păstrează DNS-ul. Dezactivează pentru a reveni. Videoclipurile (yt-dlp) și torrentele folosesc DNS-ul sistemului."
+
+msgid "To the bottom"
+msgstr "La final"
+
+msgid "To the top"
+msgstr "La început"
+
+msgid "Too many requests"
+msgstr "Prea multe cereri"
+
+msgid "Top left"
+msgstr "Stânga sus"
+
+msgid "Top right"
+msgstr "Dreapta sus"
+
+msgid "TorBox is preparing the file…"
+msgstr "TorBox pregătește fișierul…"
+
+msgid "Torrent"
+msgstr "Torrent"
+
+msgid "Tray icon"
+msgstr "Pictogramă în zona de notificare"
+
+msgid "Try passwords from the list"
+msgstr "Încearcă parolele din listă"
+
+msgid "Tuesday"
+msgstr "Marți"
+
+msgid "Turn off the computer"
+msgstr "Oprește computerul"
+
+msgid "Type"
+msgstr "Tip"
+
+msgid "Type the code to continue the download"
+msgstr "Tastează codul pentru a continua descărcarea"
+
+msgid "Type the code you see. The download continues by itself."
+msgstr "Tastează codul pe care îl vezi. Descărcarea continuă singură."
+
+msgid "Unknown"
+msgstr "Necunoscut"
+
+msgid "Unlimited"
+msgstr "Nelimitat"
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr "Extrage pachetele RAR, ZIP și 7z terminate, încearcă parola pachetului și lista ta."
+
+msgid "Update"
+msgstr "Actualizează"
+
+msgid "Upload limit"
+msgstr "Limită de încărcare"
+
+msgid "Use"
+msgstr "Folosește"
+
+msgid "Use next mirror"
+msgstr "Folosește următoarea oglindă"
+
+msgid "Use the default folder"
+msgstr "Folosește folderul implicit"
+
+msgid "Used when the hoster or account allows it."
+msgstr "Folosit când serviciul sau contul permite."
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr "Folosit când video și audio sunt combinate (necesită ffmpeg)."
+
+msgid "User name or e-mail"
+msgstr "Nume de utilizator sau e-mail"
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr "Folosește fișierele .sfv, .md5, .sha1 și .sha256 găsite lângă descărcări."
+
+msgid "VIDEO"
+msgstr "VIDEO"
+
+msgid "Verify packages with their checksum files"
+msgstr "Verifică pachetele cu fișierele lor de sume de control"
+
+msgid "Video (yt-dlp)"
+msgstr "Video (yt-dlp)"
+
+msgid "Video quality for automatic starts"
+msgstr "Calitatea video pentru pornirile automate"
+
+msgid "Video sites (yt-dlp)"
+msgstr "Site-uri video (yt-dlp)"
+
+msgid "Videos"
+msgstr "Videoclipuri"
+
+msgid "Wait"
+msgstr "Așteptare"
+
+msgid "Wait for my answer"
+msgstr "Așteaptă răspunsul meu"
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr "Așteptările și pașii site-ului sunt gestionați în fundal când niciun cont nu poate fi folosit."
+
+msgid "Waiting for a connection"
+msgstr "Se așteaptă o conexiune"
+
+msgid "Waiting for the server"
+msgstr "Se așteaptă serverul"
+
+msgid "Warning"
+msgstr "Avertisment"
+
+msgid "Watch clipboard"
+msgstr "Supraveghează clipboardul"
+
+msgid "Web page scan"
+msgstr "Scanarea paginilor web"
+
+msgid "Wednesday"
+msgstr "Miercuri"
+
+msgid "Weekdays"
+msgstr "Zile lucrătoare"
+
+msgid "Weekends"
+msgstr "Weekenduri"
+
+msgid "When a download fails"
+msgstr "Când o descărcare eșuează"
+
+msgid "When a download finishes"
+msgstr "Când o descărcare se termină"
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr "Când în folder există deja un fișier cu același nume: păstrează-le pe amândouă (cel nou devine „nume (1)”), sari peste descărcare sau înlocuiește fișierul vechi."
+
+msgid "When a package finishes"
+msgstr "Când un pachet se termină"
+
+msgid "When a site asks \"I am not a robot\""
+msgstr "Când un site cere „Nu sunt robot”"
+
+msgid "When an extraction ends"
+msgstr "Când se termină o extragere"
+
+msgid "When the queue is finished"
+msgstr "Când coada s-a terminat"
+
+msgid "Where to find it: {}"
+msgstr "Unde îl găsești: {}"
+
+msgid "Windows notifications"
+msgstr "Notificări Windows"
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr "Cu un serviciu debrid, un singur cont deblochează majoritatea serviciilor. Conturile premium folosesc API-ul oficial al serviciului. Secretele sunt păstrate în Managerul de acreditări Windows."
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr "Cu un cont premium și un serviciu debrid pentru același serviciu, folosește întâi serviciul debrid."
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr "Fără cont, BDownloader descarcă în fundal ca un vizitator al site-ului: trece prin paginile de descărcare gratuită și așteaptă timpii impuși (numărătoarea inversă apare în listă). Când site-ul cere copierea unui cod, o fereastră mică îți permite să-l tastezi în BDownloader."
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr "YouTube și site-uri similare: alege calitatea sau doar audio. yt-dlp este descărcat la nevoie."
+
+msgid "Your LinkSnappy login"
+msgstr "Datele tale de autentificare LinkSnappy"
+
+msgid "Your Mega-Debrid login"
+msgstr "Datele tale de autentificare Mega-Debrid"
+
+msgid "Your Rapidgator login"
+msgstr "Datele tale de autentificare Rapidgator"
+
+msgid "Your internet is cut for a few seconds."
+msgstr "Internetul se întrerupe câteva secunde."
+
+msgid "advanced"
+msgstr "avansat"
+
+msgid "after restart"
+msgstr "după repornire"
+
+msgid "e.g. 2.5"
+msgstr "de ex. 2,5"
+
+msgid "empty folder"
+msgstr "folder gol"
+
+msgid "file offline: {}"
+msgstr "fișier offline: {}"
+
+msgid "file removed"
+msgstr "fișier eliminat"
+
+msgid "files"
+msgstr "fișiere"
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr "gazdă:port, pentru HTTP sau SOCKS5."
+
+msgid "hours"
+msgstr "ore"
+
+msgid "last 60 s"
+msgstr "ultimele 60 s"
+
+msgid "max"
+msgstr "max."
+
+msgid "min"
+msgstr "min"
+
+msgid "not shared publicly"
+msgstr "nepartajat public"
+
+msgid "one per line, tried in order"
+msgstr "câte una pe linie, încercate în ordine"
+
+msgid "only"
+msgstr "doar"
+
+msgid "removed"
+msgstr "eliminat"
+
+msgid "s"
+msgstr "s"
+
+msgid "times"
+msgstr "ori"
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr "link video: activează modulul video și instalează yt-dlp în Setări"
+
+msgid "web page without file links"
+msgstr "pagină web fără linkuri către fișiere"
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr "pagină web, nu un fișier (activează Scanarea paginilor web)"
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr "{event}, {name}, {path} și {package} sunt înlocuite."
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} fișier"
+msgstr[1] "{n} fișiere"
+msgstr[2] "{n} de fișiere"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} link"
+msgstr[1] "{n} linkuri"
+msgstr[2] "{n} de linkuri"
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] "{n} link detectat"
+msgstr[1] "{n} linkuri detectate"
+msgstr[2] "{n} de linkuri detectate"
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr "{} opțiuni avansate ascunse. Activează Arată avansate pentru a le vedea."
+
+msgid "{} connections ({} active)"
+msgstr "{} conexiuni ({} active)"
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr "Modul gratuit {} necesită o verificare într-un browser: omis"
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr "Modul gratuit {} necesită o verificare în browserul tău: deschide linkul acolo"
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr "Modul gratuit {} necesită o verificare în browserul tău: pagina a fost deschisă acolo"
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr "{} din {} linkuri afișate, {} ascunse de filtre"
+
+msgid "{} online"
+msgstr "{} online"
+
+msgid "{} s left"
+msgstr "au rămas {} s"
+
+msgid "{} s left · {} more waiting"
+msgstr "au rămas {} s · încă {} așteaptă"
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr "{}: adaugă un cont premium sau debrid, ori activează modul gratuit"
+
+msgid "{}: file offline: {}"
+msgstr "{}: fișier offline: {}"
+
+msgid "{}p video + audio"
+msgstr "{}p video + audio"
+
+msgid "Start {}"
+msgstr "Pornește {}"
+

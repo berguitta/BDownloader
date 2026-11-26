@@ -1,0 +1,1572 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "0 means unlimited."
+msgstr "0 sınırsız demektir."
+
+msgid "1 connection"
+msgstr "1 bağlantı"
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr "1, indirdiğiniz kadarını geri verdiğiniz anlamına gelir. 0 hemen durur."
+
+msgid "9666 is the standard port used by link sites."
+msgstr "9666, bağlantı sitelerinin kullandığı standart porttur."
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr "Sağlama toplamı bir dosyanın parmak izidir. Yükleyen .sfv veya .md5 dosyaları eklediğinde BDownloader bozuk indirmeleri bulmak için bunları karşılaştırır."
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr "Dosya aynı anda indirilen parçalara bölünür; bu çoğu zaman çok daha hızlıdır. Ücretsiz barındırıcılar genellikle yalnızca birine izin verir."
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr "Bir web sayfasına giden bağlantı, içerdiği dosya ve barındırıcı bağlantılarından oluşan bir gruba dönüşür."
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr "Proxy tüm trafiği başka bir sunucu üzerinden gönderir. Gerektiğini bilmiyorsanız \"Sistem ayarları\"nı koruyun."
+
+msgid "API key"
+msgstr "API anahtarı"
+
+msgid "API token"
+msgstr "API belirteci"
+
+msgid "Access denied (403)"
+msgstr "Erişim reddedildi (403)"
+
+msgid "Account"
+msgstr "Hesap"
+
+msgid "Accounts"
+msgstr "Hesaplar"
+
+msgid "Active"
+msgstr "Etkin"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Add a rule"
+msgstr "Kural ekle"
+
+msgid "Add an account"
+msgstr "Hesap ekle"
+
+msgid "Add links"
+msgstr "Bağlantı ekle"
+
+msgid "Add links from clipboard"
+msgstr "Panodaki bağlantıları ekle"
+
+msgid "Add {} links"
+msgstr "{} bağlantı ekle"
+
+msgid "Added"
+msgstr "Eklenme"
+
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+msgid "After a successful extraction"
+msgstr "Başarılı bir çıkarmadan sonra"
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr "İndirmeden sonra BDownloader torrent boyutunun bu katını gönderene kadar paylaşmayı sürdürür, sonra durur. Geri paylaşmak torrentleri yaşatır."
+
+msgid "After that, the download is retried later."
+msgstr "Bundan sonra indirme daha sonra yeniden denenir."
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "All downloads are finished"
+msgstr "Tüm indirmeler bitti"
+
+msgid "All downloads paused"
+msgstr "Tüm indirmeler duraklatıldı"
+
+msgid "Anti-standby"
+msgstr "Uyku önleyici"
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr "Uyku önleyici modülü. Varsayılan olarak yalnızca bilgisayar uyanık kalır."
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr "Seçilen olaylardan sonra başlatılan herhangi bir program veya betik. Örnek: videoları ffmpeg ile dönüştüren ya da dosyaları taşıyan bir betik."
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr "Herhangi bir değer, 0 sınırsız demektir. Sağ alttaki hız düğmesinden de ayarlanır."
+
+msgid "Any value, for all downloads together."
+msgstr "Herhangi bir değer, tüm indirmeler için toplam."
+
+msgid "Applies at the next start"
+msgstr "Bir sonraki başlatmada geçerli olur"
+
+msgid "Apply"
+msgstr "Uygula"
+
+msgid "Archive"
+msgstr "Arşiv"
+
+msgid "Archive password"
+msgstr "Arşiv parolası"
+
+msgid "Archive queue"
+msgstr "Arşiv kuyruğu"
+
+msgid "Audio only"
+msgstr "Yalnızca ses"
+
+msgid "Audio only (MP3)"
+msgstr "Yalnızca ses (MP3)"
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr "Yalnızca ses (orijinal, M4A/Opus)"
+
+msgid "Automatic extraction"
+msgstr "Otomatik çıkarma"
+
+msgid "Avoids fragmentation on hard drives."
+msgstr "Sabit disklerde parçalanmayı önler."
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr "BDownloader sizin yerinize asla captcha çözmez. Kopyalanacak kodlar ve resimler BDownloader'da gösterilir. \"Ben robot değilim\" kutuları (reCAPTCHA, hCaptcha, Turnstile) yalnızca bir tarayıcıda çalışır: BDownloader sayfayı açar, sizi bilgilendirir veya dosyayı atlar. Bir debrid hesabı bunlardan kaçınmanızı sağlar."
+
+msgid "Best available"
+msgstr "Mevcut en iyi"
+
+msgid "Best quality (video + audio)"
+msgstr "En iyi kalite (video + ses)"
+
+msgid "Best up to 1080p"
+msgstr "1080p'ye kadar en iyi"
+
+msgid "Best up to 2160p"
+msgstr "2160p'ye kadar en iyi"
+
+msgid "Best up to 720p"
+msgstr "720p'ye kadar en iyi"
+
+msgid "BitTorrent and magnet links"
+msgstr "BitTorrent ve magnet bağlantıları"
+
+msgid "Bottom left"
+msgstr "Sol alt"
+
+msgid "Bottom right"
+msgstr "Sağ alt"
+
+msgid "Bring the window to the front"
+msgstr "Pencereyi öne getir"
+
+msgid "Browse…"
+msgstr "Gözat…"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "Captcha for {}"
+msgstr "{} için captcha"
+
+msgid "Captcha: waiting for your answer"
+msgstr "Captcha: yanıtınız bekleniyor"
+
+msgid "Change folder…"
+msgstr "Klasörü değiştir…"
+
+msgid "Check again"
+msgstr "Yeniden denetle"
+
+msgid "Check and save"
+msgstr "Denetle ve kaydet"
+
+msgid "Check failed"
+msgstr "Denetim başarısız"
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr "Gösterilen çevrim dışı, bilinmeyen veya başarısız bağlantıları yeniden denetle"
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr "İndirme klasörünün sürücüsünde denetlenir. 0 kapatır."
+
+msgid "Checking {} links again"
+msgstr "{} bağlantı yeniden denetleniyor"
+
+msgid "Checking {} links…"
+msgstr "{} bağlantı denetleniyor…"
+
+msgid "Checking…"
+msgstr "Denetleniyor…"
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr "Biten paketleri .sfv, .md5, .sha1 veya .sha256 dosyalarıyla denetler."
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr "BDownloader başlarken yeni sürüm arar."
+
+msgid "Checksum error: {}"
+msgstr "Sağlama toplamı hatası: {}"
+
+msgid "Checksum verification"
+msgstr "Sağlama toplamı doğrulaması"
+
+msgid "Checksums"
+msgstr "Sağlama toplamları"
+
+msgid "Checksums OK: {} ({} files)"
+msgstr "Sağlama toplamları tamam: {} ({} dosya)"
+
+msgid "Choose columns"
+msgstr "Sütunları seç"
+
+msgid "Clear"
+msgstr "Temizle"
+
+msgid "Clear finished"
+msgstr "Bitenleri kaldır"
+
+msgid "Clear the list"
+msgstr "Listeyi temizle"
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr "Bağlantı ekle'ye tıklayın ve bir veya daha fazla bağlantı ya da bütün bir metin bloğu yapıştırın."
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr "Click'n'Load, indirme sitelerinin bağlantılarını doğrudan BDownloader'a göndermesini sağlar: sitenin Click'n'Load düğmesine tıkladığınızda bağlantılar bağlantı toplayıcıda görünür. BDownloader yalnızca kendi bilgisayarınızda (127.0.0.1) dinler, asla ağda dinlemez."
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr "Click'n'Load bağlantıları her zaman bağlantı toplayıcıya gider."
+
+msgid "Click'n'Load port"
+msgstr "Click'n'Load portu"
+
+msgid "Clipboard & Click'n'Load"
+msgstr "Pano ve Click'n'Load"
+
+msgid "Clipboard watcher"
+msgstr "Pano izleyici"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Close BDownloader"
+msgstr "BDownloader'ı kapat"
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr "Kapat düğmesi BDownloader'ı bildirim alanında tutar"
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr "Kuyruk bittiğinde BDownloader'ı kapatır, bilgisayarı uyku moduna alır veya kapatır."
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr "Kopyalanacak kodlar ve resimler her zaman BDownloader'a yazılır."
+
+msgid "Collapse"
+msgstr "Daralt"
+
+msgid "Comfortable"
+msgstr "Rahat"
+
+msgid "Comma separated, e.g. en, fr."
+msgstr "Virgülle ayrılmış, ör. en, fr."
+
+msgid "Command to run"
+msgstr "Çalıştırılacak komut"
+
+msgid "Compact"
+msgstr "Sıkı"
+
+msgid "Conn."
+msgstr "Bağl."
+
+msgid "Conn. {}"
+msgstr "Bağl. {}"
+
+msgid "Connecting…"
+msgstr "Bağlanıyor…"
+
+msgid "Connection"
+msgstr "Bağlantı"
+
+msgid "Connection timeout"
+msgstr "Bağlantı zaman aşımı"
+
+msgid "Connections"
+msgstr "Bağlantılar"
+
+msgid "Connections per file"
+msgstr "Dosya başına bağlantı"
+
+msgid "Connections per host"
+msgstr "Sunucu başına bağlantı"
+
+msgid "Container"
+msgstr "Kapsayıcı"
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "Copy as JSON"
+msgstr "JSON olarak kopyala"
+
+msgid "Copy link"
+msgstr "Bağlantıyı kopyala"
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr "Bağlantıları herhangi bir yerde kopyalayın, bir metin bloğu yapıştırın veya Click'n'Load kullanın: denetlenmiş ve gruplanmış olarak burada görünürler."
+
+msgid "Core"
+msgstr "Çekirdek"
+
+msgid "Create a folder per package"
+msgstr "Her paket için bir klasör oluştur"
+
+msgid "Custom command"
+msgstr "Özel komut"
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr "HTTPS üzerinden DNS adresi, ör. https://dns.example/dns-query"
+
+msgid "Dark"
+msgstr "Koyu"
+
+msgid "Debug"
+msgstr "Hata ayıklama"
+
+msgid "Default download folder"
+msgstr "Varsayılan indirme klasörü"
+
+msgid "Default folder: {}"
+msgstr "Varsayılan klasör: {}"
+
+msgid "Delete archives"
+msgstr "Arşivleri sil"
+
+msgid "Delete archives after success"
+msgstr "Başarıdan sonra arşivleri sil"
+
+msgid "Delete with files"
+msgstr "Dosyalarla birlikte sil"
+
+msgid "Direct HTTP/HTTPS links"
+msgstr "Doğrudan HTTP/HTTPS bağlantıları"
+
+msgid "Discord webhook URL"
+msgstr "Discord webhook URL'si"
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr "Disk neredeyse dolu: {} kaldı, indirmeler duraklatıldı"
+
+msgid "Do nothing"
+msgstr "Hiçbir şey yapma"
+
+msgid "Documentation coming soon"
+msgstr "Belgeler yakında"
+
+msgid "Done · {} files"
+msgstr "Bitti · {} dosya"
+
+msgid "Down"
+msgstr "İndirme"
+
+msgid "Download failed"
+msgstr "İndirme başarısız"
+
+msgid "Download finished"
+msgstr "İndirme bitti"
+
+msgid "Download subtitles"
+msgstr "Altyazıları indir"
+
+msgid "Downloaded"
+msgstr "İndirilen"
+
+msgid "Downloaded: {}"
+msgstr "İndirildi: {}"
+
+msgid "Downloading"
+msgstr "İndiriliyor"
+
+msgid "Downloading · {} connections"
+msgstr "İndiriliyor · {} bağlantı"
+
+msgid "Downloads"
+msgstr "İndirmeler"
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr "İndirmeler sürer. Bildirim alanı menüsünden çıkın."
+
+msgid "Downloads plain web links."
+msgstr "Düz web bağlantılarını indirir."
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr "Torrentleri DDL kuyruğunuzun yanında indirir, ardından seçtiğiniz orana kadar paylaşır."
+
+msgid "ETA"
+msgstr "Kalan süre"
+
+msgid "Embed thumbnail and metadata"
+msgstr "Küçük resmi ve meta verileri göm"
+
+msgid "Error"
+msgstr "Hata"
+
+msgid "Errors"
+msgstr "Hatalar"
+
+msgid "Errors only"
+msgstr "Yalnızca hatalar"
+
+msgid "Event scripts"
+msgstr "Olay betikleri"
+
+msgid "Every day"
+msgstr "Her gün"
+
+msgid "Every link is hidden by the filters"
+msgstr "Tüm bağlantılar filtrelerce gizlendi"
+
+msgid "Everything"
+msgstr "Her şey"
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr "Her şey (ayarlar, kuyruk, hesap listesi) BDownloader.exe'nin yanındaki bir data klasöründe tutulur; böylece bir USB bellekte taşıyabilirsiniz."
+
+msgid "Expand"
+msgstr "Genişlet"
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr "1fichier klasörlerini, MediaFire klasörlerini ve Pixeldrain listelerini dosyalarına açar."
+
+msgid "Extract archives automatically"
+msgstr "Arşivleri otomatik çıkar"
+
+msgid "Extract archives inside archives"
+msgstr "Arşivlerin içindeki arşivleri çıkar"
+
+msgid "Extract into"
+msgstr "Şuraya çıkar"
+
+msgid "Extract now"
+msgstr "Şimdi çıkar"
+
+msgid "Extracted: {}"
+msgstr "Çıkarıldı: {}"
+
+msgid "Extracting…"
+msgstr "Çıkarılıyor…"
+
+msgid "Extraction"
+msgstr "Çıkarma"
+
+msgid "Extraction failed"
+msgstr "Çıkarma başarısız"
+
+msgid "Extraction finished"
+msgstr "Çıkarma bitti"
+
+msgid "Failed: {}"
+msgstr "Başarısız: {}"
+
+msgid "Fall back to free mode"
+msgstr "Ücretsiz moda geri dön"
+
+msgid "File name"
+msgstr "Dosya adı"
+
+msgid "File not found (404)"
+msgstr "Dosya bulunamadı (404)"
+
+msgid "File path"
+msgstr "Dosya yolu"
+
+msgid "File removed (410)"
+msgstr "Dosya kaldırılmış (410)"
+
+msgid "Files downloading at the same time."
+msgstr "Aynı anda indirilen dosyalar."
+
+msgid "Filter by name or hoster"
+msgstr "Ada veya barındırıcıya göre filtrele"
+
+msgid "Filters"
+msgstr "Filtreler"
+
+msgid "Filters · {} hidden"
+msgstr "Filtreler · {} gizli"
+
+msgid "Finished"
+msgstr "Bitenler"
+
+msgid "Finished and errors"
+msgstr "Bitenler ve hatalar"
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr "Biten paketler otomatik olarak açılır: RAR (v4, v5, çok parçalı), ZIP ve 7z. Parolalar önce paketten, sonra listenizden denenir."
+
+msgid "Folder and list decrypters"
+msgstr "Klasör ve liste çözücüler"
+
+msgid "Follow Windows"
+msgstr "Windows'u izle"
+
+msgid "For packages with several files."
+msgstr "Birkaç dosyalı paketler için."
+
+msgid "Force start"
+msgstr "Zorla başlat"
+
+msgid "Format"
+msgstr "Biçim"
+
+msgid "Free account"
+msgstr "Ücretsiz hesap"
+
+msgid "Free account · {}"
+msgstr "Ücretsiz hesap · {}"
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr "Ücretsiz barındırıcılar indirmeleri IP adresine göre sayar. Modeminizden yeni bir IP almak bekleme süresini atlamanızı sağlar. Modemde UPnP etkin olmalıdır."
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr "Ücretsiz mod, 1fichier beklemeyi istiyor: {} sn"
+
+msgid "Free mode, {} wait: {} s"
+msgstr "Ücretsiz mod, {} bekleme: {} sn"
+
+msgid "Free mode…"
+msgstr "Ücretsiz mod…"
+
+msgid "Friday"
+msgstr "Cuma"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "Get a new IP"
+msgstr "Yeni IP al"
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr "Ücretsiz barındırıcıların bekleme sürelerini atlamak için modeminizden yeni bir IP alır (UPnP veya bir komut)."
+
+msgid "Getting a new IP…"
+msgstr "Yeni IP alınıyor…"
+
+msgid "Given by @BotFather."
+msgstr "@BotFather tarafından verilir."
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr "Genel bant genişliği sınırı, bildirim alanı menüsünden de ayarlanır."
+
+msgid "Global speed limit"
+msgstr "Genel hız sınırı"
+
+msgid "Help and documentation"
+msgstr "Yardım ve belgeler"
+
+msgid "Hibernate"
+msgstr "Hazırda beklet"
+
+msgid "High"
+msgstr "Yüksek"
+
+msgid "Highest"
+msgstr "En yüksek"
+
+msgid "Hoster"
+msgstr "Barındırıcı"
+
+msgid "Hoster · password"
+msgstr "Barındırıcı · parola"
+
+msgid "Hosters"
+msgstr "Barındırıcılar"
+
+msgid "Hosters & accounts"
+msgstr "Barındırıcılar ve hesaplar"
+
+msgid "How to get a new IP"
+msgstr "Yeni IP nasıl alınır"
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr "Hızlı menüye sahip bildirim alanı simgesi. Kapatınca veya küçültünce oraya gider."
+
+msgid "If the file already exists"
+msgstr "Dosya zaten varsa"
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr "MB/sn cinsinden, herhangi bir değer. 0 sınırı kaldırır."
+
+msgid "In the link grabber you choose per video."
+msgstr "Bağlantı toplayıcıda her video için ayrı seçersiniz."
+
+msgid "Info"
+msgstr "Bilgi"
+
+msgid "Install"
+msgstr "Yükle"
+
+msgid "Installed"
+msgstr "Yüklü"
+
+msgid "Interface"
+msgstr "Arayüz"
+
+msgid "Interface language"
+msgstr "Arayüz dili"
+
+msgid "Internet box (UPnP)"
+msgstr "İnternet modemi (UPnP)"
+
+msgid "It can still be started: the download checks the link."
+msgstr "Yine de başlatılabilir: indirme bağlantıyı denetler."
+
+msgid "KB/s"
+msgstr "KB/sn"
+
+msgid "Keep archives"
+msgstr "Arşivleri tut"
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr "Ayarları ve verileri .exe'nin yanında tut, USB bellek için."
+
+msgid "Keep the screen on during downloads"
+msgstr "İndirmeler sırasında ekranı açık tut"
+
+msgid "Keep yt-dlp up to date"
+msgstr "yt-dlp'yi güncel tut"
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr "İndirmeler veya çıkarmalar sürerken bilgisayarı uyanık tutar."
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr "Premium durumunu ve bitiş tarihini güncel tutar."
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Launch with Windows"
+msgstr "Windows ile başlat"
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr "İndirme sitelerinin Click'n'Load düğmeleriyle BDownloader'a bağlantı göndermesini sağlar. Yalnızca bu bilgisayarda dinler."
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "Limit the speed to"
+msgstr "Hızı şununla sınırla"
+
+msgid "Link"
+msgstr "Bağlantı"
+
+msgid "Link copied"
+msgstr "Bağlantı kopyalandı"
+
+msgid "Link grabber"
+msgstr "Bağlantı toplayıcı"
+
+msgid "Link sources"
+msgstr "Bağlantı kaynakları"
+
+msgid "Links added:"
+msgstr "Eklenen bağlantılar:"
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr "Kopyaladığınız bağlantılar bağlantı toplayıcıda görünür. İçeriği sürekli okumadan pano değişikliklerine tepki verir."
+
+msgid "List density"
+msgstr "Liste yoğunluğu"
+
+msgid "Listening port"
+msgstr "Dinleme portu"
+
+msgid "Log level"
+msgstr "Günlük düzeyi"
+
+msgid "Low"
+msgstr "Düşük"
+
+msgid "Lowest"
+msgstr "En düşük"
+
+msgid "Mini mode"
+msgstr "Mini mod"
+
+msgid "Mini window corner"
+msgstr "Mini pencere köşesi"
+
+msgid "Minimize hides the window to the tray"
+msgstr "Küçültmek pencereyi bildirim alanına gizler"
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr "Eksik veya yanlış sözcükler mi var? Çeviriler düz metin dosyalarıdır: bkz. docs/translations.md."
+
+msgid "Modules"
+msgstr "Modüller"
+
+msgid "Monday"
+msgstr "Pazartesi"
+
+msgid "Move"
+msgstr "Taşı"
+
+msgid "Move down"
+msgstr "Aşağı taşı"
+
+msgid "Move up"
+msgstr "Yukarı taşı"
+
+msgid "Multi-connection downloads"
+msgstr "Çok bağlantılı indirmeler"
+
+msgid "My own server"
+msgstr "Kendi sunucum"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr "YouTube ve diğer video siteleri için gerekir. Resmî GitHub sürümlerinden indirilir."
+
+msgid "Needs ffmpeg."
+msgstr "ffmpeg gerekir."
+
+msgid "Network error"
+msgstr "Ağ hatası"
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr "Henüz hesap yok. BDownloader doğrudan bağlantılar, Pixeldrain, Dropbox ve video siteleri için hesapsız çalışır."
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr "Bu barındırıcı için denetim yok: indirirken denetlenir"
+
+msgid "No downloads yet"
+msgstr "Henüz indirme yok"
+
+msgid "No link detected yet"
+msgstr "Henüz bağlantı algılanmadı"
+
+msgid "No link found in the text"
+msgstr "Metinde bağlantı bulunamadı"
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr "Eşleşen ayar yok. \"hız\", \"captcha\" veya \"klasör\" deneyin."
+
+msgid "None"
+msgstr "Hiçbiri"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Not installed"
+msgstr "Yüklü değil"
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr "Henüz hiçbir şey çıkarılmadı. Arşivler, paketleri bittiğinde burada görünür."
+
+msgid "Notifications"
+msgstr "Bildirimler"
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr "Bir paket bittiğinde, başarısız olduğunda veya çıkarıldığında bildirir."
+
+msgid "Notify me only"
+msgstr "Yalnızca bana bildir"
+
+msgid "OK"
+msgstr "Tamam"
+
+msgid "Off (DNS of the network card)"
+msgstr "Kapalı (ağ kartının DNS'i)"
+
+msgid "Offline"
+msgstr "Çevrim dışı"
+
+msgid "One level deep."
+msgstr "Bir düzey derinlik."
+
+msgid "Online"
+msgstr "Çevrim içi"
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr "Yalnızca işaretli ve gösterilen bağlantılar başlatılır. Yalnızca o barındırıcıyı göstermek için üzerine çift tıklayın."
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr "Yalnızca BDownloader için. Windows ve diğer programlarınız değişmez."
+
+msgid "Only when every archive of the package extracted fine."
+msgstr "Yalnızca paketin her arşivi sorunsuz çıkarıldığında."
+
+msgid "Open BDownloader"
+msgstr "BDownloader'ı aç"
+
+msgid "Open file"
+msgstr "Dosyayı aç"
+
+msgid "Open folder"
+msgstr "Klasörü aç"
+
+msgid "Open the page"
+msgstr "Sayfayı aç"
+
+msgid "Open the page in my browser"
+msgstr "Sayfayı tarayıcımda aç"
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr "İsteğe bağlı: en iyi kalite (video ve ses birleştirilmiş) ve MP3 dönüştürme. Yaklaşık 100 MB."
+
+msgid "Options"
+msgstr "Seçenekler"
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr "Aksi halde kayıtlı kuyruk duraklatılmış olarak geri gelir."
+
+msgid "Overwrite"
+msgstr "Üzerine yaz"
+
+msgid "Own secure DNS server"
+msgstr "Kendi güvenli DNS sunucum"
+
+msgid "Package"
+msgstr "Paket"
+
+msgid "Package / file"
+msgstr "Paket / dosya"
+
+msgid "Package finished"
+msgstr "Paket bitti"
+
+msgid "Package finished: {}"
+msgstr "Paket bitti: {}"
+
+msgid "Package folder"
+msgstr "Paket klasörü"
+
+msgid "Parallel"
+msgstr "Paralel"
+
+msgid "Parallel downloads"
+msgstr "Paralel indirmeler"
+
+msgid "Password"
+msgstr "Parola"
+
+msgid "Password list"
+msgstr "Parola listesi"
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr "Bağlantıları, bir listeyi veya bağlantı içeren herhangi bir metni yapıştırın: BDownloader onları bulur."
+
+msgid "Pause"
+msgstr "Duraklat"
+
+msgid "Pause all"
+msgstr "Tümünü duraklat"
+
+msgid "Pause all downloads"
+msgstr "Tüm indirmeleri duraklat"
+
+msgid "Pause everything"
+msgstr "Her şeyi duraklat"
+
+msgid "Pause when free disk space is under"
+msgstr "Boş disk alanı şunun altına düşünce duraklat"
+
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+msgid "Planned"
+msgstr "Planlandı"
+
+msgid "Port {}: {}"
+msgstr "Port {}: {}"
+
+msgid "Portable mode"
+msgstr "Taşınabilir mod"
+
+msgid "Post-processing"
+msgstr "Son işlem"
+
+msgid "Power actions"
+msgstr "Güç eylemleri"
+
+msgid "Power actions module."
+msgstr "Güç eylemleri modülü."
+
+msgid "Prefer debrid services over premium accounts"
+msgstr "Debrid hizmetlerini premium hesaplara tercih et"
+
+msgid "Premium"
+msgstr "Premium"
+
+msgid "Premium until {}"
+msgstr "{} tarihine kadar premium"
+
+msgid "Premium until {} · {}"
+msgstr "{} tarihine kadar premium · {}"
+
+msgid "Premium · {}"
+msgstr "Premium · {}"
+
+msgid "Priority"
+msgstr "Öncelik"
+
+msgid "Progress"
+msgstr "İlerleme"
+
+msgid "Properties"
+msgstr "Özellikler"
+
+msgid "Protocols"
+msgstr "Protokoller"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Proxy address"
+msgstr "Proxy adresi"
+
+msgid "Queue started"
+msgstr "Kuyruk başlatıldı"
+
+msgid "Queued"
+msgstr "Kuyrukta"
+
+msgid "Quit"
+msgstr "Çık"
+
+msgid "Re-check accounts every"
+msgstr "Hesapları şu aralıkla yeniden denetle"
+
+msgid "Recent"
+msgstr "Son kullanılanlar"
+
+msgid "Recent folders"
+msgstr "Son kullanılan klasörler"
+
+msgid "Reconnect"
+msgstr "Yeniden bağlan"
+
+msgid "Reconnect failed: {}"
+msgstr "Yeniden bağlanma başarısız: {}"
+
+msgid "Reconnect now"
+msgstr "Şimdi yeniden bağlan"
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr "Bir barındırıcı en az şu kadar bekletirse yeniden bağlan"
+
+msgid "Reconnected: {}"
+msgstr "Yeniden bağlandı: {}"
+
+msgid "Reconnecting…"
+msgstr "Yeniden bağlanıyor…"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "Remove all finished"
+msgstr "Tüm bitenleri kaldır"
+
+msgid "Remove finished"
+msgstr "Bitenleri kaldır"
+
+msgid "Remove from list"
+msgstr "Listeden kaldır"
+
+msgid "Remove link"
+msgstr "Bağlantıyı kaldır"
+
+msgid "Remove offline"
+msgstr "Çevrim dışıları kaldır"
+
+msgid "Remove package"
+msgstr "Paketi kaldır"
+
+msgid "Remove speed limit"
+msgstr "Hız sınırını kaldır"
+
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+msgid "Rename the new file"
+msgstr "Yeni dosyayı yeniden adlandır"
+
+msgid "Rename…"
+msgstr "Yeniden adlandır…"
+
+msgid "Reserve disk space before downloading"
+msgstr "İndirmeden önce disk alanı ayır"
+
+msgid "Reset columns"
+msgstr "Sütunları sıfırla"
+
+msgid "Reset this page"
+msgstr "Bu sayfayı sıfırla"
+
+msgid "Restart from zero"
+msgstr "Sıfırdan yeniden başlat"
+
+msgid "Resume"
+msgstr "Sürdür"
+
+msgid "Resume all"
+msgstr "Tümünü sürdür"
+
+msgid "Resume interrupted downloads"
+msgstr "Kesilen indirmeleri sürdür"
+
+msgid "Retries before an error"
+msgstr "Hata öncesi deneme sayısı"
+
+msgid "Retry"
+msgstr "Yeniden dene"
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr "Kurallar eşleştikleri her gün çalışır. Hız sınırları ve duraklatmalar iki saat arasında geçerlidir; başlatma, durdurma, yeniden bağlanma ve kapatma ilk saatte gerçekleşir."
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr "cmd /C ile çalıştırılır, ör. bağlantınızı yeniden başlatan bir betik."
+
+msgid "Saturday"
+msgstr "Cumartesi"
+
+msgid "Save folder: default"
+msgstr "Kayıt klasörü: varsayılan"
+
+msgid "Save package to…"
+msgstr "Paketi şuraya kaydet…"
+
+msgid "Save to"
+msgstr "Şuraya kaydet"
+
+msgid "Saved"
+msgstr "Kaydedildi"
+
+msgid "Saved as"
+msgstr "Kaydedilen ad"
+
+msgid "Saved, checked on first download"
+msgstr "Kaydedildi, ilk indirmede denetlenecek"
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr "İlerlemeyi kısmi dosyanın yanına kaydeder ve tam kaldığı bayttan sürdürür."
+
+msgid "Saving to"
+msgstr "Kaydediliyor:"
+
+msgid "Scheduler"
+msgstr "Zamanlayıcı"
+
+msgid "Search all settings"
+msgstr "Tüm ayarlarda ara"
+
+msgid "Secure DNS"
+msgstr "Güvenli DNS"
+
+msgid "Select all"
+msgstr "Tümünü seç"
+
+msgid "Select none"
+msgstr "Hiçbirini seçme"
+
+msgid "Send a test message"
+msgstr "Test mesajı gönder"
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr "İndirmeler bittiğinde veya başarısız olduğunda Discord veya Telegram mesajları gönderir ve kendi komutunuzu çalıştırır."
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr "Sunucu ayarları › Entegrasyonlar › Webhook'lar."
+
+msgid "Server unreachable"
+msgstr "Sunucuya ulaşılamıyor"
+
+msgid "Service"
+msgstr "Hizmet"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Settings copied as JSON"
+msgstr "Ayarlar JSON olarak kopyalandı"
+
+msgid "Settings file: {}"
+msgstr "Ayar dosyası: {}"
+
+msgid "Show advanced"
+msgstr "Gelişmişleri göster"
+
+msgid "Show all"
+msgstr "Tümünü göster"
+
+msgid "Show speed in the window title"
+msgstr "Hızı pencere başlığında göster"
+
+msgid "Shut down"
+msgstr "Kapat"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Skip"
+msgstr "Atla"
+
+msgid "Skip the file (no captcha at all)"
+msgstr "Dosyayı atla (hiç captcha yok)"
+
+msgid "Sleep"
+msgstr "Uyku"
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr "Bazı sunucular çok fazla eşzamanlı bağlantıyı reddeder. BDownloader bu sınırla başlar ve bir sunucu \"çok fazla istek\" yanıtı verdiğinde sınırı kendisi düşürür."
+
+msgid "Speed"
+msgstr "Hız"
+
+msgid "Speed limit"
+msgstr "Hız sınırı"
+
+msgid "Speed limit for this file"
+msgstr "Bu dosya için hız sınırı"
+
+msgid "Speed limit for this file…"
+msgstr "Bu dosya için hız sınırı…"
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr "Sunucu izin verdiğinde dosyaları paralel indirilen parçalara böler."
+
+msgid "Start"
+msgstr "Başlat"
+
+msgid "Start all"
+msgstr "Tümünü başlat"
+
+msgid "Start all downloads"
+msgstr "Tüm indirmeleri başlat"
+
+msgid "Start downloads when BDownloader opens"
+msgstr "BDownloader açıldığında indirmeleri başlat"
+
+msgid "Start new links automatically"
+msgstr "Yeni bağlantıları otomatik başlat"
+
+msgid "Start new links without the link grabber"
+msgstr "Yeni bağlantıları bağlantı toplayıcısız başlat"
+
+msgid "Start selected"
+msgstr "Seçilenleri başlat"
+
+msgid "Start {} files ({})"
+msgstr "{} dosyayı başlat ({})"
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr "Başlangıç sınırı, bir sunucu reddettiğinde otomatik düşürülür."
+
+msgid "Starts minimized in the tray."
+msgstr "Bildirim alanında küçültülmüş olarak başlar."
+
+msgid "Starts the checked links that are shown"
+msgstr "Gösterilen işaretli bağlantıları başlatır"
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr "Bir programa göre başlatır, duraklatır, hızı sınırlar, yeniden bağlanır veya bilgisayarı kapatır."
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Status · format · folder"
+msgstr "Durum · biçim · klasör"
+
+msgid "Stop and reset"
+msgstr "Durdur ve sıfırla"
+
+msgid "Stop seeding at ratio"
+msgstr "Bu oranda paylaşmayı bırak"
+
+msgid "Stream {}"
+msgstr "Akış {}"
+
+msgid "Streams"
+msgstr "Akışlar"
+
+msgid "Sub-folder per archive"
+msgstr "Her arşiv için alt klasör"
+
+msgid "Subtitle languages"
+msgstr "Altyazı dilleri"
+
+msgid "Sunday"
+msgstr "Pazar"
+
+msgid "Switch to dark theme"
+msgstr "Koyu temaya geç"
+
+msgid "Switch to light theme"
+msgstr "Açık temaya geç"
+
+msgid "System settings"
+msgstr "Sistem ayarları"
+
+msgid "Telegram bot token"
+msgstr "Telegram bot belirteci"
+
+msgid "Telegram chat id"
+msgstr "Telegram sohbet kimliği"
+
+msgid "Test"
+msgstr "Test et"
+
+msgid "Test failed: {}"
+msgstr "Test başarısız: {}"
+
+msgid "Test message from BDownloader"
+msgstr "BDownloader'dan test mesajı"
+
+msgid "Test sent"
+msgstr "Test gönderildi"
+
+msgid "Test the reconnection"
+msgstr "Yeniden bağlanmayı test et"
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr "Birleştirilen videoların dosya biçimi. mp4 her yerde oynatılır; mkv daha fazla ses ve altyazı izini destekler."
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr "Tam dosya boyutu başlangıçta diskte ayrılır: dosya parçalanmaz ve yeterli alan olup olmadığını hemen öğrenirsiniz."
+
+msgid "The link grabber is empty"
+msgstr "Bağlantı toplayıcı boş"
+
+msgid "The list is on the Extraction screen."
+msgstr "Liste Çıkarma ekranındadır."
+
+msgid "The page shows no file name or size"
+msgstr "Sayfada dosya adı veya boyutu yok"
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr "Site dosyayı ancak bir captcha veya tarayıcı denetiminden sonra gösteriyor"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr "Bu barındırıcı dosyaları listelemek için oturum gerektirir: indirirken denetlenir"
+
+msgid "Thursday"
+msgstr "Perşembe"
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr "Bir siteyi açmak için BDownloader önce bir DNS sunucusuna adresini sorar. Bazı internet sağlayıcıları bazı dosya barındırıcıları için engelleme sayfasıyla yanıt verir. Güvenli DNS ile BDownloader seçtiğiniz sunucuya şifreli olarak sorar (HTTPS üzerinden DNS). Yalnızca BDownloader indirmeleri kullanır: Windows, ağ kartınız ve diğer programlarınız kendi DNS'lerini korur. Geri dönmek için kapatın. Videolar (yt-dlp) ve torrentler sistem DNS'ini kullanır."
+
+msgid "To the bottom"
+msgstr "En alta"
+
+msgid "To the top"
+msgstr "En üste"
+
+msgid "Too many requests"
+msgstr "Çok fazla istek"
+
+msgid "Top left"
+msgstr "Sol üst"
+
+msgid "Top right"
+msgstr "Sağ üst"
+
+msgid "TorBox is preparing the file…"
+msgstr "TorBox dosyayı hazırlıyor…"
+
+msgid "Torrent"
+msgstr "Torrent"
+
+msgid "Tray icon"
+msgstr "Bildirim alanı simgesi"
+
+msgid "Try passwords from the list"
+msgstr "Listedeki parolaları dene"
+
+msgid "Tuesday"
+msgstr "Salı"
+
+msgid "Turn off the computer"
+msgstr "Bilgisayarı kapat"
+
+msgid "Type"
+msgstr "Tür"
+
+msgid "Type the code to continue the download"
+msgstr "İndirmeye devam etmek için kodu yazın"
+
+msgid "Type the code you see. The download continues by itself."
+msgstr "Gördüğünüz kodu yazın. İndirme kendiliğinden devam eder."
+
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+msgid "Unlimited"
+msgstr "Sınırsız"
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr "Biten RAR, ZIP ve 7z paketlerini açar, paket parolasını ve listenizi dener."
+
+msgid "Update"
+msgstr "Güncelle"
+
+msgid "Upload limit"
+msgstr "Yükleme sınırı"
+
+msgid "Use"
+msgstr "Kullan"
+
+msgid "Use next mirror"
+msgstr "Sonraki yansıyı kullan"
+
+msgid "Use the default folder"
+msgstr "Varsayılan klasörü kullan"
+
+msgid "Used when the hoster or account allows it."
+msgstr "Barındırıcı veya hesap izin verdiğinde kullanılır."
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr "Video ve ses birleştirildiğinde kullanılır (ffmpeg gerekir)."
+
+msgid "User name or e-mail"
+msgstr "Kullanıcı adı veya e-posta"
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr "İndirmelerin yanında bulunan .sfv, .md5, .sha1 ve .sha256 dosyalarını kullanır."
+
+msgid "VIDEO"
+msgstr "VİDEO"
+
+msgid "Verify packages with their checksum files"
+msgstr "Paketleri sağlama toplamı dosyalarıyla doğrula"
+
+msgid "Video (yt-dlp)"
+msgstr "Video (yt-dlp)"
+
+msgid "Video quality for automatic starts"
+msgstr "Otomatik başlatmalar için video kalitesi"
+
+msgid "Video sites (yt-dlp)"
+msgstr "Video siteleri (yt-dlp)"
+
+msgid "Videos"
+msgstr "Videolar"
+
+msgid "Wait"
+msgstr "Bekleme"
+
+msgid "Wait for my answer"
+msgstr "Yanıtımı bekle"
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr "Hiçbir hesap kullanılamadığında bekleme süreleri ve site adımları arka planda yürütülür."
+
+msgid "Waiting for a connection"
+msgstr "Bir bağlantı bekleniyor"
+
+msgid "Waiting for the server"
+msgstr "Sunucu bekleniyor"
+
+msgid "Warning"
+msgstr "Uyarı"
+
+msgid "Watch clipboard"
+msgstr "Panoyu izle"
+
+msgid "Web page scan"
+msgstr "Web sayfası tarama"
+
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+msgid "Weekdays"
+msgstr "Hafta içi"
+
+msgid "Weekends"
+msgstr "Hafta sonu"
+
+msgid "When a download fails"
+msgstr "Bir indirme başarısız olduğunda"
+
+msgid "When a download finishes"
+msgstr "Bir indirme bittiğinde"
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr "Klasörde aynı adlı bir dosya zaten varsa: ikisini de tut (yenisi \"ad (1)\" olur), indirmeyi atla veya eski dosyayı değiştir."
+
+msgid "When a package finishes"
+msgstr "Bir paket bittiğinde"
+
+msgid "When a site asks \"I am not a robot\""
+msgstr "Bir site \"Ben robot değilim\" diye sorduğunda"
+
+msgid "When an extraction ends"
+msgstr "Bir çıkarma bittiğinde"
+
+msgid "When the queue is finished"
+msgstr "Kuyruk bittiğinde"
+
+msgid "Where to find it: {}"
+msgstr "Nerede bulunur: {}"
+
+msgid "Windows notifications"
+msgstr "Windows bildirimleri"
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr "Bir debrid hizmetiyle tek hesap çoğu barındırıcının kilidini açar. Premium hesaplar barındırıcının resmî API'sini kullanır. Gizli bilgiler Windows Kimlik Bilgisi Yöneticisi'nde tutulur."
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr "Aynı barındırıcı için hem premium hesap hem debrid hizmeti varsa önce debrid hizmetini kullan."
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr "Hesap olmadan BDownloader sitenin bir ziyaretçisi gibi arka planda indirir: ücretsiz indirme sayfalarını geçer ve sitenin dayattığı süreleri bekler (geri sayım listede görünür). Site bir kod yazmanızı istediğinde, küçük bir pencere kodu BDownloader'a yazmanıza olanak tanır."
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr "YouTube ve benzeri siteler: kaliteyi veya yalnızca sesi seçin. yt-dlp gerektiğinde indirilir."
+
+msgid "Your LinkSnappy login"
+msgstr "LinkSnappy girişiniz"
+
+msgid "Your Mega-Debrid login"
+msgstr "Mega-Debrid girişiniz"
+
+msgid "Your Rapidgator login"
+msgstr "Rapidgator girişiniz"
+
+msgid "Your internet is cut for a few seconds."
+msgstr "İnternetiniz birkaç saniyeliğine kesilir."
+
+msgid "advanced"
+msgstr "gelişmiş"
+
+msgid "after restart"
+msgstr "yeniden başlatınca"
+
+msgid "e.g. 2.5"
+msgstr "ör. 2,5"
+
+msgid "empty folder"
+msgstr "boş klasör"
+
+msgid "file offline: {}"
+msgstr "dosya çevrim dışı: {}"
+
+msgid "file removed"
+msgstr "dosya kaldırılmış"
+
+msgid "files"
+msgstr "dosya"
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr "ana bilgisayar:port, HTTP veya SOCKS5 için."
+
+msgid "hours"
+msgstr "saat"
+
+msgid "last 60 s"
+msgstr "son 60 sn"
+
+msgid "max"
+msgstr "en fazla"
+
+msgid "min"
+msgstr "dk"
+
+msgid "not shared publicly"
+msgstr "herkese açık paylaşılmamış"
+
+msgid "one per line, tried in order"
+msgstr "satır başına bir tane, sırayla denenir"
+
+msgid "only"
+msgstr "yalnızca"
+
+msgid "removed"
+msgstr "kaldırılmış"
+
+msgid "s"
+msgstr "sn"
+
+msgid "times"
+msgstr "kez"
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr "video bağlantısı: video modülünü açın ve Ayarlar'dan yt-dlp'yi yükleyin"
+
+msgid "web page without file links"
+msgstr "dosya bağlantısı olmayan web sayfası"
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr "web sayfası, dosya değil (Web sayfası taramayı açın)"
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr "{event}, {name}, {path} ve {package} yerine değerleri konur."
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} dosya"
+msgstr[1] "{n} dosya"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} bağlantı"
+msgstr[1] "{n} bağlantı"
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] "{n} bağlantı algılandı"
+msgstr[1] "{n} bağlantı algılandı"
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr "{} gelişmiş seçenek gizli. Görmek için Gelişmişleri göster'i açın."
+
+msgid "{} connections ({} active)"
+msgstr "{} bağlantı ({} etkin)"
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr "{} ücretsiz modu bir tarayıcıda denetim gerektiriyor: atlandı"
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr "{} ücretsiz modu tarayıcınızda denetim gerektiriyor: bağlantıyı orada açın"
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr "{} ücretsiz modu tarayıcınızda denetim gerektiriyor: sayfa orada açıldı"
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr "{} / {} bağlantı gösteriliyor, {} filtrelerce gizlendi"
+
+msgid "{} online"
+msgstr "{} çevrim içi"
+
+msgid "{} s left"
+msgstr "{} sn kaldı"
+
+msgid "{} s left · {} more waiting"
+msgstr "{} sn kaldı · {} tane daha bekliyor"
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr "{}: premium veya debrid hesabı ekleyin ya da ücretsiz modu açın"
+
+msgid "{}: file offline: {}"
+msgstr "{}: dosya çevrim dışı: {}"
+
+msgid "{}p video + audio"
+msgstr "{}p video + ses"
+
+msgid "Start {}"
+msgstr "Başlat: {}"
+

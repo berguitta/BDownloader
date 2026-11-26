@@ -1,0 +1,1572 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "0 means unlimited."
+msgstr "0 betekent onbeperkt."
+
+msgid "1 connection"
+msgstr "1 verbinding"
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr "1 betekent dat je evenveel teruggeeft als je hebt gedownload. 0 stopt meteen."
+
+msgid "9666 is the standard port used by link sites."
+msgstr "9666 is de standaardpoort van linksites."
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr "Een controlesom is een vingerafdruk van een bestand. Als de uploader .sfv- of .md5-bestanden meelevert, vergelijkt BDownloader ze om beschadigde downloads te vinden."
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr "Een bestand wordt opgedeeld in delen die tegelijk worden gedownload, vaak veel sneller. Gratis hosters staan er meestal maar één toe."
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr "Een link naar een webpagina wordt een verzameling van de bestands- en hosterlinks die erop staan."
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr "Een proxy stuurt al het verkeer via een andere server. Houd „Systeeminstellingen” aan, tenzij je weet dat je er een nodig hebt."
+
+msgid "API key"
+msgstr "API-sleutel"
+
+msgid "API token"
+msgstr "API-token"
+
+msgid "Access denied (403)"
+msgstr "Toegang geweigerd (403)"
+
+msgid "Account"
+msgstr "Account"
+
+msgid "Accounts"
+msgstr "Accounts"
+
+msgid "Active"
+msgstr "Actief"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Add a rule"
+msgstr "Regel toevoegen"
+
+msgid "Add an account"
+msgstr "Account toevoegen"
+
+msgid "Add links"
+msgstr "Links toevoegen"
+
+msgid "Add links from clipboard"
+msgstr "Links van het klembord toevoegen"
+
+msgid "Add {} links"
+msgstr "{} links toevoegen"
+
+msgid "Added"
+msgstr "Toegevoegd"
+
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+msgid "After a successful extraction"
+msgstr "Na een geslaagde uitpakbeurt"
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr "Na het downloaden blijft BDownloader delen tot het dit veelvoud van de torrentgrootte heeft verstuurd en stopt dan. Terugdelen houdt torrents in leven."
+
+msgid "After that, the download is retried later."
+msgstr "Daarna wordt de download later opnieuw geprobeerd."
+
+msgid "All"
+msgstr "Alle"
+
+msgid "All downloads are finished"
+msgstr "Alle downloads zijn klaar"
+
+msgid "All downloads paused"
+msgstr "Alle downloads gepauzeerd"
+
+msgid "Anti-standby"
+msgstr "Slaapstandblokkering"
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr "Module slaapstandblokkering. Standaard blijft alleen de computer wakker."
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr "Elk programma of script, gestart na de gekozen gebeurtenissen. Voorbeeld: een script dat video's met ffmpeg omzet of bestanden verplaatst."
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr "Elke waarde, 0 betekent onbeperkt. Ook via de snelheidsknop rechtsonder."
+
+msgid "Any value, for all downloads together."
+msgstr "Elke waarde, voor alle downloads samen."
+
+msgid "Applies at the next start"
+msgstr "Geldt vanaf de volgende start"
+
+msgid "Apply"
+msgstr "Toepassen"
+
+msgid "Archive"
+msgstr "Archief"
+
+msgid "Archive password"
+msgstr "Archiefwachtwoord"
+
+msgid "Archive queue"
+msgstr "Archiefwachtrij"
+
+msgid "Audio only"
+msgstr "Alleen audio"
+
+msgid "Audio only (MP3)"
+msgstr "Alleen audio (MP3)"
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr "Alleen audio (origineel, M4A/Opus)"
+
+msgid "Automatic extraction"
+msgstr "Automatisch uitpakken"
+
+msgid "Avoids fragmentation on hard drives."
+msgstr "Voorkomt fragmentatie op harde schijven."
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr "BDownloader lost nooit een captcha voor je op. Over te typen codes en afbeeldingen worden in BDownloader getoond. De „Ik ben geen robot”-vakjes (reCAPTCHA, hCaptcha, Turnstile) werken alleen in een browser: BDownloader opent de pagina, waarschuwt je of slaat het bestand over. Een debrid-account vermijdt ze."
+
+msgid "Best available"
+msgstr "Beste beschikbare"
+
+msgid "Best quality (video + audio)"
+msgstr "Beste kwaliteit (video + audio)"
+
+msgid "Best up to 1080p"
+msgstr "Beste tot 1080p"
+
+msgid "Best up to 2160p"
+msgstr "Beste tot 2160p"
+
+msgid "Best up to 720p"
+msgstr "Beste tot 720p"
+
+msgid "BitTorrent and magnet links"
+msgstr "BitTorrent en magnetlinks"
+
+msgid "Bottom left"
+msgstr "Linksonder"
+
+msgid "Bottom right"
+msgstr "Rechtsonder"
+
+msgid "Bring the window to the front"
+msgstr "Venster naar voren halen"
+
+msgid "Browse…"
+msgstr "Bladeren…"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "Captcha for {}"
+msgstr "Captcha voor {}"
+
+msgid "Captcha: waiting for your answer"
+msgstr "Captcha: wacht op je antwoord"
+
+msgid "Change folder…"
+msgstr "Map wijzigen…"
+
+msgid "Check again"
+msgstr "Opnieuw controleren"
+
+msgid "Check and save"
+msgstr "Controleren en opslaan"
+
+msgid "Check failed"
+msgstr "Controle mislukt"
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr "Getoonde links die offline, onbekend of mislukt zijn opnieuw controleren"
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr "Gecontroleerd op de schijf van de downloadmap. 0 zet het uit."
+
+msgid "Checking {} links again"
+msgstr "{} links worden opnieuw gecontroleerd"
+
+msgid "Checking {} links…"
+msgstr "{} links controleren…"
+
+msgid "Checking…"
+msgstr "Controleren…"
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr "Controleert voltooide pakketten met hun .sfv-, .md5-, .sha1- of .sha256-bestanden."
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr "Zoekt naar een nieuwe versie als BDownloader start."
+
+msgid "Checksum error: {}"
+msgstr "Controlesomfout: {}"
+
+msgid "Checksum verification"
+msgstr "Controlesomverificatie"
+
+msgid "Checksums"
+msgstr "Controlesommen"
+
+msgid "Checksums OK: {} ({} files)"
+msgstr "Controlesommen OK: {} ({} bestanden)"
+
+msgid "Choose columns"
+msgstr "Kolommen kiezen"
+
+msgid "Clear"
+msgstr "Leegmaken"
+
+msgid "Clear finished"
+msgstr "Voltooide verwijderen"
+
+msgid "Clear the list"
+msgstr "Lijst leegmaken"
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr "Klik op Links toevoegen en plak een of meer links, of een heel blok tekst."
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr "Met Click'n'Load sturen downloadsites hun links rechtstreeks naar BDownloader: als je op de Click'n'Load-knop van de site klikt, verschijnen de links in de linkverzamelaar. BDownloader luistert alleen op je eigen computer (127.0.0.1), nooit op het netwerk."
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr "Click'n'Load-links gaan altijd naar de linkverzamelaar."
+
+msgid "Click'n'Load port"
+msgstr "Click'n'Load-poort"
+
+msgid "Clipboard & Click'n'Load"
+msgstr "Klembord en Click'n'Load"
+
+msgid "Clipboard watcher"
+msgstr "Klembordbewaking"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Close BDownloader"
+msgstr "BDownloader sluiten"
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr "Sluitknop houdt BDownloader in het systeemvak"
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr "Sluit BDownloader, zet de computer in slaapstand of schakelt hem uit als de wachtrij klaar is."
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr "Over te typen codes en afbeeldingen worden altijd in BDownloader ingevoerd."
+
+msgid "Collapse"
+msgstr "Inklappen"
+
+msgid "Comfortable"
+msgstr "Ruim"
+
+msgid "Comma separated, e.g. en, fr."
+msgstr "Gescheiden door komma's, bv. en, fr."
+
+msgid "Command to run"
+msgstr "Uit te voeren opdracht"
+
+msgid "Compact"
+msgstr "Compact"
+
+msgid "Conn."
+msgstr "Verb."
+
+msgid "Conn. {}"
+msgstr "Verb. {}"
+
+msgid "Connecting…"
+msgstr "Verbinden…"
+
+msgid "Connection"
+msgstr "Verbinding"
+
+msgid "Connection timeout"
+msgstr "Time-out van de verbinding"
+
+msgid "Connections"
+msgstr "Verbindingen"
+
+msgid "Connections per file"
+msgstr "Verbindingen per bestand"
+
+msgid "Connections per host"
+msgstr "Verbindingen per host"
+
+msgid "Container"
+msgstr "Container"
+
+msgid "Copy"
+msgstr "Kopiëren"
+
+msgid "Copy as JSON"
+msgstr "Als JSON kopiëren"
+
+msgid "Copy link"
+msgstr "Link kopiëren"
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr "Kopieer links waar dan ook, plak een blok tekst of gebruik Click'n'Load: ze verschijnen hier, gecontroleerd en gegroepeerd."
+
+msgid "Core"
+msgstr "Kern"
+
+msgid "Create a folder per package"
+msgstr "Een map per pakket maken"
+
+msgid "Custom command"
+msgstr "Eigen opdracht"
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr "DNS-over-HTTPS-adres, zoals https://dns.example/dns-query"
+
+msgid "Dark"
+msgstr "Donker"
+
+msgid "Debug"
+msgstr "Debug"
+
+msgid "Default download folder"
+msgstr "Standaard downloadmap"
+
+msgid "Default folder: {}"
+msgstr "Standaardmap: {}"
+
+msgid "Delete archives"
+msgstr "Archieven verwijderen"
+
+msgid "Delete archives after success"
+msgstr "Archieven verwijderen na succes"
+
+msgid "Delete with files"
+msgstr "Verwijderen met bestanden"
+
+msgid "Direct HTTP/HTTPS links"
+msgstr "Directe HTTP/HTTPS-links"
+
+msgid "Discord webhook URL"
+msgstr "Discord-webhook-URL"
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr "Schijf bijna vol: nog {} vrij, downloads gepauzeerd"
+
+msgid "Do nothing"
+msgstr "Niets doen"
+
+msgid "Documentation coming soon"
+msgstr "Documentatie volgt binnenkort"
+
+msgid "Done · {} files"
+msgstr "Klaar · {} bestanden"
+
+msgid "Down"
+msgstr "Download"
+
+msgid "Download failed"
+msgstr "Download mislukt"
+
+msgid "Download finished"
+msgstr "Download voltooid"
+
+msgid "Download subtitles"
+msgstr "Ondertitels downloaden"
+
+msgid "Downloaded"
+msgstr "Gedownload"
+
+msgid "Downloaded: {}"
+msgstr "Gedownload: {}"
+
+msgid "Downloading"
+msgstr "Bezig met downloaden"
+
+msgid "Downloading · {} connections"
+msgstr "Bezig met downloaden · {} verbindingen"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr "Downloads gaan door. Afsluiten via het menu in het systeemvak."
+
+msgid "Downloads plain web links."
+msgstr "Downloadt gewone weblinks."
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr "Downloadt torrents naast je DDL-wachtrij en deelt daarna tot de gekozen ratio."
+
+msgid "ETA"
+msgstr "Resterend"
+
+msgid "Embed thumbnail and metadata"
+msgstr "Miniatuur en metadata insluiten"
+
+msgid "Error"
+msgstr "Fout"
+
+msgid "Errors"
+msgstr "Fouten"
+
+msgid "Errors only"
+msgstr "Alleen fouten"
+
+msgid "Event scripts"
+msgstr "Gebeurtenisscripts"
+
+msgid "Every day"
+msgstr "Elke dag"
+
+msgid "Every link is hidden by the filters"
+msgstr "Alle links zijn verborgen door de filters"
+
+msgid "Everything"
+msgstr "Alles"
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr "Alles (instellingen, wachtrij, accountlijst) staat in een data-map naast BDownloader.exe, zodat je het op een USB-stick kunt meenemen."
+
+msgid "Expand"
+msgstr "Uitklappen"
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr "Pakt 1fichier-mappen, MediaFire-mappen en Pixeldrain-lijsten uit tot hun bestanden."
+
+msgid "Extract archives automatically"
+msgstr "Archieven automatisch uitpakken"
+
+msgid "Extract archives inside archives"
+msgstr "Archieven in archieven uitpakken"
+
+msgid "Extract into"
+msgstr "Uitpakken naar"
+
+msgid "Extract now"
+msgstr "Nu uitpakken"
+
+msgid "Extracted: {}"
+msgstr "Uitgepakt: {}"
+
+msgid "Extracting…"
+msgstr "Uitpakken…"
+
+msgid "Extraction"
+msgstr "Uitpakken"
+
+msgid "Extraction failed"
+msgstr "Uitpakken mislukt"
+
+msgid "Extraction finished"
+msgstr "Uitpakken voltooid"
+
+msgid "Failed: {}"
+msgstr "Mislukt: {}"
+
+msgid "Fall back to free mode"
+msgstr "Terugvallen op de gratis modus"
+
+msgid "File name"
+msgstr "Bestandsnaam"
+
+msgid "File not found (404)"
+msgstr "Bestand niet gevonden (404)"
+
+msgid "File path"
+msgstr "Bestandspad"
+
+msgid "File removed (410)"
+msgstr "Bestand verwijderd (410)"
+
+msgid "Files downloading at the same time."
+msgstr "Bestanden die tegelijk worden gedownload."
+
+msgid "Filter by name or hoster"
+msgstr "Filteren op naam of hoster"
+
+msgid "Filters"
+msgstr "Filters"
+
+msgid "Filters · {} hidden"
+msgstr "Filters · {} verborgen"
+
+msgid "Finished"
+msgstr "Voltooid"
+
+msgid "Finished and errors"
+msgstr "Voltooid en fouten"
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr "Voltooide pakketten worden automatisch uitgepakt: RAR (v4, v5, meerdelig), ZIP en 7z. Wachtwoorden worden eerst uit het pakket geprobeerd, daarna uit je lijst."
+
+msgid "Folder and list decrypters"
+msgstr "Map- en lijstontsleutelaars"
+
+msgid "Follow Windows"
+msgstr "Zoals Windows"
+
+msgid "For packages with several files."
+msgstr "Voor pakketten met meerdere bestanden."
+
+msgid "Force start"
+msgstr "Starten forceren"
+
+msgid "Format"
+msgstr "Formaat"
+
+msgid "Free account"
+msgstr "Gratis account"
+
+msgid "Free account · {}"
+msgstr "Gratis account · {}"
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr "Gratis hosters tellen de downloads per IP-adres. Een nieuw IP van je modem laat je hun wachttijd overslaan. UPnP moet aanstaan op het modem."
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr "Gratis modus, 1fichier vraagt te wachten: {} s"
+
+msgid "Free mode, {} wait: {} s"
+msgstr "Gratis modus, wachttijd {}: {} s"
+
+msgid "Free mode…"
+msgstr "Gratis modus…"
+
+msgid "Friday"
+msgstr "Vrijdag"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "General"
+msgstr "Algemeen"
+
+msgid "Get a new IP"
+msgstr "Nieuw IP ophalen"
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr "Haalt een nieuw IP op bij je modem (UPnP of een opdracht) om wachttijden van gratis hosters over te slaan."
+
+msgid "Getting a new IP…"
+msgstr "Nieuw IP ophalen…"
+
+msgid "Given by @BotFather."
+msgstr "Gekregen van @BotFather."
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr "Globale bandbreedtelimiet, ook via het menu in het systeemvak."
+
+msgid "Global speed limit"
+msgstr "Globale snelheidslimiet"
+
+msgid "Help and documentation"
+msgstr "Hulp en documentatie"
+
+msgid "Hibernate"
+msgstr "Sluimerstand"
+
+msgid "High"
+msgstr "Hoog"
+
+msgid "Highest"
+msgstr "Hoogst"
+
+msgid "Hoster"
+msgstr "Hoster"
+
+msgid "Hoster · password"
+msgstr "Hoster · wachtwoord"
+
+msgid "Hosters"
+msgstr "Hosters"
+
+msgid "Hosters & accounts"
+msgstr "Hosters en accounts"
+
+msgid "How to get a new IP"
+msgstr "Hoe een nieuw IP ophalen"
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr "Pictogram in het systeemvak met een snelmenu. Sluit of minimaliseer ernaartoe."
+
+msgid "If the file already exists"
+msgstr "Als het bestand al bestaat"
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr "In MB/s, elke waarde. 0 haalt de limiet weg."
+
+msgid "In the link grabber you choose per video."
+msgstr "In de linkverzamelaar kies je per video."
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Install"
+msgstr "Installeren"
+
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
+msgid "Interface"
+msgstr "Interface"
+
+msgid "Interface language"
+msgstr "Taal van de interface"
+
+msgid "Internet box (UPnP)"
+msgstr "Internetmodem (UPnP)"
+
+msgid "It can still be started: the download checks the link."
+msgstr "Hij kan toch gestart worden: de download controleert de link."
+
+msgid "KB/s"
+msgstr "KB/s"
+
+msgid "Keep archives"
+msgstr "Archieven bewaren"
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr "Instellingen en gegevens naast de .exe bewaren, voor een USB-stick."
+
+msgid "Keep the screen on during downloads"
+msgstr "Scherm aan houden tijdens downloads"
+
+msgid "Keep yt-dlp up to date"
+msgstr "yt-dlp up-to-date houden"
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr "Houdt de computer wakker zolang er downloads of uitpakbeurten lopen."
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr "Houdt de premiumstatus en vervaldatum bij."
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Launch with Windows"
+msgstr "Starten met Windows"
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr "Laat downloadsites links naar BDownloader sturen met hun Click'n'Load-knop. Luistert alleen op deze computer."
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Limit the speed to"
+msgstr "Snelheid beperken tot"
+
+msgid "Link"
+msgstr "Link"
+
+msgid "Link copied"
+msgstr "Link gekopieerd"
+
+msgid "Link grabber"
+msgstr "Linkverzamelaar"
+
+msgid "Link sources"
+msgstr "Linkbronnen"
+
+msgid "Links added:"
+msgstr "Links toegevoegd:"
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr "Links die je kopieert verschijnen in de linkverzamelaar. Reageert op wijzigingen van het klembord, zonder de inhoud steeds uit te lezen."
+
+msgid "List density"
+msgstr "Lijstdichtheid"
+
+msgid "Listening port"
+msgstr "Luisterpoort"
+
+msgid "Log level"
+msgstr "Logniveau"
+
+msgid "Low"
+msgstr "Laag"
+
+msgid "Lowest"
+msgstr "Laagst"
+
+msgid "Mini mode"
+msgstr "Minimodus"
+
+msgid "Mini window corner"
+msgstr "Hoek van het minivenster"
+
+msgid "Minimize hides the window to the tray"
+msgstr "Minimaliseren verbergt het venster in het systeemvak"
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr "Ontbrekende of foute woorden? Vertalingen zijn gewone tekstbestanden: zie docs/translations.md."
+
+msgid "Modules"
+msgstr "Modules"
+
+msgid "Monday"
+msgstr "Maandag"
+
+msgid "Move"
+msgstr "Verplaatsen"
+
+msgid "Move down"
+msgstr "Omlaag"
+
+msgid "Move up"
+msgstr "Omhoog"
+
+msgid "Multi-connection downloads"
+msgstr "Downloads met meerdere verbindingen"
+
+msgid "My own server"
+msgstr "Mijn eigen server"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr "Nodig voor YouTube en andere videosites. Gedownload van de officiële GitHub-releases."
+
+msgid "Needs ffmpeg."
+msgstr "Vereist ffmpeg."
+
+msgid "Network error"
+msgstr "Netwerkfout"
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr "Nog geen account. BDownloader werkt zonder voor directe links, Pixeldrain, Dropbox en videosites."
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr "Geen controle voor deze hoster: wordt bij het downloaden gecontroleerd"
+
+msgid "No downloads yet"
+msgstr "Nog geen downloads"
+
+msgid "No link detected yet"
+msgstr "Nog geen link gevonden"
+
+msgid "No link found in the text"
+msgstr "Geen link gevonden in de tekst"
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr "Geen instelling gevonden. Probeer „snelheid”, „captcha” of „map”."
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Normal"
+msgstr "Normaal"
+
+msgid "Not installed"
+msgstr "Niet geïnstalleerd"
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr "Nog niets uitgepakt. Archieven verschijnen hier als hun pakket klaar is."
+
+msgid "Notifications"
+msgstr "Meldingen"
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr "Meldt wanneer een pakket klaar is, mislukt of uitgepakt is."
+
+msgid "Notify me only"
+msgstr "Alleen melden"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off (DNS of the network card)"
+msgstr "Uit (DNS van de netwerkkaart)"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "One level deep."
+msgstr "Eén niveau diep."
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr "Alleen aangevinkte, getoonde links worden gestart. Dubbelklik op een hoster om alleen die te tonen."
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr "Alleen voor BDownloader. Windows en je andere programma's blijven ongewijzigd."
+
+msgid "Only when every archive of the package extracted fine."
+msgstr "Alleen als elk archief van het pakket goed is uitgepakt."
+
+msgid "Open BDownloader"
+msgstr "BDownloader openen"
+
+msgid "Open file"
+msgstr "Bestand openen"
+
+msgid "Open folder"
+msgstr "Map openen"
+
+msgid "Open the page"
+msgstr "Pagina openen"
+
+msgid "Open the page in my browser"
+msgstr "Pagina openen in mijn browser"
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr "Optioneel: beste kwaliteit (video en audio samengevoegd) en MP3-omzetting. Ongeveer 100 MB."
+
+msgid "Options"
+msgstr "Opties"
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr "Anders komt de opgeslagen wachtrij gepauzeerd terug."
+
+msgid "Overwrite"
+msgstr "Overschrijven"
+
+msgid "Own secure DNS server"
+msgstr "Eigen veilige DNS-server"
+
+msgid "Package"
+msgstr "Pakket"
+
+msgid "Package / file"
+msgstr "Pakket / bestand"
+
+msgid "Package finished"
+msgstr "Pakket voltooid"
+
+msgid "Package finished: {}"
+msgstr "Pakket voltooid: {}"
+
+msgid "Package folder"
+msgstr "Pakketmap"
+
+msgid "Parallel"
+msgstr "Parallel"
+
+msgid "Parallel downloads"
+msgstr "Parallelle downloads"
+
+msgid "Password"
+msgstr "Wachtwoord"
+
+msgid "Password list"
+msgstr "Wachtwoordlijst"
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr "Plak links, een lijst of tekst met links: BDownloader vindt ze."
+
+msgid "Pause"
+msgstr "Pauzeren"
+
+msgid "Pause all"
+msgstr "Alles pauzeren"
+
+msgid "Pause all downloads"
+msgstr "Alle downloads pauzeren"
+
+msgid "Pause everything"
+msgstr "Alles pauzeren"
+
+msgid "Pause when free disk space is under"
+msgstr "Pauzeren als de vrije ruimte lager is dan"
+
+msgid "Paused"
+msgstr "Gepauzeerd"
+
+msgid "Planned"
+msgstr "Gepland"
+
+msgid "Port {}: {}"
+msgstr "Poort {}: {}"
+
+msgid "Portable mode"
+msgstr "Draagbare modus"
+
+msgid "Post-processing"
+msgstr "Nabewerking"
+
+msgid "Power actions"
+msgstr "Energieacties"
+
+msgid "Power actions module."
+msgstr "Module energieacties."
+
+msgid "Prefer debrid services over premium accounts"
+msgstr "Debrid-diensten verkiezen boven premiumaccounts"
+
+msgid "Premium"
+msgstr "Premium"
+
+msgid "Premium until {}"
+msgstr "Premium tot {}"
+
+msgid "Premium until {} · {}"
+msgstr "Premium tot {} · {}"
+
+msgid "Premium · {}"
+msgstr "Premium · {}"
+
+msgid "Priority"
+msgstr "Prioriteit"
+
+msgid "Progress"
+msgstr "Voortgang"
+
+msgid "Properties"
+msgstr "Eigenschappen"
+
+msgid "Protocols"
+msgstr "Protocollen"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Proxy address"
+msgstr "Proxyadres"
+
+msgid "Queue started"
+msgstr "Wachtrij gestart"
+
+msgid "Queued"
+msgstr "In wachtrij"
+
+msgid "Quit"
+msgstr "Afsluiten"
+
+msgid "Re-check accounts every"
+msgstr "Accounts opnieuw controleren elke"
+
+msgid "Recent"
+msgstr "Recent"
+
+msgid "Recent folders"
+msgstr "Recente mappen"
+
+msgid "Reconnect"
+msgstr "Opnieuw verbinden"
+
+msgid "Reconnect failed: {}"
+msgstr "Opnieuw verbinden mislukt: {}"
+
+msgid "Reconnect now"
+msgstr "Nu opnieuw verbinden"
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr "Opnieuw verbinden als een hoster minstens zo lang laat wachten"
+
+msgid "Reconnected: {}"
+msgstr "Opnieuw verbonden: {}"
+
+msgid "Reconnecting…"
+msgstr "Opnieuw verbinden…"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Remove all finished"
+msgstr "Alle voltooide verwijderen"
+
+msgid "Remove finished"
+msgstr "Voltooide verwijderen"
+
+msgid "Remove from list"
+msgstr "Uit de lijst verwijderen"
+
+msgid "Remove link"
+msgstr "Link verwijderen"
+
+msgid "Remove offline"
+msgstr "Offline verwijderen"
+
+msgid "Remove package"
+msgstr "Pakket verwijderen"
+
+msgid "Remove speed limit"
+msgstr "Snelheidslimiet verwijderen"
+
+msgid "Rename"
+msgstr "Hernoemen"
+
+msgid "Rename the new file"
+msgstr "Het nieuwe bestand hernoemen"
+
+msgid "Rename…"
+msgstr "Hernoemen…"
+
+msgid "Reserve disk space before downloading"
+msgstr "Schijfruimte reserveren voor het downloaden"
+
+msgid "Reset columns"
+msgstr "Kolommen herstellen"
+
+msgid "Reset this page"
+msgstr "Deze pagina herstellen"
+
+msgid "Restart from zero"
+msgstr "Opnieuw vanaf nul"
+
+msgid "Resume"
+msgstr "Hervatten"
+
+msgid "Resume all"
+msgstr "Alles hervatten"
+
+msgid "Resume interrupted downloads"
+msgstr "Onderbroken downloads hervatten"
+
+msgid "Retries before an error"
+msgstr "Pogingen voor een fout"
+
+msgid "Retry"
+msgstr "Opnieuw proberen"
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr "Regels gelden elke dag waarop ze passen. Snelheidslimieten en pauzes gelden tussen de twee tijden; starten, stoppen, opnieuw verbinden en uitschakelen gebeuren op de eerste tijd."
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr "Uitgevoerd met cmd /C, bv. een script dat je verbinding herstart."
+
+msgid "Saturday"
+msgstr "Zaterdag"
+
+msgid "Save folder: default"
+msgstr "Opslagmap: standaard"
+
+msgid "Save package to…"
+msgstr "Pakket opslaan in…"
+
+msgid "Save to"
+msgstr "Opslaan in"
+
+msgid "Saved"
+msgstr "Opgeslagen"
+
+msgid "Saved as"
+msgstr "Opgeslagen als"
+
+msgid "Saved, checked on first download"
+msgstr "Opgeslagen, gecontroleerd bij de eerste download"
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr "Bewaart de voortgang naast het gedeeltelijke bestand en gaat verder op de exacte byte."
+
+msgid "Saving to"
+msgstr "Opslaan in"
+
+msgid "Scheduler"
+msgstr "Planner"
+
+msgid "Search all settings"
+msgstr "Alle instellingen doorzoeken"
+
+msgid "Secure DNS"
+msgstr "Veilige DNS"
+
+msgid "Select all"
+msgstr "Alles selecteren"
+
+msgid "Select none"
+msgstr "Niets selecteren"
+
+msgid "Send a test message"
+msgstr "Testbericht sturen"
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr "Stuurt Discord- of Telegram-berichten en voert je eigen opdracht uit als downloads klaar zijn of mislukken."
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr "Serverinstellingen › Integraties › Webhooks."
+
+msgid "Server unreachable"
+msgstr "Server onbereikbaar"
+
+msgid "Service"
+msgstr "Dienst"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Settings copied as JSON"
+msgstr "Instellingen gekopieerd als JSON"
+
+msgid "Settings file: {}"
+msgstr "Instellingenbestand: {}"
+
+msgid "Show advanced"
+msgstr "Geavanceerde tonen"
+
+msgid "Show all"
+msgstr "Alles tonen"
+
+msgid "Show speed in the window title"
+msgstr "Snelheid in de venstertitel tonen"
+
+msgid "Shut down"
+msgstr "Afsluiten"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Skip"
+msgstr "Overslaan"
+
+msgid "Skip the file (no captcha at all)"
+msgstr "Bestand overslaan (helemaal geen captcha)"
+
+msgid "Sleep"
+msgstr "Slaapstand"
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr "Sommige servers weigeren te veel gelijktijdige verbindingen. BDownloader begint met deze limiet en verlaagt hem zelf als een server „te veel verzoeken” antwoordt."
+
+msgid "Speed"
+msgstr "Snelheid"
+
+msgid "Speed limit"
+msgstr "Snelheidslimiet"
+
+msgid "Speed limit for this file"
+msgstr "Snelheidslimiet voor dit bestand"
+
+msgid "Speed limit for this file…"
+msgstr "Snelheidslimiet voor dit bestand…"
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr "Deelt bestanden op in segmenten die parallel worden gedownload als de server dat toestaat."
+
+msgid "Start"
+msgstr "Starten"
+
+msgid "Start all"
+msgstr "Alles starten"
+
+msgid "Start all downloads"
+msgstr "Alle downloads starten"
+
+msgid "Start downloads when BDownloader opens"
+msgstr "Downloads starten als BDownloader opent"
+
+msgid "Start new links automatically"
+msgstr "Nieuwe links automatisch starten"
+
+msgid "Start new links without the link grabber"
+msgstr "Nieuwe links starten zonder de linkverzamelaar"
+
+msgid "Start selected"
+msgstr "Selectie starten"
+
+msgid "Start {} files ({})"
+msgstr "{} bestanden starten ({})"
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr "Beginlimiet, automatisch verlaagd als een server weigert."
+
+msgid "Starts minimized in the tray."
+msgstr "Start geminimaliseerd in het systeemvak."
+
+msgid "Starts the checked links that are shown"
+msgstr "Start de aangevinkte links die getoond worden"
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr "Start, pauzeert, beperkt de snelheid, verbindt opnieuw of schakelt de computer uit volgens een schema."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status · format · folder"
+msgstr "Status · formaat · map"
+
+msgid "Stop and reset"
+msgstr "Stoppen en resetten"
+
+msgid "Stop seeding at ratio"
+msgstr "Stoppen met seeden bij ratio"
+
+msgid "Stream {}"
+msgstr "Stream {}"
+
+msgid "Streams"
+msgstr "Streams"
+
+msgid "Sub-folder per archive"
+msgstr "Submap per archief"
+
+msgid "Subtitle languages"
+msgstr "Ondertiteltalen"
+
+msgid "Sunday"
+msgstr "Zondag"
+
+msgid "Switch to dark theme"
+msgstr "Naar donker thema"
+
+msgid "Switch to light theme"
+msgstr "Naar licht thema"
+
+msgid "System settings"
+msgstr "Systeeminstellingen"
+
+msgid "Telegram bot token"
+msgstr "Telegram-bottoken"
+
+msgid "Telegram chat id"
+msgstr "Telegram-chat-ID"
+
+msgid "Test"
+msgstr "Testen"
+
+msgid "Test failed: {}"
+msgstr "Test mislukt: {}"
+
+msgid "Test message from BDownloader"
+msgstr "Testbericht van BDownloader"
+
+msgid "Test sent"
+msgstr "Test verstuurd"
+
+msgid "Test the reconnection"
+msgstr "Opnieuw verbinden testen"
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr "Het bestandsformaat van samengevoegde video's. mp4 speelt overal af; mkv ondersteunt meer audio- en ondertitelsporen."
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr "De volledige bestandsgrootte wordt bij het begin op de schijf gereserveerd: het bestand raakt niet gefragmenteerd en je weet meteen of er genoeg ruimte is."
+
+msgid "The link grabber is empty"
+msgstr "De linkverzamelaar is leeg"
+
+msgid "The list is on the Extraction screen."
+msgstr "De lijst staat op het scherm Uitpakken."
+
+msgid "The page shows no file name or size"
+msgstr "De pagina toont geen bestandsnaam of grootte"
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr "De site toont het bestand pas na een captcha of een browsercontrole"
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr "Deze hoster heeft een sessie nodig om bestanden te tonen: wordt bij het downloaden gecontroleerd"
+
+msgid "Thursday"
+msgstr "Donderdag"
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr "Om een site te openen vraagt BDownloader eerst het adres aan een DNS-server. Sommige providers antwoorden met een blokkeerpagina voor bepaalde bestandshosters. Met veilige DNS vraagt BDownloader het versleuteld aan de server die je kiest (DNS over HTTPS). Alleen de downloads van BDownloader gebruiken het: Windows, je netwerkkaart en je andere programma's houden hun DNS. Zet het uit om terug te gaan. Video's (yt-dlp) en torrents gebruiken de systeem-DNS."
+
+msgid "To the bottom"
+msgstr "Helemaal onderaan"
+
+msgid "To the top"
+msgstr "Helemaal bovenaan"
+
+msgid "Too many requests"
+msgstr "Te veel verzoeken"
+
+msgid "Top left"
+msgstr "Linksboven"
+
+msgid "Top right"
+msgstr "Rechtsboven"
+
+msgid "TorBox is preparing the file…"
+msgstr "TorBox bereidt het bestand voor…"
+
+msgid "Torrent"
+msgstr "Torrent"
+
+msgid "Tray icon"
+msgstr "Pictogram in het systeemvak"
+
+msgid "Try passwords from the list"
+msgstr "Wachtwoorden uit de lijst proberen"
+
+msgid "Tuesday"
+msgstr "Dinsdag"
+
+msgid "Turn off the computer"
+msgstr "De computer uitschakelen"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Type the code to continue the download"
+msgstr "Typ de code om de download voort te zetten"
+
+msgid "Type the code you see. The download continues by itself."
+msgstr "Typ de code die je ziet. De download gaat vanzelf verder."
+
+msgid "Unknown"
+msgstr "Onbekend"
+
+msgid "Unlimited"
+msgstr "Onbeperkt"
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr "Pakt voltooide RAR-, ZIP- en 7z-pakketten uit en probeert het pakketwachtwoord en je lijst."
+
+msgid "Update"
+msgstr "Bijwerken"
+
+msgid "Upload limit"
+msgstr "Uploadlimiet"
+
+msgid "Use"
+msgstr "Gebruiken"
+
+msgid "Use next mirror"
+msgstr "Volgende mirror gebruiken"
+
+msgid "Use the default folder"
+msgstr "De standaardmap gebruiken"
+
+msgid "Used when the hoster or account allows it."
+msgstr "Gebruikt als de hoster of het account het toestaat."
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr "Gebruikt als video en audio worden samengevoegd (vereist ffmpeg)."
+
+msgid "User name or e-mail"
+msgstr "Gebruikersnaam of e-mail"
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr "Gebruikt .sfv-, .md5-, .sha1- en .sha256-bestanden naast de downloads."
+
+msgid "VIDEO"
+msgstr "VIDEO"
+
+msgid "Verify packages with their checksum files"
+msgstr "Pakketten controleren met hun controlesombestanden"
+
+msgid "Video (yt-dlp)"
+msgstr "Video (yt-dlp)"
+
+msgid "Video quality for automatic starts"
+msgstr "Videokwaliteit voor automatische starts"
+
+msgid "Video sites (yt-dlp)"
+msgstr "Videosites (yt-dlp)"
+
+msgid "Videos"
+msgstr "Video's"
+
+msgid "Wait"
+msgstr "Wachten"
+
+msgid "Wait for my answer"
+msgstr "Wachten op mijn antwoord"
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr "Wachttijden en sitestappen worden op de achtergrond afgehandeld als geen account bruikbaar is."
+
+msgid "Waiting for a connection"
+msgstr "Wacht op een verbinding"
+
+msgid "Waiting for the server"
+msgstr "Wacht op de server"
+
+msgid "Warning"
+msgstr "Waarschuwing"
+
+msgid "Watch clipboard"
+msgstr "Klembord bewaken"
+
+msgid "Web page scan"
+msgstr "Webpaginascan"
+
+msgid "Wednesday"
+msgstr "Woensdag"
+
+msgid "Weekdays"
+msgstr "Werkdagen"
+
+msgid "Weekends"
+msgstr "Weekenden"
+
+msgid "When a download fails"
+msgstr "Als een download mislukt"
+
+msgid "When a download finishes"
+msgstr "Als een download klaar is"
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr "Als er al een bestand met dezelfde naam in de map staat: beide houden (het nieuwe wordt „naam (1)”), de download overslaan of het oude bestand vervangen."
+
+msgid "When a package finishes"
+msgstr "Als een pakket klaar is"
+
+msgid "When a site asks \"I am not a robot\""
+msgstr "Als een site „Ik ben geen robot” vraagt"
+
+msgid "When an extraction ends"
+msgstr "Als een uitpakbeurt eindigt"
+
+msgid "When the queue is finished"
+msgstr "Als de wachtrij klaar is"
+
+msgid "Where to find it: {}"
+msgstr "Waar te vinden: {}"
+
+msgid "Windows notifications"
+msgstr "Windows-meldingen"
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr "Met een debrid-dienst ontgrendelt één account de meeste hosters. Premiumaccounts gebruiken de officiële API van de hoster. Geheimen worden bewaard in Windows Referentiebeheer."
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr "Met zowel een premiumaccount als een debrid-dienst voor dezelfde hoster eerst de debrid-dienst gebruiken."
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr "Zonder account downloadt BDownloader op de achtergrond als een bezoeker van de site: het klikt door de gratis downloadpagina's en wacht de opgelegde tijden af (het aftellen staat in de lijst). Als de site vraagt een code over te typen, kun je die in een klein venster in BDownloader invoeren."
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr "YouTube en vergelijkbare sites: kies de kwaliteit of alleen audio. yt-dlp wordt opgehaald wanneer nodig."
+
+msgid "Your LinkSnappy login"
+msgstr "Je LinkSnappy-login"
+
+msgid "Your Mega-Debrid login"
+msgstr "Je Mega-Debrid-login"
+
+msgid "Your Rapidgator login"
+msgstr "Je Rapidgator-login"
+
+msgid "Your internet is cut for a few seconds."
+msgstr "Je internet wordt een paar seconden onderbroken."
+
+msgid "advanced"
+msgstr "geavanceerd"
+
+msgid "after restart"
+msgstr "na herstart"
+
+msgid "e.g. 2.5"
+msgstr "bv. 2,5"
+
+msgid "empty folder"
+msgstr "lege map"
+
+msgid "file offline: {}"
+msgstr "bestand offline: {}"
+
+msgid "file removed"
+msgstr "bestand verwijderd"
+
+msgid "files"
+msgstr "bestanden"
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr "host:poort, voor HTTP of SOCKS5."
+
+msgid "hours"
+msgstr "uur"
+
+msgid "last 60 s"
+msgstr "laatste 60 s"
+
+msgid "max"
+msgstr "max"
+
+msgid "min"
+msgstr "min"
+
+msgid "not shared publicly"
+msgstr "niet openbaar gedeeld"
+
+msgid "one per line, tried in order"
+msgstr "één per regel, op volgorde geprobeerd"
+
+msgid "only"
+msgstr "alleen"
+
+msgid "removed"
+msgstr "verwijderd"
+
+msgid "s"
+msgstr "s"
+
+msgid "times"
+msgstr "keer"
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr "videolink: zet de videomodule aan en installeer yt-dlp in Instellingen"
+
+msgid "web page without file links"
+msgstr "webpagina zonder bestandslinks"
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr "webpagina, geen bestand (zet Webpaginascan aan)"
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr "{event}, {name}, {path} en {package} worden vervangen."
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} bestand"
+msgstr[1] "{n} bestanden"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} link"
+msgstr[1] "{n} links"
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] "{n} link gevonden"
+msgstr[1] "{n} links gevonden"
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr "{} geavanceerde opties verborgen. Zet Geavanceerde tonen aan om ze te zien."
+
+msgid "{} connections ({} active)"
+msgstr "{} verbindingen ({} actief)"
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr "De gratis modus van {} heeft een controle in een browser nodig: overgeslagen"
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr "De gratis modus van {} heeft een controle in je browser nodig: open de link daar"
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr "De gratis modus van {} heeft een controle in je browser nodig: de pagina is daar geopend"
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr "{} van {} links getoond, {} verborgen door de filters"
+
+msgid "{} online"
+msgstr "{} online"
+
+msgid "{} s left"
+msgstr "nog {} s"
+
+msgid "{} s left · {} more waiting"
+msgstr "nog {} s · {} wachten nog"
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr "{}: voeg een premium- of debrid-account toe of zet de gratis modus aan"
+
+msgid "{}: file offline: {}"
+msgstr "{}: bestand offline: {}"
+
+msgid "{}p video + audio"
+msgstr "{}p video + audio"
+
+msgid "Start {}"
+msgstr "{} starten"
+

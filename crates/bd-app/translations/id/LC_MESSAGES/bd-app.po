@@ -1,0 +1,1569 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "0 means unlimited."
+msgstr "0 berarti tanpa batas."
+
+msgid "1 connection"
+msgstr "1 koneksi"
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr "1 berarti Anda memberi kembali sebanyak yang Anda unduh. 0 langsung berhenti."
+
+msgid "9666 is the standard port used by link sites."
+msgstr "9666 adalah port standar yang dipakai situs tautan."
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr "Checksum adalah sidik jari sebuah file. Jika pengunggah menyertakan file .sfv atau .md5, BDownloader membandingkannya untuk mendeteksi unduhan yang rusak."
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr "File dipotong menjadi beberapa bagian yang diunduh bersamaan, sering kali jauh lebih cepat. Hoster gratis biasanya hanya mengizinkan satu."
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr "Tautan ke halaman web menjadi kumpulan tautan file dan hoster yang ada di dalamnya."
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr "Proxy mengirim semua lalu lintas melalui server lain. Biarkan \"Pengaturan sistem\" kecuali Anda tahu memerlukannya."
+
+msgid "API key"
+msgstr "Kunci API"
+
+msgid "API token"
+msgstr "Token API"
+
+msgid "Access denied (403)"
+msgstr "Akses ditolak (403)"
+
+msgid "Account"
+msgstr "Akun"
+
+msgid "Accounts"
+msgstr "Akun"
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Add"
+msgstr "Tambah"
+
+msgid "Add a rule"
+msgstr "Tambah aturan"
+
+msgid "Add an account"
+msgstr "Tambah akun"
+
+msgid "Add links"
+msgstr "Tambah tautan"
+
+msgid "Add links from clipboard"
+msgstr "Tambah tautan dari papan klip"
+
+msgid "Add {} links"
+msgstr "Tambah {} tautan"
+
+msgid "Added"
+msgstr "Ditambahkan"
+
+msgid "Advanced"
+msgstr "Lanjutan"
+
+msgid "After a successful extraction"
+msgstr "Setelah ekstraksi berhasil"
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr "Setelah mengunduh, BDownloader terus berbagi sampai mengirim kelipatan ukuran torrent ini, lalu berhenti. Berbagi kembali membuat torrent tetap hidup."
+
+msgid "After that, the download is retried later."
+msgstr "Setelah itu, unduhan dicoba lagi nanti."
+
+msgid "All"
+msgstr "Semua"
+
+msgid "All downloads are finished"
+msgstr "Semua unduhan selesai"
+
+msgid "All downloads paused"
+msgstr "Semua unduhan dijeda"
+
+msgid "Anti-standby"
+msgstr "Anti-tidur"
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr "Modul anti-tidur. Secara bawaan hanya komputer yang tetap menyala."
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr "Program atau skrip apa pun yang dijalankan setelah peristiwa yang dipilih. Contoh: skrip yang mengonversi video dengan ffmpeg atau memindahkan file."
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr "Nilai apa pun, 0 berarti tanpa batas. Juga dari tombol kecepatan di kanan bawah."
+
+msgid "Any value, for all downloads together."
+msgstr "Nilai apa pun, untuk semua unduhan sekaligus."
+
+msgid "Applies at the next start"
+msgstr "Berlaku saat mulai berikutnya"
+
+msgid "Apply"
+msgstr "Terapkan"
+
+msgid "Archive"
+msgstr "Arsip"
+
+msgid "Archive password"
+msgstr "Kata sandi arsip"
+
+msgid "Archive queue"
+msgstr "Antrean arsip"
+
+msgid "Audio only"
+msgstr "Hanya audio"
+
+msgid "Audio only (MP3)"
+msgstr "Hanya audio (MP3)"
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr "Hanya audio (asli, M4A/Opus)"
+
+msgid "Automatic extraction"
+msgstr "Ekstraksi otomatis"
+
+msgid "Avoids fragmentation on hard drives."
+msgstr "Mencegah fragmentasi pada hard disk."
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr "BDownloader tidak pernah memecahkan captcha untuk Anda. Kode dan gambar yang perlu disalin ditampilkan di BDownloader. Kotak \"Saya bukan robot\" (reCAPTCHA, hCaptcha, Turnstile) hanya bekerja di peramban: BDownloader membuka halaman, memberi tahu Anda, atau melewati file. Akun debrid menghindarinya."
+
+msgid "Best available"
+msgstr "Terbaik yang tersedia"
+
+msgid "Best quality (video + audio)"
+msgstr "Kualitas terbaik (video + audio)"
+
+msgid "Best up to 1080p"
+msgstr "Terbaik hingga 1080p"
+
+msgid "Best up to 2160p"
+msgstr "Terbaik hingga 2160p"
+
+msgid "Best up to 720p"
+msgstr "Terbaik hingga 720p"
+
+msgid "BitTorrent and magnet links"
+msgstr "BitTorrent dan tautan magnet"
+
+msgid "Bottom left"
+msgstr "Kiri bawah"
+
+msgid "Bottom right"
+msgstr "Kanan bawah"
+
+msgid "Bring the window to the front"
+msgstr "Bawa jendela ke depan"
+
+msgid "Browse…"
+msgstr "Telusuri…"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "Captcha for {}"
+msgstr "Captcha untuk {}"
+
+msgid "Captcha: waiting for your answer"
+msgstr "Captcha: menunggu jawaban Anda"
+
+msgid "Change folder…"
+msgstr "Ubah folder…"
+
+msgid "Check again"
+msgstr "Periksa lagi"
+
+msgid "Check and save"
+msgstr "Periksa dan simpan"
+
+msgid "Check failed"
+msgstr "Pemeriksaan gagal"
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr "Periksa lagi tautan yang ditampilkan yang offline, tidak diketahui, atau gagal"
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr "Diperiksa pada drive folder unduhan. 0 mematikannya."
+
+msgid "Checking {} links again"
+msgstr "Memeriksa ulang {} tautan"
+
+msgid "Checking {} links…"
+msgstr "Memeriksa {} tautan…"
+
+msgid "Checking…"
+msgstr "Memeriksa…"
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr "Memeriksa paket yang selesai dengan file .sfv, .md5, .sha1 atau .sha256 miliknya."
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr "Memeriksa versi baru saat BDownloader dimulai."
+
+msgid "Checksum error: {}"
+msgstr "Galat checksum: {}"
+
+msgid "Checksum verification"
+msgstr "Verifikasi checksum"
+
+msgid "Checksums"
+msgstr "Checksum"
+
+msgid "Checksums OK: {} ({} files)"
+msgstr "Checksum OK: {} ({} file)"
+
+msgid "Choose columns"
+msgstr "Pilih kolom"
+
+msgid "Clear"
+msgstr "Bersihkan"
+
+msgid "Clear finished"
+msgstr "Hapus yang selesai"
+
+msgid "Clear the list"
+msgstr "Kosongkan daftar"
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr "Klik Tambah tautan lalu tempel satu atau beberapa tautan, atau seluruh blok teks."
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr "Click'n'Load memungkinkan situs unduhan mengirim tautannya langsung ke BDownloader: saat Anda mengklik tombol Click'n'Load di situs, tautan muncul di pengumpul tautan. BDownloader hanya mendengarkan di komputer Anda sendiri (127.0.0.1), tidak pernah di jaringan."
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr "Tautan Click'n'Load selalu masuk ke pengumpul tautan."
+
+msgid "Click'n'Load port"
+msgstr "Port Click'n'Load"
+
+msgid "Clipboard & Click'n'Load"
+msgstr "Papan klip & Click'n'Load"
+
+msgid "Clipboard watcher"
+msgstr "Pemantau papan klip"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Close BDownloader"
+msgstr "Tutup BDownloader"
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr "Tombol tutup membiarkan BDownloader di baki sistem"
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr "Menutup BDownloader, menidurkan komputer, atau mematikannya saat antrean selesai."
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr "Kode dan gambar yang perlu disalin selalu diketik di BDownloader."
+
+msgid "Collapse"
+msgstr "Ciutkan"
+
+msgid "Comfortable"
+msgstr "Lega"
+
+msgid "Comma separated, e.g. en, fr."
+msgstr "Dipisahkan koma, mis. en, fr."
+
+msgid "Command to run"
+msgstr "Perintah yang dijalankan"
+
+msgid "Compact"
+msgstr "Rapat"
+
+msgid "Conn."
+msgstr "Kon."
+
+msgid "Conn. {}"
+msgstr "Kon. {}"
+
+msgid "Connecting…"
+msgstr "Menghubungkan…"
+
+msgid "Connection"
+msgstr "Koneksi"
+
+msgid "Connection timeout"
+msgstr "Batas waktu koneksi"
+
+msgid "Connections"
+msgstr "Koneksi"
+
+msgid "Connections per file"
+msgstr "Koneksi per file"
+
+msgid "Connections per host"
+msgstr "Koneksi per host"
+
+msgid "Container"
+msgstr "Kontainer"
+
+msgid "Copy"
+msgstr "Salin"
+
+msgid "Copy as JSON"
+msgstr "Salin sebagai JSON"
+
+msgid "Copy link"
+msgstr "Salin tautan"
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr "Salin tautan di mana saja, tempel blok teks, atau gunakan Click'n'Load: tautan muncul di sini, sudah diperiksa dan dikelompokkan."
+
+msgid "Core"
+msgstr "Inti"
+
+msgid "Create a folder per package"
+msgstr "Buat folder per paket"
+
+msgid "Custom command"
+msgstr "Perintah khusus"
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr "Alamat DNS over HTTPS, seperti https://dns.example/dns-query"
+
+msgid "Dark"
+msgstr "Gelap"
+
+msgid "Debug"
+msgstr "Debug"
+
+msgid "Default download folder"
+msgstr "Folder unduhan bawaan"
+
+msgid "Default folder: {}"
+msgstr "Folder bawaan: {}"
+
+msgid "Delete archives"
+msgstr "Hapus arsip"
+
+msgid "Delete archives after success"
+msgstr "Hapus arsip setelah berhasil"
+
+msgid "Delete with files"
+msgstr "Hapus beserta file"
+
+msgid "Direct HTTP/HTTPS links"
+msgstr "Tautan HTTP/HTTPS langsung"
+
+msgid "Discord webhook URL"
+msgstr "URL webhook Discord"
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr "Disk hampir penuh: tersisa {}, unduhan dijeda"
+
+msgid "Do nothing"
+msgstr "Jangan lakukan apa pun"
+
+msgid "Documentation coming soon"
+msgstr "Dokumentasi segera hadir"
+
+msgid "Done · {} files"
+msgstr "Selesai · {} file"
+
+msgid "Down"
+msgstr "Unduh"
+
+msgid "Download failed"
+msgstr "Unduhan gagal"
+
+msgid "Download finished"
+msgstr "Unduhan selesai"
+
+msgid "Download subtitles"
+msgstr "Unduh subtitel"
+
+msgid "Downloaded"
+msgstr "Terunduh"
+
+msgid "Downloaded: {}"
+msgstr "Terunduh: {}"
+
+msgid "Downloading"
+msgstr "Mengunduh"
+
+msgid "Downloading · {} connections"
+msgstr "Mengunduh · {} koneksi"
+
+msgid "Downloads"
+msgstr "Unduhan"
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr "Unduhan tetap berjalan. Keluar dari menu baki sistem."
+
+msgid "Downloads plain web links."
+msgstr "Mengunduh tautan web biasa."
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr "Mengunduh torrent di samping antrean DDL Anda, lalu berbagi hingga rasio yang Anda pilih."
+
+msgid "ETA"
+msgstr "Sisa waktu"
+
+msgid "Embed thumbnail and metadata"
+msgstr "Sematkan gambar mini dan metadata"
+
+msgid "Error"
+msgstr "Galat"
+
+msgid "Errors"
+msgstr "Galat"
+
+msgid "Errors only"
+msgstr "Hanya galat"
+
+msgid "Event scripts"
+msgstr "Skrip peristiwa"
+
+msgid "Every day"
+msgstr "Setiap hari"
+
+msgid "Every link is hidden by the filters"
+msgstr "Semua tautan disembunyikan oleh filter"
+
+msgid "Everything"
+msgstr "Semua"
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr "Semuanya (pengaturan, antrean, daftar akun) disimpan dalam folder data di samping BDownloader.exe, sehingga bisa dibawa di flashdisk."
+
+msgid "Expand"
+msgstr "Bentangkan"
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr "Menguraikan folder 1fichier, folder MediaFire, dan daftar Pixeldrain menjadi file-filenya."
+
+msgid "Extract archives automatically"
+msgstr "Ekstrak arsip secara otomatis"
+
+msgid "Extract archives inside archives"
+msgstr "Ekstrak arsip di dalam arsip"
+
+msgid "Extract into"
+msgstr "Ekstrak ke"
+
+msgid "Extract now"
+msgstr "Ekstrak sekarang"
+
+msgid "Extracted: {}"
+msgstr "Diekstrak: {}"
+
+msgid "Extracting…"
+msgstr "Mengekstrak…"
+
+msgid "Extraction"
+msgstr "Ekstraksi"
+
+msgid "Extraction failed"
+msgstr "Ekstraksi gagal"
+
+msgid "Extraction finished"
+msgstr "Ekstraksi selesai"
+
+msgid "Failed: {}"
+msgstr "Gagal: {}"
+
+msgid "Fall back to free mode"
+msgstr "Beralih ke mode gratis"
+
+msgid "File name"
+msgstr "Nama file"
+
+msgid "File not found (404)"
+msgstr "File tidak ditemukan (404)"
+
+msgid "File path"
+msgstr "Jalur file"
+
+msgid "File removed (410)"
+msgstr "File dihapus (410)"
+
+msgid "Files downloading at the same time."
+msgstr "File yang diunduh bersamaan."
+
+msgid "Filter by name or hoster"
+msgstr "Saring menurut nama atau hoster"
+
+msgid "Filters"
+msgstr "Filter"
+
+msgid "Filters · {} hidden"
+msgstr "Filter · {} tersembunyi"
+
+msgid "Finished"
+msgstr "Selesai"
+
+msgid "Finished and errors"
+msgstr "Selesai dan galat"
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr "Paket yang selesai diekstrak otomatis: RAR (v4, v5, multi-bagian), ZIP dan 7z. Kata sandi dicoba dari paket, lalu dari daftar Anda."
+
+msgid "Folder and list decrypters"
+msgstr "Pengurai folder dan daftar"
+
+msgid "Follow Windows"
+msgstr "Ikuti Windows"
+
+msgid "For packages with several files."
+msgstr "Untuk paket dengan beberapa file."
+
+msgid "Force start"
+msgstr "Paksa mulai"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Free account"
+msgstr "Akun gratis"
+
+msgid "Free account · {}"
+msgstr "Akun gratis · {}"
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr "Hoster gratis menghitung unduhan per alamat IP. Mendapatkan IP baru dari modem Anda memungkinkan melewati waktu tunggu mereka. UPnP harus aktif di modem."
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr "Mode gratis, 1fichier meminta menunggu: {} dtk"
+
+msgid "Free mode, {} wait: {} s"
+msgstr "Mode gratis, tunggu {}: {} dtk"
+
+msgid "Free mode…"
+msgstr "Mode gratis…"
+
+msgid "Friday"
+msgstr "Jumat"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "General"
+msgstr "Umum"
+
+msgid "Get a new IP"
+msgstr "Dapatkan IP baru"
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr "Mendapatkan IP baru dari modem Anda (UPnP atau perintah) untuk melewati waktu tunggu hoster gratis."
+
+msgid "Getting a new IP…"
+msgstr "Mendapatkan IP baru…"
+
+msgid "Given by @BotFather."
+msgstr "Diberikan oleh @BotFather."
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr "Batas bandwidth global, juga dari menu baki sistem."
+
+msgid "Global speed limit"
+msgstr "Batas kecepatan global"
+
+msgid "Help and documentation"
+msgstr "Bantuan dan dokumentasi"
+
+msgid "Hibernate"
+msgstr "Hibernasi"
+
+msgid "High"
+msgstr "Tinggi"
+
+msgid "Highest"
+msgstr "Tertinggi"
+
+msgid "Hoster"
+msgstr "Hoster"
+
+msgid "Hoster · password"
+msgstr "Hoster · kata sandi"
+
+msgid "Hosters"
+msgstr "Hoster"
+
+msgid "Hosters & accounts"
+msgstr "Hoster & akun"
+
+msgid "How to get a new IP"
+msgstr "Cara mendapatkan IP baru"
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr "Ikon di area notifikasi dengan menu cepat. Tutup atau perkecil ke sana."
+
+msgid "If the file already exists"
+msgstr "Jika file sudah ada"
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr "Dalam MB/dtk, nilai apa pun. 0 menghapus batas."
+
+msgid "In the link grabber you choose per video."
+msgstr "Di pengumpul tautan Anda memilih per video."
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Install"
+msgstr "Pasang"
+
+msgid "Installed"
+msgstr "Terpasang"
+
+msgid "Interface"
+msgstr "Antarmuka"
+
+msgid "Interface language"
+msgstr "Bahasa antarmuka"
+
+msgid "Internet box (UPnP)"
+msgstr "Modem internet (UPnP)"
+
+msgid "It can still be started: the download checks the link."
+msgstr "Tetap bisa dimulai: unduhan akan memeriksa tautannya."
+
+msgid "KB/s"
+msgstr "KB/dtk"
+
+msgid "Keep archives"
+msgstr "Simpan arsip"
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr "Simpan pengaturan dan data di samping .exe, untuk flashdisk."
+
+msgid "Keep the screen on during downloads"
+msgstr "Biarkan layar menyala selama mengunduh"
+
+msgid "Keep yt-dlp up to date"
+msgstr "Selalu perbarui yt-dlp"
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr "Menjaga komputer tetap menyala selama unduhan atau ekstraksi berjalan."
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr "Menjaga status premium dan masa berlaku tetap terbaru."
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Launch with Windows"
+msgstr "Mulai bersama Windows"
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr "Memungkinkan situs unduhan mengirim tautan ke BDownloader dengan tombol Click'n'Load. Hanya mendengarkan di komputer ini."
+
+msgid "Light"
+msgstr "Terang"
+
+msgid "Limit the speed to"
+msgstr "Batasi kecepatan ke"
+
+msgid "Link"
+msgstr "Tautan"
+
+msgid "Link copied"
+msgstr "Tautan disalin"
+
+msgid "Link grabber"
+msgstr "Pengumpul tautan"
+
+msgid "Link sources"
+msgstr "Sumber tautan"
+
+msgid "Links added:"
+msgstr "Tautan ditambahkan:"
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr "Tautan yang Anda salin muncul di pengumpul tautan. Bereaksi pada perubahan papan klip, tanpa terus membaca isinya."
+
+msgid "List density"
+msgstr "Kerapatan daftar"
+
+msgid "Listening port"
+msgstr "Port pendengar"
+
+msgid "Log level"
+msgstr "Tingkat log"
+
+msgid "Low"
+msgstr "Rendah"
+
+msgid "Lowest"
+msgstr "Terendah"
+
+msgid "Mini mode"
+msgstr "Mode mini"
+
+msgid "Mini window corner"
+msgstr "Sudut jendela mini"
+
+msgid "Minimize hides the window to the tray"
+msgstr "Perkecil menyembunyikan jendela ke baki sistem"
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr "Ada kata yang hilang atau salah? Terjemahan adalah file teks biasa: lihat docs/translations.md."
+
+msgid "Modules"
+msgstr "Modul"
+
+msgid "Monday"
+msgstr "Senin"
+
+msgid "Move"
+msgstr "Pindahkan"
+
+msgid "Move down"
+msgstr "Turunkan"
+
+msgid "Move up"
+msgstr "Naikkan"
+
+msgid "Multi-connection downloads"
+msgstr "Unduhan multi-koneksi"
+
+msgid "My own server"
+msgstr "Server saya sendiri"
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr "Diperlukan untuk YouTube dan situs video lain. Diunduh dari rilis resminya di GitHub."
+
+msgid "Needs ffmpeg."
+msgstr "Memerlukan ffmpeg."
+
+msgid "Network error"
+msgstr "Galat jaringan"
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr "Belum ada akun. BDownloader berfungsi tanpa akun untuk tautan langsung, Pixeldrain, Dropbox, dan situs video."
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr "Tidak ada pemeriksaan untuk hoster ini: diperiksa saat mengunduh"
+
+msgid "No downloads yet"
+msgstr "Belum ada unduhan"
+
+msgid "No link detected yet"
+msgstr "Belum ada tautan terdeteksi"
+
+msgid "No link found in the text"
+msgstr "Tidak ada tautan dalam teks"
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr "Tidak ada pengaturan yang cocok. Coba \"kecepatan\", \"captcha\" atau \"folder\"."
+
+msgid "None"
+msgstr "Tidak ada"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Not installed"
+msgstr "Belum terpasang"
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr "Belum ada yang diekstrak. Arsip muncul di sini saat paketnya selesai."
+
+msgid "Notifications"
+msgstr "Notifikasi"
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr "Memberi tahu saat paket selesai, gagal, atau diekstrak."
+
+msgid "Notify me only"
+msgstr "Beri tahu saja"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off (DNS of the network card)"
+msgstr "Mati (DNS kartu jaringan)"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "One level deep."
+msgstr "Satu tingkat ke dalam."
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr "Hanya tautan yang dicentang dan ditampilkan yang dimulai. Klik dua kali hoster untuk hanya menampilkannya."
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr "Hanya untuk BDownloader. Windows dan program lain Anda tidak berubah."
+
+msgid "Only when every archive of the package extracted fine."
+msgstr "Hanya jika setiap arsip dalam paket berhasil diekstrak."
+
+msgid "Open BDownloader"
+msgstr "Buka BDownloader"
+
+msgid "Open file"
+msgstr "Buka file"
+
+msgid "Open folder"
+msgstr "Buka folder"
+
+msgid "Open the page"
+msgstr "Buka halaman"
+
+msgid "Open the page in my browser"
+msgstr "Buka halaman di peramban saya"
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr "Opsional: kualitas terbaik (video dan audio digabung) dan konversi MP3. Sekitar 100 MB."
+
+msgid "Options"
+msgstr "Opsi"
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr "Jika tidak, antrean tersimpan kembali dalam keadaan dijeda."
+
+msgid "Overwrite"
+msgstr "Timpa"
+
+msgid "Own secure DNS server"
+msgstr "Server DNS aman saya sendiri"
+
+msgid "Package"
+msgstr "Paket"
+
+msgid "Package / file"
+msgstr "Paket / file"
+
+msgid "Package finished"
+msgstr "Paket selesai"
+
+msgid "Package finished: {}"
+msgstr "Paket selesai: {}"
+
+msgid "Package folder"
+msgstr "Folder paket"
+
+msgid "Parallel"
+msgstr "Paralel"
+
+msgid "Parallel downloads"
+msgstr "Unduhan paralel"
+
+msgid "Password"
+msgstr "Kata sandi"
+
+msgid "Password list"
+msgstr "Daftar kata sandi"
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr "Tempel tautan, daftar, atau teks apa pun yang berisi tautan: BDownloader akan menemukannya."
+
+msgid "Pause"
+msgstr "Jeda"
+
+msgid "Pause all"
+msgstr "Jeda semua"
+
+msgid "Pause all downloads"
+msgstr "Jeda semua unduhan"
+
+msgid "Pause everything"
+msgstr "Jeda semuanya"
+
+msgid "Pause when free disk space is under"
+msgstr "Jeda jika ruang disk kosong di bawah"
+
+msgid "Paused"
+msgstr "Dijeda"
+
+msgid "Planned"
+msgstr "Direncanakan"
+
+msgid "Port {}: {}"
+msgstr "Port {}: {}"
+
+msgid "Portable mode"
+msgstr "Mode portabel"
+
+msgid "Post-processing"
+msgstr "Pasca-pemrosesan"
+
+msgid "Power actions"
+msgstr "Tindakan daya"
+
+msgid "Power actions module."
+msgstr "Modul tindakan daya."
+
+msgid "Prefer debrid services over premium accounts"
+msgstr "Utamakan layanan debrid daripada akun premium"
+
+msgid "Premium"
+msgstr "Premium"
+
+msgid "Premium until {}"
+msgstr "Premium hingga {}"
+
+msgid "Premium until {} · {}"
+msgstr "Premium hingga {} · {}"
+
+msgid "Premium · {}"
+msgstr "Premium · {}"
+
+msgid "Priority"
+msgstr "Prioritas"
+
+msgid "Progress"
+msgstr "Kemajuan"
+
+msgid "Properties"
+msgstr "Properti"
+
+msgid "Protocols"
+msgstr "Protokol"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Proxy address"
+msgstr "Alamat proxy"
+
+msgid "Queue started"
+msgstr "Antrean dimulai"
+
+msgid "Queued"
+msgstr "Antre"
+
+msgid "Quit"
+msgstr "Keluar"
+
+msgid "Re-check accounts every"
+msgstr "Periksa ulang akun setiap"
+
+msgid "Recent"
+msgstr "Terbaru"
+
+msgid "Recent folders"
+msgstr "Folder terbaru"
+
+msgid "Reconnect"
+msgstr "Sambung ulang"
+
+msgid "Reconnect failed: {}"
+msgstr "Sambung ulang gagal: {}"
+
+msgid "Reconnect now"
+msgstr "Sambung ulang sekarang"
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr "Sambung ulang jika hoster meminta menunggu setidaknya"
+
+msgid "Reconnected: {}"
+msgstr "Tersambung ulang: {}"
+
+msgid "Reconnecting…"
+msgstr "Menyambung ulang…"
+
+msgid "Remove"
+msgstr "Hapus"
+
+msgid "Remove all finished"
+msgstr "Hapus semua yang selesai"
+
+msgid "Remove finished"
+msgstr "Hapus yang selesai"
+
+msgid "Remove from list"
+msgstr "Hapus dari daftar"
+
+msgid "Remove link"
+msgstr "Hapus tautan"
+
+msgid "Remove offline"
+msgstr "Hapus yang offline"
+
+msgid "Remove package"
+msgstr "Hapus paket"
+
+msgid "Remove speed limit"
+msgstr "Hapus batas kecepatan"
+
+msgid "Rename"
+msgstr "Ganti nama"
+
+msgid "Rename the new file"
+msgstr "Ganti nama file baru"
+
+msgid "Rename…"
+msgstr "Ganti nama…"
+
+msgid "Reserve disk space before downloading"
+msgstr "Pesan ruang disk sebelum mengunduh"
+
+msgid "Reset columns"
+msgstr "Atur ulang kolom"
+
+msgid "Reset this page"
+msgstr "Atur ulang halaman ini"
+
+msgid "Restart from zero"
+msgstr "Mulai ulang dari nol"
+
+msgid "Resume"
+msgstr "Lanjutkan"
+
+msgid "Resume all"
+msgstr "Lanjutkan semua"
+
+msgid "Resume interrupted downloads"
+msgstr "Lanjutkan unduhan yang terputus"
+
+msgid "Retries before an error"
+msgstr "Percobaan sebelum galat"
+
+msgid "Retry"
+msgstr "Coba lagi"
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr "Aturan berlaku setiap hari yang cocok. Batas kecepatan dan jeda berlaku di antara dua waktu; memulai, menghentikan, menyambung ulang, dan mematikan terjadi pada waktu pertama."
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr "Dijalankan dengan cmd /C, mis. skrip yang memulai ulang koneksi Anda."
+
+msgid "Saturday"
+msgstr "Sabtu"
+
+msgid "Save folder: default"
+msgstr "Folder simpan: bawaan"
+
+msgid "Save package to…"
+msgstr "Simpan paket ke…"
+
+msgid "Save to"
+msgstr "Simpan ke"
+
+msgid "Saved"
+msgstr "Tersimpan"
+
+msgid "Saved as"
+msgstr "Disimpan sebagai"
+
+msgid "Saved, checked on first download"
+msgstr "Tersimpan, diperiksa pada unduhan pertama"
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr "Menyimpan kemajuan di samping file sebagian dan melanjutkan tepat di byte yang sama."
+
+msgid "Saving to"
+msgstr "Menyimpan ke"
+
+msgid "Scheduler"
+msgstr "Penjadwal"
+
+msgid "Search all settings"
+msgstr "Cari di semua pengaturan"
+
+msgid "Secure DNS"
+msgstr "DNS aman"
+
+msgid "Select all"
+msgstr "Pilih semua"
+
+msgid "Select none"
+msgstr "Jangan pilih apa pun"
+
+msgid "Send a test message"
+msgstr "Kirim pesan uji"
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr "Mengirim pesan Discord atau Telegram dan menjalankan perintah Anda sendiri saat unduhan selesai atau gagal."
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr "Pengaturan server › Integrasi › Webhook."
+
+msgid "Server unreachable"
+msgstr "Server tidak terjangkau"
+
+msgid "Service"
+msgstr "Layanan"
+
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgid "Settings copied as JSON"
+msgstr "Pengaturan disalin sebagai JSON"
+
+msgid "Settings file: {}"
+msgstr "File pengaturan: {}"
+
+msgid "Show advanced"
+msgstr "Tampilkan lanjutan"
+
+msgid "Show all"
+msgstr "Tampilkan semua"
+
+msgid "Show speed in the window title"
+msgstr "Tampilkan kecepatan di judul jendela"
+
+msgid "Shut down"
+msgstr "Matikan"
+
+msgid "Size"
+msgstr "Ukuran"
+
+msgid "Skip"
+msgstr "Lewati"
+
+msgid "Skip the file (no captcha at all)"
+msgstr "Lewati file (tanpa captcha sama sekali)"
+
+msgid "Sleep"
+msgstr "Tidur"
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr "Beberapa server menolak terlalu banyak koneksi serentak. BDownloader mulai dengan batas ini dan menurunkannya sendiri saat server menjawab \"terlalu banyak permintaan\"."
+
+msgid "Speed"
+msgstr "Kecepatan"
+
+msgid "Speed limit"
+msgstr "Batas kecepatan"
+
+msgid "Speed limit for this file"
+msgstr "Batas kecepatan untuk file ini"
+
+msgid "Speed limit for this file…"
+msgstr "Batas kecepatan untuk file ini…"
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr "Membagi file menjadi segmen yang diunduh paralel jika server mengizinkan."
+
+msgid "Start"
+msgstr "Mulai"
+
+msgid "Start all"
+msgstr "Mulai semua"
+
+msgid "Start all downloads"
+msgstr "Mulai semua unduhan"
+
+msgid "Start downloads when BDownloader opens"
+msgstr "Mulai unduhan saat BDownloader dibuka"
+
+msgid "Start new links automatically"
+msgstr "Mulai tautan baru secara otomatis"
+
+msgid "Start new links without the link grabber"
+msgstr "Mulai tautan baru tanpa pengumpul tautan"
+
+msgid "Start selected"
+msgstr "Mulai yang dipilih"
+
+msgid "Start {} files ({})"
+msgstr "Mulai {} file ({})"
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr "Batas awal, diturunkan otomatis saat server menolak."
+
+msgid "Starts minimized in the tray."
+msgstr "Dimulai dalam keadaan diperkecil di baki sistem."
+
+msgid "Starts the checked links that are shown"
+msgstr "Memulai tautan tercentang yang ditampilkan"
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr "Memulai, menjeda, membatasi kecepatan, menyambung ulang, atau mematikan komputer sesuai jadwal."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status · format · folder"
+msgstr "Status · format · folder"
+
+msgid "Stop and reset"
+msgstr "Hentikan dan atur ulang"
+
+msgid "Stop seeding at ratio"
+msgstr "Berhenti berbagi pada rasio"
+
+msgid "Stream {}"
+msgstr "Aliran {}"
+
+msgid "Streams"
+msgstr "Aliran"
+
+msgid "Sub-folder per archive"
+msgstr "Subfolder per arsip"
+
+msgid "Subtitle languages"
+msgstr "Bahasa subtitel"
+
+msgid "Sunday"
+msgstr "Minggu"
+
+msgid "Switch to dark theme"
+msgstr "Beralih ke tema gelap"
+
+msgid "Switch to light theme"
+msgstr "Beralih ke tema terang"
+
+msgid "System settings"
+msgstr "Pengaturan sistem"
+
+msgid "Telegram bot token"
+msgstr "Token bot Telegram"
+
+msgid "Telegram chat id"
+msgstr "ID obrolan Telegram"
+
+msgid "Test"
+msgstr "Uji"
+
+msgid "Test failed: {}"
+msgstr "Uji gagal: {}"
+
+msgid "Test message from BDownloader"
+msgstr "Pesan uji dari BDownloader"
+
+msgid "Test sent"
+msgstr "Uji terkirim"
+
+msgid "Test the reconnection"
+msgstr "Uji sambung ulang"
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr "Format file video yang digabung. mp4 diputar di mana saja; mkv mendukung lebih banyak trek audio dan subtitel."
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr "Ukuran file penuh dipesan di disk sejak awal: file tidak terfragmentasi dan Anda langsung tahu apakah ruangnya cukup."
+
+msgid "The link grabber is empty"
+msgstr "Pengumpul tautan kosong"
+
+msgid "The list is on the Extraction screen."
+msgstr "Daftarnya ada di layar Ekstraksi."
+
+msgid "The page shows no file name or size"
+msgstr "Halaman tidak menampilkan nama atau ukuran file"
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr "Situs hanya menampilkan file setelah captcha atau pemeriksaan peramban"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr "Hoster ini memerlukan sesi untuk menampilkan file: diperiksa saat mengunduh"
+
+msgid "Thursday"
+msgstr "Kamis"
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr "Untuk membuka situs, BDownloader terlebih dahulu menanyakan alamatnya ke server DNS. Beberapa penyedia internet menjawab dengan halaman blokir untuk sebagian hoster file. Dengan DNS aman, BDownloader bertanya secara terenkripsi ke server pilihan Anda (DNS over HTTPS). Hanya unduhan BDownloader yang memakainya: Windows, kartu jaringan, dan program lain tetap memakai DNS mereka. Matikan untuk kembali. Video (yt-dlp) dan torrent memakai DNS sistem."
+
+msgid "To the bottom"
+msgstr "Ke paling bawah"
+
+msgid "To the top"
+msgstr "Ke paling atas"
+
+msgid "Too many requests"
+msgstr "Terlalu banyak permintaan"
+
+msgid "Top left"
+msgstr "Kiri atas"
+
+msgid "Top right"
+msgstr "Kanan atas"
+
+msgid "TorBox is preparing the file…"
+msgstr "TorBox sedang menyiapkan file…"
+
+msgid "Torrent"
+msgstr "Torrent"
+
+msgid "Tray icon"
+msgstr "Ikon baki sistem"
+
+msgid "Try passwords from the list"
+msgstr "Coba kata sandi dari daftar"
+
+msgid "Tuesday"
+msgstr "Selasa"
+
+msgid "Turn off the computer"
+msgstr "Matikan komputer"
+
+msgid "Type"
+msgstr "Jenis"
+
+msgid "Type the code to continue the download"
+msgstr "Ketik kode untuk melanjutkan unduhan"
+
+msgid "Type the code you see. The download continues by itself."
+msgstr "Ketik kode yang Anda lihat. Unduhan berlanjut dengan sendirinya."
+
+msgid "Unknown"
+msgstr "Tidak diketahui"
+
+msgid "Unlimited"
+msgstr "Tanpa batas"
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr "Mengekstrak paket RAR, ZIP, dan 7z yang selesai, mencoba kata sandi paket dan daftar Anda."
+
+msgid "Update"
+msgstr "Perbarui"
+
+msgid "Upload limit"
+msgstr "Batas unggah"
+
+msgid "Use"
+msgstr "Pakai"
+
+msgid "Use next mirror"
+msgstr "Pakai mirror berikutnya"
+
+msgid "Use the default folder"
+msgstr "Pakai folder bawaan"
+
+msgid "Used when the hoster or account allows it."
+msgstr "Dipakai jika hoster atau akun mengizinkan."
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr "Dipakai saat video dan audio digabung (memerlukan ffmpeg)."
+
+msgid "User name or e-mail"
+msgstr "Nama pengguna atau email"
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr "Memakai file .sfv, .md5, .sha1, dan .sha256 yang ditemukan di samping unduhan."
+
+msgid "VIDEO"
+msgstr "VIDEO"
+
+msgid "Verify packages with their checksum files"
+msgstr "Verifikasi paket dengan file checksum-nya"
+
+msgid "Video (yt-dlp)"
+msgstr "Video (yt-dlp)"
+
+msgid "Video quality for automatic starts"
+msgstr "Kualitas video untuk mulai otomatis"
+
+msgid "Video sites (yt-dlp)"
+msgstr "Situs video (yt-dlp)"
+
+msgid "Videos"
+msgstr "Video"
+
+msgid "Wait"
+msgstr "Tunggu"
+
+msgid "Wait for my answer"
+msgstr "Tunggu jawaban saya"
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr "Waktu tunggu dan langkah situs ditangani di latar belakang jika tidak ada akun yang bisa dipakai."
+
+msgid "Waiting for a connection"
+msgstr "Menunggu koneksi"
+
+msgid "Waiting for the server"
+msgstr "Menunggu server"
+
+msgid "Warning"
+msgstr "Peringatan"
+
+msgid "Watch clipboard"
+msgstr "Pantau papan klip"
+
+msgid "Web page scan"
+msgstr "Pemindaian halaman web"
+
+msgid "Wednesday"
+msgstr "Rabu"
+
+msgid "Weekdays"
+msgstr "Hari kerja"
+
+msgid "Weekends"
+msgstr "Akhir pekan"
+
+msgid "When a download fails"
+msgstr "Saat unduhan gagal"
+
+msgid "When a download finishes"
+msgstr "Saat unduhan selesai"
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr "Jika file bernama sama sudah ada di folder: simpan keduanya (yang baru menjadi \"nama (1)\"), lewati unduhan, atau ganti file lama."
+
+msgid "When a package finishes"
+msgstr "Saat paket selesai"
+
+msgid "When a site asks \"I am not a robot\""
+msgstr "Saat situs meminta \"Saya bukan robot\""
+
+msgid "When an extraction ends"
+msgstr "Saat ekstraksi berakhir"
+
+msgid "When the queue is finished"
+msgstr "Saat antrean selesai"
+
+msgid "Where to find it: {}"
+msgstr "Tempat menemukannya: {}"
+
+msgid "Windows notifications"
+msgstr "Notifikasi Windows"
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr "Dengan layanan debrid, satu akun membuka sebagian besar hoster. Akun premium memakai API resmi hoster. Rahasia disimpan di Pengelola Kredensial Windows."
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr "Jika ada akun premium dan layanan debrid untuk hoster yang sama, pakai layanan debrid lebih dulu."
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr "Tanpa akun, BDownloader mengunduh seperti pengunjung situs, di latar belakang: ia melewati halaman unduhan gratis dan menunggu waktu yang ditetapkan situs (hitung mundur tampil di daftar). Saat situs meminta menyalin kode, jendela kecil memungkinkan Anda mengetiknya di BDownloader."
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr "YouTube dan situs serupa: pilih kualitas atau hanya audio. yt-dlp diambil saat diperlukan."
+
+msgid "Your LinkSnappy login"
+msgstr "Login LinkSnappy Anda"
+
+msgid "Your Mega-Debrid login"
+msgstr "Login Mega-Debrid Anda"
+
+msgid "Your Rapidgator login"
+msgstr "Login Rapidgator Anda"
+
+msgid "Your internet is cut for a few seconds."
+msgstr "Internet Anda terputus beberapa detik."
+
+msgid "advanced"
+msgstr "lanjutan"
+
+msgid "after restart"
+msgstr "setelah mulai ulang"
+
+msgid "e.g. 2.5"
+msgstr "mis. 2,5"
+
+msgid "empty folder"
+msgstr "folder kosong"
+
+msgid "file offline: {}"
+msgstr "file offline: {}"
+
+msgid "file removed"
+msgstr "file dihapus"
+
+msgid "files"
+msgstr "file"
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr "host:port, untuk HTTP atau SOCKS5."
+
+msgid "hours"
+msgstr "jam"
+
+msgid "last 60 s"
+msgstr "60 dtk terakhir"
+
+msgid "max"
+msgstr "maks"
+
+msgid "min"
+msgstr "mnt"
+
+msgid "not shared publicly"
+msgstr "tidak dibagikan publik"
+
+msgid "one per line, tried in order"
+msgstr "satu per baris, dicoba berurutan"
+
+msgid "only"
+msgstr "saja"
+
+msgid "removed"
+msgstr "dihapus"
+
+msgid "s"
+msgstr "dtk"
+
+msgid "times"
+msgstr "kali"
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr "tautan video: aktifkan modul video dan pasang yt-dlp di Pengaturan"
+
+msgid "web page without file links"
+msgstr "halaman web tanpa tautan file"
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr "halaman web, bukan file (aktifkan Pemindaian halaman web)"
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr "{event}, {name}, {path} dan {package} diganti."
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} file"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} tautan"
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] "{n} tautan terdeteksi"
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr "{} opsi lanjutan disembunyikan. Aktifkan Tampilkan lanjutan untuk melihatnya."
+
+msgid "{} connections ({} active)"
+msgstr "{} koneksi ({} aktif)"
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr "Mode gratis {} memerlukan pemeriksaan di peramban: dilewati"
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr "Mode gratis {} memerlukan pemeriksaan di peramban Anda: buka tautannya di sana"
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr "Mode gratis {} memerlukan pemeriksaan di peramban Anda: halaman sudah dibuka di sana"
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr "{} dari {} tautan ditampilkan, {} disembunyikan oleh filter"
+
+msgid "{} online"
+msgstr "{} online"
+
+msgid "{} s left"
+msgstr "sisa {} dtk"
+
+msgid "{} s left · {} more waiting"
+msgstr "sisa {} dtk · {} lagi menunggu"
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr "{}: tambahkan akun premium atau debrid, atau aktifkan mode gratis"
+
+msgid "{}: file offline: {}"
+msgstr "{}: file offline: {}"
+
+msgid "{}p video + audio"
+msgstr "{}p video + audio"
+
+msgid "Start {}"
+msgstr "Mulai {}"
+

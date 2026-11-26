@@ -119,7 +119,8 @@ pub fn sleep_computer() {
 /// Shuts the computer down in one minute, so it can still be cancelled with
 /// `shutdown /a`.
 pub fn shutdown_computer() {
-    let _ = Command::new("shutdown").args(["/s", "/t", "60", "/c", "BDownloader: all downloads are finished"]).spawn();
+    let message = format!("BDownloader: {}", crate::i18n::t("All downloads are finished"));
+    let _ = Command::new("shutdown").args(["/s", "/t", "60", "/c", &message]).spawn();
 }
 
 /// Runs a helper program without a console window, in the background.

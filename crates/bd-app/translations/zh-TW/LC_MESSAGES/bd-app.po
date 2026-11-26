@@ -1,0 +1,1569 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh-TW\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "0 means unlimited."
+msgstr "0 表示不限制。"
+
+msgid "1 connection"
+msgstr "1 個連線"
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr "1 表示上傳量與下載量相同。0 表示立即停止。"
+
+msgid "9666 is the standard port used by link sites."
+msgstr "9666 是連結網站使用的標準連接埠。"
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr "檢查碼是檔案的指紋。如果上傳者附上 .sfv 或 .md5 檔案，BDownloader 會比對它們以找出損壞的下載。"
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr "檔案會被切成多段同時下載，通常快得多。免費空間一般只允許一條。"
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr "指向網頁的連結會變成該網頁中所含檔案與空間連結的集合。"
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr "代理伺服器會讓所有流量經過另一台伺服器。除非確定需要，否則請保留「系統設定」。"
+
+msgid "API key"
+msgstr "API 金鑰"
+
+msgid "API token"
+msgstr "API 權杖"
+
+msgid "Access denied (403)"
+msgstr "拒絕存取 (403)"
+
+msgid "Account"
+msgstr "帳號"
+
+msgid "Accounts"
+msgstr "帳號"
+
+msgid "Active"
+msgstr "進行中"
+
+msgid "Add"
+msgstr "新增"
+
+msgid "Add a rule"
+msgstr "新增規則"
+
+msgid "Add an account"
+msgstr "新增帳號"
+
+msgid "Add links"
+msgstr "新增連結"
+
+msgid "Add links from clipboard"
+msgstr "從剪貼簿新增連結"
+
+msgid "Add {} links"
+msgstr "新增 {} 個連結"
+
+msgid "Added"
+msgstr "新增時間"
+
+msgid "Advanced"
+msgstr "進階"
+
+msgid "After a successful extraction"
+msgstr "解壓縮成功後"
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr "下載完成後，BDownloader 會繼續分享，直到上傳量達到種子大小的這個倍數後停止。分享能讓種子保持活躍。"
+
+msgid "After that, the download is retried later."
+msgstr "之後會稍後重試下載。"
+
+msgid "All"
+msgstr "全部"
+
+msgid "All downloads are finished"
+msgstr "所有下載皆已完成"
+
+msgid "All downloads paused"
+msgstr "所有下載已暫停"
+
+msgid "Anti-standby"
+msgstr "防止休眠"
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr "防止休眠模組。預設只讓電腦保持喚醒。"
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr "在所選事件後執行的任何程式或指令碼。例如：用 ffmpeg 轉換影片或搬移檔案的指令碼。"
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr "任意數值，0 表示不限制。也可透過右下角的速度按鈕設定。"
+
+msgid "Any value, for all downloads together."
+msgstr "任意數值，套用於所有下載的總和。"
+
+msgid "Applies at the next start"
+msgstr "下次啟動時生效"
+
+msgid "Apply"
+msgstr "套用"
+
+msgid "Archive"
+msgstr "壓縮檔"
+
+msgid "Archive password"
+msgstr "壓縮檔密碼"
+
+msgid "Archive queue"
+msgstr "壓縮檔佇列"
+
+msgid "Audio only"
+msgstr "僅音訊"
+
+msgid "Audio only (MP3)"
+msgstr "僅音訊 (MP3)"
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr "僅音訊（原始，M4A/Opus）"
+
+msgid "Automatic extraction"
+msgstr "自動解壓縮"
+
+msgid "Avoids fragmentation on hard drives."
+msgstr "避免傳統硬碟產生碎片。"
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr "BDownloader 絕不會替你破解驗證碼。需要輸入的驗證碼和圖片會顯示在 BDownloader 中。「我不是機器人」方塊（reCAPTCHA、hCaptcha、Turnstile）只能在瀏覽器中完成：BDownloader 會開啟頁面、通知你，或略過該檔案。使用 debrid 帳號即可避開它們。"
+
+msgid "Best available"
+msgstr "最佳可用"
+
+msgid "Best quality (video + audio)"
+msgstr "最佳畫質（影片 + 音訊）"
+
+msgid "Best up to 1080p"
+msgstr "最高 1080p"
+
+msgid "Best up to 2160p"
+msgstr "最高 2160p"
+
+msgid "Best up to 720p"
+msgstr "最高 720p"
+
+msgid "BitTorrent and magnet links"
+msgstr "BitTorrent 與磁力連結"
+
+msgid "Bottom left"
+msgstr "左下"
+
+msgid "Bottom right"
+msgstr "右下"
+
+msgid "Bring the window to the front"
+msgstr "將視窗帶到前景"
+
+msgid "Browse…"
+msgstr "瀏覽…"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Captcha"
+msgstr "驗證碼"
+
+msgid "Captcha for {}"
+msgstr "{} 的驗證碼"
+
+msgid "Captcha: waiting for your answer"
+msgstr "驗證碼：等待你的輸入"
+
+msgid "Change folder…"
+msgstr "變更資料夾…"
+
+msgid "Check again"
+msgstr "重新檢查"
+
+msgid "Check and save"
+msgstr "檢查並儲存"
+
+msgid "Check failed"
+msgstr "檢查失敗"
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr "重新檢查目前顯示的離線、未知或失敗連結"
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr "在下載資料夾所在磁碟上檢查。0 表示關閉。"
+
+msgid "Checking {} links again"
+msgstr "正在重新檢查 {} 個連結"
+
+msgid "Checking {} links…"
+msgstr "正在檢查 {} 個連結…"
+
+msgid "Checking…"
+msgstr "檢查中…"
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr "用 .sfv、.md5、.sha1 或 .sha256 檔案驗證已完成的封包。"
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr "BDownloader 啟動時檢查新版本。"
+
+msgid "Checksum error: {}"
+msgstr "檢查碼錯誤：{}"
+
+msgid "Checksum verification"
+msgstr "檢查碼驗證"
+
+msgid "Checksums"
+msgstr "檢查碼"
+
+msgid "Checksums OK: {} ({} files)"
+msgstr "檢查碼正確：{}（{} 個檔案）"
+
+msgid "Choose columns"
+msgstr "選擇欄位"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "Clear finished"
+msgstr "移除已完成"
+
+msgid "Clear the list"
+msgstr "清空清單"
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr "按一下「新增連結」，貼上一個或多個連結，或整段文字。"
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr "Click'n'Load 讓下載網站把連結直接傳給 BDownloader：按下網站上的 Click'n'Load 按鈕後，連結會出現在連結收集器中。BDownloader 只在你自己的電腦（127.0.0.1）上監聽，從不在網路上監聽。"
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr "Click'n'Load 連結一律進入連結收集器。"
+
+msgid "Click'n'Load port"
+msgstr "Click'n'Load 連接埠"
+
+msgid "Clipboard & Click'n'Load"
+msgstr "剪貼簿與 Click'n'Load"
+
+msgid "Clipboard watcher"
+msgstr "剪貼簿監看"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Close BDownloader"
+msgstr "關閉 BDownloader"
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr "按關閉按鈕時將 BDownloader 留在系統匣"
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr "佇列完成後關閉 BDownloader、讓電腦睡眠或關機。"
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr "需要輸入的驗證碼和圖片一律在 BDownloader 中輸入。"
+
+msgid "Collapse"
+msgstr "收合"
+
+msgid "Comfortable"
+msgstr "寬鬆"
+
+msgid "Comma separated, e.g. en, fr."
+msgstr "以逗號分隔，例如 en, fr。"
+
+msgid "Command to run"
+msgstr "要執行的命令"
+
+msgid "Compact"
+msgstr "緊湊"
+
+msgid "Conn."
+msgstr "連線"
+
+msgid "Conn. {}"
+msgstr "連線 {}"
+
+msgid "Connecting…"
+msgstr "連線中…"
+
+msgid "Connection"
+msgstr "連線"
+
+msgid "Connection timeout"
+msgstr "連線逾時"
+
+msgid "Connections"
+msgstr "連線數"
+
+msgid "Connections per file"
+msgstr "每個檔案的連線數"
+
+msgid "Connections per host"
+msgstr "每個主機的連線數"
+
+msgid "Container"
+msgstr "容器格式"
+
+msgid "Copy"
+msgstr "複製"
+
+msgid "Copy as JSON"
+msgstr "複製為 JSON"
+
+msgid "Copy link"
+msgstr "複製連結"
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr "在任何地方複製連結、貼上一段文字或使用 Click'n'Load：它們會出現在這裡，並已檢查與分組。"
+
+msgid "Core"
+msgstr "核心"
+
+msgid "Create a folder per package"
+msgstr "為每個封包建立資料夾"
+
+msgid "Custom command"
+msgstr "自訂命令"
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr "DNS over HTTPS 位址，例如 https://dns.example/dns-query"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Debug"
+msgstr "偵錯"
+
+msgid "Default download folder"
+msgstr "預設下載資料夾"
+
+msgid "Default folder: {}"
+msgstr "預設資料夾：{}"
+
+msgid "Delete archives"
+msgstr "刪除壓縮檔"
+
+msgid "Delete archives after success"
+msgstr "成功後刪除壓縮檔"
+
+msgid "Delete with files"
+msgstr "連同檔案一起刪除"
+
+msgid "Direct HTTP/HTTPS links"
+msgstr "直接 HTTP/HTTPS 連結"
+
+msgid "Discord webhook URL"
+msgstr "Discord Webhook 網址"
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr "磁碟空間快滿了：剩餘 {}，下載已暫停"
+
+msgid "Do nothing"
+msgstr "不執行任何動作"
+
+msgid "Documentation coming soon"
+msgstr "說明文件即將推出"
+
+msgid "Done · {} files"
+msgstr "完成 · {} 個檔案"
+
+msgid "Down"
+msgstr "下行"
+
+msgid "Download failed"
+msgstr "下載失敗"
+
+msgid "Download finished"
+msgstr "下載完成"
+
+msgid "Download subtitles"
+msgstr "下載字幕"
+
+msgid "Downloaded"
+msgstr "已下載"
+
+msgid "Downloaded: {}"
+msgstr "已下載：{}"
+
+msgid "Downloading"
+msgstr "下載中"
+
+msgid "Downloading · {} connections"
+msgstr "下載中 · {} 個連線"
+
+msgid "Downloads"
+msgstr "下載"
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr "下載會繼續。請從系統匣選單結束。"
+
+msgid "Downloads plain web links."
+msgstr "下載一般網頁連結。"
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr "在 DDL 佇列旁下載種子，然後分享到你選擇的比率。"
+
+msgid "ETA"
+msgstr "剩餘時間"
+
+msgid "Embed thumbnail and metadata"
+msgstr "嵌入縮圖與中繼資料"
+
+msgid "Error"
+msgstr "錯誤"
+
+msgid "Errors"
+msgstr "錯誤"
+
+msgid "Errors only"
+msgstr "僅錯誤"
+
+msgid "Event scripts"
+msgstr "事件指令碼"
+
+msgid "Every day"
+msgstr "每天"
+
+msgid "Every link is hidden by the filters"
+msgstr "所有連結都被篩選隱藏了"
+
+msgid "Everything"
+msgstr "全部"
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr "所有內容（設定、佇列、帳號清單）都儲存在 BDownloader.exe 旁的 data 資料夾中，可放在隨身碟裡帶著走。"
+
+msgid "Expand"
+msgstr "展開"
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr "將 1fichier 資料夾、MediaFire 資料夾和 Pixeldrain 清單展開成其中的檔案。"
+
+msgid "Extract archives automatically"
+msgstr "自動解壓縮壓縮檔"
+
+msgid "Extract archives inside archives"
+msgstr "解壓縮壓縮檔中的壓縮檔"
+
+msgid "Extract into"
+msgstr "解壓縮到"
+
+msgid "Extract now"
+msgstr "立即解壓縮"
+
+msgid "Extracted: {}"
+msgstr "已解壓縮：{}"
+
+msgid "Extracting…"
+msgstr "正在解壓縮…"
+
+msgid "Extraction"
+msgstr "解壓縮"
+
+msgid "Extraction failed"
+msgstr "解壓縮失敗"
+
+msgid "Extraction finished"
+msgstr "解壓縮完成"
+
+msgid "Failed: {}"
+msgstr "失敗：{}"
+
+msgid "Fall back to free mode"
+msgstr "改用免費模式"
+
+msgid "File name"
+msgstr "檔名"
+
+msgid "File not found (404)"
+msgstr "找不到檔案 (404)"
+
+msgid "File path"
+msgstr "檔案路徑"
+
+msgid "File removed (410)"
+msgstr "檔案已移除 (410)"
+
+msgid "Files downloading at the same time."
+msgstr "同時下載的檔案數。"
+
+msgid "Filter by name or hoster"
+msgstr "依名稱或空間篩選"
+
+msgid "Filters"
+msgstr "篩選"
+
+msgid "Filters · {} hidden"
+msgstr "篩選 · 已隱藏 {} 個"
+
+msgid "Finished"
+msgstr "已完成"
+
+msgid "Finished and errors"
+msgstr "完成與錯誤"
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr "已完成的封包會自動解壓縮：RAR（v4、v5、分割）、ZIP 和 7z。先嘗試封包附帶的密碼，再嘗試你的清單。"
+
+msgid "Folder and list decrypters"
+msgstr "資料夾與清單解析器"
+
+msgid "Follow Windows"
+msgstr "跟隨 Windows"
+
+msgid "For packages with several files."
+msgstr "適用於含多個檔案的封包。"
+
+msgid "Force start"
+msgstr "強制開始"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Free account"
+msgstr "免費帳號"
+
+msgid "Free account · {}"
+msgstr "免費帳號 · {}"
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr "免費空間依 IP 位址計算下載次數。從路由器取得新 IP 可略過等待時間。路由器需啟用 UPnP。"
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr "免費模式，1fichier 要求等待：{} 秒"
+
+msgid "Free mode, {} wait: {} s"
+msgstr "免費模式，{} 等待：{} 秒"
+
+msgid "Free mode…"
+msgstr "免費模式…"
+
+msgid "Friday"
+msgstr "星期五"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Get a new IP"
+msgstr "取得新 IP"
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr "從路由器取得新 IP（UPnP 或命令），以略過免費空間的等待時間。"
+
+msgid "Getting a new IP…"
+msgstr "正在取得新 IP…"
+
+msgid "Given by @BotFather."
+msgstr "由 @BotFather 提供。"
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr "全域頻寬限制，也可從系統匣選單設定。"
+
+msgid "Global speed limit"
+msgstr "全域速度限制"
+
+msgid "Help and documentation"
+msgstr "說明與文件"
+
+msgid "Hibernate"
+msgstr "休眠"
+
+msgid "High"
+msgstr "高"
+
+msgid "Highest"
+msgstr "最高"
+
+msgid "Hoster"
+msgstr "空間"
+
+msgid "Hoster · password"
+msgstr "空間 · 密碼"
+
+msgid "Hosters"
+msgstr "空間"
+
+msgid "Hosters & accounts"
+msgstr "空間與帳號"
+
+msgid "How to get a new IP"
+msgstr "取得新 IP 的方式"
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr "含快速選單的系統匣圖示。關閉或最小化時收進系統匣。"
+
+msgid "If the file already exists"
+msgstr "如果檔案已存在"
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr "單位 MB/s，任意數值。0 表示取消限制。"
+
+msgid "In the link grabber you choose per video."
+msgstr "在連結收集器中可為每部影片個別選擇。"
+
+msgid "Info"
+msgstr "資訊"
+
+msgid "Install"
+msgstr "安裝"
+
+msgid "Installed"
+msgstr "已安裝"
+
+msgid "Interface"
+msgstr "介面"
+
+msgid "Interface language"
+msgstr "介面語言"
+
+msgid "Internet box (UPnP)"
+msgstr "網路路由器 (UPnP)"
+
+msgid "It can still be started: the download checks the link."
+msgstr "仍可開始下載：下載時會檢查連結。"
+
+msgid "KB/s"
+msgstr "KB/s"
+
+msgid "Keep archives"
+msgstr "保留壓縮檔"
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr "將設定與資料存放在 .exe 旁，適合隨身碟。"
+
+msgid "Keep the screen on during downloads"
+msgstr "下載期間保持螢幕開啟"
+
+msgid "Keep yt-dlp up to date"
+msgstr "讓 yt-dlp 保持最新"
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr "在下載或解壓縮進行時讓電腦保持喚醒。"
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr "讓進階會員狀態與到期日保持最新。"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Launch with Windows"
+msgstr "隨 Windows 啟動"
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr "讓下載網站透過 Click'n'Load 按鈕把連結傳給 BDownloader。只在本機監聽。"
+
+msgid "Light"
+msgstr "淺色"
+
+msgid "Limit the speed to"
+msgstr "將速度限制為"
+
+msgid "Link"
+msgstr "連結"
+
+msgid "Link copied"
+msgstr "已複製連結"
+
+msgid "Link grabber"
+msgstr "連結收集器"
+
+msgid "Link sources"
+msgstr "連結來源"
+
+msgid "Links added:"
+msgstr "已新增連結："
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr "你複製的連結會出現在連結收集器中。只回應剪貼簿變更，不會反覆讀取內容。"
+
+msgid "List density"
+msgstr "清單密度"
+
+msgid "Listening port"
+msgstr "監聽連接埠"
+
+msgid "Log level"
+msgstr "記錄層級"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Lowest"
+msgstr "最低"
+
+msgid "Mini mode"
+msgstr "迷你模式"
+
+msgid "Mini window corner"
+msgstr "迷你視窗位置"
+
+msgid "Minimize hides the window to the tray"
+msgstr "最小化時將視窗隱藏到系統匣"
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr "有缺漏或錯誤的字詞？翻譯是一般文字檔：請參閱 docs/translations.md。"
+
+msgid "Modules"
+msgstr "模組"
+
+msgid "Monday"
+msgstr "星期一"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Move down"
+msgstr "下移"
+
+msgid "Move up"
+msgstr "上移"
+
+msgid "Multi-connection downloads"
+msgstr "多連線下載"
+
+msgid "My own server"
+msgstr "我自己的伺服器"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr "YouTube 與其他影片網站需要它。從官方 GitHub 發行版下載。"
+
+msgid "Needs ffmpeg."
+msgstr "需要 ffmpeg。"
+
+msgid "Network error"
+msgstr "網路錯誤"
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr "還沒有帳號。直接連結、Pixeldrain、Dropbox 和影片網站不需要帳號即可使用。"
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr "此空間沒有檢查方式：下載時檢查"
+
+msgid "No downloads yet"
+msgstr "還沒有下載"
+
+msgid "No link detected yet"
+msgstr "尚未偵測到連結"
+
+msgid "No link found in the text"
+msgstr "文字中找不到連結"
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr "沒有符合的設定。試試「速度」「驗證碼」或「資料夾」。"
+
+msgid "None"
+msgstr "無"
+
+msgid "Normal"
+msgstr "一般"
+
+msgid "Not installed"
+msgstr "未安裝"
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr "尚未解壓縮任何內容。封包完成後，壓縮檔會顯示在這裡。"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr "在封包完成、失敗或解壓縮時通知。"
+
+msgid "Notify me only"
+msgstr "僅通知我"
+
+msgid "OK"
+msgstr "確定"
+
+msgid "Off (DNS of the network card)"
+msgstr "關閉（網路卡的 DNS）"
+
+msgid "Offline"
+msgstr "離線"
+
+msgid "One level deep."
+msgstr "只解壓縮一層。"
+
+msgid "Online"
+msgstr "線上"
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr "只會開始已勾選且顯示的連結。按兩下某個空間可只顯示該空間。"
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr "僅對 BDownloader 生效。Windows 和其他程式不受影響。"
+
+msgid "Only when every archive of the package extracted fine."
+msgstr "僅當封包內所有壓縮檔都成功解壓縮時。"
+
+msgid "Open BDownloader"
+msgstr "開啟 BDownloader"
+
+msgid "Open file"
+msgstr "開啟檔案"
+
+msgid "Open folder"
+msgstr "開啟資料夾"
+
+msgid "Open the page"
+msgstr "開啟頁面"
+
+msgid "Open the page in my browser"
+msgstr "在瀏覽器中開啟頁面"
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr "選用：最佳畫質（合併影片與音訊）及 MP3 轉換。約 100 MB。"
+
+msgid "Options"
+msgstr "選項"
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr "否則已儲存的佇列恢復後為暫停狀態。"
+
+msgid "Overwrite"
+msgstr "覆寫"
+
+msgid "Own secure DNS server"
+msgstr "我自己的安全 DNS 伺服器"
+
+msgid "Package"
+msgstr "封包"
+
+msgid "Package / file"
+msgstr "封包 / 檔案"
+
+msgid "Package finished"
+msgstr "封包已完成"
+
+msgid "Package finished: {}"
+msgstr "封包已完成：{}"
+
+msgid "Package folder"
+msgstr "封包資料夾"
+
+msgid "Parallel"
+msgstr "平行"
+
+msgid "Parallel downloads"
+msgstr "平行下載數"
+
+msgid "Password"
+msgstr "密碼"
+
+msgid "Password list"
+msgstr "密碼清單"
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr "貼上連結、清單或任何含有連結的文字：BDownloader 會找出它們。"
+
+msgid "Pause"
+msgstr "暫停"
+
+msgid "Pause all"
+msgstr "全部暫停"
+
+msgid "Pause all downloads"
+msgstr "暫停所有下載"
+
+msgid "Pause everything"
+msgstr "全部暫停"
+
+msgid "Pause when free disk space is under"
+msgstr "可用空間低於此值時暫停"
+
+msgid "Paused"
+msgstr "已暫停"
+
+msgid "Planned"
+msgstr "規劃中"
+
+msgid "Port {}: {}"
+msgstr "連接埠 {}：{}"
+
+msgid "Portable mode"
+msgstr "可攜模式"
+
+msgid "Post-processing"
+msgstr "後續處理"
+
+msgid "Power actions"
+msgstr "電源動作"
+
+msgid "Power actions module."
+msgstr "電源動作模組。"
+
+msgid "Prefer debrid services over premium accounts"
+msgstr "優先使用 debrid 服務而非進階帳號"
+
+msgid "Premium"
+msgstr "進階會員"
+
+msgid "Premium until {}"
+msgstr "進階會員，至 {}"
+
+msgid "Premium until {} · {}"
+msgstr "進階會員，至 {} · {}"
+
+msgid "Premium · {}"
+msgstr "進階會員 · {}"
+
+msgid "Priority"
+msgstr "優先順序"
+
+msgid "Progress"
+msgstr "進度"
+
+msgid "Properties"
+msgstr "內容"
+
+msgid "Protocols"
+msgstr "通訊協定"
+
+msgid "Proxy"
+msgstr "代理伺服器"
+
+msgid "Proxy address"
+msgstr "代理伺服器位址"
+
+msgid "Queue started"
+msgstr "佇列已開始"
+
+msgid "Queued"
+msgstr "排隊中"
+
+msgid "Quit"
+msgstr "結束"
+
+msgid "Re-check accounts every"
+msgstr "重新檢查帳號的間隔"
+
+msgid "Recent"
+msgstr "最近"
+
+msgid "Recent folders"
+msgstr "最近使用的資料夾"
+
+msgid "Reconnect"
+msgstr "重新連線"
+
+msgid "Reconnect failed: {}"
+msgstr "重新連線失敗：{}"
+
+msgid "Reconnect now"
+msgstr "立即重新連線"
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr "空間要求等待至少這麼久時重新連線"
+
+msgid "Reconnected: {}"
+msgstr "已重新連線：{}"
+
+msgid "Reconnecting…"
+msgstr "正在重新連線…"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Remove all finished"
+msgstr "移除所有已完成"
+
+msgid "Remove finished"
+msgstr "移除已完成"
+
+msgid "Remove from list"
+msgstr "從清單中移除"
+
+msgid "Remove link"
+msgstr "移除連結"
+
+msgid "Remove offline"
+msgstr "移除離線"
+
+msgid "Remove package"
+msgstr "移除封包"
+
+msgid "Remove speed limit"
+msgstr "取消速度限制"
+
+msgid "Rename"
+msgstr "重新命名"
+
+msgid "Rename the new file"
+msgstr "重新命名新檔案"
+
+msgid "Rename…"
+msgstr "重新命名…"
+
+msgid "Reserve disk space before downloading"
+msgstr "下載前預留磁碟空間"
+
+msgid "Reset columns"
+msgstr "重設欄位"
+
+msgid "Reset this page"
+msgstr "重設此頁"
+
+msgid "Restart from zero"
+msgstr "從頭開始"
+
+msgid "Resume"
+msgstr "繼續"
+
+msgid "Resume all"
+msgstr "全部繼續"
+
+msgid "Resume interrupted downloads"
+msgstr "續傳中斷的下載"
+
+msgid "Retries before an error"
+msgstr "發生錯誤前的重試次數"
+
+msgid "Retry"
+msgstr "重試"
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr "規則會在每個符合的日子執行。速度限制與暫停在兩個時間之間生效；開始、停止、重新連線與關機在第一個時間執行。"
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr "透過 cmd /C 執行，例如重新啟動網路連線的指令碼。"
+
+msgid "Saturday"
+msgstr "星期六"
+
+msgid "Save folder: default"
+msgstr "儲存位置：預設"
+
+msgid "Save package to…"
+msgstr "將封包儲存到…"
+
+msgid "Save to"
+msgstr "儲存到"
+
+msgid "Saved"
+msgstr "已儲存"
+
+msgid "Saved as"
+msgstr "另存為"
+
+msgid "Saved, checked on first download"
+msgstr "已儲存，首次下載時檢查"
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr "在未完成檔案旁儲存進度，並從精確的位元組處繼續。"
+
+msgid "Saving to"
+msgstr "儲存到"
+
+msgid "Scheduler"
+msgstr "排程器"
+
+msgid "Search all settings"
+msgstr "搜尋所有設定"
+
+msgid "Secure DNS"
+msgstr "安全 DNS"
+
+msgid "Select all"
+msgstr "全選"
+
+msgid "Select none"
+msgstr "全不選"
+
+msgid "Send a test message"
+msgstr "傳送測試訊息"
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr "下載完成或失敗時傳送 Discord 或 Telegram 訊息，並執行你自己的命令。"
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr "伺服器設定 › 整合 › Webhook。"
+
+msgid "Server unreachable"
+msgstr "無法連線到伺服器"
+
+msgid "Service"
+msgstr "服務"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings copied as JSON"
+msgstr "設定已複製為 JSON"
+
+msgid "Settings file: {}"
+msgstr "設定檔：{}"
+
+msgid "Show advanced"
+msgstr "顯示進階選項"
+
+msgid "Show all"
+msgstr "全部顯示"
+
+msgid "Show speed in the window title"
+msgstr "在視窗標題中顯示速度"
+
+msgid "Shut down"
+msgstr "關機"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Skip"
+msgstr "略過"
+
+msgid "Skip the file (no captcha at all)"
+msgstr "略過檔案（完全不處理驗證碼）"
+
+msgid "Sleep"
+msgstr "睡眠"
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr "有些伺服器會拒絕過多的同時連線。BDownloader 從這個上限開始，在伺服器回覆「請求過多」時自動降低。"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Speed limit"
+msgstr "速度限制"
+
+msgid "Speed limit for this file"
+msgstr "此檔案的速度限制"
+
+msgid "Speed limit for this file…"
+msgstr "此檔案的速度限制…"
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr "在伺服器允許時，將檔案分段平行下載。"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Start all"
+msgstr "全部開始"
+
+msgid "Start all downloads"
+msgstr "開始所有下載"
+
+msgid "Start downloads when BDownloader opens"
+msgstr "開啟 BDownloader 時開始下載"
+
+msgid "Start new links automatically"
+msgstr "自動開始新連結"
+
+msgid "Start new links without the link grabber"
+msgstr "新連結不經過連結收集器直接開始"
+
+msgid "Start selected"
+msgstr "開始所選"
+
+msgid "Start {} files ({})"
+msgstr "開始 {} 個檔案（{}）"
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr "初始上限，伺服器拒絕時自動降低。"
+
+msgid "Starts minimized in the tray."
+msgstr "啟動時最小化到系統匣。"
+
+msgid "Starts the checked links that are shown"
+msgstr "開始已勾選且顯示的連結"
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr "依排程開始、暫停、限速、重新連線或關閉電腦。"
+
+msgid "Status"
+msgstr "狀態"
+
+msgid "Status · format · folder"
+msgstr "狀態 · 格式 · 資料夾"
+
+msgid "Stop and reset"
+msgstr "停止並重設"
+
+msgid "Stop seeding at ratio"
+msgstr "達到比率時停止分享"
+
+msgid "Stream {}"
+msgstr "串流 {}"
+
+msgid "Streams"
+msgstr "串流"
+
+msgid "Sub-folder per archive"
+msgstr "每個壓縮檔一個子資料夾"
+
+msgid "Subtitle languages"
+msgstr "字幕語言"
+
+msgid "Sunday"
+msgstr "星期日"
+
+msgid "Switch to dark theme"
+msgstr "切換到深色主題"
+
+msgid "Switch to light theme"
+msgstr "切換到淺色主題"
+
+msgid "System settings"
+msgstr "系統設定"
+
+msgid "Telegram bot token"
+msgstr "Telegram 機器人權杖"
+
+msgid "Telegram chat id"
+msgstr "Telegram 聊天 ID"
+
+msgid "Test"
+msgstr "測試"
+
+msgid "Test failed: {}"
+msgstr "測試失敗：{}"
+
+msgid "Test message from BDownloader"
+msgstr "來自 BDownloader 的測試訊息"
+
+msgid "Test sent"
+msgstr "已傳送測試"
+
+msgid "Test the reconnection"
+msgstr "測試重新連線"
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr "合併後影片的檔案格式。mp4 到處都能播放；mkv 支援更多音軌與字幕軌。"
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr "一開始就在磁碟上預留完整檔案大小：檔案不會產生碎片，也能立即知道空間是否足夠。"
+
+msgid "The link grabber is empty"
+msgstr "連結收集器是空的"
+
+msgid "The list is on the Extraction screen."
+msgstr "清單在「解壓縮」畫面。"
+
+msgid "The page shows no file name or size"
+msgstr "頁面沒有顯示檔名或大小"
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr "這個網站只有在驗證碼或瀏覽器檢查之後才顯示檔案"
+
+msgid "Theme"
+msgstr "主題"
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr "此空間需要工作階段才能列出檔案：下載時檢查"
+
+msgid "Thursday"
+msgstr "星期四"
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr "開啟網站時，BDownloader 會先向 DNS 伺服器查詢其位址。有些網路業者會對部分檔案空間回傳封鎖頁面。使用安全 DNS 時，BDownloader 會以加密方式（DNS over HTTPS）查詢你選擇的伺服器。只有 BDownloader 的下載會使用它：Windows、網路卡和其他程式仍使用原本的 DNS。關閉即可恢復。影片（yt-dlp）和種子使用系統 DNS。"
+
+msgid "To the bottom"
+msgstr "移到最下面"
+
+msgid "To the top"
+msgstr "移到最上面"
+
+msgid "Too many requests"
+msgstr "請求過多"
+
+msgid "Top left"
+msgstr "左上"
+
+msgid "Top right"
+msgstr "右上"
+
+msgid "TorBox is preparing the file…"
+msgstr "TorBox 正在準備檔案…"
+
+msgid "Torrent"
+msgstr "種子"
+
+msgid "Tray icon"
+msgstr "系統匣圖示"
+
+msgid "Try passwords from the list"
+msgstr "嘗試清單中的密碼"
+
+msgid "Tuesday"
+msgstr "星期二"
+
+msgid "Turn off the computer"
+msgstr "關閉電腦"
+
+msgid "Type"
+msgstr "類型"
+
+msgid "Type the code to continue the download"
+msgstr "輸入驗證碼以繼續下載"
+
+msgid "Type the code you see. The download continues by itself."
+msgstr "輸入你看到的驗證碼。下載會自動繼續。"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Unlimited"
+msgstr "不限速"
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr "解壓縮已完成的 RAR、ZIP 和 7z 封包，嘗試封包密碼與你的清單。"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Upload limit"
+msgstr "上傳限制"
+
+msgid "Use"
+msgstr "使用"
+
+msgid "Use next mirror"
+msgstr "使用下一個鏡像"
+
+msgid "Use the default folder"
+msgstr "使用預設資料夾"
+
+msgid "Used when the hoster or account allows it."
+msgstr "在空間或帳號允許時使用。"
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr "合併影片與音訊時使用（需要 ffmpeg）。"
+
+msgid "User name or e-mail"
+msgstr "使用者名稱或電子郵件"
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr "使用下載檔案旁的 .sfv、.md5、.sha1 和 .sha256 檔案。"
+
+msgid "VIDEO"
+msgstr "影片"
+
+msgid "Verify packages with their checksum files"
+msgstr "用檢查碼檔案驗證封包"
+
+msgid "Video (yt-dlp)"
+msgstr "影片 (yt-dlp)"
+
+msgid "Video quality for automatic starts"
+msgstr "自動開始時的影片畫質"
+
+msgid "Video sites (yt-dlp)"
+msgstr "影片網站 (yt-dlp)"
+
+msgid "Videos"
+msgstr "影片"
+
+msgid "Wait"
+msgstr "等待"
+
+msgid "Wait for my answer"
+msgstr "等待我的輸入"
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr "沒有可用帳號時，於背景處理等待時間與網站步驟。"
+
+msgid "Waiting for a connection"
+msgstr "正在等待連線"
+
+msgid "Waiting for the server"
+msgstr "正在等待伺服器"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Watch clipboard"
+msgstr "監看剪貼簿"
+
+msgid "Web page scan"
+msgstr "網頁掃描"
+
+msgid "Wednesday"
+msgstr "星期三"
+
+msgid "Weekdays"
+msgstr "工作日"
+
+msgid "Weekends"
+msgstr "週末"
+
+msgid "When a download fails"
+msgstr "下載失敗時"
+
+msgid "When a download finishes"
+msgstr "下載完成時"
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr "資料夾中已有同名檔案時：保留兩者（新檔案變為「名稱 (1)」）、略過下載，或取代舊檔案。"
+
+msgid "When a package finishes"
+msgstr "封包完成時"
+
+msgid "When a site asks \"I am not a robot\""
+msgstr "當網站要求「我不是機器人」時"
+
+msgid "When an extraction ends"
+msgstr "解壓縮結束時"
+
+msgid "When the queue is finished"
+msgstr "佇列完成後"
+
+msgid "Where to find it: {}"
+msgstr "取得位置：{}"
+
+msgid "Windows notifications"
+msgstr "Windows 通知"
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr "使用 debrid 服務時，一個帳號就能解鎖大多數空間。進階帳號使用空間的官方 API。機密資訊存放在 Windows 認證管理員中。"
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr "同一空間同時有進階帳號與 debrid 服務時，優先使用 debrid 服務。"
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr "沒有帳號時，BDownloader 會像網站訪客一樣在背景下載：點過免費下載頁面並等待網站規定的時間（倒數會顯示在清單中）。當網站要求輸入驗證碼時，會跳出小視窗讓你在 BDownloader 中輸入。"
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr "YouTube 與類似網站：選擇畫質或僅音訊。yt-dlp 會在需要時取得。"
+
+msgid "Your LinkSnappy login"
+msgstr "你的 LinkSnappy 登入資訊"
+
+msgid "Your Mega-Debrid login"
+msgstr "你的 Mega-Debrid 登入資訊"
+
+msgid "Your Rapidgator login"
+msgstr "你的 Rapidgator 登入資訊"
+
+msgid "Your internet is cut for a few seconds."
+msgstr "你的網路會中斷幾秒鐘。"
+
+msgid "advanced"
+msgstr "進階"
+
+msgid "after restart"
+msgstr "重新啟動後生效"
+
+msgid "e.g. 2.5"
+msgstr "例如 2.5"
+
+msgid "empty folder"
+msgstr "空資料夾"
+
+msgid "file offline: {}"
+msgstr "檔案離線：{}"
+
+msgid "file removed"
+msgstr "檔案已移除"
+
+msgid "files"
+msgstr "個檔案"
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr "主機:連接埠，用於 HTTP 或 SOCKS5。"
+
+msgid "hours"
+msgstr "小時"
+
+msgid "last 60 s"
+msgstr "最近 60 秒"
+
+msgid "max"
+msgstr "最多"
+
+msgid "min"
+msgstr "分鐘"
+
+msgid "not shared publicly"
+msgstr "未公開分享"
+
+msgid "one per line, tried in order"
+msgstr "每行一個，依序嘗試"
+
+msgid "only"
+msgstr "只顯示"
+
+msgid "removed"
+msgstr "已移除"
+
+msgid "s"
+msgstr "秒"
+
+msgid "times"
+msgstr "次"
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr "影片連結：請開啟影片模組並在設定中安裝 yt-dlp"
+
+msgid "web page without file links"
+msgstr "沒有檔案連結的網頁"
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr "是網頁而不是檔案（請開啟網頁掃描）"
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr "{event}、{name}、{path} 和 {package} 會被替換為實際值。"
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} 個檔案"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} 個連結"
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] "偵測到 {n} 個連結"
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr "已隱藏 {} 個進階選項。開啟「顯示進階選項」即可查看。"
+
+msgid "{} connections ({} active)"
+msgstr "{} 個連線（{} 個使用中）"
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr "{} 的免費模式需要在瀏覽器中驗證：已略過"
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr "{} 的免費模式需要在你的瀏覽器中驗證：請在瀏覽器中開啟連結"
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr "{} 的免費模式需要在你的瀏覽器中驗證：已在瀏覽器中開啟頁面"
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr "顯示 {} / {} 個連結，{} 個被篩選隱藏"
+
+msgid "{} online"
+msgstr "{} 個線上"
+
+msgid "{} s left"
+msgstr "剩餘 {} 秒"
+
+msgid "{} s left · {} more waiting"
+msgstr "剩餘 {} 秒 · 另有 {} 個在等待"
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr "{}：請新增進階或 debrid 帳號，或開啟免費模式"
+
+msgid "{}: file offline: {}"
+msgstr "{}：檔案離線：{}"
+
+msgid "{}p video + audio"
+msgstr "{}p 影片 + 音訊"
+
+msgid "Start {}"
+msgstr "開始 {} 個"
+
