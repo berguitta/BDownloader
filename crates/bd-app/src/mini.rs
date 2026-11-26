@@ -11,6 +11,7 @@ use crate::{format, AppWindow, MiniWindow};
 pub fn open(app: &mut App, ui: &AppWindow) {
     if app.mini.is_none() {
         let Ok(mini) = MiniWindow::new() else { return };
+        mini.set_font_family(ui.get_font_family());
         wire(&mini, ui.as_weak());
         app.mini = Some(mini);
     }

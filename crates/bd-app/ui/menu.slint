@@ -1,0 +1,209 @@
+// Context menu drawn by the app, styled like the rest of it. The entries are
+// built in Rust (src/menu.rs) for the row that was right-clicked; this file
+// only draws them, handles the mouse, and forwards keys.
+
+import { Theme, Icons, Icon } from "theme.slint";
+
+export struct MenuEntry {
+    id: string,
+    label: string,
+    icon: string,
+    enabled: bool,
+    // Shows a check mark (columns, priority).
+    checked: bool,
+    separator: bool,
+    // Opens a submenu on hover or with the right arrow key.
+    has-sub: bool,
+    danger: bool,
+}
+
+export global MenuState {
+    in-out property <bool> open;
+    in property <[MenuEntry]> entries;
+    in property <[MenuEntry]> sub-entries;
+    // Highlighted entry (mouse or keyboard), -1 for none.
+    in-out property <int> current: -1;
+    // Entry whose submenu is shown, -1 for none.
+    in-out property <int> sub-parent: -1;
+    in-out property <int> sub-current: -1;
+    // Where the pointer was, in window coordinates.
+    in property <length> x;
+    in property <length> y;
+    // The keyboard is in the submenu.
+    in-out property <bool> in-sub;
+    // y of each entry inside the panel, so a submenu lines up with its parent.
+    in property <[length]> offsets;
+
+    callback activated(string);
+    callback open-sub(int);
+    // "up", "down", "left", "right", "enter", "escape", "home", "end".
+    callback key(string);
+    callback closed();
+}
+
+global MenuMetrics {
+    out property <length> item: 30px;
+    out property <length> separator: 9px;
+    out property <length> pad: 5px;
+    out property <length> width: 250px;
+}
+
+component MenuItemView inherits Rectangle {
+    in property <MenuEntry> entry;
+    in property <bool> highlighted;
+    in property <bool> sub-open;
+    callback hovered();
+    callback clicked();
+    height: entry.separator ? MenuMetrics.separator : MenuMetrics.item;
+    if entry.separator: Rectangle {
+        x: 8px;
+        width: parent.width - 16px;
+        height: 1px;
+        background: Theme.ln;
+    }
+    if !entry.separator: Rectangle {
+        x: MenuMetrics.pad;
+        width: parent.width - 2 * MenuMetrics.pad;
+        border-radius: 6px;
+        background: !entry.enabled ? transparent : ta.pressed ? Theme.ln : root.highlighted || root.sub-open ? (entry.danger ? Theme.er.with-alpha(0.12) : Theme.accs) : transparent;
+        ta := TouchArea {
+            enabled: entry.enabled;
+            mouse-cursor: entry.enabled ? pointer : default;
+            changed has-hover => {
+                if self.has-hover { root.hovered(); }
+            }
+            clicked => { root.clicked(); }
+        }
+        HorizontalLayout {
+            padding-left: 8px;
+            padding-right: 8px;
+            spacing: 9px;
+            VerticalLayout {
+                alignment: center;
+                width: 16px;
+                if entry.checked: Icon { width: 16px; height: 16px; commands: Icons.check; stroke: Theme.acc; stroke-width: 2.2px; }
+                if !entry.checked && entry.icon != "": Icon {
+                    width: 16px;
+                    height: 16px;
+                    commands: entry.icon;
+                    stroke: !entry.enabled ? Theme.mut.with-alpha(0.5) : entry.danger ? Theme.er : root.highlighted ? Theme.ink : Theme.mut;
+                }
+            }
+            Text {
+                text: entry.label;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+                overflow: elide;
+                font-size: 13.5px;
+                color: !entry.enabled ? Theme.mut.with-alpha(0.6) : entry.danger ? Theme.er : Theme.ink;
+            }
+            if entry.has-sub: VerticalLayout {
+                alignment: center;
+                Icon { width: 14px; height: 14px; commands: Icons.chevron; stroke: Theme.mut; }
+            }
+        }
+    }
+}
+
+component MenuPanel inherits Rectangle {
+    in property <[MenuEntry]> entries;
+    in property <int> current;
+    in property <int> open-sub: -1;
+    callback hovered(int);
+    callback clicked(int);
+    width: MenuMetrics.width;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: Theme.ln;
+    background: Theme.win;
+    drop-shadow-blur: 18px;
+    drop-shadow-offset-y: 6px;
+    drop-shadow-color: Theme.dark ? #00000099 : #0000003a;
+    // Swallow clicks on the panel itself (gaps, separators).
+    TouchArea {}
+    VerticalLayout {
+        padding-top: MenuMetrics.pad;
+        padding-bottom: MenuMetrics.pad;
+        for entry[i] in root.entries: MenuItemView {
+            entry: entry;
+            highlighted: root.current == i;
+            sub-open: root.open-sub == i;
+            hovered => { root.hovered(i); }
+            clicked => { root.clicked(i); }
+        }
+    }
+}
+
+// The open menu, over the whole window: a click outside or Esc closes it.
+export component ContextMenuOverlay inherits Rectangle {
+    property <length> panel-height: menu-panel.preferred-height;
+    property <length> left: min(MenuState.x, root.width - MenuMetrics.width - 6px);
+    property <length> top: MenuState.y + root.panel-height + 6px > root.height ? max(6px, MenuState.y - root.panel-height) : MenuState.y;
+    property <length> sub-height: sub-panel.preferred-height;
+    property <length> sub-anchor: root.top + root.offset-of(MenuState.sub-parent) - MenuMetrics.pad;
+    property <bool> sub-on-left: root.left + 2 * MenuMetrics.width - 4px > root.width;
+
+    function offset-of(index: int) -> length {
+        return index >= 0 && index < MenuState.offsets.length ? MenuState.offsets[index] : 0;
+    }
+
+    TouchArea {
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down {
+                MenuState.open = false;
+                MenuState.closed();
+            }
+        }
+    }
+    focus := FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.UpArrow { MenuState.key("up"); return accept; }
+            if event.text == Key.DownArrow { MenuState.key("down"); return accept; }
+            if event.text == Key.LeftArrow { MenuState.key("left"); return accept; }
+            if event.text == Key.RightArrow { MenuState.key("right"); return accept; }
+            if event.text == Key.Return || event.text == " " { MenuState.key("enter"); return accept; }
+            if event.text == Key.Escape { MenuState.key("escape"); return accept; }
+            if event.text == Key.Home { MenuState.key("home"); return accept; }
+            if event.text == Key.End { MenuState.key("end"); return accept; }
+            reject
+        }
+    }
+    menu-panel := MenuPanel {
+        x: root.left;
+        y: root.top;
+        height: self.preferred-height;
+        entries: MenuState.entries;
+        current: MenuState.in-sub ? -1 : MenuState.current;
+        open-sub: MenuState.sub-parent;
+        hovered(i) => {
+            MenuState.in-sub = false;
+            MenuState.current = i;
+            if MenuState.entries[i].has-sub {
+                MenuState.open-sub(i);
+            } else {
+                MenuState.sub-parent = -1;
+            }
+        }
+        clicked(i) => {
+            if MenuState.entries[i].has-sub {
+                MenuState.open-sub(i);
+            } else {
+                MenuState.activated(MenuState.entries[i].id);
+            }
+        }
+    }
+    sub-panel := MenuPanel {
+        visible: MenuState.sub-parent >= 0;
+        x: root.sub-on-left ? root.left - MenuMetrics.width + 4px : root.left + MenuMetrics.width - 4px;
+        y: min(root.sub-anchor, root.height - root.sub-height - 6px);
+        height: self.preferred-height;
+        entries: MenuState.sub-entries;
+        current: MenuState.in-sub ? MenuState.sub-current : -1;
+        hovered(i) => {
+            MenuState.in-sub = true;
+            MenuState.sub-current = i;
+        }
+        clicked(i) => { MenuState.activated(MenuState.sub-entries[i].id); }
+    }
+    init => { focus.focus(); }
+}

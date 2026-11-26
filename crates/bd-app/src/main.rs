@@ -9,6 +9,7 @@ mod favicon;
 mod format;
 mod frame;
 mod i18n;
+mod menu;
 mod mini;
 mod platform;
 mod scheduler;
@@ -57,6 +58,8 @@ fn main() -> Result<()> {
     let resolver = HosterResolver::new(engine.client().clone());
     manager.set_resolver(resolver.clone());
     let grabber = Grabber::new(engine, runtime.handle().clone());
+    // Link checks may ask the user's debrid services when a hoster cannot tell.
+    grabber.set_resolver(resolver.clone());
 
     #[cfg(feature = "snapshot")]
     let snapshot = snapshot::Snapshot::from_env();
@@ -66,7 +69,8 @@ fn main() -> Result<()> {
     }
 
     let ui = AppWindow::new()?;
-    i18n::select(i18n::index_of(&settings.language));
+    let code = i18n::select(i18n::index_of(&settings.language));
+    ui.set_font_family(i18n::font_of(code).into());
     let rows = Rc::new(VecModel::<JobRow>::default());
     ui.global::<DownloadsState>().set_rows(ModelRc::from(rows.clone()));
     let grab_rows = Rc::new(VecModel::<GrabRow>::default());
@@ -109,6 +113,11 @@ fn main() -> Result<()> {
         grab_rows,
         grab_revision: u64::MAX,
         closed_packages: HashSet::new(),
+        grab_targets: Vec::new(),
+        hidden_hosts: HashSet::new(),
+        hidden_statuses: HashSet::new(),
+        grab_folder: None,
+        menu: Default::default(),
         saved_revision: 0,
         last_save: Instant::now(),
         messages,
@@ -296,9 +305,46 @@ fn apply_snapshot_options(ui: &AppWindow, app: &Rc<RefCell<App>>, snapshot: &sna
     }
     if let Ok(lang) = std::env::var("BD_SNAPSHOT_LANG") {
         let index = i18n::index_of(&lang);
-        i18n::select(index);
+        let code = i18n::select(index);
+        ui.set_font_family(i18n::font_of(code).into());
         app.borrow_mut().settings.language = lang.clone();
         settings_view::refresh(&app.borrow(), ui);
+    }
+    if let Some((row, x, y)) = std::env::var("BD_SNAPSHOT_MENU").ok().and_then(|v| {
+        let mut parts = v.split(',').map(|p| p.trim().parse::<f32>().ok());
+        Some((parts.next()??, parts.next()??, parts.next()??))
+    }) {
+        // Right-click menu of a download row (-1: column header), to check it.
+        let (weak, sub) = (ui.as_weak(), std::env::var("BD_SNAPSHOT_SUBMENU").ok());
+        Timer::single_shot(Duration::from_millis(2000), move || {
+            if let Some(ui) = weak.upgrade() {
+                ui.global::<DownloadsState>().invoke_open_menu(row as i32, x, y);
+                if let Some(index) = sub.and_then(|s| s.parse::<i32>().ok()) {
+                    let menu = ui.global::<MenuState>();
+                    menu.set_current(index);
+                    menu.invoke_open_sub(index);
+                }
+            }
+        });
+    }
+    if let Some((x, y, text)) = std::env::var("BD_SNAPSHOT_TIP").ok().and_then(|v| {
+        let mut parts = v.splitn(3, ',');
+        Some((parts.next()?.parse::<f32>().ok()?, parts.next()?.parse::<f32>().ok()?, parts.next()?.to_owned()))
+    }) {
+        // Shows the tooltip as a hover would, to check how it looks.
+        let tip = ui.global::<Tooltip>();
+        tip.set_x(x);
+        tip.set_y(y);
+        tip.set_text(text.into());
+        tip.set_visible(true);
+    }
+    {
+        let weak = ui.as_weak();
+        Timer::single_shot(Duration::from_millis(1800), move || {
+            if let Some(ui) = weak.upgrade() {
+                tracing::info!(min_width = ui.get_content_min_width(), page = ui.get_page(), "snapshot layout");
+            }
+        });
     }
     if std::env::var("BD_SNAPSHOT_START").is_ok() {
         let (weak, a) = (ui.as_weak(), app.clone());
