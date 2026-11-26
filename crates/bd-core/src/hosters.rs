@@ -165,7 +165,8 @@ fn free_direct(url: &Url) -> Option<Url> {
     }
 }
 
-/// Result of checking a hoster link for the link grabber.
+/// Result of checking a hoster link for the link grabber, before anything is
+/// downloaded.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum LinkCheck {
     Online {
@@ -173,25 +174,50 @@ pub enum LinkCheck {
         size: Option<u64>,
     },
     Offline(String),
-    /// Could not tell (the page gives nothing reliable).
-    Unknown,
+    /// The hoster cannot tell without a captcha, a browser or an account.
+    /// The text says why; the link can still be downloaded.
+    Unknown(String),
+    /// The check itself failed (network, server error): worth checking again.
+    Error(String),
 }
 
-/// Checks a hoster link without downloading it: free APIs when the hoster
-/// has one, otherwise the file page.
+/// Reasons shown for [`LinkCheck::Unknown`]. Kept as constants so the app can
+/// translate them.
+pub const UNKNOWN_CAPTCHA: &str = "The site shows the file only after a captcha or a browser check";
+pub const UNKNOWN_NO_INFO: &str = "The page shows no file name or size";
+pub const UNKNOWN_SESSION: &str = "This hoster needs a session to list files: checked when downloading";
+pub const UNKNOWN_HOSTER: &str = "No check available for this hoster: checked when downloading";
+
+/// Checks a hoster link without downloading it: the hoster's free API when
+/// it has one, otherwise the file page read like a visitor.
+///
+/// This is the check hook of the hoster modules: a hoster with a cheaper or
+/// more reliable way to check a link gets its own arm here (see
+/// `docs/adding-a-hoster.md`). It never solves a captcha: when the site hides
+/// the file behind one, the answer is [`LinkCheck::Unknown`].
 pub async fn check_link(url: &Url) -> LinkCheck {
     let result = match free_mode_of(url) {
         Some(Free::OneFichier) => free::onefichier_check(url).await,
-        Some(Free::Pixeldrain | Free::Dropbox | Free::GoogleDrive | Free::Gofile) => return LinkCheck::Unknown,
+        Some(Free::Pixeldrain) => free::pixeldrain_check(url).await,
+        Some(Free::Dropbox) => match free_direct(url) {
+            Some(direct) => free::head_info(&direct).await,
+            None => return LinkCheck::Unknown(UNKNOWN_HOSTER.to_owned()),
+        },
+        Some(Free::Gofile) => return LinkCheck::Unknown(UNKNOWN_SESSION.to_owned()),
         Some(_) => free::page_info(url).await,
-        None => return LinkCheck::Unknown,
+        None => return LinkCheck::Unknown(UNKNOWN_HOSTER.to_owned()),
     };
+    link_check_of(result)
+}
+
+fn link_check_of(result: Result<PageInfo, FreeError>) -> LinkCheck {
     match result {
         Ok(PageInfo { offline: true, .. }) => LinkCheck::Offline("file removed".to_owned()),
-        Ok(PageInfo { name: None, size: None, .. }) => LinkCheck::Unknown,
+        Ok(PageInfo { name: None, size: None, .. }) => LinkCheck::Unknown(UNKNOWN_NO_INFO.to_owned()),
         Ok(PageInfo { name, size, .. }) => LinkCheck::Online { name, size },
         Err(FreeError::Offline(why)) => LinkCheck::Offline(why),
-        Err(_) => LinkCheck::Unknown,
+        Err(FreeError::Captcha(_)) => LinkCheck::Unknown(UNKNOWN_CAPTCHA.to_owned()),
+        Err(FreeError::Other(why)) => LinkCheck::Error(why),
     }
 }
 
@@ -683,6 +709,54 @@ impl HosterResolver {
         Self::resolved(link, None, "Rapidgator premium")
     }
 
+    /// Link grabber check: the hoster's own check first; when it cannot tell,
+    /// the link-check API of a configured debrid service.
+    pub async fn check_link(&self, url: &Url) -> LinkCheck {
+        let first = check_link(url).await;
+        if matches!(first, LinkCheck::Online { .. } | LinkCheck::Offline(_)) {
+            return first;
+        }
+        for svc in SERVICES.iter().filter(|s| s.kind == ServiceKind::Debrid) {
+            let Some((_, secret)) = self.account_for(svc.id) else { continue };
+            let check = match svc.id {
+                "real-debrid" => self.real_debrid_check(url, &secret).await,
+                "alldebrid" => self.alldebrid_check(url, &secret).await,
+                _ => continue,
+            };
+            match check {
+                Ok(Some(found)) => return found,
+                Ok(None) => {}
+                Err(e) => tracing::debug!(service = svc.id, error = %e, "debrid link check failed"),
+            }
+        }
+        first
+    }
+
+    /// <https://api.real-debrid.com/#post-unrestrict-check>
+    async fn real_debrid_check(&self, url: &Url, token: &str) -> Result<Option<LinkCheck>, String> {
+        let body = self
+            .json(
+                self.client
+                    .post("https://api.real-debrid.com/rest/1.0/unrestrict/check")
+                    .bearer_auth(token)
+                    .form(&[("link", url.as_str())]),
+            )
+            .await?;
+        Ok(real_debrid_check_of(&body))
+    }
+
+    /// <https://docs.alldebrid.com/#link-infos>
+    async fn alldebrid_check(&self, url: &Url, key: &str) -> Result<Option<LinkCheck>, String> {
+        let body = self
+            .json(self.client.get("https://api.alldebrid.com/v4/link/infos").query(&[
+                ("agent", AGENT),
+                ("apikey", key),
+                ("link[]", url.as_str()),
+            ]))
+            .await?;
+        Ok(alldebrid_check_of(&body))
+    }
+
     /// Validates an account and returns a short summary.
     pub async fn check_account(&self, service_id: &str, username: &str, secret: &str) -> Result<AccountCheck, String> {
         let checked_later =
@@ -790,6 +864,29 @@ fn summary(user: Option<&str>, premium: bool, until: Option<String>) -> String {
     s
 }
 
+/// Real-Debrid check answer: `filename`/`filesize`, or an error code.
+fn real_debrid_check_of(body: &Value) -> Option<LinkCheck> {
+    if let Some(name) = body["filename"].as_str().filter(|n| !n.is_empty()) {
+        return Some(LinkCheck::Online { name: Some(name.to_owned()), size: body["filesize"].as_u64() });
+    }
+    let error = body["error"].as_str().unwrap_or_default();
+    (error.contains("unavailable_file") || error.contains("file_unavailable"))
+        .then(|| LinkCheck::Offline("file removed".to_owned()))
+}
+
+/// AllDebrid `link/infos` answer: one entry per link, with `error` when down.
+fn alldebrid_check_of(body: &Value) -> Option<LinkCheck> {
+    if body["status"] != "success" {
+        return None;
+    }
+    let info = &body["data"]["infos"][0];
+    if info["error"]["code"] == "LINK_DOWN" {
+        return Some(LinkCheck::Offline("file removed".to_owned()));
+    }
+    let name = info["filename"].as_str().filter(|n| !n.is_empty())?;
+    Some(LinkCheck::Online { name: Some(name.to_owned()), size: info["size"].as_u64() })
+}
+
 fn api_error(value: &Value, field: &str) -> String {
     value[field]
         .as_str()
@@ -845,6 +942,39 @@ mod tests {
             "https://www.dropbox.com/s/x/file.zip?dl=1"
         );
         assert_eq!(free_direct(&url("https://1fichier.com/?abc")), None);
+    }
+
+    #[test]
+    fn link_checks_never_claim_online_behind_a_captcha() {
+        assert_eq!(
+            link_check_of(Err(FreeError::Captcha(url("https://a.example/x")))),
+            LinkCheck::Unknown(UNKNOWN_CAPTCHA.to_owned())
+        );
+        assert_eq!(link_check_of(Ok(PageInfo::default())), LinkCheck::Unknown(UNKNOWN_NO_INFO.to_owned()));
+        assert_eq!(
+            link_check_of(Ok(PageInfo { offline: true, ..PageInfo::default() })),
+            LinkCheck::Offline("file removed".to_owned())
+        );
+        assert_eq!(link_check_of(Err(FreeError::Other("HTTP 502".into()))), LinkCheck::Error("HTTP 502".into()));
+        assert_eq!(
+            link_check_of(Ok(PageInfo { name: Some("a.zip".into()), size: Some(3), offline: false })),
+            LinkCheck::Online { name: Some("a.zip".into()), size: Some(3) }
+        );
+    }
+
+    #[test]
+    fn debrid_link_check_answers() {
+        let rd = serde_json::json!({ "host": "x", "filename": "a.rar", "filesize": 42, "supported": 1 });
+        assert_eq!(real_debrid_check_of(&rd), Some(LinkCheck::Online { name: Some("a.rar".into()), size: Some(42) }));
+        let rd_down = serde_json::json!({ "error": "unavailable_file", "error_code": 24 });
+        assert_eq!(real_debrid_check_of(&rd_down), Some(LinkCheck::Offline("file removed".into())));
+        assert_eq!(real_debrid_check_of(&serde_json::json!({ "error": "hoster_unsupported" })), None);
+
+        let ad = serde_json::json!({ "status": "success", "data": { "infos": [{ "filename": "b.zip", "size": 7 }] } });
+        assert_eq!(alldebrid_check_of(&ad), Some(LinkCheck::Online { name: Some("b.zip".into()), size: Some(7) }));
+        let ad_down =
+            serde_json::json!({ "status": "success", "data": { "infos": [{ "error": { "code": "LINK_DOWN" } }] } });
+        assert_eq!(alldebrid_check_of(&ad_down), Some(LinkCheck::Offline("file removed".into())));
     }
 
     #[tokio::test]

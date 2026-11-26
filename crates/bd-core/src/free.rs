@@ -944,10 +944,73 @@ pub struct PageInfo {
     pub offline: bool,
 }
 
+/// Reads the file page like a visitor. A browser check, or a captcha in front
+/// of a page that shows no file name, is returned as `FreeError::Captcha`:
+/// only a human in a browser can see what is behind it.
 pub async fn page_info(url: &Url) -> FreeResult<PageInfo> {
     let client = session_client();
-    let (_, html) = get_text(&client, url).await?;
-    Ok(PageInfo { name: name_on_page(&html), size: size_on_page(&html), offline: looks_offline(&html) })
+    let response = client.get(url.clone()).send().await.map_err(net)?;
+    let status = response.status().as_u16();
+    if status == 404 || status == 410 {
+        return Err(FreeError::Offline(format!("HTTP {status}")));
+    }
+    let html = response.text().await.map_err(other)?;
+    page_info_of(status, &html).ok_or_else(|| FreeError::Captcha(url.clone()))
+}
+
+/// Pure part of [`page_info`]: `None` when the page is a browser check or a
+/// captcha that hides the file.
+fn page_info_of(status: u16, html: &str) -> Option<PageInfo> {
+    if is_browser_check(status, html) {
+        return None;
+    }
+    let info = PageInfo { name: name_on_page(html), size: size_on_page(html), offline: looks_offline(html) };
+    if !info.offline && info.name.is_none() && info.size.is_none() && captcha_on(html).is_some() {
+        return None;
+    }
+    Some(info)
+}
+
+/// Pixeldrain's public file API: <https://pixeldrain.com/api> (`/api/file/{id}/info`).
+pub async fn pixeldrain_check(url: &Url) -> FreeResult<PageInfo> {
+    let id = url
+        .path_segments()
+        .and_then(|mut s| match (s.next(), s.next(), s.next()) {
+            (Some("u"), Some(id), _) | (Some("api"), Some("file"), Some(id)) => Some(id.to_owned()),
+            _ => None,
+        })
+        .filter(|id| !id.is_empty())
+        .ok_or_else(|| other("not a Pixeldrain file link"))?;
+    let response =
+        session_client().get(format!("https://pixeldrain.com/api/file/{id}/info")).send().await.map_err(net)?;
+    if response.status().as_u16() == 404 {
+        return Err(FreeError::Offline("removed".into()));
+    }
+    let info: Value = response.json().await.map_err(other)?;
+    Ok(PageInfo {
+        name: info["name"].as_str().map(str::to_owned),
+        size: info["size"].as_u64(),
+        offline: info["success"] == false,
+    })
+}
+
+/// Name and size of a direct link from the answer headers, without the body.
+pub async fn head_info(url: &Url) -> FreeResult<PageInfo> {
+    let response = session_client().head(url.clone()).send().await.map_err(net)?;
+    let status = response.status().as_u16();
+    if matches!(status, 404 | 409 | 410) {
+        return Err(FreeError::Offline(format!("HTTP {status}")));
+    }
+    if status >= 400 {
+        return Err(FreeError::Other(format!("HTTP {status}")));
+    }
+    let headers = response.headers();
+    let name = headers
+        .get(reqwest::header::CONTENT_DISPOSITION)
+        .and_then(|v| v.to_str().ok())
+        .and_then(bd_net::file_name_from_disposition);
+    let size = headers.get(reqwest::header::CONTENT_LENGTH).and_then(|v| v.to_str().ok()?.parse().ok());
+    Ok(PageInfo { name, size, offline: false })
 }
 
 /// 1fichier offers a free API to check links: `url;name;size` per line.
@@ -974,6 +1037,16 @@ pub async fn onefichier_check(url: &Url) -> FreeResult<PageInfo> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn page_checks_stop_at_browser_checks_and_captchas() {
+        let cloudflare = "<html><head><title>Just a moment...</title></head></html>";
+        assert_eq!(page_info_of(503, cloudflare), None);
+        let hidden = r#"<form><div class="g-recaptcha" data-sitekey="k"></div></form>"#;
+        assert_eq!(page_info_of(200, hidden), None, "a captcha hides the file");
+        let shown = r#"<h2>clip.mp4</h2><span>Size: 12 MB</span><div class="g-recaptcha"></div>"#;
+        assert!(page_info_of(200, shown).is_some_and(|i| i.size == Some(12_000_000)));
+    }
 
     const XFS_PAGE: &str = r#"<html><head><title>Download My.Movie.mkv - uploady</title></head><body>
         <h2>My.Movie.mkv</h2><span>Size: 1.4 GB</span>
