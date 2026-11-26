@@ -1,0 +1,1572 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "0 means unlimited."
+msgstr "A 0 korlátlant jelent."
+
+msgid "1 connection"
+msgstr "1 kapcsolat"
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr "Az 1 azt jelenti, hogy annyit adsz vissza, amennyit letöltöttél. A 0 azonnal leáll."
+
+msgid "9666 is the standard port used by link sites."
+msgstr "A 9666 a linkoldalak által használt szabványos port."
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr "Az ellenőrzőösszeg egy fájl ujjlenyomata. Ha a feltöltő .sfv vagy .md5 fájlt mellékel, a BDownloader összeveti őket, hogy észrevegye a sérült letöltéseket."
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr "A fájl részekre oszlik, amelyek egyszerre töltődnek le, ez gyakran sokkal gyorsabb. Az ingyenes tárhelyek általában csak egyet engednek."
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr "Egy weboldalra mutató link a rajta lévő fájl- és tárhelylinkek csomagjává válik."
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr "A proxy minden forgalmat egy másik szerveren keresztül küld. Hagyd a „Rendszerbeállítások” értéket, hacsak nem tudod, hogy szükséged van rá."
+
+msgid "API key"
+msgstr "API-kulcs"
+
+msgid "API token"
+msgstr "API-token"
+
+msgid "Access denied (403)"
+msgstr "Hozzáférés megtagadva (403)"
+
+msgid "Account"
+msgstr "Fiók"
+
+msgid "Accounts"
+msgstr "Fiókok"
+
+msgid "Active"
+msgstr "Aktív"
+
+msgid "Add"
+msgstr "Hozzáadás"
+
+msgid "Add a rule"
+msgstr "Szabály hozzáadása"
+
+msgid "Add an account"
+msgstr "Fiók hozzáadása"
+
+msgid "Add links"
+msgstr "Linkek hozzáadása"
+
+msgid "Add links from clipboard"
+msgstr "Linkek hozzáadása a vágólapról"
+
+msgid "Add {} links"
+msgstr "{} link hozzáadása"
+
+msgid "Added"
+msgstr "Hozzáadva"
+
+msgid "Advanced"
+msgstr "Speciális"
+
+msgid "After a successful extraction"
+msgstr "Sikeres kibontás után"
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr "Letöltés után a BDownloader addig oszt meg, amíg el nem küldi a torrent méretének ennyiszeresét, aztán leáll. A visszaosztás életben tartja a torrenteket."
+
+msgid "After that, the download is retried later."
+msgstr "Ezután a letöltés később újrapróbálkozik."
+
+msgid "All"
+msgstr "Mind"
+
+msgid "All downloads are finished"
+msgstr "Minden letöltés befejeződött"
+
+msgid "All downloads paused"
+msgstr "Minden letöltés szüneteltetve"
+
+msgid "Anti-standby"
+msgstr "Alvásgátló"
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr "Alvásgátló modul. Alapértelmezés szerint csak a számítógép marad ébren."
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr "Bármilyen program vagy szkript, amely a kiválasztott események után indul. Példa: egy szkript, amely ffmpeggel videókat alakít át vagy fájlokat mozgat."
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr "Bármilyen érték, a 0 korlátlant jelent. A jobb alsó sebesség gombbal is."
+
+msgid "Any value, for all downloads together."
+msgstr "Bármilyen érték, az összes letöltésre együtt."
+
+msgid "Applies at the next start"
+msgstr "A következő indításkor lép életbe"
+
+msgid "Apply"
+msgstr "Alkalmaz"
+
+msgid "Archive"
+msgstr "Archívum"
+
+msgid "Archive password"
+msgstr "Archívum jelszava"
+
+msgid "Archive queue"
+msgstr "Archívumsor"
+
+msgid "Audio only"
+msgstr "Csak hang"
+
+msgid "Audio only (MP3)"
+msgstr "Csak hang (MP3)"
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr "Csak hang (eredeti, M4A/Opus)"
+
+msgid "Automatic extraction"
+msgstr "Automatikus kibontás"
+
+msgid "Avoids fragmentation on hard drives."
+msgstr "Elkerüli a töredezettséget merevlemezeken."
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr "A BDownloader soha nem old meg helyetted captchát. A begépelendő kódok és képek a BDownloaderben jelennek meg. A „Nem vagyok robot” mezők (reCAPTCHA, hCaptcha, Turnstile) csak böngészőben működnek: a BDownloader megnyitja az oldalt, értesít, vagy kihagyja a fájlt. Debrid fiókkal elkerülhetők."
+
+msgid "Best available"
+msgstr "Legjobb elérhető"
+
+msgid "Best quality (video + audio)"
+msgstr "Legjobb minőség (videó + hang)"
+
+msgid "Best up to 1080p"
+msgstr "Legjobb 1080p-ig"
+
+msgid "Best up to 2160p"
+msgstr "Legjobb 2160p-ig"
+
+msgid "Best up to 720p"
+msgstr "Legjobb 720p-ig"
+
+msgid "BitTorrent and magnet links"
+msgstr "BitTorrent és magnet linkek"
+
+msgid "Bottom left"
+msgstr "Bal alsó"
+
+msgid "Bottom right"
+msgstr "Jobb alsó"
+
+msgid "Bring the window to the front"
+msgstr "Ablak előtérbe hozása"
+
+msgid "Browse…"
+msgstr "Tallózás…"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "Captcha for {}"
+msgstr "Captcha: {}"
+
+msgid "Captcha: waiting for your answer"
+msgstr "Captcha: válaszodra vár"
+
+msgid "Change folder…"
+msgstr "Mappa módosítása…"
+
+msgid "Check again"
+msgstr "Újraellenőrzés"
+
+msgid "Check and save"
+msgstr "Ellenőrzés és mentés"
+
+msgid "Check failed"
+msgstr "Sikertelen ellenőrzés"
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr "A megjelenített offline, ismeretlen vagy sikertelen linkek újraellenőrzése"
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr "A letöltési mappa meghajtóján ellenőrizve. A 0 kikapcsolja."
+
+msgid "Checking {} links again"
+msgstr "{} link újraellenőrzése"
+
+msgid "Checking {} links…"
+msgstr "{} link ellenőrzése…"
+
+msgid "Checking…"
+msgstr "Ellenőrzés…"
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr "Ellenőrzi a kész csomagokat a .sfv, .md5, .sha1 vagy .sha256 fájljaikkal."
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr "A BDownloader indításakor új verziót keres."
+
+msgid "Checksum error: {}"
+msgstr "Ellenőrzőösszeg-hiba: {}"
+
+msgid "Checksum verification"
+msgstr "Ellenőrzőösszegek ellenőrzése"
+
+msgid "Checksums"
+msgstr "Ellenőrzőösszegek"
+
+msgid "Checksums OK: {} ({} files)"
+msgstr "Ellenőrzőösszegek rendben: {} ({} fájl)"
+
+msgid "Choose columns"
+msgstr "Oszlopok kiválasztása"
+
+msgid "Clear"
+msgstr "Törlés"
+
+msgid "Clear finished"
+msgstr "Késznek eltávolítása"
+
+msgid "Clear the list"
+msgstr "Lista ürítése"
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr "Kattints a Linkek hozzáadása gombra, és illessz be egy vagy több linket, vagy egy teljes szövegblokkot."
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr "A Click'n'Load lehetővé teszi, hogy a letöltőoldalak közvetlenül a BDownloadernek küldjék a linkjeiket: amikor megnyomod az oldal Click'n'Load gombját, a linkek megjelennek a linkgyűjtőben. A BDownloader csak a saját számítógépeden figyel (127.0.0.1), soha nem a hálózaton."
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr "A Click'n'Load linkek mindig a linkgyűjtőbe kerülnek."
+
+msgid "Click'n'Load port"
+msgstr "Click'n'Load port"
+
+msgid "Clipboard & Click'n'Load"
+msgstr "Vágólap és Click'n'Load"
+
+msgid "Clipboard watcher"
+msgstr "Vágólapfigyelő"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "Close BDownloader"
+msgstr "BDownloader bezárása"
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr "A bezárás gomb a tálcán tartja a BDownloadert"
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr "Bezárja a BDownloadert, alvó állapotba teszi vagy kikapcsolja a számítógépet, amikor a sor elkészült."
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr "A begépelendő kódokat és képeket mindig a BDownloaderben kell megadni."
+
+msgid "Collapse"
+msgstr "Összecsukás"
+
+msgid "Comfortable"
+msgstr "Kényelmes"
+
+msgid "Comma separated, e.g. en, fr."
+msgstr "Vesszővel elválasztva, pl. en, fr."
+
+msgid "Command to run"
+msgstr "Futtatandó parancs"
+
+msgid "Compact"
+msgstr "Tömör"
+
+msgid "Conn."
+msgstr "Kapcs."
+
+msgid "Conn. {}"
+msgstr "Kapcs. {}"
+
+msgid "Connecting…"
+msgstr "Kapcsolódás…"
+
+msgid "Connection"
+msgstr "Kapcsolat"
+
+msgid "Connection timeout"
+msgstr "Kapcsolódási időkorlát"
+
+msgid "Connections"
+msgstr "Kapcsolatok"
+
+msgid "Connections per file"
+msgstr "Kapcsolatok fájlonként"
+
+msgid "Connections per host"
+msgstr "Kapcsolatok szerverenként"
+
+msgid "Container"
+msgstr "Konténer"
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "Copy as JSON"
+msgstr "Másolás JSON-ként"
+
+msgid "Copy link"
+msgstr "Link másolása"
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr "Másolj linkeket bárhonnan, illessz be egy szövegblokkot, vagy használd a Click'n'Loadot: itt jelennek meg, ellenőrizve és csoportosítva."
+
+msgid "Core"
+msgstr "Alap"
+
+msgid "Create a folder per package"
+msgstr "Mappa létrehozása csomagonként"
+
+msgid "Custom command"
+msgstr "Egyéni parancs"
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr "DNS over HTTPS cím, pl. https://dns.example/dns-query"
+
+msgid "Dark"
+msgstr "Sötét"
+
+msgid "Debug"
+msgstr "Hibakeresés"
+
+msgid "Default download folder"
+msgstr "Alapértelmezett letöltési mappa"
+
+msgid "Default folder: {}"
+msgstr "Alapértelmezett mappa: {}"
+
+msgid "Delete archives"
+msgstr "Archívumok törlése"
+
+msgid "Delete archives after success"
+msgstr "Archívumok törlése siker után"
+
+msgid "Delete with files"
+msgstr "Törlés a fájlokkal együtt"
+
+msgid "Direct HTTP/HTTPS links"
+msgstr "Közvetlen HTTP/HTTPS linkek"
+
+msgid "Discord webhook URL"
+msgstr "Discord webhook URL"
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr "A lemez majdnem megtelt: {} maradt, letöltések szüneteltetve"
+
+msgid "Do nothing"
+msgstr "Ne csináljon semmit"
+
+msgid "Documentation coming soon"
+msgstr "A dokumentáció hamarosan érkezik"
+
+msgid "Done · {} files"
+msgstr "Kész · {} fájl"
+
+msgid "Down"
+msgstr "Le"
+
+msgid "Download failed"
+msgstr "Sikertelen letöltés"
+
+msgid "Download finished"
+msgstr "Letöltés kész"
+
+msgid "Download subtitles"
+msgstr "Feliratok letöltése"
+
+msgid "Downloaded"
+msgstr "Letöltve"
+
+msgid "Downloaded: {}"
+msgstr "Letöltve: {}"
+
+msgid "Downloading"
+msgstr "Letöltés"
+
+msgid "Downloading · {} connections"
+msgstr "Letöltés · {} kapcsolat"
+
+msgid "Downloads"
+msgstr "Letöltések"
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr "A letöltések folytatódnak. Kilépés a tálcamenüből."
+
+msgid "Downloads plain web links."
+msgstr "Egyszerű webes linkeket tölt le."
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr "Torrenteket tölt le a DDL-sor mellett, majd a választott arányig oszt meg."
+
+msgid "ETA"
+msgstr "Hátralévő"
+
+msgid "Embed thumbnail and metadata"
+msgstr "Bélyegkép és metaadatok beágyazása"
+
+msgid "Error"
+msgstr "Hiba"
+
+msgid "Errors"
+msgstr "Hibák"
+
+msgid "Errors only"
+msgstr "Csak hibák"
+
+msgid "Event scripts"
+msgstr "Eseményszkriptek"
+
+msgid "Every day"
+msgstr "Minden nap"
+
+msgid "Every link is hidden by the filters"
+msgstr "A szűrők minden linket elrejtenek"
+
+msgid "Everything"
+msgstr "Minden"
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr "Minden (beállítások, sor, fióklista) egy data mappában van a BDownloader.exe mellett, így pendrive-on is magaddal viheted."
+
+msgid "Expand"
+msgstr "Kibontás"
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr "A 1fichier mappákat, MediaFire mappákat és Pixeldrain listákat fájlokra bontja."
+
+msgid "Extract archives automatically"
+msgstr "Archívumok automatikus kibontása"
+
+msgid "Extract archives inside archives"
+msgstr "Archívumokban lévő archívumok kibontása"
+
+msgid "Extract into"
+msgstr "Kibontás ide"
+
+msgid "Extract now"
+msgstr "Kibontás most"
+
+msgid "Extracted: {}"
+msgstr "Kibontva: {}"
+
+msgid "Extracting…"
+msgstr "Kibontás…"
+
+msgid "Extraction"
+msgstr "Kibontás"
+
+msgid "Extraction failed"
+msgstr "Sikertelen kibontás"
+
+msgid "Extraction finished"
+msgstr "Kibontás kész"
+
+msgid "Failed: {}"
+msgstr "Sikertelen: {}"
+
+msgid "Fall back to free mode"
+msgstr "Visszalépés ingyenes módra"
+
+msgid "File name"
+msgstr "Fájlnév"
+
+msgid "File not found (404)"
+msgstr "A fájl nem található (404)"
+
+msgid "File path"
+msgstr "Fájl elérési útja"
+
+msgid "File removed (410)"
+msgstr "Fájl eltávolítva (410)"
+
+msgid "Files downloading at the same time."
+msgstr "Egyszerre letöltött fájlok."
+
+msgid "Filter by name or hoster"
+msgstr "Szűrés név vagy tárhely szerint"
+
+msgid "Filters"
+msgstr "Szűrők"
+
+msgid "Filters · {} hidden"
+msgstr "Szűrők · {} rejtve"
+
+msgid "Finished"
+msgstr "Kész"
+
+msgid "Finished and errors"
+msgstr "Kész és hibák"
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr "A kész csomagok automatikusan kibontásra kerülnek: RAR (v4, v5, többrészes), ZIP és 7z. A jelszavakat előbb a csomagból, aztán a listádból próbálja."
+
+msgid "Folder and list decrypters"
+msgstr "Mappa- és listafeloldók"
+
+msgid "Follow Windows"
+msgstr "Windows szerint"
+
+msgid "For packages with several files."
+msgstr "Több fájlból álló csomagokhoz."
+
+msgid "Force start"
+msgstr "Indítás kényszerítése"
+
+msgid "Format"
+msgstr "Formátum"
+
+msgid "Free account"
+msgstr "Ingyenes fiók"
+
+msgid "Free account · {}"
+msgstr "Ingyenes fiók · {}"
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr "Az ingyenes tárhelyek IP-címenként számolják a letöltéseket. Egy új IP a routertől átugorja a várakozásukat. A routeren engedélyezni kell az UPnP-t."
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr "Ingyenes mód, a 1fichier várakozást kér: {} mp"
+
+msgid "Free mode, {} wait: {} s"
+msgstr "Ingyenes mód, {} várakozás: {} mp"
+
+msgid "Free mode…"
+msgstr "Ingyenes mód…"
+
+msgid "Friday"
+msgstr "Péntek"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "General"
+msgstr "Általános"
+
+msgid "Get a new IP"
+msgstr "Új IP kérése"
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr "Új IP-t kér a routertől (UPnP vagy parancs), hogy átugorja az ingyenes tárhelyek várakozását."
+
+msgid "Getting a new IP…"
+msgstr "Új IP kérése…"
+
+msgid "Given by @BotFather."
+msgstr "A @BotFather adja."
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr "Globális sávszélesség-korlát, a tálcamenüből is."
+
+msgid "Global speed limit"
+msgstr "Globális sebességkorlát"
+
+msgid "Help and documentation"
+msgstr "Súgó és dokumentáció"
+
+msgid "Hibernate"
+msgstr "Hibernálás"
+
+msgid "High"
+msgstr "Magas"
+
+msgid "Highest"
+msgstr "Legmagasabb"
+
+msgid "Hoster"
+msgstr "Tárhely"
+
+msgid "Hoster · password"
+msgstr "Tárhely · jelszó"
+
+msgid "Hosters"
+msgstr "Tárhelyek"
+
+msgid "Hosters & accounts"
+msgstr "Tárhelyek és fiókok"
+
+msgid "How to get a new IP"
+msgstr "Új IP kérésének módja"
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr "Ikon az értesítési területen gyorsmenüvel. Bezárás vagy kis méret ide."
+
+msgid "If the file already exists"
+msgstr "Ha a fájl már létezik"
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr "MB/s-ban, bármilyen érték. A 0 megszünteti a korlátot."
+
+msgid "In the link grabber you choose per video."
+msgstr "A linkgyűjtőben videónként választasz."
+
+msgid "Info"
+msgstr "Infó"
+
+msgid "Install"
+msgstr "Telepítés"
+
+msgid "Installed"
+msgstr "Telepítve"
+
+msgid "Interface"
+msgstr "Felület"
+
+msgid "Interface language"
+msgstr "A felület nyelve"
+
+msgid "Internet box (UPnP)"
+msgstr "Internet router (UPnP)"
+
+msgid "It can still be started: the download checks the link."
+msgstr "Így is elindítható: a letöltés ellenőrzi a linket."
+
+msgid "KB/s"
+msgstr "KB/s"
+
+msgid "Keep archives"
+msgstr "Archívumok megtartása"
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr "Beállítások és adatok az .exe mellett, pendrive-hoz."
+
+msgid "Keep the screen on during downloads"
+msgstr "A képernyő bekapcsolva tartása letöltés közben"
+
+msgid "Keep yt-dlp up to date"
+msgstr "A yt-dlp naprakészen tartása"
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr "Ébren tartja a számítógépet, amíg letöltés vagy kibontás fut."
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr "Naprakészen tartja a prémium állapotot és a lejáratot."
+
+msgid "Language"
+msgstr "Nyelv"
+
+msgid "Launch with Windows"
+msgstr "Indítás a Windowszal"
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr "Lehetővé teszi, hogy a letöltőoldalak a Click'n'Load gombjukkal linkeket küldjenek a BDownloadernek. Csak ezen a számítógépen figyel."
+
+msgid "Light"
+msgstr "Világos"
+
+msgid "Limit the speed to"
+msgstr "Sebesség korlátozása erre"
+
+msgid "Link"
+msgstr "Link"
+
+msgid "Link copied"
+msgstr "Link másolva"
+
+msgid "Link grabber"
+msgstr "Linkgyűjtő"
+
+msgid "Link sources"
+msgstr "Linkforrások"
+
+msgid "Links added:"
+msgstr "Hozzáadott linkek:"
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr "A másolt linkek megjelennek a linkgyűjtőben. A vágólap változásaira reagál, a tartalmat nem olvassa folyamatosan."
+
+msgid "List density"
+msgstr "Listasűrűség"
+
+msgid "Listening port"
+msgstr "Figyelő port"
+
+msgid "Log level"
+msgstr "Naplózási szint"
+
+msgid "Low"
+msgstr "Alacsony"
+
+msgid "Lowest"
+msgstr "Legalacsonyabb"
+
+msgid "Mini mode"
+msgstr "Mini mód"
+
+msgid "Mini window corner"
+msgstr "A mini ablak sarka"
+
+msgid "Minimize hides the window to the tray"
+msgstr "A kis méret a tálcára rejti az ablakot"
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr "Hiányzó vagy hibás szavak? A fordítások egyszerű szövegfájlok: lásd docs/translations.md."
+
+msgid "Modules"
+msgstr "Modulok"
+
+msgid "Monday"
+msgstr "Hétfő"
+
+msgid "Move"
+msgstr "Áthelyezés"
+
+msgid "Move down"
+msgstr "Lejjebb"
+
+msgid "Move up"
+msgstr "Feljebb"
+
+msgid "Multi-connection downloads"
+msgstr "Többkapcsolatos letöltések"
+
+msgid "My own server"
+msgstr "Saját szerver"
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr "A YouTube-hoz és más videóoldalakhoz kell. A hivatalos GitHub-kiadásokból töltődik le."
+
+msgid "Needs ffmpeg."
+msgstr "ffmpeg szükséges."
+
+msgid "Network error"
+msgstr "Hálózati hiba"
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr "Még nincs fiók. A BDownloader fiók nélkül is működik közvetlen linkekkel, Pixeldrainnel, Dropboxszal és videóoldalakkal."
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr "Ehhez a tárhelyhez nincs ellenőrzés: letöltéskor ellenőrizve"
+
+msgid "No downloads yet"
+msgstr "Még nincs letöltés"
+
+msgid "No link detected yet"
+msgstr "Még nem található link"
+
+msgid "No link found in the text"
+msgstr "Nem található link a szövegben"
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr "Nincs egyező beállítás. Próbáld: „sebesség”, „captcha” vagy „mappa”."
+
+msgid "None"
+msgstr "Egyik sem"
+
+msgid "Normal"
+msgstr "Normál"
+
+msgid "Not installed"
+msgstr "Nincs telepítve"
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr "Még semmi sincs kibontva. Az archívumok akkor jelennek meg itt, amikor a csomagjuk elkészül."
+
+msgid "Notifications"
+msgstr "Értesítések"
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr "Értesít, ha egy csomag elkészül, meghiúsul vagy kibontásra került."
+
+msgid "Notify me only"
+msgstr "Csak értesítsen"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off (DNS of the network card)"
+msgstr "Ki (a hálózati kártya DNS-e)"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "One level deep."
+msgstr "Egy szint mélyen."
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr "Csak a bejelölt, megjelenített linkek indulnak el. Kattints duplán egy tárhelyre, hogy csak azt mutassa."
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr "Csak a BDownloaderre vonatkozik. A Windows és a többi program nem változik."
+
+msgid "Only when every archive of the package extracted fine."
+msgstr "Csak ha a csomag minden archívuma hibátlanul kibontásra került."
+
+msgid "Open BDownloader"
+msgstr "BDownloader megnyitása"
+
+msgid "Open file"
+msgstr "Fájl megnyitása"
+
+msgid "Open folder"
+msgstr "Mappa megnyitása"
+
+msgid "Open the page"
+msgstr "Oldal megnyitása"
+
+msgid "Open the page in my browser"
+msgstr "Oldal megnyitása a böngészőmben"
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr "Opcionális: legjobb minőség (összefésült videó és hang) és MP3-átalakítás. Körülbelül 100 MB."
+
+msgid "Options"
+msgstr "Beállítások"
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr "Különben a mentett sor szüneteltetve tér vissza."
+
+msgid "Overwrite"
+msgstr "Felülírás"
+
+msgid "Own secure DNS server"
+msgstr "Saját biztonságos DNS-szerver"
+
+msgid "Package"
+msgstr "Csomag"
+
+msgid "Package / file"
+msgstr "Csomag / fájl"
+
+msgid "Package finished"
+msgstr "Csomag kész"
+
+msgid "Package finished: {}"
+msgstr "Csomag kész: {}"
+
+msgid "Package folder"
+msgstr "Csomag mappája"
+
+msgid "Parallel"
+msgstr "Párhuzamos"
+
+msgid "Parallel downloads"
+msgstr "Párhuzamos letöltések"
+
+msgid "Password"
+msgstr "Jelszó"
+
+msgid "Password list"
+msgstr "Jelszólista"
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr "Illessz be linkeket, listát vagy bármilyen linkeket tartalmazó szöveget: a BDownloader megtalálja őket."
+
+msgid "Pause"
+msgstr "Szünet"
+
+msgid "Pause all"
+msgstr "Mind szüneteltetése"
+
+msgid "Pause all downloads"
+msgstr "Minden letöltés szüneteltetése"
+
+msgid "Pause everything"
+msgstr "Minden szüneteltetése"
+
+msgid "Pause when free disk space is under"
+msgstr "Szünet, ha a szabad hely ez alá csökken"
+
+msgid "Paused"
+msgstr "Szüneteltetve"
+
+msgid "Planned"
+msgstr "Tervezett"
+
+msgid "Port {}: {}"
+msgstr "{} port: {}"
+
+msgid "Portable mode"
+msgstr "Hordozható mód"
+
+msgid "Post-processing"
+msgstr "Utófeldolgozás"
+
+msgid "Power actions"
+msgstr "Energiaműveletek"
+
+msgid "Power actions module."
+msgstr "Energiaműveletek modul."
+
+msgid "Prefer debrid services over premium accounts"
+msgstr "Debrid szolgáltatások előnyben a prémium fiókokkal szemben"
+
+msgid "Premium"
+msgstr "Prémium"
+
+msgid "Premium until {}"
+msgstr "Prémium eddig: {}"
+
+msgid "Premium until {} · {}"
+msgstr "Prémium eddig: {} · {}"
+
+msgid "Premium · {}"
+msgstr "Prémium · {}"
+
+msgid "Priority"
+msgstr "Prioritás"
+
+msgid "Progress"
+msgstr "Folyamat"
+
+msgid "Properties"
+msgstr "Tulajdonságok"
+
+msgid "Protocols"
+msgstr "Protokollok"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Proxy address"
+msgstr "Proxy címe"
+
+msgid "Queue started"
+msgstr "Sor elindítva"
+
+msgid "Queued"
+msgstr "Sorban"
+
+msgid "Quit"
+msgstr "Kilépés"
+
+msgid "Re-check accounts every"
+msgstr "Fiókok újraellenőrzése ennyi időnként"
+
+msgid "Recent"
+msgstr "Legutóbbi"
+
+msgid "Recent folders"
+msgstr "Legutóbbi mappák"
+
+msgid "Reconnect"
+msgstr "Újracsatlakozás"
+
+msgid "Reconnect failed: {}"
+msgstr "Sikertelen újracsatlakozás: {}"
+
+msgid "Reconnect now"
+msgstr "Újracsatlakozás most"
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr "Újracsatlakozás, ha egy tárhely legalább ennyit várakoztat"
+
+msgid "Reconnected: {}"
+msgstr "Újracsatlakozva: {}"
+
+msgid "Reconnecting…"
+msgstr "Újracsatlakozás…"
+
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgid "Remove all finished"
+msgstr "Minden kész eltávolítása"
+
+msgid "Remove finished"
+msgstr "Késznek eltávolítása"
+
+msgid "Remove from list"
+msgstr "Eltávolítás a listából"
+
+msgid "Remove link"
+msgstr "Link eltávolítása"
+
+msgid "Remove offline"
+msgstr "Offline eltávolítása"
+
+msgid "Remove package"
+msgstr "Csomag eltávolítása"
+
+msgid "Remove speed limit"
+msgstr "Sebességkorlát eltávolítása"
+
+msgid "Rename"
+msgstr "Átnevezés"
+
+msgid "Rename the new file"
+msgstr "Az új fájl átnevezése"
+
+msgid "Rename…"
+msgstr "Átnevezés…"
+
+msgid "Reserve disk space before downloading"
+msgstr "Lemezterület lefoglalása letöltés előtt"
+
+msgid "Reset columns"
+msgstr "Oszlopok visszaállítása"
+
+msgid "Reset this page"
+msgstr "Az oldal visszaállítása"
+
+msgid "Restart from zero"
+msgstr "Újrakezdés elölről"
+
+msgid "Resume"
+msgstr "Folytatás"
+
+msgid "Resume all"
+msgstr "Mind folytatása"
+
+msgid "Resume interrupted downloads"
+msgstr "Megszakadt letöltések folytatása"
+
+msgid "Retries before an error"
+msgstr "Próbálkozások hiba előtt"
+
+msgid "Retry"
+msgstr "Újra"
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr "A szabályok minden egyező napon érvényesek. A sebességkorlátok és szünetek a két időpont között érvényesek; az indítás, leállítás, újracsatlakozás és kikapcsolás az első időpontban történik."
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr "cmd /C-vel futtatva, pl. egy szkript, amely újraindítja a kapcsolatot."
+
+msgid "Saturday"
+msgstr "Szombat"
+
+msgid "Save folder: default"
+msgstr "Mentési mappa: alapértelmezett"
+
+msgid "Save package to…"
+msgstr "Csomag mentése ide…"
+
+msgid "Save to"
+msgstr "Mentés ide"
+
+msgid "Saved"
+msgstr "Mentve"
+
+msgid "Saved as"
+msgstr "Mentve mint"
+
+msgid "Saved, checked on first download"
+msgstr "Mentve, az első letöltéskor ellenőrizve"
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr "A részleges fájl mellé menti a folyamatot, és pontosan a megfelelő bájttól folytatja."
+
+msgid "Saving to"
+msgstr "Mentés ide"
+
+msgid "Scheduler"
+msgstr "Ütemező"
+
+msgid "Search all settings"
+msgstr "Keresés az összes beállításban"
+
+msgid "Secure DNS"
+msgstr "Biztonságos DNS"
+
+msgid "Select all"
+msgstr "Mind kijelölése"
+
+msgid "Select none"
+msgstr "Kijelölés megszüntetése"
+
+msgid "Send a test message"
+msgstr "Tesztüzenet küldése"
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr "Discord- vagy Telegram-üzeneteket küld, és futtatja a saját parancsodat, amikor a letöltések elkészülnek vagy meghiúsulnak."
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr "Szerverbeállítások › Integrációk › Webhookok."
+
+msgid "Server unreachable"
+msgstr "A szerver nem érhető el"
+
+msgid "Service"
+msgstr "Szolgáltatás"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Settings copied as JSON"
+msgstr "Beállítások másolva JSON-ként"
+
+msgid "Settings file: {}"
+msgstr "Beállításfájl: {}"
+
+msgid "Show advanced"
+msgstr "Speciálisak megjelenítése"
+
+msgid "Show all"
+msgstr "Mind megjelenítése"
+
+msgid "Show speed in the window title"
+msgstr "Sebesség megjelenítése az ablak címében"
+
+msgid "Shut down"
+msgstr "Leállítás"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Skip"
+msgstr "Kihagyás"
+
+msgid "Skip the file (no captcha at all)"
+msgstr "A fájl kihagyása (semmi captcha)"
+
+msgid "Sleep"
+msgstr "Alvó állapot"
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr "Egyes szerverek elutasítják a túl sok egyidejű kapcsolatot. A BDownloader ezzel a korláttal indul, és magától csökkenti, ha egy szerver „túl sok kérés” választ ad."
+
+msgid "Speed"
+msgstr "Sebesség"
+
+msgid "Speed limit"
+msgstr "Sebességkorlát"
+
+msgid "Speed limit for this file"
+msgstr "Sebességkorlát ehhez a fájlhoz"
+
+msgid "Speed limit for this file…"
+msgstr "Sebességkorlát ehhez a fájlhoz…"
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr "A fájlokat párhuzamosan letöltött szegmensekre osztja, ha a szerver engedi."
+
+msgid "Start"
+msgstr "Indítás"
+
+msgid "Start all"
+msgstr "Mind indítása"
+
+msgid "Start all downloads"
+msgstr "Minden letöltés indítása"
+
+msgid "Start downloads when BDownloader opens"
+msgstr "Letöltések indítása a BDownloader megnyitásakor"
+
+msgid "Start new links automatically"
+msgstr "Új linkek automatikus indítása"
+
+msgid "Start new links without the link grabber"
+msgstr "Új linkek indítása a linkgyűjtő nélkül"
+
+msgid "Start selected"
+msgstr "Kijelöltek indítása"
+
+msgid "Start {} files ({})"
+msgstr "{} fájl indítása ({})"
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr "Kezdő korlát, automatikusan csökken, ha egy szerver elutasít."
+
+msgid "Starts minimized in the tray."
+msgstr "Kis méretben indul a tálcán."
+
+msgid "Starts the checked links that are shown"
+msgstr "Elindítja a bejelölt, megjelenített linkeket"
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr "Ütemezés szerint indít, szüneteltet, korlátozza a sebességet, újracsatlakozik vagy kikapcsolja a számítógépet."
+
+msgid "Status"
+msgstr "Állapot"
+
+msgid "Status · format · folder"
+msgstr "Állapot · formátum · mappa"
+
+msgid "Stop and reset"
+msgstr "Leállítás és visszaállítás"
+
+msgid "Stop seeding at ratio"
+msgstr "Megosztás leállítása ennél az aránynál"
+
+msgid "Stream {}"
+msgstr "{}. folyam"
+
+msgid "Streams"
+msgstr "Folyamok"
+
+msgid "Sub-folder per archive"
+msgstr "Almappa archívumonként"
+
+msgid "Subtitle languages"
+msgstr "Feliratnyelvek"
+
+msgid "Sunday"
+msgstr "Vasárnap"
+
+msgid "Switch to dark theme"
+msgstr "Váltás sötét témára"
+
+msgid "Switch to light theme"
+msgstr "Váltás világos témára"
+
+msgid "System settings"
+msgstr "Rendszerbeállítások"
+
+msgid "Telegram bot token"
+msgstr "Telegram bot token"
+
+msgid "Telegram chat id"
+msgstr "Telegram csevegés azonosító"
+
+msgid "Test"
+msgstr "Teszt"
+
+msgid "Test failed: {}"
+msgstr "Sikertelen teszt: {}"
+
+msgid "Test message from BDownloader"
+msgstr "Tesztüzenet a BDownloadertől"
+
+msgid "Test sent"
+msgstr "Teszt elküldve"
+
+msgid "Test the reconnection"
+msgstr "Újracsatlakozás tesztelése"
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr "Az összefésült videók fájlformátuma. Az mp4 mindenhol lejátszható; az mkv több hang- és feliratsávot támogat."
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr "A teljes fájlméret az elején lefoglalásra kerül a lemezen: a fájl nem töredezik, és azonnal kiderül, van-e elég hely."
+
+msgid "The link grabber is empty"
+msgstr "A linkgyűjtő üres"
+
+msgid "The list is on the Extraction screen."
+msgstr "A lista a Kibontás képernyőn van."
+
+msgid "The page shows no file name or size"
+msgstr "Az oldal nem mutat fájlnevet vagy méretet"
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr "Az oldal csak captcha vagy böngészőellenőrzés után mutatja a fájlt"
+
+msgid "Theme"
+msgstr "Téma"
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr "Ehhez a tárhelyhez munkamenet kell a fájlok listázásához: letöltéskor ellenőrizve"
+
+msgid "Thursday"
+msgstr "Csütörtök"
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr "Egy oldal megnyitásához a BDownloader először egy DNS-szervertől kérdezi le a címét. Egyes internetszolgáltatók bizonyos fájltárhelyeknél tiltóoldallal válaszolnak. Biztonságos DNS-sel a BDownloader titkosítva kérdezi a választott szervert (DNS over HTTPS). Csak a BDownloader letöltései használják: a Windows, a hálózati kártya és a többi program megtartja a saját DNS-ét. Kapcsold ki a visszalépéshez. A videók (yt-dlp) és torrentek a rendszer DNS-ét használják."
+
+msgid "To the bottom"
+msgstr "Legalulra"
+
+msgid "To the top"
+msgstr "Legfelülre"
+
+msgid "Too many requests"
+msgstr "Túl sok kérés"
+
+msgid "Top left"
+msgstr "Bal felső"
+
+msgid "Top right"
+msgstr "Jobb felső"
+
+msgid "TorBox is preparing the file…"
+msgstr "A TorBox előkészíti a fájlt…"
+
+msgid "Torrent"
+msgstr "Torrent"
+
+msgid "Tray icon"
+msgstr "Tálcaikon"
+
+msgid "Try passwords from the list"
+msgstr "Jelszavak kipróbálása a listából"
+
+msgid "Tuesday"
+msgstr "Kedd"
+
+msgid "Turn off the computer"
+msgstr "A számítógép kikapcsolása"
+
+msgid "Type"
+msgstr "Típus"
+
+msgid "Type the code to continue the download"
+msgstr "Írd be a kódot a letöltés folytatásához"
+
+msgid "Type the code you see. The download continues by itself."
+msgstr "Írd be a látható kódot. A letöltés magától folytatódik."
+
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+msgid "Unlimited"
+msgstr "Korlátlan"
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr "Kibontja a kész RAR, ZIP és 7z csomagokat, kipróbálja a csomag jelszavát és a listádat."
+
+msgid "Update"
+msgstr "Frissítés"
+
+msgid "Upload limit"
+msgstr "Feltöltési korlát"
+
+msgid "Use"
+msgstr "Használat"
+
+msgid "Use next mirror"
+msgstr "Következő tükör használata"
+
+msgid "Use the default folder"
+msgstr "Az alapértelmezett mappa használata"
+
+msgid "Used when the hoster or account allows it."
+msgstr "Akkor használt, ha a tárhely vagy a fiók engedi."
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr "Videó és hang összefésülésekor használt (ffmpeg szükséges)."
+
+msgid "User name or e-mail"
+msgstr "Felhasználónév vagy e-mail"
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr "A letöltések mellett talált .sfv, .md5, .sha1 és .sha256 fájlokat használja."
+
+msgid "VIDEO"
+msgstr "VIDEÓ"
+
+msgid "Verify packages with their checksum files"
+msgstr "Csomagok ellenőrzése az ellenőrzőösszeg-fájljaikkal"
+
+msgid "Video (yt-dlp)"
+msgstr "Videó (yt-dlp)"
+
+msgid "Video quality for automatic starts"
+msgstr "Videóminőség automatikus indításkor"
+
+msgid "Video sites (yt-dlp)"
+msgstr "Videóoldalak (yt-dlp)"
+
+msgid "Videos"
+msgstr "Videók"
+
+msgid "Wait"
+msgstr "Várakozás"
+
+msgid "Wait for my answer"
+msgstr "Várakozás a válaszomra"
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr "A várakozások és az oldal lépései a háttérben zajlanak, ha egyik fiók sem használható."
+
+msgid "Waiting for a connection"
+msgstr "Kapcsolatra vár"
+
+msgid "Waiting for the server"
+msgstr "A szerverre vár"
+
+msgid "Warning"
+msgstr "Figyelmeztetés"
+
+msgid "Watch clipboard"
+msgstr "Vágólap figyelése"
+
+msgid "Web page scan"
+msgstr "Weboldal-pásztázás"
+
+msgid "Wednesday"
+msgstr "Szerda"
+
+msgid "Weekdays"
+msgstr "Hétköznapok"
+
+msgid "Weekends"
+msgstr "Hétvégék"
+
+msgid "When a download fails"
+msgstr "Ha egy letöltés meghiúsul"
+
+msgid "When a download finishes"
+msgstr "Ha egy letöltés elkészül"
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr "Ha a mappában már van azonos nevű fájl: mindkettő megtartása (az új neve „név (1)” lesz), a letöltés kihagyása, vagy a régi fájl cseréje."
+
+msgid "When a package finishes"
+msgstr "Ha egy csomag elkészül"
+
+msgid "When a site asks \"I am not a robot\""
+msgstr "Ha egy oldal „Nem vagyok robot” ellenőrzést kér"
+
+msgid "When an extraction ends"
+msgstr "Ha egy kibontás véget ér"
+
+msgid "When the queue is finished"
+msgstr "Ha a sor elkészült"
+
+msgid "Where to find it: {}"
+msgstr "Hol található: {}"
+
+msgid "Windows notifications"
+msgstr "Windows-értesítések"
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr "Debrid szolgáltatással egyetlen fiók feloldja a legtöbb tárhelyet. A prémium fiókok a tárhely hivatalos API-ját használják. A titkos adatok a Windows Hitelesítőadat-kezelőben vannak."
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr "Ha ugyanahhoz a tárhelyhez prémium fiók és debrid szolgáltatás is van, előbb a debrid szolgáltatás."
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr "Fiók nélkül a BDownloader a háttérben úgy tölt le, mint az oldal látogatója: végigkattint az ingyenes letöltési oldalakon, és kivárja a kötelező időket (a visszaszámlálás a listában látható). Ha az oldal kód begépelését kéri, egy kis ablakban megadhatod a BDownloaderben."
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr "YouTube és hasonló oldalak: válassz minőséget vagy csak hangot. A yt-dlp szükség esetén töltődik le."
+
+msgid "Your LinkSnappy login"
+msgstr "A LinkSnappy belépésed"
+
+msgid "Your Mega-Debrid login"
+msgstr "A Mega-Debrid belépésed"
+
+msgid "Your Rapidgator login"
+msgstr "A Rapidgator belépésed"
+
+msgid "Your internet is cut for a few seconds."
+msgstr "Az internet néhány másodpercre megszakad."
+
+msgid "advanced"
+msgstr "speciális"
+
+msgid "after restart"
+msgstr "újraindítás után"
+
+msgid "e.g. 2.5"
+msgstr "pl. 2,5"
+
+msgid "empty folder"
+msgstr "üres mappa"
+
+msgid "file offline: {}"
+msgstr "a fájl offline: {}"
+
+msgid "file removed"
+msgstr "a fájl eltávolítva"
+
+msgid "files"
+msgstr "fájl"
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr "gép:port, HTTP-hez vagy SOCKS5-höz."
+
+msgid "hours"
+msgstr "óra"
+
+msgid "last 60 s"
+msgstr "utolsó 60 mp"
+
+msgid "max"
+msgstr "max."
+
+msgid "min"
+msgstr "perc"
+
+msgid "not shared publicly"
+msgstr "nincs nyilvánosan megosztva"
+
+msgid "one per line, tried in order"
+msgstr "soronként egy, sorrendben kipróbálva"
+
+msgid "only"
+msgstr "csak"
+
+msgid "removed"
+msgstr "eltávolítva"
+
+msgid "s"
+msgstr "mp"
+
+msgid "times"
+msgstr "alkalom"
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr "videolink: kapcsold be a videómodult, és telepítsd a yt-dlp-t a Beállításokban"
+
+msgid "web page without file links"
+msgstr "weboldal fájllinkek nélkül"
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr "weboldal, nem fájl (kapcsold be a Weboldal-pásztázást)"
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr "A {event}, {name}, {path} és {package} helyére a valós érték kerül."
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} fájl"
+msgstr[1] "{n} fájl"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} link"
+msgstr[1] "{n} link"
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] "{n} link található"
+msgstr[1] "{n} link található"
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr "{} speciális beállítás rejtve. Kapcsold be a Speciálisak megjelenítése opciót a megtekintésükhöz."
+
+msgid "{} connections ({} active)"
+msgstr "{} kapcsolat ({} aktív)"
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr "A(z) {} ingyenes módjához böngészős ellenőrzés kell: kihagyva"
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr "A(z) {} ingyenes módjához ellenőrzés kell a böngésződben: nyisd meg ott a linket"
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr "A(z) {} ingyenes módjához ellenőrzés kell a böngésződben: az oldal ott megnyílt"
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr "{} / {} link látható, {} elrejtve a szűrők által"
+
+msgid "{} online"
+msgstr "{} online"
+
+msgid "{} s left"
+msgstr "még {} mp"
+
+msgid "{} s left · {} more waiting"
+msgstr "még {} mp · további {} várakozik"
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr "{}: adj hozzá prémium vagy debrid fiókot, vagy kapcsold be az ingyenes módot"
+
+msgid "{}: file offline: {}"
+msgstr "{}: a fájl offline: {}"
+
+msgid "{}p video + audio"
+msgstr "{}p videó + hang"
+
+msgid "Start {}"
+msgstr "{} indítása"
+

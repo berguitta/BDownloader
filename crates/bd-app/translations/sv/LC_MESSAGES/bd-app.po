@@ -1,0 +1,1572 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "0 means unlimited."
+msgstr "0 betyder obegränsat."
+
+msgid "1 connection"
+msgstr "1 anslutning"
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr "1 betyder att du ger tillbaka lika mycket som du laddade ner. 0 stoppar direkt."
+
+msgid "9666 is the standard port used by link sites."
+msgstr "9666 är standardporten som länksajter använder."
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr "En kontrollsumma är ett fingeravtryck av en fil. När uppladdaren bifogar .sfv- eller .md5-filer jämför BDownloader dem för att hitta skadade nedladdningar."
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr "Filen delas i delar som laddas ner samtidigt, ofta mycket snabbare. Gratis filvärdar tillåter oftast bara en."
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr "En länk till en webbsida blir en samling av de fil- och värdlänkar som den innehåller."
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr "En proxy skickar all trafik via en annan server. Behåll ”Systeminställningar” om du inte vet att du behöver en."
+
+msgid "API key"
+msgstr "API-nyckel"
+
+msgid "API token"
+msgstr "API-token"
+
+msgid "Access denied (403)"
+msgstr "Åtkomst nekad (403)"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Accounts"
+msgstr "Konton"
+
+msgid "Active"
+msgstr "Aktiva"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Add a rule"
+msgstr "Lägg till en regel"
+
+msgid "Add an account"
+msgstr "Lägg till ett konto"
+
+msgid "Add links"
+msgstr "Lägg till länkar"
+
+msgid "Add links from clipboard"
+msgstr "Lägg till länkar från urklipp"
+
+msgid "Add {} links"
+msgstr "Lägg till {} länkar"
+
+msgid "Added"
+msgstr "Tillagd"
+
+msgid "Advanced"
+msgstr "Avancerat"
+
+msgid "After a successful extraction"
+msgstr "Efter en lyckad uppackning"
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr "Efter nedladdningen fortsätter BDownloader att dela tills den har skickat så många gånger torrentens storlek och slutar sedan. Att dela tillbaka håller torrenter vid liv."
+
+msgid "After that, the download is retried later."
+msgstr "Därefter försöker nedladdningen igen senare."
+
+msgid "All"
+msgstr "Alla"
+
+msgid "All downloads are finished"
+msgstr "Alla nedladdningar är klara"
+
+msgid "All downloads paused"
+msgstr "Alla nedladdningar pausade"
+
+msgid "Anti-standby"
+msgstr "Vilolägesspärr"
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr "Modulen vilolägesspärr. Som standard hålls bara datorn vaken."
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr "Valfritt program eller skript som startas efter de valda händelserna. Exempel: ett skript som konverterar videor med ffmpeg eller flyttar filer."
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr "Valfritt värde, 0 betyder obegränsat. Även från hastighetsknappen nere till höger."
+
+msgid "Any value, for all downloads together."
+msgstr "Valfritt värde, för alla nedladdningar tillsammans."
+
+msgid "Applies at the next start"
+msgstr "Gäller vid nästa start"
+
+msgid "Apply"
+msgstr "Verkställ"
+
+msgid "Archive"
+msgstr "Arkiv"
+
+msgid "Archive password"
+msgstr "Arkivlösenord"
+
+msgid "Archive queue"
+msgstr "Arkivkö"
+
+msgid "Audio only"
+msgstr "Endast ljud"
+
+msgid "Audio only (MP3)"
+msgstr "Endast ljud (MP3)"
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr "Endast ljud (original, M4A/Opus)"
+
+msgid "Automatic extraction"
+msgstr "Automatisk uppackning"
+
+msgid "Avoids fragmentation on hard drives."
+msgstr "Undviker fragmentering på hårddiskar."
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr "BDownloader löser aldrig en captcha åt dig. Koder och bilder att skriva av visas i BDownloader. Rutorna ”Jag är inte en robot” (reCAPTCHA, hCaptcha, Turnstile) fungerar bara i en webbläsare: BDownloader öppnar sidan, meddelar dig eller hoppar över filen. Ett debrid-konto undviker dem."
+
+msgid "Best available"
+msgstr "Bästa tillgängliga"
+
+msgid "Best quality (video + audio)"
+msgstr "Bästa kvalitet (video + ljud)"
+
+msgid "Best up to 1080p"
+msgstr "Bästa upp till 1080p"
+
+msgid "Best up to 2160p"
+msgstr "Bästa upp till 2160p"
+
+msgid "Best up to 720p"
+msgstr "Bästa upp till 720p"
+
+msgid "BitTorrent and magnet links"
+msgstr "BitTorrent och magnetlänkar"
+
+msgid "Bottom left"
+msgstr "Nere till vänster"
+
+msgid "Bottom right"
+msgstr "Nere till höger"
+
+msgid "Bring the window to the front"
+msgstr "Ta fram fönstret"
+
+msgid "Browse…"
+msgstr "Bläddra…"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "Captcha for {}"
+msgstr "Captcha för {}"
+
+msgid "Captcha: waiting for your answer"
+msgstr "Captcha: väntar på ditt svar"
+
+msgid "Change folder…"
+msgstr "Byt mapp…"
+
+msgid "Check again"
+msgstr "Kontrollera igen"
+
+msgid "Check and save"
+msgstr "Kontrollera och spara"
+
+msgid "Check failed"
+msgstr "Kontrollen misslyckades"
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr "Kontrollera visade länkar som är offline, okända eller misslyckade igen"
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr "Kontrolleras på nedladdningsmappens enhet. 0 stänger av."
+
+msgid "Checking {} links again"
+msgstr "Kontrollerar {} länkar igen"
+
+msgid "Checking {} links…"
+msgstr "Kontrollerar {} länkar…"
+
+msgid "Checking…"
+msgstr "Kontrollerar…"
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr "Kontrollerar färdiga paket med deras .sfv-, .md5-, .sha1- eller .sha256-filer."
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr "Söker efter en ny version när BDownloader startar."
+
+msgid "Checksum error: {}"
+msgstr "Kontrollsummefel: {}"
+
+msgid "Checksum verification"
+msgstr "Kontroll av kontrollsummor"
+
+msgid "Checksums"
+msgstr "Kontrollsummor"
+
+msgid "Checksums OK: {} ({} files)"
+msgstr "Kontrollsummor OK: {} ({} filer)"
+
+msgid "Choose columns"
+msgstr "Välj kolumner"
+
+msgid "Clear"
+msgstr "Rensa"
+
+msgid "Clear finished"
+msgstr "Ta bort färdiga"
+
+msgid "Clear the list"
+msgstr "Töm listan"
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr "Klicka på Lägg till länkar och klistra in en eller flera länkar, eller ett helt textblock."
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr "Med Click'n'Load kan nedladdningssajter skicka sina länkar direkt till BDownloader: när du klickar på sajtens Click'n'Load-knapp visas länkarna i länkinsamlaren. BDownloader lyssnar bara på din egen dator (127.0.0.1), aldrig på nätverket."
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr "Click'n'Load-länkar hamnar alltid i länkinsamlaren."
+
+msgid "Click'n'Load port"
+msgstr "Click'n'Load-port"
+
+msgid "Clipboard & Click'n'Load"
+msgstr "Urklipp och Click'n'Load"
+
+msgid "Clipboard watcher"
+msgstr "Urklippsbevakning"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Close BDownloader"
+msgstr "Stäng BDownloader"
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr "Stäng-knappen behåller BDownloader i meddelandefältet"
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr "Stänger BDownloader, försätter datorn i viloläge eller stänger av den när kön är klar."
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr "Koder och bilder att skriva av skrivs alltid in i BDownloader."
+
+msgid "Collapse"
+msgstr "Fäll ihop"
+
+msgid "Comfortable"
+msgstr "Bekväm"
+
+msgid "Comma separated, e.g. en, fr."
+msgstr "Kommaseparerade, t.ex. en, fr."
+
+msgid "Command to run"
+msgstr "Kommando att köra"
+
+msgid "Compact"
+msgstr "Kompakt"
+
+msgid "Conn."
+msgstr "Ansl."
+
+msgid "Conn. {}"
+msgstr "Ansl. {}"
+
+msgid "Connecting…"
+msgstr "Ansluter…"
+
+msgid "Connection"
+msgstr "Anslutning"
+
+msgid "Connection timeout"
+msgstr "Tidsgräns för anslutning"
+
+msgid "Connections"
+msgstr "Anslutningar"
+
+msgid "Connections per file"
+msgstr "Anslutningar per fil"
+
+msgid "Connections per host"
+msgstr "Anslutningar per värd"
+
+msgid "Container"
+msgstr "Behållare"
+
+msgid "Copy"
+msgstr "Kopiera"
+
+msgid "Copy as JSON"
+msgstr "Kopiera som JSON"
+
+msgid "Copy link"
+msgstr "Kopiera länk"
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr "Kopiera länkar var som helst, klistra in ett textblock eller använd Click'n'Load: de visas här, kontrollerade och grupperade."
+
+msgid "Core"
+msgstr "Kärna"
+
+msgid "Create a folder per package"
+msgstr "Skapa en mapp per paket"
+
+msgid "Custom command"
+msgstr "Eget kommando"
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr "DNS över HTTPS-adress, t.ex. https://dns.example/dns-query"
+
+msgid "Dark"
+msgstr "Mörkt"
+
+msgid "Debug"
+msgstr "Felsökning"
+
+msgid "Default download folder"
+msgstr "Standardmapp för nedladdningar"
+
+msgid "Default folder: {}"
+msgstr "Standardmapp: {}"
+
+msgid "Delete archives"
+msgstr "Radera arkiv"
+
+msgid "Delete archives after success"
+msgstr "Radera arkiv efter lyckat resultat"
+
+msgid "Delete with files"
+msgstr "Radera med filer"
+
+msgid "Direct HTTP/HTTPS links"
+msgstr "Direkta HTTP/HTTPS-länkar"
+
+msgid "Discord webhook URL"
+msgstr "URL för Discord-webhook"
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr "Disken nästan full: {} kvar, nedladdningar pausade"
+
+msgid "Do nothing"
+msgstr "Gör ingenting"
+
+msgid "Documentation coming soon"
+msgstr "Dokumentation kommer snart"
+
+msgid "Done · {} files"
+msgstr "Klar · {} filer"
+
+msgid "Down"
+msgstr "Ned"
+
+msgid "Download failed"
+msgstr "Nedladdningen misslyckades"
+
+msgid "Download finished"
+msgstr "Nedladdningen klar"
+
+msgid "Download subtitles"
+msgstr "Ladda ner undertexter"
+
+msgid "Downloaded"
+msgstr "Nedladdat"
+
+msgid "Downloaded: {}"
+msgstr "Nedladdat: {}"
+
+msgid "Downloading"
+msgstr "Laddar ner"
+
+msgid "Downloading · {} connections"
+msgstr "Laddar ner · {} anslutningar"
+
+msgid "Downloads"
+msgstr "Nedladdningar"
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr "Nedladdningarna fortsätter. Avsluta från menyn i meddelandefältet."
+
+msgid "Downloads plain web links."
+msgstr "Laddar ner vanliga webblänkar."
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr "Laddar ner torrenter bredvid din DDL-kö och delar sedan upp till vald kvot."
+
+msgid "ETA"
+msgstr "Tid kvar"
+
+msgid "Embed thumbnail and metadata"
+msgstr "Bädda in miniatyr och metadata"
+
+msgid "Error"
+msgstr "Fel"
+
+msgid "Errors"
+msgstr "Fel"
+
+msgid "Errors only"
+msgstr "Endast fel"
+
+msgid "Event scripts"
+msgstr "Händelseskript"
+
+msgid "Every day"
+msgstr "Varje dag"
+
+msgid "Every link is hidden by the filters"
+msgstr "Alla länkar döljs av filtren"
+
+msgid "Everything"
+msgstr "Allt"
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr "Allt (inställningar, kö, kontolista) sparas i en data-mapp bredvid BDownloader.exe, så att du kan ta med det på ett USB-minne."
+
+msgid "Expand"
+msgstr "Fäll ut"
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr "Packar upp 1fichier-mappar, MediaFire-mappar och Pixeldrain-listor till sina filer."
+
+msgid "Extract archives automatically"
+msgstr "Packa upp arkiv automatiskt"
+
+msgid "Extract archives inside archives"
+msgstr "Packa upp arkiv inuti arkiv"
+
+msgid "Extract into"
+msgstr "Packa upp till"
+
+msgid "Extract now"
+msgstr "Packa upp nu"
+
+msgid "Extracted: {}"
+msgstr "Uppackat: {}"
+
+msgid "Extracting…"
+msgstr "Packar upp…"
+
+msgid "Extraction"
+msgstr "Uppackning"
+
+msgid "Extraction failed"
+msgstr "Uppackningen misslyckades"
+
+msgid "Extraction finished"
+msgstr "Uppackningen klar"
+
+msgid "Failed: {}"
+msgstr "Misslyckades: {}"
+
+msgid "Fall back to free mode"
+msgstr "Använd gratisläget som reserv"
+
+msgid "File name"
+msgstr "Filnamn"
+
+msgid "File not found (404)"
+msgstr "Filen hittades inte (404)"
+
+msgid "File path"
+msgstr "Filsökväg"
+
+msgid "File removed (410)"
+msgstr "Filen borttagen (410)"
+
+msgid "Files downloading at the same time."
+msgstr "Filer som laddas ner samtidigt."
+
+msgid "Filter by name or hoster"
+msgstr "Filtrera på namn eller värd"
+
+msgid "Filters"
+msgstr "Filter"
+
+msgid "Filters · {} hidden"
+msgstr "Filter · {} dolda"
+
+msgid "Finished"
+msgstr "Klara"
+
+msgid "Finished and errors"
+msgstr "Klara och fel"
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr "Färdiga paket packas upp automatiskt: RAR (v4, v5, flerdelade), ZIP och 7z. Lösenord prövas från paketet och sedan från din lista."
+
+msgid "Folder and list decrypters"
+msgstr "Avkodare för mappar och listor"
+
+msgid "Follow Windows"
+msgstr "Som Windows"
+
+msgid "For packages with several files."
+msgstr "För paket med flera filer."
+
+msgid "Force start"
+msgstr "Tvinga start"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Free account"
+msgstr "Gratiskonto"
+
+msgid "Free account · {}"
+msgstr "Gratiskonto · {}"
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr "Gratis filvärdar räknar nedladdningar per IP-adress. En ny IP från din router låter dig hoppa över deras väntetid. UPnP måste vara aktiverat i routern."
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr "Gratisläge, 1fichier begär väntetid: {} s"
+
+msgid "Free mode, {} wait: {} s"
+msgstr "Gratisläge, väntetid hos {}: {} s"
+
+msgid "Free mode…"
+msgstr "Gratisläge…"
+
+msgid "Friday"
+msgstr "Fredag"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "General"
+msgstr "Allmänt"
+
+msgid "Get a new IP"
+msgstr "Hämta en ny IP"
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr "Hämtar en ny IP från din router (UPnP eller ett kommando) för att hoppa över gratisvärdarnas väntetider."
+
+msgid "Getting a new IP…"
+msgstr "Hämtar en ny IP…"
+
+msgid "Given by @BotFather."
+msgstr "Fås av @BotFather."
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr "Global bandbreddsgräns, även från menyn i meddelandefältet."
+
+msgid "Global speed limit"
+msgstr "Global hastighetsgräns"
+
+msgid "Help and documentation"
+msgstr "Hjälp och dokumentation"
+
+msgid "Hibernate"
+msgstr "Viloläge (disk)"
+
+msgid "High"
+msgstr "Hög"
+
+msgid "Highest"
+msgstr "Högst"
+
+msgid "Hoster"
+msgstr "Värd"
+
+msgid "Hoster · password"
+msgstr "Värd · lösenord"
+
+msgid "Hosters"
+msgstr "Värdar"
+
+msgid "Hosters & accounts"
+msgstr "Värdar och konton"
+
+msgid "How to get a new IP"
+msgstr "Hur en ny IP hämtas"
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr "Ikon i meddelandefältet med en snabbmeny. Stäng eller minimera till den."
+
+msgid "If the file already exists"
+msgstr "Om filen redan finns"
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr "I MB/s, valfritt värde. 0 tar bort gränsen."
+
+msgid "In the link grabber you choose per video."
+msgstr "I länkinsamlaren väljer du per video."
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Install"
+msgstr "Installera"
+
+msgid "Installed"
+msgstr "Installerat"
+
+msgid "Interface"
+msgstr "Gränssnitt"
+
+msgid "Interface language"
+msgstr "Gränssnittets språk"
+
+msgid "Internet box (UPnP)"
+msgstr "Internetrouter (UPnP)"
+
+msgid "It can still be started: the download checks the link."
+msgstr "Den kan ändå startas: nedladdningen kontrollerar länken."
+
+msgid "KB/s"
+msgstr "KB/s"
+
+msgid "Keep archives"
+msgstr "Behåll arkiv"
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr "Spara inställningar och data bredvid .exe-filen, för ett USB-minne."
+
+msgid "Keep the screen on during downloads"
+msgstr "Håll skärmen på under nedladdningar"
+
+msgid "Keep yt-dlp up to date"
+msgstr "Håll yt-dlp uppdaterat"
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr "Håller datorn vaken medan nedladdningar eller uppackningar pågår."
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr "Håller premiumstatus och utgångsdatum uppdaterade."
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Launch with Windows"
+msgstr "Starta med Windows"
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr "Låter nedladdningssajter skicka länkar till BDownloader med sin Click'n'Load-knapp. Lyssnar bara på den här datorn."
+
+msgid "Light"
+msgstr "Ljust"
+
+msgid "Limit the speed to"
+msgstr "Begränsa hastigheten till"
+
+msgid "Link"
+msgstr "Länk"
+
+msgid "Link copied"
+msgstr "Länken kopierad"
+
+msgid "Link grabber"
+msgstr "Länkinsamlare"
+
+msgid "Link sources"
+msgstr "Länkkällor"
+
+msgid "Links added:"
+msgstr "Länkar tillagda:"
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr "Länkar du kopierar visas i länkinsamlaren. Reagerar på ändringar i urklipp, utan att läsa innehållet hela tiden."
+
+msgid "List density"
+msgstr "Listtäthet"
+
+msgid "Listening port"
+msgstr "Lyssningsport"
+
+msgid "Log level"
+msgstr "Loggnivå"
+
+msgid "Low"
+msgstr "Låg"
+
+msgid "Lowest"
+msgstr "Lägst"
+
+msgid "Mini mode"
+msgstr "Miniläge"
+
+msgid "Mini window corner"
+msgstr "Miniatyrfönstrets hörn"
+
+msgid "Minimize hides the window to the tray"
+msgstr "Minimera döljer fönstret i meddelandefältet"
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr "Saknas ord eller är de fel? Översättningar är vanliga textfiler: se docs/translations.md."
+
+msgid "Modules"
+msgstr "Moduler"
+
+msgid "Monday"
+msgstr "Måndag"
+
+msgid "Move"
+msgstr "Flytta"
+
+msgid "Move down"
+msgstr "Flytta ned"
+
+msgid "Move up"
+msgstr "Flytta upp"
+
+msgid "Multi-connection downloads"
+msgstr "Nedladdningar med flera anslutningar"
+
+msgid "My own server"
+msgstr "Min egen server"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr "Behövs för YouTube och andra videosajter. Hämtas från dess officiella GitHub-versioner."
+
+msgid "Needs ffmpeg."
+msgstr "Kräver ffmpeg."
+
+msgid "Network error"
+msgstr "Nätverksfel"
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr "Inget konto än. BDownloader fungerar utan för direktlänkar, Pixeldrain, Dropbox och videosajter."
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr "Ingen kontroll för den här värden: kontrolleras vid nedladdning"
+
+msgid "No downloads yet"
+msgstr "Inga nedladdningar än"
+
+msgid "No link detected yet"
+msgstr "Ingen länk hittad än"
+
+msgid "No link found in the text"
+msgstr "Ingen länk hittades i texten"
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr "Ingen inställning matchar. Prova ”hastighet”, ”captcha” eller ”mapp”."
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Not installed"
+msgstr "Inte installerat"
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr "Inget uppackat än. Arkiv visas här när deras paket är klart."
+
+msgid "Notifications"
+msgstr "Aviseringar"
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr "Meddelar när ett paket blir klart, misslyckas eller packas upp."
+
+msgid "Notify me only"
+msgstr "Bara meddela mig"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off (DNS of the network card)"
+msgstr "Av (nätverkskortets DNS)"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "One level deep."
+msgstr "En nivå ner."
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr "Bara markerade länkar som visas startas. Dubbelklicka på en värd för att bara visa den."
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr "Bara för BDownloader. Windows och dina andra program påverkas inte."
+
+msgid "Only when every archive of the package extracted fine."
+msgstr "Bara när varje arkiv i paketet packades upp utan fel."
+
+msgid "Open BDownloader"
+msgstr "Öppna BDownloader"
+
+msgid "Open file"
+msgstr "Öppna fil"
+
+msgid "Open folder"
+msgstr "Öppna mapp"
+
+msgid "Open the page"
+msgstr "Öppna sidan"
+
+msgid "Open the page in my browser"
+msgstr "Öppna sidan i min webbläsare"
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr "Valfritt: bästa kvalitet (video och ljud sammanslagna) och MP3-konvertering. Cirka 100 MB."
+
+msgid "Options"
+msgstr "Alternativ"
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr "Annars kommer den sparade kön tillbaka pausad."
+
+msgid "Overwrite"
+msgstr "Skriv över"
+
+msgid "Own secure DNS server"
+msgstr "Egen säker DNS-server"
+
+msgid "Package"
+msgstr "Paket"
+
+msgid "Package / file"
+msgstr "Paket / fil"
+
+msgid "Package finished"
+msgstr "Paketet klart"
+
+msgid "Package finished: {}"
+msgstr "Paketet klart: {}"
+
+msgid "Package folder"
+msgstr "Paketmapp"
+
+msgid "Parallel"
+msgstr "Parallella"
+
+msgid "Parallel downloads"
+msgstr "Parallella nedladdningar"
+
+msgid "Password"
+msgstr "Lösenord"
+
+msgid "Password list"
+msgstr "Lösenordslista"
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr "Klistra in länkar, en lista eller text som innehåller länkar: BDownloader hittar dem."
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Pause all"
+msgstr "Pausa alla"
+
+msgid "Pause all downloads"
+msgstr "Pausa alla nedladdningar"
+
+msgid "Pause everything"
+msgstr "Pausa allt"
+
+msgid "Pause when free disk space is under"
+msgstr "Pausa när ledigt utrymme understiger"
+
+msgid "Paused"
+msgstr "Pausad"
+
+msgid "Planned"
+msgstr "Planerad"
+
+msgid "Port {}: {}"
+msgstr "Port {}: {}"
+
+msgid "Portable mode"
+msgstr "Portabelt läge"
+
+msgid "Post-processing"
+msgstr "Efterbehandling"
+
+msgid "Power actions"
+msgstr "Energiåtgärder"
+
+msgid "Power actions module."
+msgstr "Modulen energiåtgärder."
+
+msgid "Prefer debrid services over premium accounts"
+msgstr "Föredra debrid-tjänster framför premiumkonton"
+
+msgid "Premium"
+msgstr "Premium"
+
+msgid "Premium until {}"
+msgstr "Premium till {}"
+
+msgid "Premium until {} · {}"
+msgstr "Premium till {} · {}"
+
+msgid "Premium · {}"
+msgstr "Premium · {}"
+
+msgid "Priority"
+msgstr "Prioritet"
+
+msgid "Progress"
+msgstr "Förlopp"
+
+msgid "Properties"
+msgstr "Egenskaper"
+
+msgid "Protocols"
+msgstr "Protokoll"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Proxy address"
+msgstr "Proxyadress"
+
+msgid "Queue started"
+msgstr "Kön startad"
+
+msgid "Queued"
+msgstr "I kö"
+
+msgid "Quit"
+msgstr "Avsluta"
+
+msgid "Re-check accounts every"
+msgstr "Kontrollera konton igen var"
+
+msgid "Recent"
+msgstr "Senaste"
+
+msgid "Recent folders"
+msgstr "Senaste mappar"
+
+msgid "Reconnect"
+msgstr "Återanslut"
+
+msgid "Reconnect failed: {}"
+msgstr "Återanslutningen misslyckades: {}"
+
+msgid "Reconnect now"
+msgstr "Återanslut nu"
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr "Återanslut när en värd kräver väntan på minst"
+
+msgid "Reconnected: {}"
+msgstr "Återansluten: {}"
+
+msgid "Reconnecting…"
+msgstr "Återansluter…"
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "Remove all finished"
+msgstr "Ta bort alla färdiga"
+
+msgid "Remove finished"
+msgstr "Ta bort färdiga"
+
+msgid "Remove from list"
+msgstr "Ta bort från listan"
+
+msgid "Remove link"
+msgstr "Ta bort länk"
+
+msgid "Remove offline"
+msgstr "Ta bort offline"
+
+msgid "Remove package"
+msgstr "Ta bort paket"
+
+msgid "Remove speed limit"
+msgstr "Ta bort hastighetsgräns"
+
+msgid "Rename"
+msgstr "Byt namn"
+
+msgid "Rename the new file"
+msgstr "Byt namn på den nya filen"
+
+msgid "Rename…"
+msgstr "Byt namn…"
+
+msgid "Reserve disk space before downloading"
+msgstr "Reservera diskutrymme före nedladdning"
+
+msgid "Reset columns"
+msgstr "Återställ kolumner"
+
+msgid "Reset this page"
+msgstr "Återställ den här sidan"
+
+msgid "Restart from zero"
+msgstr "Börja om från noll"
+
+msgid "Resume"
+msgstr "Återuppta"
+
+msgid "Resume all"
+msgstr "Återuppta alla"
+
+msgid "Resume interrupted downloads"
+msgstr "Återuppta avbrutna nedladdningar"
+
+msgid "Retries before an error"
+msgstr "Försök före ett fel"
+
+msgid "Retry"
+msgstr "Försök igen"
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr "Regler gäller varje dag de matchar. Hastighetsgränser och pauser gäller mellan de två tiderna; start, stopp, återanslutning och avstängning sker vid den första tiden."
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr "Körs med cmd /C, t.ex. ett skript som startar om din anslutning."
+
+msgid "Saturday"
+msgstr "Lördag"
+
+msgid "Save folder: default"
+msgstr "Sparmapp: standard"
+
+msgid "Save package to…"
+msgstr "Spara paketet i…"
+
+msgid "Save to"
+msgstr "Spara i"
+
+msgid "Saved"
+msgstr "Sparat"
+
+msgid "Saved as"
+msgstr "Sparat som"
+
+msgid "Saved, checked on first download"
+msgstr "Sparat, kontrolleras vid första nedladdningen"
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr "Sparar förloppet bredvid den ofullständiga filen och fortsätter på exakt rätt byte."
+
+msgid "Saving to"
+msgstr "Sparar till"
+
+msgid "Scheduler"
+msgstr "Schemaläggare"
+
+msgid "Search all settings"
+msgstr "Sök i alla inställningar"
+
+msgid "Secure DNS"
+msgstr "Säker DNS"
+
+msgid "Select all"
+msgstr "Markera alla"
+
+msgid "Select none"
+msgstr "Avmarkera alla"
+
+msgid "Send a test message"
+msgstr "Skicka ett testmeddelande"
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr "Skickar Discord- eller Telegram-meddelanden och kör ditt eget kommando när nedladdningar blir klara eller misslyckas."
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr "Serverinställningar › Integrationer › Webhooks."
+
+msgid "Server unreachable"
+msgstr "Servern går inte att nå"
+
+msgid "Service"
+msgstr "Tjänst"
+
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "Settings copied as JSON"
+msgstr "Inställningarna kopierade som JSON"
+
+msgid "Settings file: {}"
+msgstr "Inställningsfil: {}"
+
+msgid "Show advanced"
+msgstr "Visa avancerade"
+
+msgid "Show all"
+msgstr "Visa alla"
+
+msgid "Show speed in the window title"
+msgstr "Visa hastigheten i fönstertiteln"
+
+msgid "Shut down"
+msgstr "Stäng av"
+
+msgid "Size"
+msgstr "Storlek"
+
+msgid "Skip"
+msgstr "Hoppa över"
+
+msgid "Skip the file (no captcha at all)"
+msgstr "Hoppa över filen (ingen captcha alls)"
+
+msgid "Sleep"
+msgstr "Strömsparläge"
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr "Vissa servrar vägrar för många samtidiga anslutningar. BDownloader börjar med den här gränsen och sänker den själv när en server svarar ”för många förfrågningar”."
+
+msgid "Speed"
+msgstr "Hastighet"
+
+msgid "Speed limit"
+msgstr "Hastighetsgräns"
+
+msgid "Speed limit for this file"
+msgstr "Hastighetsgräns för den här filen"
+
+msgid "Speed limit for this file…"
+msgstr "Hastighetsgräns för den här filen…"
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr "Delar filer i segment som laddas ner parallellt när servern tillåter det."
+
+msgid "Start"
+msgstr "Starta"
+
+msgid "Start all"
+msgstr "Starta alla"
+
+msgid "Start all downloads"
+msgstr "Starta alla nedladdningar"
+
+msgid "Start downloads when BDownloader opens"
+msgstr "Starta nedladdningar när BDownloader öppnas"
+
+msgid "Start new links automatically"
+msgstr "Starta nya länkar automatiskt"
+
+msgid "Start new links without the link grabber"
+msgstr "Starta nya länkar utan länkinsamlaren"
+
+msgid "Start selected"
+msgstr "Starta markerade"
+
+msgid "Start {} files ({})"
+msgstr "Starta {} filer ({})"
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr "Startgräns, sänks automatiskt när en server vägrar."
+
+msgid "Starts minimized in the tray."
+msgstr "Startar minimerad i meddelandefältet."
+
+msgid "Starts the checked links that are shown"
+msgstr "Startar de markerade länkar som visas"
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr "Startar, pausar, begränsar hastigheten, återansluter eller stänger av datorn enligt ett schema."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status · format · folder"
+msgstr "Status · format · mapp"
+
+msgid "Stop and reset"
+msgstr "Stoppa och återställ"
+
+msgid "Stop seeding at ratio"
+msgstr "Sluta seeda vid kvot"
+
+msgid "Stream {}"
+msgstr "Ström {}"
+
+msgid "Streams"
+msgstr "Strömmar"
+
+msgid "Sub-folder per archive"
+msgstr "Undermapp per arkiv"
+
+msgid "Subtitle languages"
+msgstr "Undertextspråk"
+
+msgid "Sunday"
+msgstr "Söndag"
+
+msgid "Switch to dark theme"
+msgstr "Byt till mörkt tema"
+
+msgid "Switch to light theme"
+msgstr "Byt till ljust tema"
+
+msgid "System settings"
+msgstr "Systeminställningar"
+
+msgid "Telegram bot token"
+msgstr "Telegram-bottoken"
+
+msgid "Telegram chat id"
+msgstr "Telegram-chatt-ID"
+
+msgid "Test"
+msgstr "Testa"
+
+msgid "Test failed: {}"
+msgstr "Testet misslyckades: {}"
+
+msgid "Test message from BDownloader"
+msgstr "Testmeddelande från BDownloader"
+
+msgid "Test sent"
+msgstr "Testet skickat"
+
+msgid "Test the reconnection"
+msgstr "Testa återanslutningen"
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr "Filformatet för sammanslagna videor. mp4 spelas överallt; mkv stöder fler ljud- och undertextspår."
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr "Hela filstorleken reserveras på disken från början: filen fragmenteras inte och du vet direkt om det finns tillräckligt med utrymme."
+
+msgid "The link grabber is empty"
+msgstr "Länkinsamlaren är tom"
+
+msgid "The list is on the Extraction screen."
+msgstr "Listan finns på skärmen Uppackning."
+
+msgid "The page shows no file name or size"
+msgstr "Sidan visar varken filnamn eller storlek"
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr "Sajten visar filen först efter en captcha eller en webbläsarkontroll"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr "Den här värden behöver en session för att lista filer: kontrolleras vid nedladdning"
+
+msgid "Thursday"
+msgstr "Torsdag"
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr "För att öppna en sajt frågar BDownloader först en DNS-server efter dess adress. Vissa internetleverantörer svarar med en spärrsida för vissa filvärdar. Med säker DNS frågar BDownloader krypterat den server du väljer (DNS över HTTPS). Bara BDownloaders nedladdningar använder det: Windows, nätverkskortet och dina andra program behåller sin DNS. Stäng av för att gå tillbaka. Videor (yt-dlp) och torrenter använder systemets DNS."
+
+msgid "To the bottom"
+msgstr "Längst ned"
+
+msgid "To the top"
+msgstr "Längst upp"
+
+msgid "Too many requests"
+msgstr "För många förfrågningar"
+
+msgid "Top left"
+msgstr "Uppe till vänster"
+
+msgid "Top right"
+msgstr "Uppe till höger"
+
+msgid "TorBox is preparing the file…"
+msgstr "TorBox förbereder filen…"
+
+msgid "Torrent"
+msgstr "Torrent"
+
+msgid "Tray icon"
+msgstr "Ikon i meddelandefältet"
+
+msgid "Try passwords from the list"
+msgstr "Pröva lösenord från listan"
+
+msgid "Tuesday"
+msgstr "Tisdag"
+
+msgid "Turn off the computer"
+msgstr "Stäng av datorn"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Type the code to continue the download"
+msgstr "Skriv koden för att fortsätta nedladdningen"
+
+msgid "Type the code you see. The download continues by itself."
+msgstr "Skriv koden du ser. Nedladdningen fortsätter av sig själv."
+
+msgid "Unknown"
+msgstr "Okänd"
+
+msgid "Unlimited"
+msgstr "Obegränsad"
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr "Packar upp färdiga RAR-, ZIP- och 7z-paket och prövar paketets lösenord och din lista."
+
+msgid "Update"
+msgstr "Uppdatera"
+
+msgid "Upload limit"
+msgstr "Uppladdningsgräns"
+
+msgid "Use"
+msgstr "Använd"
+
+msgid "Use next mirror"
+msgstr "Använd nästa spegel"
+
+msgid "Use the default folder"
+msgstr "Använd standardmappen"
+
+msgid "Used when the hoster or account allows it."
+msgstr "Används när värden eller kontot tillåter det."
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr "Används när video och ljud slås ihop (kräver ffmpeg)."
+
+msgid "User name or e-mail"
+msgstr "Användarnamn eller e-post"
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr "Använder .sfv-, .md5-, .sha1- och .sha256-filer som finns bredvid nedladdningarna."
+
+msgid "VIDEO"
+msgstr "VIDEO"
+
+msgid "Verify packages with their checksum files"
+msgstr "Kontrollera paket med deras kontrollsummefiler"
+
+msgid "Video (yt-dlp)"
+msgstr "Video (yt-dlp)"
+
+msgid "Video quality for automatic starts"
+msgstr "Videokvalitet för automatiska starter"
+
+msgid "Video sites (yt-dlp)"
+msgstr "Videosajter (yt-dlp)"
+
+msgid "Videos"
+msgstr "Videor"
+
+msgid "Wait"
+msgstr "Vänta"
+
+msgid "Wait for my answer"
+msgstr "Vänta på mitt svar"
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr "Väntetider och sajtsteg hanteras i bakgrunden när inget konto kan användas."
+
+msgid "Waiting for a connection"
+msgstr "Väntar på en anslutning"
+
+msgid "Waiting for the server"
+msgstr "Väntar på servern"
+
+msgid "Warning"
+msgstr "Varning"
+
+msgid "Watch clipboard"
+msgstr "Bevaka urklipp"
+
+msgid "Web page scan"
+msgstr "Webbsideskanning"
+
+msgid "Wednesday"
+msgstr "Onsdag"
+
+msgid "Weekdays"
+msgstr "Vardagar"
+
+msgid "Weekends"
+msgstr "Helger"
+
+msgid "When a download fails"
+msgstr "När en nedladdning misslyckas"
+
+msgid "When a download finishes"
+msgstr "När en nedladdning blir klar"
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr "När en fil med samma namn redan finns i mappen: behåll båda (den nya blir ”namn (1)”), hoppa över nedladdningen eller ersätt den gamla filen."
+
+msgid "When a package finishes"
+msgstr "När ett paket blir klart"
+
+msgid "When a site asks \"I am not a robot\""
+msgstr "När en sajt frågar ”Jag är inte en robot”"
+
+msgid "When an extraction ends"
+msgstr "När en uppackning är klar"
+
+msgid "When the queue is finished"
+msgstr "När kön är klar"
+
+msgid "Where to find it: {}"
+msgstr "Var den finns: {}"
+
+msgid "Windows notifications"
+msgstr "Windows-aviseringar"
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr "Med en debrid-tjänst låser ett konto upp de flesta filvärdar. Premiumkonton använder värdens officiella API. Hemligheter sparas i Windows Autentiseringshanteraren."
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr "Med både ett premiumkonto och en debrid-tjänst för samma värd, använd debrid-tjänsten först."
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr "Utan konto laddar BDownloader ner som en besökare på sajten, i bakgrunden: den klickar sig igenom gratissidorna och väntar ut sajtens väntetider (nedräkningen syns i listan). När sajten ber dig skriva av en kod kan du skriva in den i ett litet fönster i BDownloader."
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr "YouTube och liknande sajter: välj kvalitet eller endast ljud. yt-dlp hämtas vid behov."
+
+msgid "Your LinkSnappy login"
+msgstr "Din LinkSnappy-inloggning"
+
+msgid "Your Mega-Debrid login"
+msgstr "Din Mega-Debrid-inloggning"
+
+msgid "Your Rapidgator login"
+msgstr "Din Rapidgator-inloggning"
+
+msgid "Your internet is cut for a few seconds."
+msgstr "Internet kopplas från i några sekunder."
+
+msgid "advanced"
+msgstr "avancerat"
+
+msgid "after restart"
+msgstr "efter omstart"
+
+msgid "e.g. 2.5"
+msgstr "t.ex. 2,5"
+
+msgid "empty folder"
+msgstr "tom mapp"
+
+msgid "file offline: {}"
+msgstr "filen offline: {}"
+
+msgid "file removed"
+msgstr "filen borttagen"
+
+msgid "files"
+msgstr "filer"
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr "värd:port, för HTTP eller SOCKS5."
+
+msgid "hours"
+msgstr "timmar"
+
+msgid "last 60 s"
+msgstr "senaste 60 s"
+
+msgid "max"
+msgstr "max"
+
+msgid "min"
+msgstr "min"
+
+msgid "not shared publicly"
+msgstr "inte delad offentligt"
+
+msgid "one per line, tried in order"
+msgstr "ett per rad, prövas i ordning"
+
+msgid "only"
+msgstr "bara"
+
+msgid "removed"
+msgstr "borttagen"
+
+msgid "s"
+msgstr "s"
+
+msgid "times"
+msgstr "gånger"
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr "videolänk: aktivera videomodulen och installera yt-dlp i Inställningar"
+
+msgid "web page without file links"
+msgstr "webbsida utan fillänkar"
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr "webbsida, inte en fil (aktivera Webbsideskanning)"
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr "{event}, {name}, {path} och {package} ersätts."
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} fil"
+msgstr[1] "{n} filer"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} länk"
+msgstr[1] "{n} länkar"
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] "{n} länk hittad"
+msgstr[1] "{n} länkar hittade"
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr "{} avancerade alternativ dolda. Aktivera Visa avancerade för att se dem."
+
+msgid "{} connections ({} active)"
+msgstr "{} anslutningar ({} aktiva)"
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr "Gratisläget hos {} kräver en kontroll i en webbläsare: överhoppad"
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr "Gratisläget hos {} kräver en kontroll i din webbläsare: öppna länken där"
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr "Gratisläget hos {} kräver en kontroll i din webbläsare: sidan öppnades där"
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr "{} av {} länkar visas, {} dolda av filtren"
+
+msgid "{} online"
+msgstr "{} online"
+
+msgid "{} s left"
+msgstr "{} s kvar"
+
+msgid "{} s left · {} more waiting"
+msgstr "{} s kvar · {} till väntar"
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr "{}: lägg till ett premium- eller debrid-konto, eller aktivera gratisläget"
+
+msgid "{}: file offline: {}"
+msgstr "{}: filen offline: {}"
+
+msgid "{}p video + audio"
+msgstr "{}p video + ljud"
+
+msgid "Start {}"
+msgstr "Starta {}"
+

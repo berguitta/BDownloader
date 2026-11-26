@@ -1,0 +1,1575 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "0 means unlimited."
+msgstr "0 znamená bez omezení."
+
+msgid "1 connection"
+msgstr "1 připojení"
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr "1 znamená, že vrátíte tolik, kolik jste stáhli. 0 zastaví hned."
+
+msgid "9666 is the standard port used by link sites."
+msgstr "9666 je standardní port, který používají stránky s odkazy."
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr "Kontrolní součet je otisk souboru. Když autor přiloží soubory .sfv nebo .md5, BDownloader je porovná a odhalí poškozená stahování."
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr "Soubor se rozdělí na části stahované současně, což bývá mnohem rychlejší. Bezplatné úložiště obvykle povolí jen jedno."
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr "Odkaz na webovou stránku se změní na sadu odkazů na soubory a úložiště, které obsahuje."
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr "Proxy posílá veškerý provoz přes jiný server. Ponechte „Nastavení systému“, pokud nevíte, že ho potřebujete."
+
+msgid "API key"
+msgstr "Klíč API"
+
+msgid "API token"
+msgstr "Token API"
+
+msgid "Access denied (403)"
+msgstr "Přístup odepřen (403)"
+
+msgid "Account"
+msgstr "Účet"
+
+msgid "Accounts"
+msgstr "Účty"
+
+msgid "Active"
+msgstr "Aktivní"
+
+msgid "Add"
+msgstr "Přidat"
+
+msgid "Add a rule"
+msgstr "Přidat pravidlo"
+
+msgid "Add an account"
+msgstr "Přidat účet"
+
+msgid "Add links"
+msgstr "Přidat odkazy"
+
+msgid "Add links from clipboard"
+msgstr "Přidat odkazy ze schránky"
+
+msgid "Add {} links"
+msgstr "Přidat odkazy: {}"
+
+msgid "Added"
+msgstr "Přidáno"
+
+msgid "Advanced"
+msgstr "Pokročilé"
+
+msgid "After a successful extraction"
+msgstr "Po úspěšném rozbalení"
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr "Po stažení BDownloader dál sdílí, dokud neodešle tolikanásobek velikosti torrentu, a pak přestane. Sdílení udržuje torrenty naživu."
+
+msgid "After that, the download is retried later."
+msgstr "Potom se stahování zkusí znovu později."
+
+msgid "All"
+msgstr "Vše"
+
+msgid "All downloads are finished"
+msgstr "Všechna stahování jsou dokončena"
+
+msgid "All downloads paused"
+msgstr "Všechna stahování pozastavena"
+
+msgid "Anti-standby"
+msgstr "Blokování režimu spánku"
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr "Modul blokování spánku. Ve výchozím stavu zůstává vzhůru jen počítač."
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr "Libovolný program nebo skript spuštěný po zvolených událostech. Příklad: skript, který převádí videa pomocí ffmpeg nebo přesouvá soubory."
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr "Libovolná hodnota, 0 znamená bez omezení. Také z tlačítka rychlosti vpravo dole."
+
+msgid "Any value, for all downloads together."
+msgstr "Libovolná hodnota, pro všechna stahování dohromady."
+
+msgid "Applies at the next start"
+msgstr "Platí od příštího spuštění"
+
+msgid "Apply"
+msgstr "Použít"
+
+msgid "Archive"
+msgstr "Archiv"
+
+msgid "Archive password"
+msgstr "Heslo archivu"
+
+msgid "Archive queue"
+msgstr "Fronta archivů"
+
+msgid "Audio only"
+msgstr "Jen zvuk"
+
+msgid "Audio only (MP3)"
+msgstr "Jen zvuk (MP3)"
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr "Jen zvuk (originál, M4A/Opus)"
+
+msgid "Automatic extraction"
+msgstr "Automatické rozbalování"
+
+msgid "Avoids fragmentation on hard drives."
+msgstr "Zabraňuje fragmentaci na pevných discích."
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr "BDownloader za vás nikdy captchu neřeší. Kódy a obrázky k opsání se zobrazují v BDownloaderu. Políčka „Nejsem robot“ (reCAPTCHA, hCaptcha, Turnstile) fungují jen v prohlížeči: BDownloader otevře stránku, upozorní vás, nebo soubor přeskočí. Účet debrid se jim vyhne."
+
+msgid "Best available"
+msgstr "Nejlepší dostupná"
+
+msgid "Best quality (video + audio)"
+msgstr "Nejlepší kvalita (video + zvuk)"
+
+msgid "Best up to 1080p"
+msgstr "Nejlepší do 1080p"
+
+msgid "Best up to 2160p"
+msgstr "Nejlepší do 2160p"
+
+msgid "Best up to 720p"
+msgstr "Nejlepší do 720p"
+
+msgid "BitTorrent and magnet links"
+msgstr "BitTorrent a magnet odkazy"
+
+msgid "Bottom left"
+msgstr "Vlevo dole"
+
+msgid "Bottom right"
+msgstr "Vpravo dole"
+
+msgid "Bring the window to the front"
+msgstr "Přenést okno do popředí"
+
+msgid "Browse…"
+msgstr "Procházet…"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Captcha"
+msgstr "Captcha"
+
+msgid "Captcha for {}"
+msgstr "Captcha pro {}"
+
+msgid "Captcha: waiting for your answer"
+msgstr "Captcha: čeká na vaši odpověď"
+
+msgid "Change folder…"
+msgstr "Změnit složku…"
+
+msgid "Check again"
+msgstr "Zkontrolovat znovu"
+
+msgid "Check and save"
+msgstr "Ověřit a uložit"
+
+msgid "Check failed"
+msgstr "Kontrola selhala"
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr "Znovu zkontrolovat zobrazené odkazy, které jsou offline, neznámé nebo selhaly"
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr "Kontroluje se na disku složky pro stahování. 0 vypne."
+
+msgid "Checking {} links again"
+msgstr "Opětovná kontrola odkazů: {}"
+
+msgid "Checking {} links…"
+msgstr "Kontrola odkazů: {}…"
+
+msgid "Checking…"
+msgstr "Kontrola…"
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr "Kontroluje dokončené balíky pomocí jejich souborů .sfv, .md5, .sha1 nebo .sha256."
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr "Při spuštění BDownloaderu hledá novou verzi."
+
+msgid "Checksum error: {}"
+msgstr "Chyba kontrolního součtu: {}"
+
+msgid "Checksum verification"
+msgstr "Ověření kontrolních součtů"
+
+msgid "Checksums"
+msgstr "Kontrolní součty"
+
+msgid "Checksums OK: {} ({} files)"
+msgstr "Kontrolní součty v pořádku: {} (souborů: {})"
+
+msgid "Choose columns"
+msgstr "Vybrat sloupce"
+
+msgid "Clear"
+msgstr "Vymazat"
+
+msgid "Clear finished"
+msgstr "Odebrat dokončené"
+
+msgid "Clear the list"
+msgstr "Vymazat seznam"
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr "Klikněte na Přidat odkazy a vložte jeden či více odkazů nebo celý blok textu."
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr "Click'n'Load umožňuje stránkám se soubory posílat odkazy přímo do BDownloaderu: když kliknete na tlačítko Click'n'Load na stránce, odkazy se objeví ve sběrači odkazů. BDownloader naslouchá jen na vašem počítači (127.0.0.1), nikdy v síti."
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr "Odkazy z Click'n'Load jdou vždy do sběrače odkazů."
+
+msgid "Click'n'Load port"
+msgstr "Port Click'n'Load"
+
+msgid "Clipboard & Click'n'Load"
+msgstr "Schránka a Click'n'Load"
+
+msgid "Clipboard watcher"
+msgstr "Sledování schránky"
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "Close BDownloader"
+msgstr "Zavřít BDownloader"
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr "Tlačítko zavřít nechá BDownloader v oznamovací oblasti"
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr "Zavře BDownloader, uspí nebo vypne počítač, když je fronta dokončena."
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr "Kódy a obrázky k opsání se vždy zadávají v BDownloaderu."
+
+msgid "Collapse"
+msgstr "Sbalit"
+
+msgid "Comfortable"
+msgstr "Pohodlná"
+
+msgid "Comma separated, e.g. en, fr."
+msgstr "Oddělené čárkami, např. en, fr."
+
+msgid "Command to run"
+msgstr "Příkaz ke spuštění"
+
+msgid "Compact"
+msgstr "Kompaktní"
+
+msgid "Conn."
+msgstr "Přip."
+
+msgid "Conn. {}"
+msgstr "Přip. {}"
+
+msgid "Connecting…"
+msgstr "Připojování…"
+
+msgid "Connection"
+msgstr "Připojení"
+
+msgid "Connection timeout"
+msgstr "Časový limit připojení"
+
+msgid "Connections"
+msgstr "Připojení"
+
+msgid "Connections per file"
+msgstr "Připojení na soubor"
+
+msgid "Connections per host"
+msgstr "Připojení na server"
+
+msgid "Container"
+msgstr "Kontejner"
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "Copy as JSON"
+msgstr "Kopírovat jako JSON"
+
+msgid "Copy link"
+msgstr "Kopírovat odkaz"
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr "Kopírujte odkazy kdekoli, vložte blok textu nebo použijte Click'n'Load: objeví se zde, zkontrolované a seskupené."
+
+msgid "Core"
+msgstr "Jádro"
+
+msgid "Create a folder per package"
+msgstr "Vytvořit složku pro každý balík"
+
+msgid "Custom command"
+msgstr "Vlastní příkaz"
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr "Adresa DNS přes HTTPS, např. https://dns.example/dns-query"
+
+msgid "Dark"
+msgstr "Tmavý"
+
+msgid "Debug"
+msgstr "Ladění"
+
+msgid "Default download folder"
+msgstr "Výchozí složka pro stahování"
+
+msgid "Default folder: {}"
+msgstr "Výchozí složka: {}"
+
+msgid "Delete archives"
+msgstr "Smazat archivy"
+
+msgid "Delete archives after success"
+msgstr "Smazat archivy po úspěchu"
+
+msgid "Delete with files"
+msgstr "Smazat i se soubory"
+
+msgid "Direct HTTP/HTTPS links"
+msgstr "Přímé odkazy HTTP/HTTPS"
+
+msgid "Discord webhook URL"
+msgstr "URL webhooku Discord"
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr "Disk je téměř plný: zbývá {}, stahování pozastavena"
+
+msgid "Do nothing"
+msgstr "Nedělat nic"
+
+msgid "Documentation coming soon"
+msgstr "Dokumentace brzy"
+
+msgid "Done · {} files"
+msgstr "Hotovo · souborů: {}"
+
+msgid "Down"
+msgstr "Stahování"
+
+msgid "Download failed"
+msgstr "Stahování selhalo"
+
+msgid "Download finished"
+msgstr "Stahování dokončeno"
+
+msgid "Download subtitles"
+msgstr "Stáhnout titulky"
+
+msgid "Downloaded"
+msgstr "Staženo"
+
+msgid "Downloaded: {}"
+msgstr "Staženo: {}"
+
+msgid "Downloading"
+msgstr "Stahuje se"
+
+msgid "Downloading · {} connections"
+msgstr "Stahuje se · připojení: {}"
+
+msgid "Downloads"
+msgstr "Stahování"
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr "Stahování pokračují. Ukončete z nabídky v oznamovací oblasti."
+
+msgid "Downloads plain web links."
+msgstr "Stahuje běžné webové odkazy."
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr "Stahuje torrenty vedle fronty DDL a pak sdílí do zvoleného poměru."
+
+msgid "ETA"
+msgstr "Zbývá"
+
+msgid "Embed thumbnail and metadata"
+msgstr "Vložit miniaturu a metadata"
+
+msgid "Error"
+msgstr "Chyba"
+
+msgid "Errors"
+msgstr "Chyby"
+
+msgid "Errors only"
+msgstr "Jen chyby"
+
+msgid "Event scripts"
+msgstr "Skripty událostí"
+
+msgid "Every day"
+msgstr "Každý den"
+
+msgid "Every link is hidden by the filters"
+msgstr "Všechny odkazy jsou skryty filtry"
+
+msgid "Everything"
+msgstr "Vše"
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr "Vše (nastavení, fronta, seznam účtů) je uloženo ve složce data vedle BDownloader.exe, takže to můžete nosit na USB disku."
+
+msgid "Expand"
+msgstr "Rozbalit"
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr "Rozbalí složky 1fichier, složky MediaFire a seznamy Pixeldrain na jednotlivé soubory."
+
+msgid "Extract archives automatically"
+msgstr "Rozbalovat archivy automaticky"
+
+msgid "Extract archives inside archives"
+msgstr "Rozbalovat archivy uvnitř archivů"
+
+msgid "Extract into"
+msgstr "Rozbalit do"
+
+msgid "Extract now"
+msgstr "Rozbalit nyní"
+
+msgid "Extracted: {}"
+msgstr "Rozbaleno: {}"
+
+msgid "Extracting…"
+msgstr "Rozbalování…"
+
+msgid "Extraction"
+msgstr "Rozbalování"
+
+msgid "Extraction failed"
+msgstr "Rozbalení selhalo"
+
+msgid "Extraction finished"
+msgstr "Rozbalení dokončeno"
+
+msgid "Failed: {}"
+msgstr "Selhalo: {}"
+
+msgid "Fall back to free mode"
+msgstr "Přejít na bezplatný režim"
+
+msgid "File name"
+msgstr "Název souboru"
+
+msgid "File not found (404)"
+msgstr "Soubor nenalezen (404)"
+
+msgid "File path"
+msgstr "Cesta k souboru"
+
+msgid "File removed (410)"
+msgstr "Soubor odstraněn (410)"
+
+msgid "Files downloading at the same time."
+msgstr "Soubory stahované současně."
+
+msgid "Filter by name or hoster"
+msgstr "Filtrovat podle názvu nebo úložiště"
+
+msgid "Filters"
+msgstr "Filtry"
+
+msgid "Filters · {} hidden"
+msgstr "Filtry · skryto: {}"
+
+msgid "Finished"
+msgstr "Dokončené"
+
+msgid "Finished and errors"
+msgstr "Dokončené a chyby"
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr "Dokončené balíky se rozbalí automaticky: RAR (v4, v5, vícedílné), ZIP a 7z. Hesla se zkoušejí z balíku, pak z vašeho seznamu."
+
+msgid "Folder and list decrypters"
+msgstr "Dekodéry složek a seznamů"
+
+msgid "Follow Windows"
+msgstr "Podle Windows"
+
+msgid "For packages with several files."
+msgstr "Pro balíky s více soubory."
+
+msgid "Force start"
+msgstr "Vynutit spuštění"
+
+msgid "Format"
+msgstr "Formát"
+
+msgid "Free account"
+msgstr "Bezplatný účet"
+
+msgid "Free account · {}"
+msgstr "Bezplatný účet · {}"
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr "Bezplatná úložiště počítají stahování podle IP adresy. Nová IP z routeru umožní přeskočit jejich čekání. Na routeru musí být zapnuté UPnP."
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr "Bezplatný režim, 1fichier žádá čekání: {} s"
+
+msgid "Free mode, {} wait: {} s"
+msgstr "Bezplatný režim, čekání {}: {} s"
+
+msgid "Free mode…"
+msgstr "Bezplatný režim…"
+
+msgid "Friday"
+msgstr "Pátek"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "General"
+msgstr "Obecné"
+
+msgid "Get a new IP"
+msgstr "Získat novou IP"
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr "Získá novou IP z routeru (UPnP nebo příkaz) a přeskočí čekání bezplatných úložišť."
+
+msgid "Getting a new IP…"
+msgstr "Získávání nové IP…"
+
+msgid "Given by @BotFather."
+msgstr "Získáte od @BotFather."
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr "Celkový limit přenosu, také z nabídky v oznamovací oblasti."
+
+msgid "Global speed limit"
+msgstr "Celkový limit rychlosti"
+
+msgid "Help and documentation"
+msgstr "Nápověda a dokumentace"
+
+msgid "Hibernate"
+msgstr "Hibernace"
+
+msgid "High"
+msgstr "Vysoká"
+
+msgid "Highest"
+msgstr "Nejvyšší"
+
+msgid "Hoster"
+msgstr "Úložiště"
+
+msgid "Hoster · password"
+msgstr "Úložiště · heslo"
+
+msgid "Hosters"
+msgstr "Úložiště"
+
+msgid "Hosters & accounts"
+msgstr "Úložiště a účty"
+
+msgid "How to get a new IP"
+msgstr "Jak získat novou IP"
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr "Ikona v oznamovací oblasti s rychlou nabídkou. Zavírejte nebo minimalizujte do ní."
+
+msgid "If the file already exists"
+msgstr "Pokud soubor už existuje"
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr "V MB/s, libovolná hodnota. 0 limit zruší."
+
+msgid "In the link grabber you choose per video."
+msgstr "Ve sběrači odkazů volíte pro každé video zvlášť."
+
+msgid "Info"
+msgstr "Informace"
+
+msgid "Install"
+msgstr "Nainstalovat"
+
+msgid "Installed"
+msgstr "Nainstalováno"
+
+msgid "Interface"
+msgstr "Rozhraní"
+
+msgid "Interface language"
+msgstr "Jazyk rozhraní"
+
+msgid "Internet box (UPnP)"
+msgstr "Internetový router (UPnP)"
+
+msgid "It can still be started: the download checks the link."
+msgstr "Přesto ho lze spustit: stahování odkaz zkontroluje."
+
+msgid "KB/s"
+msgstr "KB/s"
+
+msgid "Keep archives"
+msgstr "Ponechat archivy"
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr "Uchovávat nastavení a data vedle souboru .exe, pro USB disk."
+
+msgid "Keep the screen on during downloads"
+msgstr "Nechat obrazovku zapnutou během stahování"
+
+msgid "Keep yt-dlp up to date"
+msgstr "Udržovat yt-dlp aktuální"
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr "Nenechá počítač usnout, dokud běží stahování nebo rozbalování."
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr "Udržuje aktuální stav premium a datum vypršení."
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Launch with Windows"
+msgstr "Spouštět s Windows"
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr "Umožní stránkám posílat odkazy do BDownloaderu tlačítkem Click'n'Load. Naslouchá jen na tomto počítači."
+
+msgid "Light"
+msgstr "Světlý"
+
+msgid "Limit the speed to"
+msgstr "Omezit rychlost na"
+
+msgid "Link"
+msgstr "Odkaz"
+
+msgid "Link copied"
+msgstr "Odkaz zkopírován"
+
+msgid "Link grabber"
+msgstr "Sběrač odkazů"
+
+msgid "Link sources"
+msgstr "Zdroje odkazů"
+
+msgid "Links added:"
+msgstr "Přidané odkazy:"
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr "Zkopírované odkazy se objeví ve sběrači odkazů. Reaguje na změny schránky bez neustálého čtení jejího obsahu."
+
+msgid "List density"
+msgstr "Hustota seznamů"
+
+msgid "Listening port"
+msgstr "Port pro naslouchání"
+
+msgid "Log level"
+msgstr "Úroveň protokolu"
+
+msgid "Low"
+msgstr "Nízká"
+
+msgid "Lowest"
+msgstr "Nejnižší"
+
+msgid "Mini mode"
+msgstr "Mini režim"
+
+msgid "Mini window corner"
+msgstr "Roh mini okna"
+
+msgid "Minimize hides the window to the tray"
+msgstr "Minimalizace skryje okno do oznamovací oblasti"
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr "Chybějící nebo špatná slova? Překlady jsou obyčejné textové soubory: viz docs/translations.md."
+
+msgid "Modules"
+msgstr "Moduly"
+
+msgid "Monday"
+msgstr "Pondělí"
+
+msgid "Move"
+msgstr "Přesunout"
+
+msgid "Move down"
+msgstr "Posunout dolů"
+
+msgid "Move up"
+msgstr "Posunout nahoru"
+
+msgid "Multi-connection downloads"
+msgstr "Stahování více připojeními"
+
+msgid "My own server"
+msgstr "Můj vlastní server"
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr "Potřeba pro YouTube a další videoweby. Stahuje se z oficiálních vydání na GitHubu."
+
+msgid "Needs ffmpeg."
+msgstr "Vyžaduje ffmpeg."
+
+msgid "Network error"
+msgstr "Chyba sítě"
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr "Zatím žádný účet. BDownloader funguje i bez něj pro přímé odkazy, Pixeldrain, Dropbox a videoweby."
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr "Pro toto úložiště není kontrola k dispozici: zkontroluje se při stahování"
+
+msgid "No downloads yet"
+msgstr "Zatím žádná stahování"
+
+msgid "No link detected yet"
+msgstr "Zatím nebyl nalezen žádný odkaz"
+
+msgid "No link found in the text"
+msgstr "V textu nebyl nalezen žádný odkaz"
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr "Žádné nastavení neodpovídá. Zkuste „rychlost“, „captcha“ nebo „složka“."
+
+msgid "None"
+msgstr "Žádné"
+
+msgid "Normal"
+msgstr "Normální"
+
+msgid "Not installed"
+msgstr "Nenainstalováno"
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr "Zatím nic nerozbaleno. Archivy se zde objeví, když jejich balík skončí."
+
+msgid "Notifications"
+msgstr "Oznámení"
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr "Upozorní, když balík skončí, selže nebo je rozbalen."
+
+msgid "Notify me only"
+msgstr "Jen mě upozornit"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off (DNS of the network card)"
+msgstr "Vypnuto (DNS síťové karty)"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "One level deep."
+msgstr "Jedna úroveň."
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr "Spustí se jen zaškrtnuté a zobrazené odkazy. Dvojklikem na úložiště zobrazíte jen ho."
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr "Jen pro BDownloader. Windows a ostatní programy se nemění."
+
+msgid "Only when every archive of the package extracted fine."
+msgstr "Jen když se každý archiv balíku rozbalil bez chyby."
+
+msgid "Open BDownloader"
+msgstr "Otevřít BDownloader"
+
+msgid "Open file"
+msgstr "Otevřít soubor"
+
+msgid "Open folder"
+msgstr "Otevřít složku"
+
+msgid "Open the page"
+msgstr "Otevřít stránku"
+
+msgid "Open the page in my browser"
+msgstr "Otevřít stránku v mém prohlížeči"
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr "Volitelné: nejlepší kvalita (spojené video a zvuk) a převod do MP3. Asi 100 MB."
+
+msgid "Options"
+msgstr "Možnosti"
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr "Jinak se uložená fronta vrátí pozastavená."
+
+msgid "Overwrite"
+msgstr "Přepsat"
+
+msgid "Own secure DNS server"
+msgstr "Vlastní server zabezpečeného DNS"
+
+msgid "Package"
+msgstr "Balík"
+
+msgid "Package / file"
+msgstr "Balík / soubor"
+
+msgid "Package finished"
+msgstr "Balík dokončen"
+
+msgid "Package finished: {}"
+msgstr "Balík dokončen: {}"
+
+msgid "Package folder"
+msgstr "Složka balíku"
+
+msgid "Parallel"
+msgstr "Souběžně"
+
+msgid "Parallel downloads"
+msgstr "Souběžná stahování"
+
+msgid "Password"
+msgstr "Heslo"
+
+msgid "Password list"
+msgstr "Seznam hesel"
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr "Vložte odkazy, seznam nebo jakýkoli text s odkazy: BDownloader je najde."
+
+msgid "Pause"
+msgstr "Pozastavit"
+
+msgid "Pause all"
+msgstr "Pozastavit vše"
+
+msgid "Pause all downloads"
+msgstr "Pozastavit všechna stahování"
+
+msgid "Pause everything"
+msgstr "Pozastavit vše"
+
+msgid "Pause when free disk space is under"
+msgstr "Pozastavit, když volné místo klesne pod"
+
+msgid "Paused"
+msgstr "Pozastaveno"
+
+msgid "Planned"
+msgstr "Plánováno"
+
+msgid "Port {}: {}"
+msgstr "Port {}: {}"
+
+msgid "Portable mode"
+msgstr "Přenosný režim"
+
+msgid "Post-processing"
+msgstr "Následné zpracování"
+
+msgid "Power actions"
+msgstr "Akce napájení"
+
+msgid "Power actions module."
+msgstr "Modul Akce napájení."
+
+msgid "Prefer debrid services over premium accounts"
+msgstr "Upřednostnit služby debrid před účty premium"
+
+msgid "Premium"
+msgstr "Premium"
+
+msgid "Premium until {}"
+msgstr "Premium do {}"
+
+msgid "Premium until {} · {}"
+msgstr "Premium do {} · {}"
+
+msgid "Premium · {}"
+msgstr "Premium · {}"
+
+msgid "Priority"
+msgstr "Priorita"
+
+msgid "Progress"
+msgstr "Průběh"
+
+msgid "Properties"
+msgstr "Vlastnosti"
+
+msgid "Protocols"
+msgstr "Protokoly"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Proxy address"
+msgstr "Adresa proxy"
+
+msgid "Queue started"
+msgstr "Fronta spuštěna"
+
+msgid "Queued"
+msgstr "Ve frontě"
+
+msgid "Quit"
+msgstr "Ukončit"
+
+msgid "Re-check accounts every"
+msgstr "Znovu kontrolovat účty každých"
+
+msgid "Recent"
+msgstr "Nedávné"
+
+msgid "Recent folders"
+msgstr "Nedávné složky"
+
+msgid "Reconnect"
+msgstr "Znovu připojit"
+
+msgid "Reconnect failed: {}"
+msgstr "Opětovné připojení selhalo: {}"
+
+msgid "Reconnect now"
+msgstr "Znovu připojit nyní"
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr "Znovu připojit, když úložiště nechá čekat alespoň"
+
+msgid "Reconnected: {}"
+msgstr "Znovu připojeno: {}"
+
+msgid "Reconnecting…"
+msgstr "Opětovné připojování…"
+
+msgid "Remove"
+msgstr "Odebrat"
+
+msgid "Remove all finished"
+msgstr "Odebrat všechny dokončené"
+
+msgid "Remove finished"
+msgstr "Odebrat dokončené"
+
+msgid "Remove from list"
+msgstr "Odebrat ze seznamu"
+
+msgid "Remove link"
+msgstr "Odebrat odkaz"
+
+msgid "Remove offline"
+msgstr "Odebrat offline"
+
+msgid "Remove package"
+msgstr "Odebrat balík"
+
+msgid "Remove speed limit"
+msgstr "Zrušit limit rychlosti"
+
+msgid "Rename"
+msgstr "Přejmenovat"
+
+msgid "Rename the new file"
+msgstr "Přejmenovat nový soubor"
+
+msgid "Rename…"
+msgstr "Přejmenovat…"
+
+msgid "Reserve disk space before downloading"
+msgstr "Rezervovat místo na disku před stahováním"
+
+msgid "Reset columns"
+msgstr "Obnovit sloupce"
+
+msgid "Reset this page"
+msgstr "Obnovit tuto stránku"
+
+msgid "Restart from zero"
+msgstr "Začít od nuly"
+
+msgid "Resume"
+msgstr "Pokračovat"
+
+msgid "Resume all"
+msgstr "Pokračovat vše"
+
+msgid "Resume interrupted downloads"
+msgstr "Pokračování přerušených stahování"
+
+msgid "Retries before an error"
+msgstr "Pokusy před chybou"
+
+msgid "Retry"
+msgstr "Zkusit znovu"
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr "Pravidla platí každý odpovídající den. Limity rychlosti a pozastavení platí mezi oběma časy; spuštění, zastavení, opětovné připojení a vypnutí proběhnou v prvním čase."
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr "Spouští se přes cmd /C, např. skript, který restartuje vaše připojení."
+
+msgid "Saturday"
+msgstr "Sobota"
+
+msgid "Save folder: default"
+msgstr "Složka: výchozí"
+
+msgid "Save package to…"
+msgstr "Uložit balík do…"
+
+msgid "Save to"
+msgstr "Uložit do"
+
+msgid "Saved"
+msgstr "Uloženo"
+
+msgid "Saved as"
+msgstr "Uloženo jako"
+
+msgid "Saved, checked on first download"
+msgstr "Uloženo, zkontroluje se při prvním stahování"
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr "Ukládá průběh vedle částečného souboru a pokračuje přesně od daného bajtu."
+
+msgid "Saving to"
+msgstr "Ukládání do"
+
+msgid "Scheduler"
+msgstr "Plánovač"
+
+msgid "Search all settings"
+msgstr "Hledat ve všech nastaveních"
+
+msgid "Secure DNS"
+msgstr "Zabezpečené DNS"
+
+msgid "Select all"
+msgstr "Vybrat vše"
+
+msgid "Select none"
+msgstr "Zrušit výběr"
+
+msgid "Send a test message"
+msgstr "Odeslat testovací zprávu"
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr "Posílá zprávy na Discord nebo Telegram a spouští váš příkaz, když stahování skončí nebo selže."
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr "Nastavení serveru › Integrace › Webhooky."
+
+msgid "Server unreachable"
+msgstr "Server je nedostupný"
+
+msgid "Service"
+msgstr "Služba"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Settings copied as JSON"
+msgstr "Nastavení zkopírováno jako JSON"
+
+msgid "Settings file: {}"
+msgstr "Soubor nastavení: {}"
+
+msgid "Show advanced"
+msgstr "Zobrazit pokročilé"
+
+msgid "Show all"
+msgstr "Zobrazit vše"
+
+msgid "Show speed in the window title"
+msgstr "Zobrazovat rychlost v titulku okna"
+
+msgid "Shut down"
+msgstr "Vypnout"
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Skip"
+msgstr "Přeskočit"
+
+msgid "Skip the file (no captcha at all)"
+msgstr "Přeskočit soubor (žádná captcha)"
+
+msgid "Sleep"
+msgstr "Uspat"
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr "Některé servery odmítají příliš mnoho souběžných připojení. BDownloader začne s tímto limitem a sám ho sníží, když server odpoví „příliš mnoho požadavků“."
+
+msgid "Speed"
+msgstr "Rychlost"
+
+msgid "Speed limit"
+msgstr "Limit rychlosti"
+
+msgid "Speed limit for this file"
+msgstr "Limit rychlosti pro tento soubor"
+
+msgid "Speed limit for this file…"
+msgstr "Limit rychlosti pro tento soubor…"
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr "Rozdělí soubory na segmenty stahované souběžně, pokud to server dovolí."
+
+msgid "Start"
+msgstr "Spustit"
+
+msgid "Start all"
+msgstr "Spustit vše"
+
+msgid "Start all downloads"
+msgstr "Spustit všechna stahování"
+
+msgid "Start downloads when BDownloader opens"
+msgstr "Spouštět stahování při otevření BDownloaderu"
+
+msgid "Start new links automatically"
+msgstr "Spouštět nové odkazy automaticky"
+
+msgid "Start new links without the link grabber"
+msgstr "Spouštět nové odkazy bez sběrače odkazů"
+
+msgid "Start selected"
+msgstr "Spustit vybrané"
+
+msgid "Start {} files ({})"
+msgstr "Spustit soubory: {} ({})"
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr "Počáteční limit, automaticky snížen, když server odmítne."
+
+msgid "Starts minimized in the tray."
+msgstr "Spustí se minimalizovaný v oznamovací oblasti."
+
+msgid "Starts the checked links that are shown"
+msgstr "Spustí zaškrtnuté odkazy, které jsou zobrazené"
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr "Spouští, pozastavuje, omezuje rychlost, znovu připojuje nebo vypíná počítač podle plánu."
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Status · format · folder"
+msgstr "Stav · formát · složka"
+
+msgid "Stop and reset"
+msgstr "Zastavit a vynulovat"
+
+msgid "Stop seeding at ratio"
+msgstr "Přestat sdílet při poměru"
+
+msgid "Stream {}"
+msgstr "Stream {}"
+
+msgid "Streams"
+msgstr "Streamy"
+
+msgid "Sub-folder per archive"
+msgstr "Podsložka pro každý archiv"
+
+msgid "Subtitle languages"
+msgstr "Jazyky titulků"
+
+msgid "Sunday"
+msgstr "Neděle"
+
+msgid "Switch to dark theme"
+msgstr "Přepnout na tmavý motiv"
+
+msgid "Switch to light theme"
+msgstr "Přepnout na světlý motiv"
+
+msgid "System settings"
+msgstr "Nastavení systému"
+
+msgid "Telegram bot token"
+msgstr "Token bota Telegram"
+
+msgid "Telegram chat id"
+msgstr "ID chatu Telegram"
+
+msgid "Test"
+msgstr "Otestovat"
+
+msgid "Test failed: {}"
+msgstr "Test selhal: {}"
+
+msgid "Test message from BDownloader"
+msgstr "Testovací zpráva z BDownloaderu"
+
+msgid "Test sent"
+msgstr "Test odeslán"
+
+msgid "Test the reconnection"
+msgstr "Otestovat opětovné připojení"
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr "Formát spojených videí. mp4 přehraje cokoli; mkv podporuje více zvukových stop a titulků."
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr "Celá velikost souboru se na začátku rezervuje na disku: soubor se nefragmentuje a hned víte, zda je dost místa."
+
+msgid "The link grabber is empty"
+msgstr "Sběrač odkazů je prázdný"
+
+msgid "The list is on the Extraction screen."
+msgstr "Seznam je na obrazovce Rozbalování."
+
+msgid "The page shows no file name or size"
+msgstr "Stránka neuvádí název ani velikost souboru"
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr "Stránka ukáže soubor až po captchě nebo kontrole prohlížeče"
+
+msgid "Theme"
+msgstr "Motiv"
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr "Toto úložiště potřebuje relaci pro výpis souborů: zkontroluje se při stahování"
+
+msgid "Thursday"
+msgstr "Čtvrtek"
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr "Aby BDownloader otevřel stránku, nejprve se zeptá DNS serveru na její adresu. Někteří poskytovatelé internetu odpovídají u některých úložišť blokovací stránkou. Se zabezpečeným DNS se BDownloader šifrovaně ptá serveru, který zvolíte (DNS přes HTTPS). Používají ho jen stahování BDownloaderu: Windows, síťová karta i ostatní programy si ponechají své DNS. Vypněte pro návrat. Videa (yt-dlp) a torrenty používají systémové DNS."
+
+msgid "To the bottom"
+msgstr "Úplně dolů"
+
+msgid "To the top"
+msgstr "Úplně nahoru"
+
+msgid "Too many requests"
+msgstr "Příliš mnoho požadavků"
+
+msgid "Top left"
+msgstr "Vlevo nahoře"
+
+msgid "Top right"
+msgstr "Vpravo nahoře"
+
+msgid "TorBox is preparing the file…"
+msgstr "TorBox připravuje soubor…"
+
+msgid "Torrent"
+msgstr "Torrent"
+
+msgid "Tray icon"
+msgstr "Ikona v oznamovací oblasti"
+
+msgid "Try passwords from the list"
+msgstr "Zkoušet hesla ze seznamu"
+
+msgid "Tuesday"
+msgstr "Úterý"
+
+msgid "Turn off the computer"
+msgstr "Vypnout počítač"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Type the code to continue the download"
+msgstr "Zadejte kód a stahování bude pokračovat"
+
+msgid "Type the code you see. The download continues by itself."
+msgstr "Zadejte kód, který vidíte. Stahování pak pokračuje samo."
+
+msgid "Unknown"
+msgstr "Neznámý"
+
+msgid "Unlimited"
+msgstr "Bez omezení"
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr "Rozbalí dokončené balíky RAR, ZIP a 7z, zkusí heslo balíku a váš seznam."
+
+msgid "Update"
+msgstr "Aktualizovat"
+
+msgid "Upload limit"
+msgstr "Limit odesílání"
+
+msgid "Use"
+msgstr "Použít"
+
+msgid "Use next mirror"
+msgstr "Použít další zrcadlo"
+
+msgid "Use the default folder"
+msgstr "Použít výchozí složku"
+
+msgid "Used when the hoster or account allows it."
+msgstr "Použije se, když to úložiště nebo účet dovolí."
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr "Použije se při spojování videa a zvuku (vyžaduje ffmpeg)."
+
+msgid "User name or e-mail"
+msgstr "Uživatelské jméno nebo e-mail"
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr "Používá soubory .sfv, .md5, .sha1 a .sha256 nalezené vedle stažených souborů."
+
+msgid "VIDEO"
+msgstr "VIDEO"
+
+msgid "Verify packages with their checksum files"
+msgstr "Ověřovat balíky pomocí souborů kontrolních součtů"
+
+msgid "Video (yt-dlp)"
+msgstr "Video (yt-dlp)"
+
+msgid "Video quality for automatic starts"
+msgstr "Kvalita videa pro automatické spuštění"
+
+msgid "Video sites (yt-dlp)"
+msgstr "Videoweby (yt-dlp)"
+
+msgid "Videos"
+msgstr "Videa"
+
+msgid "Wait"
+msgstr "Čekání"
+
+msgid "Wait for my answer"
+msgstr "Čekat na mou odpověď"
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr "Čekací doby a kroky stránky se řeší na pozadí, když nelze použít žádný účet."
+
+msgid "Waiting for a connection"
+msgstr "Čeká na připojení"
+
+msgid "Waiting for the server"
+msgstr "Čeká na server"
+
+msgid "Warning"
+msgstr "Varování"
+
+msgid "Watch clipboard"
+msgstr "Sledovat schránku"
+
+msgid "Web page scan"
+msgstr "Prohledávání webových stránek"
+
+msgid "Wednesday"
+msgstr "Středa"
+
+msgid "Weekdays"
+msgstr "Pracovní dny"
+
+msgid "Weekends"
+msgstr "Víkendy"
+
+msgid "When a download fails"
+msgstr "Když stahování selže"
+
+msgid "When a download finishes"
+msgstr "Když stahování skončí"
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr "Když už je ve složce soubor se stejným názvem: ponechat oba (nový bude „název (1)“), přeskočit stahování, nebo nahradit starý soubor."
+
+msgid "When a package finishes"
+msgstr "Když balík skončí"
+
+msgid "When a site asks \"I am not a robot\""
+msgstr "Když stránka žádá „Nejsem robot“"
+
+msgid "When an extraction ends"
+msgstr "Když skončí rozbalování"
+
+msgid "When the queue is finished"
+msgstr "Když je fronta dokončena"
+
+msgid "Where to find it: {}"
+msgstr "Kde ho najdete: {}"
+
+msgid "Windows notifications"
+msgstr "Oznámení Windows"
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr "Se službou debrid odemkne jeden účet většinu úložišť. Účty premium používají oficiální API úložiště. Tajné údaje jsou uloženy ve Správci pověření Windows."
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr "Máte-li účet premium i službu debrid pro stejné úložiště, použít nejprve službu debrid."
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr "Bez účtu stahuje BDownloader na pozadí jako návštěvník stránky: proklikává bezplatné stahovací stránky a čeká vynucené doby (odpočet je vidět v seznamu). Když stránka žádá opsat kód, malé okno vám ho dovolí zadat v BDownloaderu."
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr "YouTube a podobné weby: zvolte kvalitu nebo jen zvuk. yt-dlp se stáhne, když je potřeba."
+
+msgid "Your LinkSnappy login"
+msgstr "Vaše přihlášení LinkSnappy"
+
+msgid "Your Mega-Debrid login"
+msgstr "Vaše přihlášení Mega-Debrid"
+
+msgid "Your Rapidgator login"
+msgstr "Vaše přihlášení Rapidgator"
+
+msgid "Your internet is cut for a few seconds."
+msgstr "Internet se na pár sekund přeruší."
+
+msgid "advanced"
+msgstr "pokročilé"
+
+msgid "after restart"
+msgstr "po restartu"
+
+msgid "e.g. 2.5"
+msgstr "např. 2,5"
+
+msgid "empty folder"
+msgstr "prázdná složka"
+
+msgid "file offline: {}"
+msgstr "soubor offline: {}"
+
+msgid "file removed"
+msgstr "soubor odstraněn"
+
+msgid "files"
+msgstr "souborů"
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr "server:port, pro HTTP nebo SOCKS5."
+
+msgid "hours"
+msgstr "hod."
+
+msgid "last 60 s"
+msgstr "posl. 60 s"
+
+msgid "max"
+msgstr "max."
+
+msgid "min"
+msgstr "min"
+
+msgid "not shared publicly"
+msgstr "není veřejně sdílen"
+
+msgid "one per line, tried in order"
+msgstr "jedno na řádek, zkoušena popořadě"
+
+msgid "only"
+msgstr "jen"
+
+msgid "removed"
+msgstr "odstraněn"
+
+msgid "s"
+msgstr "s"
+
+msgid "times"
+msgstr "krát"
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr "odkaz na video: zapněte modul videa a nainstalujte yt-dlp v Nastavení"
+
+msgid "web page without file links"
+msgstr "webová stránka bez odkazů na soubory"
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr "webová stránka, ne soubor (zapněte Prohledávání webových stránek)"
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr "{event}, {name}, {path} a {package} se nahradí."
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} soubor"
+msgstr[1] "{n} soubory"
+msgstr[2] "{n} souborů"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} odkaz"
+msgstr[1] "{n} odkazy"
+msgstr[2] "{n} odkazů"
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] "Nalezen {n} odkaz"
+msgstr[1] "Nalezeny {n} odkazy"
+msgstr[2] "Nalezeno {n} odkazů"
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr "Skryté pokročilé možnosti: {}. Zapněte Zobrazit pokročilé."
+
+msgid "{} connections ({} active)"
+msgstr "Připojení: {} (aktivní: {})"
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr "Bezplatný režim {} vyžaduje kontrolu v prohlížeči: přeskočeno"
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr "Bezplatný režim {} vyžaduje kontrolu ve vašem prohlížeči: otevřete tam odkaz"
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr "Bezplatný režim {} vyžaduje kontrolu ve vašem prohlížeči: stránka tam byla otevřena"
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr "Zobrazeno {} z {} odkazů, {} skryto filtry"
+
+msgid "{} online"
+msgstr "online: {}"
+
+msgid "{} s left"
+msgstr "zbývá {} s"
+
+msgid "{} s left · {} more waiting"
+msgstr "zbývá {} s · čeká ještě {}"
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr "{}: přidejte účet premium nebo debrid, nebo zapněte bezplatný režim"
+
+msgid "{}: file offline: {}"
+msgstr "{}: soubor offline: {}"
+
+msgid "{}p video + audio"
+msgstr "{}p video + zvuk"
+
+msgid "Start {}"
+msgstr "Spustit: {}"
+

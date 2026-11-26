@@ -1,0 +1,1573 @@
+# BDownloader interface texts. Copy to <lang>/LC_MESSAGES/bd-app.po and translate.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "0 means unlimited."
+msgstr ""
+
+msgid "1 connection"
+msgstr ""
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr ""
+
+msgid "9666 is the standard port used by link sites."
+msgstr ""
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr ""
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr ""
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr ""
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr ""
+
+msgid "API key"
+msgstr ""
+
+msgid "API token"
+msgstr ""
+
+msgid "Access denied (403)"
+msgstr ""
+
+msgid "Account"
+msgstr ""
+
+msgid "Accounts"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Add a rule"
+msgstr ""
+
+msgid "Add an account"
+msgstr ""
+
+msgid "Add links"
+msgstr ""
+
+msgid "Add links from clipboard"
+msgstr ""
+
+msgid "Add {} links"
+msgstr ""
+
+msgid "Added"
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "After a successful extraction"
+msgstr ""
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr ""
+
+msgid "After that, the download is retried later."
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "All downloads are finished"
+msgstr ""
+
+msgid "All downloads paused"
+msgstr ""
+
+msgid "Anti-standby"
+msgstr ""
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr ""
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr ""
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr ""
+
+msgid "Any value, for all downloads together."
+msgstr ""
+
+msgid "Applies at the next start"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Archive"
+msgstr ""
+
+msgid "Archive password"
+msgstr ""
+
+msgid "Archive queue"
+msgstr ""
+
+msgid "Audio only"
+msgstr ""
+
+msgid "Audio only (MP3)"
+msgstr ""
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr ""
+
+msgid "Automatic extraction"
+msgstr ""
+
+msgid "Avoids fragmentation on hard drives."
+msgstr ""
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr ""
+
+msgid "Best available"
+msgstr ""
+
+msgid "Best quality (video + audio)"
+msgstr ""
+
+msgid "Best up to 1080p"
+msgstr ""
+
+msgid "Best up to 2160p"
+msgstr ""
+
+msgid "Best up to 720p"
+msgstr ""
+
+msgid "BitTorrent and magnet links"
+msgstr ""
+
+msgid "Bottom left"
+msgstr ""
+
+msgid "Bottom right"
+msgstr ""
+
+msgid "Bring the window to the front"
+msgstr ""
+
+msgid "Browse…"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Captcha"
+msgstr ""
+
+msgid "Captcha for {}"
+msgstr ""
+
+msgid "Captcha: waiting for your answer"
+msgstr ""
+
+msgid "Change folder…"
+msgstr ""
+
+msgid "Check again"
+msgstr ""
+
+msgid "Check and save"
+msgstr ""
+
+msgid "Check failed"
+msgstr ""
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr ""
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr ""
+
+msgid "Checking {} links again"
+msgstr ""
+
+msgid "Checking {} links…"
+msgstr ""
+
+msgid "Checking…"
+msgstr ""
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr ""
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr ""
+
+msgid "Checksum error: {}"
+msgstr ""
+
+msgid "Checksum verification"
+msgstr ""
+
+msgid "Checksums"
+msgstr ""
+
+msgid "Checksums OK: {} ({} files)"
+msgstr ""
+
+msgid "Choose columns"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear finished"
+msgstr ""
+
+msgid "Clear the list"
+msgstr ""
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr ""
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr ""
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr ""
+
+msgid "Click'n'Load port"
+msgstr ""
+
+msgid "Clipboard & Click'n'Load"
+msgstr ""
+
+msgid "Clipboard watcher"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Close BDownloader"
+msgstr ""
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr ""
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr ""
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr ""
+
+msgid "Collapse"
+msgstr ""
+
+msgid "Comfortable"
+msgstr ""
+
+msgid "Comma separated, e.g. en, fr."
+msgstr ""
+
+msgid "Command to run"
+msgstr ""
+
+msgid "Compact"
+msgstr ""
+
+msgid "Conn."
+msgstr ""
+
+msgid "Conn. {}"
+msgstr ""
+
+msgid "Connecting…"
+msgstr ""
+
+msgid "Connection"
+msgstr ""
+
+msgid "Connection timeout"
+msgstr ""
+
+msgid "Connections"
+msgstr ""
+
+msgid "Connections per file"
+msgstr ""
+
+msgid "Connections per host"
+msgstr ""
+
+msgid "Container"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Copy as JSON"
+msgstr ""
+
+msgid "Copy link"
+msgstr ""
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr ""
+
+msgid "Core"
+msgstr ""
+
+msgid "Create a folder per package"
+msgstr ""
+
+msgid "Custom command"
+msgstr ""
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Debug"
+msgstr ""
+
+msgid "Default download folder"
+msgstr ""
+
+msgid "Default folder: {}"
+msgstr ""
+
+msgid "Delete archives"
+msgstr ""
+
+msgid "Delete archives after success"
+msgstr ""
+
+msgid "Delete with files"
+msgstr ""
+
+msgid "Direct HTTP/HTTPS links"
+msgstr ""
+
+msgid "Discord webhook URL"
+msgstr ""
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr ""
+
+msgid "Do nothing"
+msgstr ""
+
+msgid "Documentation coming soon"
+msgstr ""
+
+msgid "Done · {} files"
+msgstr ""
+
+msgid "Down"
+msgstr ""
+
+msgid "Download failed"
+msgstr ""
+
+msgid "Download finished"
+msgstr ""
+
+msgid "Download subtitles"
+msgstr ""
+
+msgid "Downloaded"
+msgstr ""
+
+msgid "Downloaded: {}"
+msgstr ""
+
+msgid "Downloading"
+msgstr ""
+
+msgid "Downloading · {} connections"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr ""
+
+msgid "Downloads plain web links."
+msgstr ""
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr ""
+
+msgid "ETA"
+msgstr ""
+
+msgid "Embed thumbnail and metadata"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Errors"
+msgstr ""
+
+msgid "Errors only"
+msgstr ""
+
+msgid "Event scripts"
+msgstr ""
+
+msgid "Every day"
+msgstr ""
+
+msgid "Every link is hidden by the filters"
+msgstr ""
+
+msgid "Everything"
+msgstr ""
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr ""
+
+msgid "Expand"
+msgstr ""
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr ""
+
+msgid "Extract archives automatically"
+msgstr ""
+
+msgid "Extract archives inside archives"
+msgstr ""
+
+msgid "Extract into"
+msgstr ""
+
+msgid "Extract now"
+msgstr ""
+
+msgid "Extracted: {}"
+msgstr ""
+
+msgid "Extracting…"
+msgstr ""
+
+msgid "Extraction"
+msgstr ""
+
+msgid "Extraction failed"
+msgstr ""
+
+msgid "Extraction finished"
+msgstr ""
+
+msgid "Failed: {}"
+msgstr ""
+
+msgid "Fall back to free mode"
+msgstr ""
+
+msgid "File name"
+msgstr ""
+
+msgid "File not found (404)"
+msgstr ""
+
+msgid "File path"
+msgstr ""
+
+msgid "File removed (410)"
+msgstr ""
+
+msgid "Files downloading at the same time."
+msgstr ""
+
+msgid "Filter by name or hoster"
+msgstr ""
+
+msgid "Filters"
+msgstr ""
+
+msgid "Filters · {} hidden"
+msgstr ""
+
+msgid "Finished"
+msgstr ""
+
+msgid "Finished and errors"
+msgstr ""
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr ""
+
+msgid "Folder and list decrypters"
+msgstr ""
+
+msgid "Follow Windows"
+msgstr ""
+
+msgid "For packages with several files."
+msgstr ""
+
+msgid "Force start"
+msgstr ""
+
+msgid "Format"
+msgstr ""
+
+msgid "Free account"
+msgstr ""
+
+msgid "Free account · {}"
+msgstr ""
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr ""
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr ""
+
+msgid "Free mode, {} wait: {} s"
+msgstr ""
+
+msgid "Free mode…"
+msgstr ""
+
+msgid "Friday"
+msgstr ""
+
+msgid "GB"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Get a new IP"
+msgstr ""
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr ""
+
+msgid "Getting a new IP…"
+msgstr ""
+
+msgid "Given by @BotFather."
+msgstr ""
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr ""
+
+msgid "Global speed limit"
+msgstr ""
+
+msgid "Help and documentation"
+msgstr ""
+
+msgid "Hibernate"
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Highest"
+msgstr ""
+
+msgid "Hoster"
+msgstr ""
+
+msgid "Hoster · password"
+msgstr ""
+
+msgid "Hosters"
+msgstr ""
+
+msgid "Hosters & accounts"
+msgstr ""
+
+msgid "How to get a new IP"
+msgstr ""
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr ""
+
+msgid "If the file already exists"
+msgstr ""
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr ""
+
+msgid "In the link grabber you choose per video."
+msgstr ""
+
+msgid "Info"
+msgstr ""
+
+msgid "Install"
+msgstr ""
+
+msgid "Installed"
+msgstr ""
+
+msgid "Interface"
+msgstr ""
+
+msgid "Interface language"
+msgstr ""
+
+msgid "Internet box (UPnP)"
+msgstr ""
+
+msgid "It can still be started: the download checks the link."
+msgstr ""
+
+msgid "KB/s"
+msgstr ""
+
+msgid "Keep archives"
+msgstr ""
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr ""
+
+msgid "Keep the screen on during downloads"
+msgstr ""
+
+msgid "Keep yt-dlp up to date"
+msgstr ""
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr ""
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Launch with Windows"
+msgstr ""
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Limit the speed to"
+msgstr ""
+
+msgid "Link"
+msgstr ""
+
+msgid "Link copied"
+msgstr ""
+
+msgid "Link grabber"
+msgstr ""
+
+msgid "Link sources"
+msgstr ""
+
+msgid "Links added:"
+msgstr ""
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr ""
+
+msgid "List density"
+msgstr ""
+
+msgid "Listening port"
+msgstr ""
+
+msgid "Log level"
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "Lowest"
+msgstr ""
+
+msgid "Mini mode"
+msgstr ""
+
+msgid "Mini window corner"
+msgstr ""
+
+msgid "Minimize hides the window to the tray"
+msgstr ""
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr ""
+
+msgid "Modules"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Multi-connection downloads"
+msgstr ""
+
+msgid "My own server"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr ""
+
+msgid "Needs ffmpeg."
+msgstr ""
+
+msgid "Network error"
+msgstr ""
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr ""
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr ""
+
+msgid "No downloads yet"
+msgstr ""
+
+msgid "No link detected yet"
+msgstr ""
+
+msgid "No link found in the text"
+msgstr ""
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Not installed"
+msgstr ""
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr ""
+
+msgid "Notify me only"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Off (DNS of the network card)"
+msgstr ""
+
+msgid "Offline"
+msgstr ""
+
+msgid "One level deep."
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr ""
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr ""
+
+msgid "Only when every archive of the package extracted fine."
+msgstr ""
+
+msgid "Open BDownloader"
+msgstr ""
+
+msgid "Open file"
+msgstr ""
+
+msgid "Open folder"
+msgstr ""
+
+msgid "Open the page"
+msgstr ""
+
+msgid "Open the page in my browser"
+msgstr ""
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr ""
+
+msgid "Overwrite"
+msgstr ""
+
+msgid "Own secure DNS server"
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "Package / file"
+msgstr ""
+
+msgid "Package finished"
+msgstr ""
+
+msgid "Package finished: {}"
+msgstr ""
+
+msgid "Package folder"
+msgstr ""
+
+msgid "Parallel"
+msgstr ""
+
+msgid "Parallel downloads"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Password list"
+msgstr ""
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Pause all"
+msgstr ""
+
+msgid "Pause all downloads"
+msgstr ""
+
+msgid "Pause everything"
+msgstr ""
+
+msgid "Pause when free disk space is under"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Planned"
+msgstr ""
+
+msgid "Port {}: {}"
+msgstr ""
+
+msgid "Portable mode"
+msgstr ""
+
+msgid "Post-processing"
+msgstr ""
+
+msgid "Power actions"
+msgstr ""
+
+msgid "Power actions module."
+msgstr ""
+
+msgid "Prefer debrid services over premium accounts"
+msgstr ""
+
+msgid "Premium"
+msgstr ""
+
+msgid "Premium until {}"
+msgstr ""
+
+msgid "Premium until {} · {}"
+msgstr ""
+
+msgid "Premium · {}"
+msgstr ""
+
+msgid "Priority"
+msgstr ""
+
+msgid "Progress"
+msgstr ""
+
+msgid "Properties"
+msgstr ""
+
+msgid "Protocols"
+msgstr ""
+
+msgid "Proxy"
+msgstr ""
+
+msgid "Proxy address"
+msgstr ""
+
+msgid "Queue started"
+msgstr ""
+
+msgid "Queued"
+msgstr ""
+
+msgid "Quit"
+msgstr ""
+
+msgid "Re-check accounts every"
+msgstr ""
+
+msgid "Recent"
+msgstr ""
+
+msgid "Recent folders"
+msgstr ""
+
+msgid "Reconnect"
+msgstr ""
+
+msgid "Reconnect failed: {}"
+msgstr ""
+
+msgid "Reconnect now"
+msgstr ""
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr ""
+
+msgid "Reconnected: {}"
+msgstr ""
+
+msgid "Reconnecting…"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove all finished"
+msgstr ""
+
+msgid "Remove finished"
+msgstr ""
+
+msgid "Remove from list"
+msgstr ""
+
+msgid "Remove link"
+msgstr ""
+
+msgid "Remove offline"
+msgstr ""
+
+msgid "Remove package"
+msgstr ""
+
+msgid "Remove speed limit"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Rename the new file"
+msgstr ""
+
+msgid "Rename…"
+msgstr ""
+
+msgid "Reserve disk space before downloading"
+msgstr ""
+
+msgid "Reset columns"
+msgstr ""
+
+msgid "Reset this page"
+msgstr ""
+
+msgid "Restart from zero"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Resume all"
+msgstr ""
+
+msgid "Resume interrupted downloads"
+msgstr ""
+
+msgid "Retries before an error"
+msgstr ""
+
+msgid "Retry"
+msgstr ""
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr ""
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Save folder: default"
+msgstr ""
+
+msgid "Save package to…"
+msgstr ""
+
+msgid "Save to"
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "Saved as"
+msgstr ""
+
+msgid "Saved, checked on first download"
+msgstr ""
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr ""
+
+msgid "Saving to"
+msgstr ""
+
+msgid "Scheduler"
+msgstr ""
+
+msgid "Search all settings"
+msgstr ""
+
+msgid "Secure DNS"
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Select none"
+msgstr ""
+
+msgid "Send a test message"
+msgstr ""
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr ""
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr ""
+
+msgid "Server unreachable"
+msgstr ""
+
+msgid "Service"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Settings copied as JSON"
+msgstr ""
+
+msgid "Settings file: {}"
+msgstr ""
+
+msgid "Show advanced"
+msgstr ""
+
+msgid "Show all"
+msgstr ""
+
+msgid "Show speed in the window title"
+msgstr ""
+
+msgid "Shut down"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Skip"
+msgstr ""
+
+msgid "Skip the file (no captcha at all)"
+msgstr ""
+
+msgid "Sleep"
+msgstr ""
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr ""
+
+msgid "Speed"
+msgstr ""
+
+msgid "Speed limit"
+msgstr ""
+
+msgid "Speed limit for this file"
+msgstr ""
+
+msgid "Speed limit for this file…"
+msgstr ""
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Start all"
+msgstr ""
+
+msgid "Start all downloads"
+msgstr ""
+
+msgid "Start downloads when BDownloader opens"
+msgstr ""
+
+msgid "Start new links automatically"
+msgstr ""
+
+msgid "Start new links without the link grabber"
+msgstr ""
+
+msgid "Start selected"
+msgstr ""
+
+msgid "Start {}"
+msgstr ""
+
+msgid "Start {} files ({})"
+msgstr ""
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr ""
+
+msgid "Starts minimized in the tray."
+msgstr ""
+
+msgid "Starts the checked links that are shown"
+msgstr ""
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Status · format · folder"
+msgstr ""
+
+msgid "Stop and reset"
+msgstr ""
+
+msgid "Stop seeding at ratio"
+msgstr ""
+
+msgid "Stream {}"
+msgstr ""
+
+msgid "Streams"
+msgstr ""
+
+msgid "Sub-folder per archive"
+msgstr ""
+
+msgid "Subtitle languages"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Switch to dark theme"
+msgstr ""
+
+msgid "Switch to light theme"
+msgstr ""
+
+msgid "System settings"
+msgstr ""
+
+msgid "Telegram bot token"
+msgstr ""
+
+msgid "Telegram chat id"
+msgstr ""
+
+msgid "Test"
+msgstr ""
+
+msgid "Test failed: {}"
+msgstr ""
+
+msgid "Test message from BDownloader"
+msgstr ""
+
+msgid "Test sent"
+msgstr ""
+
+msgid "Test the reconnection"
+msgstr ""
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr ""
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr ""
+
+msgid "The link grabber is empty"
+msgstr ""
+
+msgid "The list is on the Extraction screen."
+msgstr ""
+
+msgid "The page shows no file name or size"
+msgstr ""
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr ""
+
+msgid "Thursday"
+msgstr ""
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr ""
+
+msgid "To the bottom"
+msgstr ""
+
+msgid "To the top"
+msgstr ""
+
+msgid "Too many requests"
+msgstr ""
+
+msgid "Top left"
+msgstr ""
+
+msgid "Top right"
+msgstr ""
+
+msgid "TorBox is preparing the file…"
+msgstr ""
+
+msgid "Torrent"
+msgstr ""
+
+msgid "Tray icon"
+msgstr ""
+
+msgid "Try passwords from the list"
+msgstr ""
+
+msgid "Tuesday"
+msgstr ""
+
+msgid "Turn off the computer"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Type the code to continue the download"
+msgstr ""
+
+msgid "Type the code you see. The download continues by itself."
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Unlimited"
+msgstr ""
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+msgid "Upload limit"
+msgstr ""
+
+msgid "Use"
+msgstr ""
+
+msgid "Use next mirror"
+msgstr ""
+
+msgid "Use the default folder"
+msgstr ""
+
+msgid "Used when the hoster or account allows it."
+msgstr ""
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr ""
+
+msgid "User name or e-mail"
+msgstr ""
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr ""
+
+msgid "VIDEO"
+msgstr ""
+
+msgid "Verify packages with their checksum files"
+msgstr ""
+
+msgid "Video (yt-dlp)"
+msgstr ""
+
+msgid "Video quality for automatic starts"
+msgstr ""
+
+msgid "Video sites (yt-dlp)"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Wait"
+msgstr ""
+
+msgid "Wait for my answer"
+msgstr ""
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr ""
+
+msgid "Waiting for a connection"
+msgstr ""
+
+msgid "Waiting for the server"
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
+msgid "Watch clipboard"
+msgstr ""
+
+msgid "Web page scan"
+msgstr ""
+
+msgid "Wednesday"
+msgstr ""
+
+msgid "Weekdays"
+msgstr ""
+
+msgid "Weekends"
+msgstr ""
+
+msgid "When a download fails"
+msgstr ""
+
+msgid "When a download finishes"
+msgstr ""
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr ""
+
+msgid "When a package finishes"
+msgstr ""
+
+msgid "When a site asks \"I am not a robot\""
+msgstr ""
+
+msgid "When an extraction ends"
+msgstr ""
+
+msgid "When the queue is finished"
+msgstr ""
+
+msgid "Where to find it: {}"
+msgstr ""
+
+msgid "Windows notifications"
+msgstr ""
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr ""
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr ""
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr ""
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr ""
+
+msgid "Your LinkSnappy login"
+msgstr ""
+
+msgid "Your Mega-Debrid login"
+msgstr ""
+
+msgid "Your Rapidgator login"
+msgstr ""
+
+msgid "Your internet is cut for a few seconds."
+msgstr ""
+
+msgid "advanced"
+msgstr ""
+
+msgid "after restart"
+msgstr ""
+
+msgid "e.g. 2.5"
+msgstr ""
+
+msgid "empty folder"
+msgstr ""
+
+msgid "file offline: {}"
+msgstr ""
+
+msgid "file removed"
+msgstr ""
+
+msgid "files"
+msgstr ""
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr ""
+
+msgid "hours"
+msgstr ""
+
+msgid "last 60 s"
+msgstr ""
+
+msgid "max"
+msgstr ""
+
+msgid "min"
+msgstr ""
+
+msgid "not shared publicly"
+msgstr ""
+
+msgid "one per line, tried in order"
+msgstr ""
+
+msgid "only"
+msgstr ""
+
+msgid "removed"
+msgstr ""
+
+msgid "s"
+msgstr ""
+
+msgid "times"
+msgstr ""
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr ""
+
+msgid "web page without file links"
+msgstr ""
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr ""
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr ""
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr ""
+
+msgid "{} connections ({} active)"
+msgstr ""
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr ""
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr ""
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr ""
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr ""
+
+msgid "{} online"
+msgstr ""
+
+msgid "{} s left"
+msgstr ""
+
+msgid "{} s left · {} more waiting"
+msgstr ""
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr ""
+
+msgid "{}: file offline: {}"
+msgstr ""
+
+msgid "{}p video + audio"
+msgstr ""
+

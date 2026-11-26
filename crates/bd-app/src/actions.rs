@@ -5,6 +5,7 @@ use std::sync::Arc;
 use bd_core::reconnect::Method;
 
 use crate::app::{App, UiMsg};
+use crate::i18n::{t, tf};
 use crate::AppWindow;
 
 /// "Button" options in Settings.
@@ -28,13 +29,14 @@ pub fn reconnect(app: &mut App) {
     let method = reconnect_method(app);
     let client = app.manager.engine().client().clone();
     let sender = app.sender.clone();
-    app.toast("Reconnecting…");
+    app.toast(t("Reconnecting…"));
+    let (done_text, failed_text) = (t("Reconnected: {}"), t("Reconnect failed: {}"));
     app.runtime.spawn(async move {
-        let text = match bd_core::reconnect::reconnect(&method, &client).await {
-            Ok(done) => format!("Reconnect: {done}"),
-            Err(e) => format!("Reconnect failed: {e}"),
+        let message = match bd_core::reconnect::reconnect(&method, &client).await {
+            Ok(done) => UiMsg::Toast(done_text.replacen("{}", &done.to_string(), 1), false),
+            Err(e) => UiMsg::Toast(failed_text.replacen("{}", &e.to_string(), 1), true),
         };
-        let _ = sender.send(UiMsg::Toast(text));
+        let _ = sender.send(message);
     });
 }
 
@@ -72,13 +74,14 @@ pub fn send_event(app: &App, event: &str, name: &str, path: &str, package: &str,
         }
     }
     let message = match event {
-        "finished" => format!("✅ Downloaded: {name}"),
-        "package" => format!("📦 Package finished: {name}"),
-        "failed" => format!("❌ Failed: {name}"),
-        "extracted" => format!("🗜️ Extracted: {name}"),
-        "queue-done" => "🏁 All downloads are finished".to_owned(),
-        _ => "👋 Test message from BDownloader".to_owned(),
+        "finished" => format!("✅ {}", tf("Downloaded: {}", &[&name])),
+        "package" => format!("📦 {}", tf("Package finished: {}", &[&name])),
+        "failed" => format!("❌ {}", tf("Failed: {}", &[&name])),
+        "extracted" => format!("🗜️ {}", tf("Extracted: {}", &[&name])),
+        "queue-done" => format!("🏁 {}", t("All downloads are finished")),
+        _ => format!("👋 {}", t("Test message from BDownloader")),
     };
+    let (sent_text, failed_text) = (t("Test sent"), t("Test failed: {}"));
     let discord = app.settings.text("discord-webhook", "").trim().to_owned();
     let telegram = (
         app.settings.text("telegram-token", "").trim().to_owned(),
@@ -119,9 +122,12 @@ pub fn send_event(app: &App, event: &str, name: &str, path: &str, package: &str,
             }
         }
         if event == "test" {
-            let text =
-                if errors.is_empty() { "Test sent".to_owned() } else { format!("Test failed: {}", errors.join(", ")) };
-            let _ = sender.send(UiMsg::Toast(text));
+            let message = if errors.is_empty() {
+                UiMsg::Toast(sent_text, false)
+            } else {
+                UiMsg::Toast(failed_text.replacen("{}", &errors.join(", "), 1), true)
+            };
+            let _ = sender.send(message);
         }
     });
 }

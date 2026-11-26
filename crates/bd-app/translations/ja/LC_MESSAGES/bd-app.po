@@ -1,0 +1,1569 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "0 means unlimited."
+msgstr "0 は無制限です。"
+
+msgid "1 connection"
+msgstr "1 接続"
+
+msgid "1 means you give back as much as you downloaded. 0 stops at once."
+msgstr "1 はダウンロードした分と同じ量を返すことを意味します。0 はすぐに停止します。"
+
+msgid "9666 is the standard port used by link sites."
+msgstr "9666 はリンクサイトが使う標準ポートです。"
+
+msgid "A checksum is a fingerprint of a file. When the uploader adds .sfv or .md5 files, BDownloader compares them to detect damaged downloads."
+msgstr "チェックサムはファイルの指紋です。アップロード者が .sfv や .md5 ファイルを添えている場合、BDownloader はそれと照合して壊れたダウンロードを見つけます。"
+
+msgid "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one."
+msgstr "ファイルを複数の部分に分けて同時にダウンロードするため、多くの場合ずっと速くなります。無料ホスターは通常 1 つしか許可しません。"
+
+msgid "A link to a web page becomes a pool of the file and hoster links it contains."
+msgstr "Web ページへのリンクは、そのページに含まれるファイルとホスターのリンクのまとまりになります。"
+
+msgid "A proxy sends all traffic through another server. Keep \"System settings\" unless you know you need one."
+msgstr "プロキシはすべての通信を別のサーバー経由で送ります。必要だとわかっている場合を除き「システム設定」のままにしてください。"
+
+msgid "API key"
+msgstr "API キー"
+
+msgid "API token"
+msgstr "API トークン"
+
+msgid "Access denied (403)"
+msgstr "アクセス拒否 (403)"
+
+msgid "Account"
+msgstr "アカウント"
+
+msgid "Accounts"
+msgstr "アカウント"
+
+msgid "Active"
+msgstr "実行中"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Add a rule"
+msgstr "ルールを追加"
+
+msgid "Add an account"
+msgstr "アカウントを追加"
+
+msgid "Add links"
+msgstr "リンクを追加"
+
+msgid "Add links from clipboard"
+msgstr "クリップボードからリンクを追加"
+
+msgid "Add {} links"
+msgstr "{} 件のリンクを追加"
+
+msgid "Added"
+msgstr "追加日時"
+
+msgid "Advanced"
+msgstr "詳細設定"
+
+msgid "After a successful extraction"
+msgstr "展開に成功したあと"
+
+msgid "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive."
+msgstr "ダウンロード後、BDownloader はトレントのサイズのこの倍数を送信するまで共有を続け、その後停止します。共有はトレントを生かし続けます。"
+
+msgid "After that, the download is retried later."
+msgstr "その後、ダウンロードはあとで再試行されます。"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "All downloads are finished"
+msgstr "すべてのダウンロードが完了しました"
+
+msgid "All downloads paused"
+msgstr "すべてのダウンロードを一時停止しました"
+
+msgid "Anti-standby"
+msgstr "スリープ防止"
+
+msgid "Anti-standby module. By default only the computer stays awake."
+msgstr "スリープ防止モジュール。既定ではコンピューターだけが起動したままになります。"
+
+msgid "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files."
+msgstr "選んだイベントのあとに実行する任意のプログラムやスクリプト。例: ffmpeg で動画を変換したりファイルを移動したりするスクリプト。"
+
+msgid "Any value, 0 means unlimited. Also from the speed button at the bottom right."
+msgstr "任意の値、0 は無制限。右下の速度ボタンからも設定できます。"
+
+msgid "Any value, for all downloads together."
+msgstr "任意の値。すべてのダウンロードの合計です。"
+
+msgid "Applies at the next start"
+msgstr "次回起動時に反映されます"
+
+msgid "Apply"
+msgstr "適用"
+
+msgid "Archive"
+msgstr "アーカイブ"
+
+msgid "Archive password"
+msgstr "アーカイブのパスワード"
+
+msgid "Archive queue"
+msgstr "アーカイブのキュー"
+
+msgid "Audio only"
+msgstr "音声のみ"
+
+msgid "Audio only (MP3)"
+msgstr "音声のみ (MP3)"
+
+msgid "Audio only (original, M4A/Opus)"
+msgstr "音声のみ (オリジナル、M4A/Opus)"
+
+msgid "Automatic extraction"
+msgstr "自動展開"
+
+msgid "Avoids fragmentation on hard drives."
+msgstr "ハードディスクの断片化を防ぎます。"
+
+msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
+msgstr "BDownloader が代わりに CAPTCHA を解くことはありません。書き写すコードや画像は BDownloader に表示されます。「私はロボットではありません」のボックス (reCAPTCHA、hCaptcha、Turnstile) はブラウザーでしか動きません。BDownloader はページを開くか、通知するか、ファイルをスキップします。debrid アカウントがあれば回避できます。"
+
+msgid "Best available"
+msgstr "利用可能な最高画質"
+
+msgid "Best quality (video + audio)"
+msgstr "最高画質 (映像 + 音声)"
+
+msgid "Best up to 1080p"
+msgstr "最高 1080p まで"
+
+msgid "Best up to 2160p"
+msgstr "最高 2160p まで"
+
+msgid "Best up to 720p"
+msgstr "最高 720p まで"
+
+msgid "BitTorrent and magnet links"
+msgstr "BitTorrent とマグネットリンク"
+
+msgid "Bottom left"
+msgstr "左下"
+
+msgid "Bottom right"
+msgstr "右下"
+
+msgid "Bring the window to the front"
+msgstr "ウィンドウを前面に表示"
+
+msgid "Browse…"
+msgstr "参照…"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Captcha"
+msgstr "CAPTCHA"
+
+msgid "Captcha for {}"
+msgstr "{} の CAPTCHA"
+
+msgid "Captcha: waiting for your answer"
+msgstr "CAPTCHA: 入力を待っています"
+
+msgid "Change folder…"
+msgstr "フォルダーを変更…"
+
+msgid "Check again"
+msgstr "再確認"
+
+msgid "Check and save"
+msgstr "確認して保存"
+
+msgid "Check failed"
+msgstr "確認に失敗"
+
+msgid "Check the shown links that are offline, unknown or failed again"
+msgstr "表示中のオフライン、不明、失敗のリンクを再確認"
+
+msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr "ダウンロードフォルダーのドライブで確認します。0 で無効。"
+
+msgid "Checking {} links again"
+msgstr "{} 件のリンクを再確認しています"
+
+msgid "Checking {} links…"
+msgstr "{} 件のリンクを確認中…"
+
+msgid "Checking…"
+msgstr "確認中…"
+
+msgid "Checks finished packages against their .sfv, .md5, .sha1 or .sha256 files."
+msgstr "完了したパッケージを .sfv、.md5、.sha1、.sha256 ファイルで検証します。"
+
+msgid "Checks for a new version when BDownloader starts."
+msgstr "BDownloader の起動時に新しいバージョンを確認します。"
+
+msgid "Checksum error: {}"
+msgstr "チェックサムエラー: {}"
+
+msgid "Checksum verification"
+msgstr "チェックサムの検証"
+
+msgid "Checksums"
+msgstr "チェックサム"
+
+msgid "Checksums OK: {} ({} files)"
+msgstr "チェックサム OK: {} ({} ファイル)"
+
+msgid "Choose columns"
+msgstr "列を選択"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "Clear finished"
+msgstr "完了分を削除"
+
+msgid "Clear the list"
+msgstr "リストを空にする"
+
+msgid "Click Add links and paste one or more links, or a whole block of text."
+msgstr "「リンクを追加」をクリックし、1 つ以上のリンクまたはテキストのまとまりを貼り付けてください。"
+
+msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
+msgstr "Click'n'Load を使うと、ダウンロードサイトがリンクを直接 BDownloader に送れます。サイトの Click'n'Load ボタンを押すと、リンクがリンクグラバーに表示されます。BDownloader は自分のコンピューター (127.0.0.1) でのみ待ち受け、ネットワークには公開しません。"
+
+msgid "Click'n'Load links always go to the link grabber."
+msgstr "Click'n'Load のリンクは常にリンクグラバーに入ります。"
+
+msgid "Click'n'Load port"
+msgstr "Click'n'Load ポート"
+
+msgid "Clipboard & Click'n'Load"
+msgstr "クリップボードと Click'n'Load"
+
+msgid "Clipboard watcher"
+msgstr "クリップボード監視"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Close BDownloader"
+msgstr "BDownloader を閉じる"
+
+msgid "Close button keeps BDownloader in the tray"
+msgstr "閉じるボタンで BDownloader を通知領域に残す"
+
+msgid "Closes BDownloader, puts the computer to sleep or turns it off when the queue is finished."
+msgstr "キューが終わったら BDownloader を閉じる、コンピューターをスリープまたはシャットダウンします。"
+
+msgid "Codes and images to copy are always typed in BDownloader."
+msgstr "書き写すコードや画像は常に BDownloader に入力します。"
+
+msgid "Collapse"
+msgstr "折りたたむ"
+
+msgid "Comfortable"
+msgstr "ゆったり"
+
+msgid "Comma separated, e.g. en, fr."
+msgstr "カンマ区切り、例: en, fr。"
+
+msgid "Command to run"
+msgstr "実行するコマンド"
+
+msgid "Compact"
+msgstr "コンパクト"
+
+msgid "Conn."
+msgstr "接続"
+
+msgid "Conn. {}"
+msgstr "接続 {}"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "Connection"
+msgstr "接続"
+
+msgid "Connection timeout"
+msgstr "接続のタイムアウト"
+
+msgid "Connections"
+msgstr "接続数"
+
+msgid "Connections per file"
+msgstr "ファイルごとの接続数"
+
+msgid "Connections per host"
+msgstr "ホストごとの接続数"
+
+msgid "Container"
+msgstr "コンテナー"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Copy as JSON"
+msgstr "JSON としてコピー"
+
+msgid "Copy link"
+msgstr "リンクをコピー"
+
+msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they appear here, checked and grouped."
+msgstr "どこかでリンクをコピーするか、テキストを貼り付けるか、Click'n'Load を使ってください。確認とグループ分けをしてここに表示されます。"
+
+msgid "Core"
+msgstr "コア"
+
+msgid "Create a folder per package"
+msgstr "パッケージごとにフォルダーを作る"
+
+msgid "Custom command"
+msgstr "カスタムコマンド"
+
+msgid "DNS over HTTPS address, like https://dns.example/dns-query"
+msgstr "DNS over HTTPS のアドレス、例: https://dns.example/dns-query"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "Debug"
+msgstr "デバッグ"
+
+msgid "Default download folder"
+msgstr "既定のダウンロードフォルダー"
+
+msgid "Default folder: {}"
+msgstr "既定のフォルダー: {}"
+
+msgid "Delete archives"
+msgstr "アーカイブを削除"
+
+msgid "Delete archives after success"
+msgstr "成功後にアーカイブを削除"
+
+msgid "Delete with files"
+msgstr "ファイルごと削除"
+
+msgid "Direct HTTP/HTTPS links"
+msgstr "直接 HTTP/HTTPS リンク"
+
+msgid "Discord webhook URL"
+msgstr "Discord Webhook の URL"
+
+msgid "Disk almost full: {} left, downloads paused"
+msgstr "ディスクの空きがほぼありません: 残り {}、ダウンロードを一時停止しました"
+
+msgid "Do nothing"
+msgstr "何もしない"
+
+msgid "Documentation coming soon"
+msgstr "ドキュメントは準備中です"
+
+msgid "Done · {} files"
+msgstr "完了 · {} ファイル"
+
+msgid "Down"
+msgstr "受信"
+
+msgid "Download failed"
+msgstr "ダウンロード失敗"
+
+msgid "Download finished"
+msgstr "ダウンロード完了"
+
+msgid "Download subtitles"
+msgstr "字幕をダウンロード"
+
+msgid "Downloaded"
+msgstr "ダウンロード済み"
+
+msgid "Downloaded: {}"
+msgstr "ダウンロード完了: {}"
+
+msgid "Downloading"
+msgstr "ダウンロード中"
+
+msgid "Downloading · {} connections"
+msgstr "ダウンロード中 · {} 接続"
+
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "Downloads continue. Quit from the tray menu."
+msgstr "ダウンロードは続きます。終了は通知領域のメニューから。"
+
+msgid "Downloads plain web links."
+msgstr "通常の Web リンクをダウンロードします。"
+
+msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you chose."
+msgstr "DDL のキューと並行してトレントをダウンロードし、選んだ比率まで共有します。"
+
+msgid "ETA"
+msgstr "残り時間"
+
+msgid "Embed thumbnail and metadata"
+msgstr "サムネイルとメタデータを埋め込む"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Errors"
+msgstr "エラー"
+
+msgid "Errors only"
+msgstr "エラーのみ"
+
+msgid "Event scripts"
+msgstr "イベントスクリプト"
+
+msgid "Every day"
+msgstr "毎日"
+
+msgid "Every link is hidden by the filters"
+msgstr "すべてのリンクがフィルターで非表示になっています"
+
+msgid "Everything"
+msgstr "すべて"
+
+msgid "Everything (settings, queue, accounts list) is kept in a data folder next to BDownloader.exe, so you can carry it on a USB stick."
+msgstr "すべて (設定、キュー、アカウント一覧) を BDownloader.exe の隣の data フォルダーに保存するので、USB メモリで持ち運べます。"
+
+msgid "Expand"
+msgstr "展開"
+
+msgid "Expands 1fichier folders, MediaFire folders and Pixeldrain lists into their files."
+msgstr "1fichier フォルダー、MediaFire フォルダー、Pixeldrain リストを個々のファイルに展開します。"
+
+msgid "Extract archives automatically"
+msgstr "アーカイブを自動で展開"
+
+msgid "Extract archives inside archives"
+msgstr "アーカイブ内のアーカイブも展開"
+
+msgid "Extract into"
+msgstr "展開先"
+
+msgid "Extract now"
+msgstr "今すぐ展開"
+
+msgid "Extracted: {}"
+msgstr "展開しました: {}"
+
+msgid "Extracting…"
+msgstr "展開中…"
+
+msgid "Extraction"
+msgstr "展開"
+
+msgid "Extraction failed"
+msgstr "展開に失敗"
+
+msgid "Extraction finished"
+msgstr "展開完了"
+
+msgid "Failed: {}"
+msgstr "失敗: {}"
+
+msgid "Fall back to free mode"
+msgstr "無料モードに切り替える"
+
+msgid "File name"
+msgstr "ファイル名"
+
+msgid "File not found (404)"
+msgstr "ファイルが見つかりません (404)"
+
+msgid "File path"
+msgstr "ファイルのパス"
+
+msgid "File removed (410)"
+msgstr "ファイルは削除されました (410)"
+
+msgid "Files downloading at the same time."
+msgstr "同時にダウンロードするファイル数。"
+
+msgid "Filter by name or hoster"
+msgstr "名前やホスターで絞り込み"
+
+msgid "Filters"
+msgstr "フィルター"
+
+msgid "Filters · {} hidden"
+msgstr "フィルター · {} 件非表示"
+
+msgid "Finished"
+msgstr "完了"
+
+msgid "Finished and errors"
+msgstr "完了とエラー"
+
+msgid "Finished packages are unpacked automatically: RAR (v4, v5, multi-part), ZIP and 7z. Passwords are tried from the package, then from your list."
+msgstr "完了したパッケージは自動的に展開されます: RAR (v4、v5、分割)、ZIP、7z。パスワードはパッケージのもの、次にあなたのリストの順で試します。"
+
+msgid "Folder and list decrypters"
+msgstr "フォルダーとリストの展開"
+
+msgid "Follow Windows"
+msgstr "Windows に合わせる"
+
+msgid "For packages with several files."
+msgstr "複数ファイルのパッケージ用。"
+
+msgid "Force start"
+msgstr "強制開始"
+
+msgid "Format"
+msgstr "形式"
+
+msgid "Free account"
+msgstr "無料アカウント"
+
+msgid "Free account · {}"
+msgstr "無料アカウント · {}"
+
+msgid "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box."
+msgstr "無料ホスターは IP アドレスごとにダウンロード数を数えます。ルーターから新しい IP を取得すると待ち時間を飛ばせます。ルーターで UPnP を有効にする必要があります。"
+
+msgid "Free mode, 1fichier asks to wait: {} s"
+msgstr "無料モード、1fichier が待機を求めています: {} 秒"
+
+msgid "Free mode, {} wait: {} s"
+msgstr "無料モード、{} の待機: {} 秒"
+
+msgid "Free mode…"
+msgstr "無料モード…"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Get a new IP"
+msgstr "新しい IP を取得"
+
+msgid "Gets a new IP from your internet box (UPnP or a command) to skip free hoster wait timers."
+msgstr "ルーターから新しい IP を取得し (UPnP またはコマンド)、無料ホスターの待ち時間を飛ばします。"
+
+msgid "Getting a new IP…"
+msgstr "新しい IP を取得中…"
+
+msgid "Given by @BotFather."
+msgstr "@BotFather から取得します。"
+
+msgid "Global bandwidth limit, also from the tray menu."
+msgstr "全体の帯域制限。通知領域のメニューからも設定できます。"
+
+msgid "Global speed limit"
+msgstr "全体の速度制限"
+
+msgid "Help and documentation"
+msgstr "ヘルプとドキュメント"
+
+msgid "Hibernate"
+msgstr "休止状態"
+
+msgid "High"
+msgstr "高"
+
+msgid "Highest"
+msgstr "最高"
+
+msgid "Hoster"
+msgstr "ホスター"
+
+msgid "Hoster · password"
+msgstr "ホスター · パスワード"
+
+msgid "Hosters"
+msgstr "ホスター"
+
+msgid "Hosters & accounts"
+msgstr "ホスターとアカウント"
+
+msgid "How to get a new IP"
+msgstr "新しい IP の取得方法"
+
+msgid "Icon in the notification area with a quick menu. Close or minimize to it."
+msgstr "クイックメニュー付きの通知領域アイコン。閉じる・最小化でここに格納します。"
+
+msgid "If the file already exists"
+msgstr "ファイルが既にある場合"
+
+msgid "In MB/s, any value. 0 removes the limit."
+msgstr "MB/秒で任意の値。0 で制限を解除します。"
+
+msgid "In the link grabber you choose per video."
+msgstr "リンクグラバーでは動画ごとに選びます。"
+
+msgid "Info"
+msgstr "情報"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "Installed"
+msgstr "インストール済み"
+
+msgid "Interface"
+msgstr "インターフェース"
+
+msgid "Interface language"
+msgstr "インターフェースの言語"
+
+msgid "Internet box (UPnP)"
+msgstr "インターネットルーター (UPnP)"
+
+msgid "It can still be started: the download checks the link."
+msgstr "それでも開始できます: ダウンロード時にリンクを確認します。"
+
+msgid "KB/s"
+msgstr "KB/秒"
+
+msgid "Keep archives"
+msgstr "アーカイブを残す"
+
+msgid "Keep settings and data next to the .exe, for a USB stick."
+msgstr "設定とデータを .exe の隣に保存 (USB メモリ用)。"
+
+msgid "Keep the screen on during downloads"
+msgstr "ダウンロード中は画面をオンのままにする"
+
+msgid "Keep yt-dlp up to date"
+msgstr "yt-dlp を最新に保つ"
+
+msgid "Keeps the computer awake while downloads or extractions are running."
+msgstr "ダウンロードや展開の実行中はコンピューターをスリープさせません。"
+
+msgid "Keeps the premium status and expiry up to date."
+msgstr "プレミアムの状態と有効期限を最新に保ちます。"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Launch with Windows"
+msgstr "Windows と同時に起動"
+
+msgid "Lets download sites send links to BDownloader with their Click'n'Load button. Listens on this computer only."
+msgstr "ダウンロードサイトが Click'n'Load ボタンで BDownloader にリンクを送れるようにします。このコンピューターでのみ待ち受けます。"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Limit the speed to"
+msgstr "速度の上限"
+
+msgid "Link"
+msgstr "リンク"
+
+msgid "Link copied"
+msgstr "リンクをコピーしました"
+
+msgid "Link grabber"
+msgstr "リンクグラバー"
+
+msgid "Link sources"
+msgstr "リンクの入手元"
+
+msgid "Links added:"
+msgstr "追加したリンク:"
+
+msgid "Links you copy appear in the link grabber. Reacts to clipboard changes, no polling of the content."
+msgstr "コピーしたリンクがリンクグラバーに表示されます。クリップボードの変化に反応し、内容を繰り返し読み取ることはしません。"
+
+msgid "List density"
+msgstr "リストの密度"
+
+msgid "Listening port"
+msgstr "待ち受けポート"
+
+msgid "Log level"
+msgstr "ログレベル"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Lowest"
+msgstr "最低"
+
+msgid "Mini mode"
+msgstr "ミニモード"
+
+msgid "Mini window corner"
+msgstr "ミニウィンドウの位置"
+
+msgid "Minimize hides the window to the tray"
+msgstr "最小化でウィンドウを通知領域に隠す"
+
+msgid "Missing or wrong words? Translations are plain text files: see docs/translations.md."
+msgstr "訳抜けや誤訳がありますか？翻訳はただのテキストファイルです: docs/translations.md を参照してください。"
+
+msgid "Modules"
+msgstr "モジュール"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Move down"
+msgstr "下へ移動"
+
+msgid "Move up"
+msgstr "上へ移動"
+
+msgid "Multi-connection downloads"
+msgstr "複数接続ダウンロード"
+
+msgid "My own server"
+msgstr "自分のサーバー"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Needed for YouTube and other video sites. Downloaded from its official GitHub releases."
+msgstr "YouTube などの動画サイトに必要です。公式の GitHub リリースからダウンロードします。"
+
+msgid "Needs ffmpeg."
+msgstr "ffmpeg が必要です。"
+
+msgid "Network error"
+msgstr "ネットワークエラー"
+
+msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
+msgstr "アカウントはまだありません。直接リンク、Pixeldrain、Dropbox、動画サイトならアカウントなしで使えます。"
+
+msgid "No check available for this hoster: checked when downloading"
+msgstr "このホスターには確認方法がありません: ダウンロード時に確認します"
+
+msgid "No downloads yet"
+msgstr "ダウンロードはまだありません"
+
+msgid "No link detected yet"
+msgstr "まだリンクが見つかりません"
+
+msgid "No link found in the text"
+msgstr "テキストにリンクが見つかりません"
+
+msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
+msgstr "一致する設定がありません。「速度」「CAPTCHA」「フォルダー」などで試してください。"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Normal"
+msgstr "標準"
+
+msgid "Not installed"
+msgstr "未インストール"
+
+msgid "Nothing extracted yet. Archives appear here when their package finishes."
+msgstr "まだ何も展開していません。パッケージが完了するとアーカイブがここに表示されます。"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Notifies when a package finishes, fails or is extracted."
+msgstr "パッケージの完了、失敗、展開を通知します。"
+
+msgid "Notify me only"
+msgstr "通知のみ"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off (DNS of the network card)"
+msgstr "オフ (ネットワークカードの DNS)"
+
+msgid "Offline"
+msgstr "オフライン"
+
+msgid "One level deep."
+msgstr "1 階層まで。"
+
+msgid "Online"
+msgstr "オンライン"
+
+msgid "Only checked links that are shown are started. Double-click a hoster to show only that one."
+msgstr "チェックが入っていて表示中のリンクだけが開始されます。ホスターをダブルクリックするとそのホスターだけを表示します。"
+
+msgid "Only for BDownloader. Windows and your other programs are not changed."
+msgstr "BDownloader のみに適用されます。Windows や他のプログラムは変わりません。"
+
+msgid "Only when every archive of the package extracted fine."
+msgstr "パッケージのすべてのアーカイブが正常に展開できた場合のみ。"
+
+msgid "Open BDownloader"
+msgstr "BDownloader を開く"
+
+msgid "Open file"
+msgstr "ファイルを開く"
+
+msgid "Open folder"
+msgstr "フォルダーを開く"
+
+msgid "Open the page"
+msgstr "ページを開く"
+
+msgid "Open the page in my browser"
+msgstr "ブラウザーでページを開く"
+
+msgid "Optional: best quality (video and audio merged) and MP3 conversion. About 100 MB."
+msgstr "任意: 最高画質 (映像と音声の結合) と MP3 変換。約 100 MB。"
+
+msgid "Options"
+msgstr "オプション"
+
+msgid "Otherwise the saved queue comes back paused."
+msgstr "オフにすると、保存されたキューは一時停止の状態で戻ります。"
+
+msgid "Overwrite"
+msgstr "上書き"
+
+msgid "Own secure DNS server"
+msgstr "自分のセキュア DNS サーバー"
+
+msgid "Package"
+msgstr "パッケージ"
+
+msgid "Package / file"
+msgstr "パッケージ / ファイル"
+
+msgid "Package finished"
+msgstr "パッケージ完了"
+
+msgid "Package finished: {}"
+msgstr "パッケージ完了: {}"
+
+msgid "Package folder"
+msgstr "パッケージのフォルダー"
+
+msgid "Parallel"
+msgstr "同時実行"
+
+msgid "Parallel downloads"
+msgstr "同時ダウンロード数"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Password list"
+msgstr "パスワード一覧"
+
+msgid "Paste links, a list, or any text containing links: BDownloader finds them."
+msgstr "リンク、リスト、またはリンクを含むテキストを貼り付けてください。BDownloader が見つけます。"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Pause all"
+msgstr "すべて一時停止"
+
+msgid "Pause all downloads"
+msgstr "すべてのダウンロードを一時停止"
+
+msgid "Pause everything"
+msgstr "すべて一時停止"
+
+msgid "Pause when free disk space is under"
+msgstr "空き容量がこれを下回ったら一時停止"
+
+msgid "Paused"
+msgstr "一時停止"
+
+msgid "Planned"
+msgstr "予定"
+
+msgid "Port {}: {}"
+msgstr "ポート {}: {}"
+
+msgid "Portable mode"
+msgstr "ポータブルモード"
+
+msgid "Post-processing"
+msgstr "後処理"
+
+msgid "Power actions"
+msgstr "電源操作"
+
+msgid "Power actions module."
+msgstr "電源操作モジュール。"
+
+msgid "Prefer debrid services over premium accounts"
+msgstr "プレミアムアカウントより debrid サービスを優先"
+
+msgid "Premium"
+msgstr "プレミアム"
+
+msgid "Premium until {}"
+msgstr "プレミアム ({} まで)"
+
+msgid "Premium until {} · {}"
+msgstr "プレミアム ({} まで) · {}"
+
+msgid "Premium · {}"
+msgstr "プレミアム · {}"
+
+msgid "Priority"
+msgstr "優先度"
+
+msgid "Progress"
+msgstr "進行状況"
+
+msgid "Properties"
+msgstr "プロパティ"
+
+msgid "Protocols"
+msgstr "プロトコル"
+
+msgid "Proxy"
+msgstr "プロキシ"
+
+msgid "Proxy address"
+msgstr "プロキシのアドレス"
+
+msgid "Queue started"
+msgstr "キューを開始しました"
+
+msgid "Queued"
+msgstr "待機中"
+
+msgid "Quit"
+msgstr "終了"
+
+msgid "Re-check accounts every"
+msgstr "アカウントの再確認間隔"
+
+msgid "Recent"
+msgstr "最近"
+
+msgid "Recent folders"
+msgstr "最近使ったフォルダー"
+
+msgid "Reconnect"
+msgstr "再接続"
+
+msgid "Reconnect failed: {}"
+msgstr "再接続に失敗: {}"
+
+msgid "Reconnect now"
+msgstr "今すぐ再接続"
+
+msgid "Reconnect when a hoster asks to wait at least"
+msgstr "ホスターの待ち時間がこれ以上なら再接続"
+
+msgid "Reconnected: {}"
+msgstr "再接続しました: {}"
+
+msgid "Reconnecting…"
+msgstr "再接続中…"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Remove all finished"
+msgstr "完了分をすべて削除"
+
+msgid "Remove finished"
+msgstr "完了分を削除"
+
+msgid "Remove from list"
+msgstr "リストから削除"
+
+msgid "Remove link"
+msgstr "リンクを削除"
+
+msgid "Remove offline"
+msgstr "オフラインを削除"
+
+msgid "Remove package"
+msgstr "パッケージを削除"
+
+msgid "Remove speed limit"
+msgstr "速度制限を解除"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Rename the new file"
+msgstr "新しいファイルの名前を変更"
+
+msgid "Rename…"
+msgstr "名前を変更…"
+
+msgid "Reserve disk space before downloading"
+msgstr "ダウンロード前にディスク容量を確保"
+
+msgid "Reset columns"
+msgstr "列をリセット"
+
+msgid "Reset this page"
+msgstr "このページをリセット"
+
+msgid "Restart from zero"
+msgstr "最初からやり直す"
+
+msgid "Resume"
+msgstr "再開"
+
+msgid "Resume all"
+msgstr "すべて再開"
+
+msgid "Resume interrupted downloads"
+msgstr "中断したダウンロードを再開"
+
+msgid "Retries before an error"
+msgstr "エラーまでの再試行回数"
+
+msgid "Retry"
+msgstr "再試行"
+
+msgid "Rules run every day they match. Speed limits and pauses apply between the two times; starting, stopping, reconnecting and turning off happen at the first time."
+msgstr "ルールは条件に合う日ごとに動作します。速度制限と一時停止は 2 つの時刻の間に適用され、開始、停止、再接続、電源オフは最初の時刻に実行されます。"
+
+msgid "Run with cmd /C, e.g. a script that restarts your connection."
+msgstr "cmd /C で実行します。例: 接続を再起動するスクリプト。"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Save folder: default"
+msgstr "保存先: 既定"
+
+msgid "Save package to…"
+msgstr "パッケージの保存先…"
+
+msgid "Save to"
+msgstr "保存先"
+
+msgid "Saved"
+msgstr "保存済み"
+
+msgid "Saved as"
+msgstr "保存先ファイル"
+
+msgid "Saved, checked on first download"
+msgstr "保存しました。最初のダウンロード時に確認します"
+
+msgid "Saves progress next to the partial file and continues at the exact byte."
+msgstr "途中のファイルの隣に進行状況を保存し、正確なバイト位置から再開します。"
+
+msgid "Saving to"
+msgstr "保存先"
+
+msgid "Scheduler"
+msgstr "スケジューラー"
+
+msgid "Search all settings"
+msgstr "すべての設定を検索"
+
+msgid "Secure DNS"
+msgstr "セキュア DNS"
+
+msgid "Select all"
+msgstr "すべて選択"
+
+msgid "Select none"
+msgstr "選択を解除"
+
+msgid "Send a test message"
+msgstr "テストメッセージを送信"
+
+msgid "Sends Discord or Telegram messages and runs your own command when downloads finish or fail."
+msgstr "ダウンロードの完了や失敗時に Discord や Telegram にメッセージを送り、独自のコマンドを実行します。"
+
+msgid "Server settings › Integrations › Webhooks."
+msgstr "サーバー設定 › 連携サービス › ウェブフック。"
+
+msgid "Server unreachable"
+msgstr "サーバーに接続できません"
+
+msgid "Service"
+msgstr "サービス"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings copied as JSON"
+msgstr "設定を JSON としてコピーしました"
+
+msgid "Settings file: {}"
+msgstr "設定ファイル: {}"
+
+msgid "Show advanced"
+msgstr "詳細設定を表示"
+
+msgid "Show all"
+msgstr "すべて表示"
+
+msgid "Show speed in the window title"
+msgstr "ウィンドウのタイトルに速度を表示"
+
+msgid "Shut down"
+msgstr "シャットダウン"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Skip"
+msgstr "スキップ"
+
+msgid "Skip the file (no captcha at all)"
+msgstr "ファイルをスキップ (CAPTCHA なし)"
+
+msgid "Sleep"
+msgstr "スリープ"
+
+msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr "同時接続が多すぎると拒否するサーバーがあります。BDownloader はこの上限から始め、サーバーが「リクエストが多すぎます」と応答すると自動で下げます。"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Speed limit"
+msgstr "速度制限"
+
+msgid "Speed limit for this file"
+msgstr "このファイルの速度制限"
+
+msgid "Speed limit for this file…"
+msgstr "このファイルの速度制限…"
+
+msgid "Splits files into segments downloaded in parallel when the server allows it."
+msgstr "サーバーが許可していれば、ファイルを分割して並行ダウンロードします。"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Start all"
+msgstr "すべて開始"
+
+msgid "Start all downloads"
+msgstr "すべてのダウンロードを開始"
+
+msgid "Start downloads when BDownloader opens"
+msgstr "BDownloader を開いたらダウンロードを開始"
+
+msgid "Start new links automatically"
+msgstr "新しいリンクを自動で開始"
+
+msgid "Start new links without the link grabber"
+msgstr "リンクグラバーを通さずに新しいリンクを開始"
+
+msgid "Start selected"
+msgstr "選択項目を開始"
+
+msgid "Start {} files ({})"
+msgstr "{} ファイルを開始 ({})"
+
+msgid "Starting limit, lowered automatically when a server refuses."
+msgstr "初期上限。サーバーに拒否されると自動で下がります。"
+
+msgid "Starts minimized in the tray."
+msgstr "通知領域に最小化した状態で起動します。"
+
+msgid "Starts the checked links that are shown"
+msgstr "チェックが入っていて表示中のリンクを開始します"
+
+msgid "Starts, pauses, limits the speed, reconnects or turns the computer off on a schedule."
+msgstr "スケジュールに従って開始、一時停止、速度制限、再接続、電源オフを行います。"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Status · format · folder"
+msgstr "状態 · 形式 · フォルダー"
+
+msgid "Stop and reset"
+msgstr "停止してリセット"
+
+msgid "Stop seeding at ratio"
+msgstr "共有を止める比率"
+
+msgid "Stream {}"
+msgstr "ストリーム {}"
+
+msgid "Streams"
+msgstr "ストリーム"
+
+msgid "Sub-folder per archive"
+msgstr "アーカイブごとのサブフォルダー"
+
+msgid "Subtitle languages"
+msgstr "字幕の言語"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid "Switch to dark theme"
+msgstr "ダークテーマに切り替え"
+
+msgid "Switch to light theme"
+msgstr "ライトテーマに切り替え"
+
+msgid "System settings"
+msgstr "システム設定"
+
+msgid "Telegram bot token"
+msgstr "Telegram ボットのトークン"
+
+msgid "Telegram chat id"
+msgstr "Telegram のチャット ID"
+
+msgid "Test"
+msgstr "テスト"
+
+msgid "Test failed: {}"
+msgstr "テスト失敗: {}"
+
+msgid "Test message from BDownloader"
+msgstr "BDownloader からのテストメッセージ"
+
+msgid "Test sent"
+msgstr "テストを送信しました"
+
+msgid "Test the reconnection"
+msgstr "再接続をテスト"
+
+msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks."
+msgstr "結合した動画のファイル形式。mp4 はどこでも再生でき、mkv はより多くの音声・字幕トラックに対応します。"
+
+msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr "最初にファイル全体のサイズをディスク上に確保します。ファイルが断片化せず、容量が足りるかすぐにわかります。"
+
+msgid "The link grabber is empty"
+msgstr "リンクグラバーは空です"
+
+msgid "The list is on the Extraction screen."
+msgstr "リストは「展開」画面にあります。"
+
+msgid "The page shows no file name or size"
+msgstr "ページにファイル名もサイズも表示されていません"
+
+msgid "The site shows the file only after a captcha or a browser check"
+msgstr "このサイトは CAPTCHA またはブラウザーの確認を通過しないとファイルを表示しません"
+
+msgid "Theme"
+msgstr "テーマ"
+
+msgid "This hoster needs a session to list files: checked when downloading"
+msgstr "このホスターはファイル一覧の取得にセッションが必要です: ダウンロード時に確認します"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+msgid "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS."
+msgstr "サイトを開くとき、BDownloader はまず DNS サーバーにアドレスを問い合わせます。一部のプロバイダーは特定のファイルホスターに対してブロックページを返します。セキュア DNS では、選んだサーバーに暗号化して問い合わせます (DNS over HTTPS)。使うのは BDownloader のダウンロードだけで、Windows、ネットワークカード、他のプログラムはそれぞれの DNS のままです。元に戻すにはオフにしてください。動画 (yt-dlp) とトレントはシステムの DNS を使います。"
+
+msgid "To the bottom"
+msgstr "一番下へ"
+
+msgid "To the top"
+msgstr "一番上へ"
+
+msgid "Too many requests"
+msgstr "リクエストが多すぎます"
+
+msgid "Top left"
+msgstr "左上"
+
+msgid "Top right"
+msgstr "右上"
+
+msgid "TorBox is preparing the file…"
+msgstr "TorBox がファイルを準備しています…"
+
+msgid "Torrent"
+msgstr "トレント"
+
+msgid "Tray icon"
+msgstr "通知領域アイコン"
+
+msgid "Try passwords from the list"
+msgstr "一覧のパスワードを試す"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Turn off the computer"
+msgstr "コンピューターの電源を切る"
+
+msgid "Type"
+msgstr "種類"
+
+msgid "Type the code to continue the download"
+msgstr "ダウンロードを続けるにはコードを入力してください"
+
+msgid "Type the code you see. The download continues by itself."
+msgstr "表示されたコードを入力してください。ダウンロードは自動で続きます。"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "Unlimited"
+msgstr "無制限"
+
+msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and your list."
+msgstr "完了した RAR、ZIP、7z パッケージを展開し、パッケージのパスワードとあなたのリストを試します。"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Upload limit"
+msgstr "アップロード制限"
+
+msgid "Use"
+msgstr "使用"
+
+msgid "Use next mirror"
+msgstr "次のミラーを使う"
+
+msgid "Use the default folder"
+msgstr "既定のフォルダーを使う"
+
+msgid "Used when the hoster or account allows it."
+msgstr "ホスターやアカウントが許可する場合に使います。"
+
+msgid "Used when video and audio are merged (needs ffmpeg)."
+msgstr "映像と音声を結合するときに使います (ffmpeg が必要)。"
+
+msgid "User name or e-mail"
+msgstr "ユーザー名またはメールアドレス"
+
+msgid "Uses .sfv, .md5, .sha1 and .sha256 files found next to the downloads."
+msgstr "ダウンロードの隣にある .sfv、.md5、.sha1、.sha256 ファイルを使います。"
+
+msgid "VIDEO"
+msgstr "動画"
+
+msgid "Verify packages with their checksum files"
+msgstr "チェックサムファイルでパッケージを検証"
+
+msgid "Video (yt-dlp)"
+msgstr "動画 (yt-dlp)"
+
+msgid "Video quality for automatic starts"
+msgstr "自動開始時の動画画質"
+
+msgid "Video sites (yt-dlp)"
+msgstr "動画サイト (yt-dlp)"
+
+msgid "Videos"
+msgstr "動画"
+
+msgid "Wait"
+msgstr "待機"
+
+msgid "Wait for my answer"
+msgstr "応答を待つ時間"
+
+msgid "Wait timers and site steps handled in the background when no account can be used."
+msgstr "使えるアカウントがないとき、待ち時間やサイトの手順をバックグラウンドで処理します。"
+
+msgid "Waiting for a connection"
+msgstr "接続を待っています"
+
+msgid "Waiting for the server"
+msgstr "サーバーを待っています"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Watch clipboard"
+msgstr "クリップボードを監視"
+
+msgid "Web page scan"
+msgstr "Web ページのスキャン"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Weekdays"
+msgstr "平日"
+
+msgid "Weekends"
+msgstr "週末"
+
+msgid "When a download fails"
+msgstr "ダウンロードが失敗したとき"
+
+msgid "When a download finishes"
+msgstr "ダウンロードが完了したとき"
+
+msgid "When a file with the same name is already in the folder: keep both (the new one becomes \"name (1)\"), skip the download, or replace the old file."
+msgstr "同じ名前のファイルがフォルダーに既にある場合: 両方を残す (新しい方は「名前 (1)」になります)、ダウンロードをスキップ、または古いファイルを置き換えます。"
+
+msgid "When a package finishes"
+msgstr "パッケージが完了したとき"
+
+msgid "When a site asks \"I am not a robot\""
+msgstr "サイトが「私はロボットではありません」を求めたとき"
+
+msgid "When an extraction ends"
+msgstr "展開が終わったとき"
+
+msgid "When the queue is finished"
+msgstr "キューが終わったとき"
+
+msgid "Where to find it: {}"
+msgstr "入手場所: {}"
+
+msgid "Windows notifications"
+msgstr "Windows の通知"
+
+msgid "With a debrid service, one account unlocks most hosters. Premium accounts use the hoster's official API. Secrets are kept in the Windows Credential Manager."
+msgstr "debrid サービスなら 1 つのアカウントでほとんどのホスターを利用できます。プレミアムアカウントはホスターの公式 API を使います。秘密情報は Windows 資格情報マネージャーに保存されます。"
+
+msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
+msgstr "同じホスターにプレミアムアカウントと debrid サービスの両方がある場合、debrid サービスを先に使います。"
+
+msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr "アカウントがない場合、BDownloader はサイトの訪問者と同じようにバックグラウンドでダウンロードします。無料ダウンロードのページを進め、サイトが課す待ち時間を待ちます (カウントダウンはリストに表示されます)。サイトがコードの入力を求めたときは、小さなウィンドウから BDownloader に入力できます。"
+
+msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
+msgstr "YouTube などのサイト: 画質または音声のみを選びます。yt-dlp は必要なときに取得します。"
+
+msgid "Your LinkSnappy login"
+msgstr "LinkSnappy のログイン情報"
+
+msgid "Your Mega-Debrid login"
+msgstr "Mega-Debrid のログイン情報"
+
+msgid "Your Rapidgator login"
+msgstr "Rapidgator のログイン情報"
+
+msgid "Your internet is cut for a few seconds."
+msgstr "インターネット接続が数秒間切れます。"
+
+msgid "advanced"
+msgstr "詳細"
+
+msgid "after restart"
+msgstr "再起動後"
+
+msgid "e.g. 2.5"
+msgstr "例: 2.5"
+
+msgid "empty folder"
+msgstr "空のフォルダー"
+
+msgid "file offline: {}"
+msgstr "ファイルはオフライン: {}"
+
+msgid "file removed"
+msgstr "ファイルは削除されています"
+
+msgid "files"
+msgstr "ファイル"
+
+msgid "host:port, for HTTP or SOCKS5."
+msgstr "ホスト:ポート (HTTP または SOCKS5 用)。"
+
+msgid "hours"
+msgstr "時間"
+
+msgid "last 60 s"
+msgstr "直近 60 秒"
+
+msgid "max"
+msgstr "最大"
+
+msgid "min"
+msgstr "分"
+
+msgid "not shared publicly"
+msgstr "一般公開されていません"
+
+msgid "one per line, tried in order"
+msgstr "1 行に 1 つ、上から順に試します"
+
+msgid "only"
+msgstr "のみ"
+
+msgid "removed"
+msgstr "削除済み"
+
+msgid "s"
+msgstr "秒"
+
+msgid "times"
+msgstr "回"
+
+msgid "video link: turn on the video module and install yt-dlp in Settings"
+msgstr "動画リンク: 動画モジュールを有効にし、設定で yt-dlp をインストールしてください"
+
+msgid "web page without file links"
+msgstr "ファイルへのリンクがない Web ページ"
+
+msgid "web page, not a file (turn on Web page scan)"
+msgstr "ファイルではなく Web ページです (Web ページのスキャンを有効にしてください)"
+
+msgid "{event}, {name}, {path} and {package} are replaced."
+msgstr "{event}、{name}、{path}、{package} は実際の値に置き換えられます。"
+
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} ファイル"
+
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] "{n} 件のリンク"
+
+msgid "{n} link detected"
+msgid_plural "{n} links detected"
+msgstr[0] "{n} 件のリンクを検出"
+
+msgid "{} advanced options hidden. Turn on Show advanced to see them."
+msgstr "詳細設定が {} 件非表示です。「詳細設定を表示」をオンにすると表示されます。"
+
+msgid "{} connections ({} active)"
+msgstr "{} 接続 ({} 件がアクティブ)"
+
+msgid "{} free mode needs a check in a browser: skipped"
+msgstr "{} の無料モードにはブラウザーでの確認が必要です: スキップしました"
+
+msgid "{} free mode needs a check in your browser: open the link there"
+msgstr "{} の無料モードにはブラウザーでの確認が必要です: リンクをブラウザーで開いてください"
+
+msgid "{} free mode needs a check in your browser: the page was opened there"
+msgstr "{} の無料モードにはブラウザーでの確認が必要です: ページをブラウザーで開きました"
+
+msgid "{} of {} links shown, {} hidden by the filters"
+msgstr "{} / {} 件のリンクを表示中、{} 件はフィルターで非表示"
+
+msgid "{} online"
+msgstr "{} 件オンライン"
+
+msgid "{} s left"
+msgstr "残り {} 秒"
+
+msgid "{} s left · {} more waiting"
+msgstr "残り {} 秒 · ほかに {} 件待機中"
+
+msgid "{}: add a premium or debrid account, or turn on free mode"
+msgstr "{}: プレミアムまたは debrid アカウントを追加するか、無料モードを有効にしてください"
+
+msgid "{}: file offline: {}"
+msgstr "{}: ファイルはオフライン: {}"
+
+msgid "{}p video + audio"
+msgstr "{}p 映像 + 音声"
+
+msgid "Start {}"
+msgstr "{} 件を開始"
+
