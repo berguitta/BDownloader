@@ -1597,3 +1597,54 @@ msgstr "Plánovač: stahování pozastavena"
 msgid "Scheduler: downloads resumed"
 msgstr "Plánovač: stahování obnovena"
 
+msgid "Client"
+msgstr "Klient"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: uzly: {}"
+
+msgid "Download"
+msgstr "Stahování"
+
+msgid "Peer"
+msgstr "Peer"
+
+msgid "Peers"
+msgstr "Peery"
+
+msgid "Piece size"
+msgstr "Velikost části"
+
+msgid "Pieces"
+msgstr "Části"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Části · peery: {} · poměr {}"
+
+msgid "Ratio"
+msgstr "Poměr"
+
+msgid "Seeds"
+msgstr "Seedy"
+
+msgid "Source"
+msgstr "Zdroj"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "Podrobnosti o roji se zobrazí, když torrent běží."
+
+msgid "Torrent via BitTorrent"
+msgstr "Torrent přes BitTorrent"
+
+msgid "Upload"
+msgstr "Odesílání"
+
+msgid "Uploaded"
+msgstr "Odesláno"
+
+msgid "{} of {}"
+msgstr "{} z {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} z {} · {} %"
+

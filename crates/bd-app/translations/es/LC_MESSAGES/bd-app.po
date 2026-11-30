@@ -1594,3 +1594,54 @@ msgstr "Programador: descargas en pausa"
 msgid "Scheduler: downloads resumed"
 msgstr "Programador: descargas reanudadas"
 
+msgid "Client"
+msgstr "Cliente"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: {} nodos"
+
+msgid "Download"
+msgstr "Descarga"
+
+msgid "Peer"
+msgstr "Par"
+
+msgid "Peers"
+msgstr "Pares"
+
+msgid "Piece size"
+msgstr "Tamaño de pieza"
+
+msgid "Pieces"
+msgstr "Piezas"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Piezas · {} pares · ratio {}"
+
+msgid "Ratio"
+msgstr "Ratio"
+
+msgid "Seeds"
+msgstr "Semillas"
+
+msgid "Source"
+msgstr "Origen"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "Los detalles del enjambre aparecen mientras el torrent está activo."
+
+msgid "Torrent via BitTorrent"
+msgstr "Torrent vía BitTorrent"
+
+msgid "Upload"
+msgstr "Subida"
+
+msgid "Uploaded"
+msgstr "Subido"
+
+msgid "{} of {}"
+msgstr "{} de {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} de {} · {} %"
+

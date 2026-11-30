@@ -56,6 +56,9 @@ export struct KeyValue { key: string, value: string }
 
 export struct Connection { label: string, progress: float, percent: string }
 
+// A connected torrent peer in the detail pane.
+export struct PeerRow { address: string, client: string, down: string, up: string }
+
 export global DownloadsState {
     in property <[JobRow]> rows;
     in property <int> total-jobs;
@@ -75,6 +78,13 @@ export global DownloadsState {
     in property <[KeyValue]> detail-info;
     in property <string> detail-right-title;
     in property <[Connection]> detail-connections;
+    // Torrent selected: piece map, live stats in two columns, peers, DHT.
+    in property <bool> detail-torrent;
+    in property <[float]> detail-pieces;
+    in property <[KeyValue]> detail-stats-a;
+    in property <[KeyValue]> detail-stats-b;
+    in property <[PeerRow]> detail-peers;
+    in property <string> detail-swarm;
 
     in-out property <int> filter: 0;
     in-out property <string> query;
@@ -144,7 +154,7 @@ component DownloadRow inherits Rectangle {
                 Rectangle {
                     height: 17px;
                     border-radius: 4px;
-                    background: job.tag == "VIDEO" || job.tag == "AUDIO" ? Theme.vid.with-alpha(0.14) : Theme.accs;
+                    background: job.tag == "VIDEO" || job.tag == "AUDIO" ? Theme.vid.with-alpha(0.14) : job.tag == "TORRENT" ? Theme.tor.with-alpha(0.14) : Theme.accs;
                     HorizontalLayout {
                         padding-left: 5px;
                         padding-right: 5px;
@@ -153,7 +163,7 @@ component DownloadRow inherits Rectangle {
                             font-size: 10.5px;
                             font-weight: 600;
                             vertical-alignment: center;
-                            color: job.tag == "VIDEO" || job.tag == "AUDIO" ? Theme.vid : Theme.acc;
+                            color: job.tag == "VIDEO" || job.tag == "AUDIO" ? Theme.vid : job.tag == "TORRENT" ? Theme.tor : Theme.acc;
                         }
                     }
                 }
@@ -209,6 +219,68 @@ component DownloadRow inherits Rectangle {
                 }
             }
         }
+    }
+}
+
+// Piece map: one square per piece, or per group of pieces when there are
+// many. Full colour: owned; tinted: partly owned; track colour: missing.
+component PieceMap inherits Rectangle {
+    in property <[float]> pieces;
+    property <length> cell: 11px;
+    property <length> gap: 2px;
+    property <int> columns: max(1, floor((self.width + root.gap) / (root.cell + root.gap)));
+    height: ceil(root.pieces.length / root.columns) * (root.cell + root.gap);
+    for v[i] in root.pieces: Rectangle {
+        x: mod(i, root.columns) * (root.cell + root.gap);
+        y: floor(i / root.columns) * (root.cell + root.gap);
+        width: root.cell;
+        height: root.cell;
+        border-radius: 2px;
+        background: v >= 0.999 ? Theme.tor : v > 0 ? Theme.tor.mix(Theme.trk, 0.45) : Theme.trk;
+    }
+}
+
+component StatList inherits VerticalLayout {
+    in property <[KeyValue]> rows;
+    alignment: start;
+    spacing: 2px;
+    for kv in root.rows: HorizontalLayout {
+        spacing: 8px;
+        Text { text: kv.key; font-size: 12px; color: Theme.mut; horizontal-stretch: 1; overflow: elide; min-width: 0; }
+        Text { text: kv.value; font-size: 12px; color: Theme.ink; horizontal-alignment: right; }
+    }
+}
+
+component TorrentDetail inherits Flickable {
+    VerticalLayout {
+        alignment: start;
+        spacing: 10px;
+        padding-right: 4px;
+        PieceMap { pieces: DownloadsState.detail-pieces; }
+        if DownloadsState.detail-stats-a.length > 0: HorizontalLayout {
+            spacing: 16px;
+            StatList { rows: DownloadsState.detail-stats-a; horizontal-stretch: 1; }
+            StatList { rows: DownloadsState.detail-stats-b; horizontal-stretch: 1; }
+        }
+        if DownloadsState.detail-peers.length > 0: VerticalLayout {
+            spacing: 2px;
+            HorizontalLayout {
+                spacing: 8px;
+                HeaderCell { text: @tr("Peer"); horizontal-stretch: 3; min-width: 0; }
+                HeaderCell { text: @tr("Client"); horizontal-stretch: 2; min-width: 0; }
+                HeaderCell { text: "↓"; width: 70px; horizontal-alignment: right; }
+                HeaderCell { text: "↑"; width: 70px; horizontal-alignment: right; }
+            }
+            for p in DownloadsState.detail-peers: HorizontalLayout {
+                spacing: 8px;
+                height: 18px;
+                Cell { text: p.address; font-size: 12px; horizontal-stretch: 3; min-width: 0; }
+                Cell { text: p.client; font-size: 12px; color: Theme.mut; horizontal-stretch: 2; min-width: 0; }
+                Cell { text: p.down; font-size: 12px; width: 70px; horizontal-alignment: right; }
+                Cell { text: p.up; font-size: 12px; width: 70px; horizontal-alignment: right; color: Theme.mut; }
+            }
+        }
+        if DownloadsState.detail-swarm != "": Text { text: DownloadsState.detail-swarm; font-size: 12px; color: Theme.mut; wrap: word-wrap; }
     }
 }
 
@@ -411,9 +483,10 @@ export component DownloadsPage inherits VerticalLayout {
         }
     }
 
-    // Detail pane.
+    // Detail pane: what the selected download is, and how it is going
+    // (connections, or pieces and peers for a torrent).
     if DownloadsState.has-selection: Rectangle {
-        height: 180px;
+        height: DownloadsState.detail-torrent ? 260px : 180px;
         background: Theme.chr;
         HLine { y: 0; }
         HorizontalLayout {
@@ -422,6 +495,7 @@ export component DownloadsPage inherits VerticalLayout {
             spacing: 18px;
             VerticalLayout {
                 horizontal-stretch: 11;
+                min-width: 0;
                 spacing: 6px;
                 Text { text: DownloadsState.detail-title; font-size: 15px; font-weight: 600; color: Theme.ink; overflow: elide; }
                 HorizontalLayout {
@@ -432,17 +506,20 @@ export component DownloadsPage inherits VerticalLayout {
                     }
                     VerticalLayout {
                         horizontal-stretch: 1;
+                        min-width: 0;
                         spacing: 3px;
-                        for kv in DownloadsState.detail-info: Text { text: kv.value; font-size: 13px; color: Theme.ink; overflow: elide; }
+                        for kv in DownloadsState.detail-info: Text { text: kv.value; font-size: 13px; color: Theme.ink; overflow: elide; min-width: 0; }
                     }
                 }
                 Rectangle { vertical-stretch: 1; }
             }
-            VerticalLayout {
+            // The right column steps aside in a very narrow window.
+            if root.avail >= 640px: VerticalLayout {
                 horizontal-stretch: 10;
+                min-width: 0;
                 spacing: 5px;
-                Text { text: DownloadsState.detail-right-title; font-size: 13px; font-weight: 600; color: Theme.mut; }
-                Flickable {
+                Text { text: DownloadsState.detail-right-title; font-size: 13px; font-weight: 600; color: Theme.mut; overflow: elide; }
+                if !DownloadsState.detail-torrent: Flickable {
                     vertical-stretch: 1;
                     VerticalLayout {
                         alignment: start;
@@ -460,6 +537,7 @@ export component DownloadsPage inherits VerticalLayout {
                         }
                     }
                 }
+                if DownloadsState.detail-torrent: TorrentDetail { vertical-stretch: 1; }
             }
         }
     }

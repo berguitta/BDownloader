@@ -1591,3 +1591,54 @@ msgstr "计划任务：下载已暂停"
 msgid "Scheduler: downloads resumed"
 msgstr "计划任务：下载已继续"
 
+msgid "Client"
+msgstr "客户端"
+
+msgid "DHT: {} nodes"
+msgstr "DHT：{} 个节点"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Peer"
+msgstr "对等方"
+
+msgid "Peers"
+msgstr "对等方"
+
+msgid "Piece size"
+msgstr "分块大小"
+
+msgid "Pieces"
+msgstr "分块"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "分块 · {} 个对等方 · 分享率 {}"
+
+msgid "Ratio"
+msgstr "分享率"
+
+msgid "Seeds"
+msgstr "做种者"
+
+msgid "Source"
+msgstr "来源"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "种子运行时显示群组详情。"
+
+msgid "Torrent via BitTorrent"
+msgstr "通过 BitTorrent 的种子"
+
+msgid "Upload"
+msgstr "上传"
+
+msgid "Uploaded"
+msgstr "已上传"
+
+msgid "{} of {}"
+msgstr "{} / {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} / {} · {}%"
+

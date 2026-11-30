@@ -26,7 +26,7 @@ use crate::i18n::{t, tf};
 use crate::tray::Tray;
 use crate::{
     format, platform, AccountRow, AppWindow, Connection, DownloadsState, FilterItem, GrabRow, GrabberState, JobRow,
-    KeyValue,
+    KeyValue, PeerRow,
 };
 use crate::{AccountsState, ExtractRow, ExtractionState, SettingsState};
 
@@ -107,6 +107,8 @@ pub struct App {
     /// Save folder chosen in the grabber, `None` for the default folder.
     pub grab_folder: Option<PathBuf>,
     pub menu: crate::menu::Open,
+    /// Last swarm details of the selected torrent and when they were read.
+    pub torrent_detail: Option<(JobId, Instant, Option<bd_core::torrent::TorrentDetail>)>,
     pub saved_revision: u64,
     pub last_save: Instant,
     pub events: Option<Receiver<ManagerEvent>>,
@@ -607,32 +609,63 @@ impl App {
         self.refresh_detail(ui);
     }
 
-    fn refresh_detail(&self, ui: &AppWindow) {
+    /// Swarm details of the selected torrent, asked once a second: peer
+    /// speeds come from byte counts between two calls.
+    fn torrent_detail(&mut self, id: JobId) -> Option<bd_core::torrent::TorrentDetail> {
+        if let Some((cached, at, detail)) = &self.torrent_detail {
+            if *cached == id && at.elapsed() < Duration::from_secs(1) {
+                return detail.clone();
+            }
+        }
+        let detail = self.manager.torrent_detail(id);
+        #[cfg(feature = "snapshot")]
+        let detail = detail.or_else(crate::snapshot::demo_torrent);
+        self.torrent_detail = Some((id, Instant::now(), detail.clone()));
+        detail
+    }
+
+    fn refresh_detail(&mut self, ui: &AppWindow) {
         let state = ui.global::<DownloadsState>();
-        let Some(job) = self.selected.and_then(|id| self.jobs.iter().find(|j| j.id == id)) else {
+        let Some(job) = self.selected.and_then(|id| self.jobs.iter().find(|j| j.id == id)).cloned() else {
             state.set_has_selection(false);
             return;
         };
+        let torrent = matches!(job.spec.kind, JobKind::Torrent);
+        state.set_detail_torrent(torrent);
         state.set_has_selection(true);
         state.set_detail_title(job.name.as_str().into());
         let kv = |k: String, v: String| KeyValue { key: k.into(), value: v.into() };
         let progress = match job.total {
-            Some(total) if total > 0 => format!(
-                "{} / {} · {:.1}%",
-                format::bytes(job.downloaded),
-                format::bytes(total),
-                job.downloaded as f64 * 100.0 / total as f64
+            Some(total) if total > 0 => tf(
+                "{} of {} · {}%",
+                &[
+                    &format::bytes(job.downloaded),
+                    &format::bytes(total),
+                    &format!("{:.1}", job.downloaded as f64 * 100.0 / total as f64),
+                ],
             ),
             _ => format::bytes(job.downloaded),
         };
         let saved = job.path.clone().unwrap_or_else(|| job.dest_dir.join(&job.name));
-        let mut info = vec![
-            kv(t("Link"), job.url.to_string()),
-            kv(t("Progress"), progress),
-            kv(t("Saved as"), saved.display().to_string()),
-        ];
+        let mut info = if torrent {
+            vec![kv(t("Source"), t("Torrent via BitTorrent"))]
+        } else {
+            vec![kv(t("Link"), job.url.to_string())]
+        };
+        info.push(kv(t("Progress"), progress));
         if let Some(package) = &job.spec.package {
             info.push(kv(t("Package"), package.clone()));
+        }
+        info.push(kv(t("Saved as"), saved.display().to_string()));
+        let priority = match job.spec.priority {
+            2 => Some(t("Highest")),
+            1 => Some(t("High")),
+            -1 => Some(t("Low")),
+            -2 => Some(t("Lowest")),
+            _ => None,
+        };
+        if let Some(priority) = priority {
+            info.push(kv(t("Priority"), priority));
         }
         if let JobKind::Video { format } = &job.spec.kind {
             info.push(kv(t("Format"), t(&format.label())));
@@ -641,6 +674,10 @@ impl App {
             info.push(kv(t("Error"), t(error)));
         }
         state.set_detail_info(ModelRc::new(VecModel::from(info)));
+        if torrent {
+            self.refresh_torrent_detail(ui, job.id);
+            return;
+        }
         state.set_detail_right_title(
             match (job.segments.len(), &job.spec.kind) {
                 (_, JobKind::Video { .. }) => t("Streams"),
@@ -671,6 +708,63 @@ impl App {
             })
             .collect();
         state.set_detail_connections(ModelRc::new(VecModel::from(connections)));
+    }
+
+    /// Right column of the detail pane for a torrent: piece map, live stats
+    /// and the fastest peers.
+    fn refresh_torrent_detail(&mut self, ui: &AppWindow, id: JobId) {
+        let state = ui.global::<DownloadsState>();
+        let detail = self.torrent_detail(id);
+        let Some(d) = detail else {
+            state.set_detail_right_title(t("Pieces").into());
+            state.set_detail_pieces(ModelRc::default());
+            state.set_detail_stats_a(ModelRc::default());
+            state.set_detail_stats_b(ModelRc::default());
+            state.set_detail_peers(ModelRc::default());
+            state.set_detail_swarm(t("Swarm details appear while the torrent is running.").into());
+            return;
+        };
+        state.set_detail_right_title(
+            tf("Pieces · {} peers · ratio {}", &[&d.peers_live, &format!("{:.2}", d.ratio())]).into(),
+        );
+        state.set_detail_pieces(ModelRc::new(VecModel::from(d.map.clone())));
+        let kv = |k: String, v: String| KeyValue { key: k.into(), value: v.into() };
+        let speed = |bps: f64| if bps >= 1.0 { format::speed(bps) } else { "0 B/s".to_owned() };
+        let stats_a = vec![
+            kv(t("Download"), speed(d.down_bps)),
+            kv(t("Upload"), speed(d.up_bps)),
+            kv(t("Seeds"), d.seeds_live.to_string()),
+            kv(t("Peers"), tf("{} of {}", &[&d.peers_live, &d.peers_known])),
+            kv(t("ETA"), d.eta_secs.map(|s| format::duration(s as f64)).unwrap_or_else(|| "—".to_owned())),
+        ];
+        let mut stats_b = vec![
+            kv(t("Uploaded"), format::bytes(d.uploaded)),
+            kv(t("Ratio"), format!("{:.2}", d.ratio())),
+            kv(t("Pieces"), tf("{} of {}", &[&d.pieces_have, &d.pieces_total])),
+        ];
+        if d.piece_size > 0 {
+            stats_b.push(kv(t("Piece size"), format::bytes(u64::from(d.piece_size))));
+        }
+        state.set_detail_stats_a(ModelRc::new(VecModel::from(stats_a)));
+        state.set_detail_stats_b(ModelRc::new(VecModel::from(stats_b)));
+        let peers: Vec<PeerRow> = d
+            .peers
+            .iter()
+            .map(|p| PeerRow {
+                address: p.address.as_str().into(),
+                client: p.client.clone().unwrap_or_default().into(),
+                down: format::speed(p.down_bps).into(),
+                up: format::speed(p.up_bps).into(),
+            })
+            .collect();
+        state.set_detail_peers(ModelRc::new(VecModel::from(peers)));
+        state.set_detail_swarm(
+            match d.dht_nodes {
+                Some(nodes) => tf("DHT: {} nodes", &[&nodes]),
+                None => String::new(),
+            }
+            .into(),
+        );
     }
 
     pub fn refresh_grabber(&mut self, ui: &AppWindow, force: bool) {
