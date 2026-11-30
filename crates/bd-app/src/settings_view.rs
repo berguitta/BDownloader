@@ -164,6 +164,8 @@ pub fn changed(app: &mut App, ui: &AppWindow, id: &str, value: &str) {
         "auto-start-grabbed" => ui.global::<GrabberState>().set_auto_start(app.settings.auto_start_grabbed),
         "clicknload-port" => app.restart_clicknload(),
         "launch-with-windows" => platform::set_launch_with_windows(stored == "true"),
+        "magnet-handler" => platform::set_magnet_handler(stored == "true"),
+        "torrent-files" => platform::set_torrent_files(stored == "true"),
         "density" => ui.set_compact(stored == "compact"),
         "portable" => app.toast(t("Applies at the next start")),
         _ => {}
@@ -179,6 +181,8 @@ pub fn changed(app: &mut App, ui: &AppWindow, id: &str, value: &str) {
 pub fn reset_page(app: &mut App, ui: &AppWindow) {
     let category = ui.global::<SettingsState>().get_category().max(0) as usize;
     schema::reset_category(&mut app.settings, category);
+    platform::set_magnet_handler(app.settings.flag("magnet-handler", false));
+    platform::set_torrent_files(app.settings.flag("torrent-files", false));
     app.apply_config();
     app.save_settings();
     refresh(app, ui);

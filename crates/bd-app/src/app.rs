@@ -16,6 +16,7 @@ use bd_core::task::ControlSlot;
 use bd_core::tools::{self, Tool};
 use bd_core::video::{is_video_url, VideoBackend, VideoFormat, VideoOptions};
 use bd_core::{DownloadManager, JobId, JobKind, JobSnapshot, JobSpec, JobState, ModuleRegistry, Settings};
+use slint::winit_030::WinitWindowAccessor;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use tokio::runtime::Handle;
 use tokio_util::sync::CancellationToken;
@@ -62,6 +63,9 @@ pub enum UiMsg {
         package: String,
         results: Vec<bd_core::checksum::CheckResult>,
     },
+    /// Links from the command line or from a second launch (magnet link,
+    /// .torrent file). Empty: just show the window.
+    Launch(Vec<String>),
 }
 
 /// One archive on the Extraction screen.
@@ -1058,6 +1062,7 @@ impl App {
                     self.notify(!errors.is_empty(), &title, &body);
                     crate::actions::send_event(self, "extracted", &package, "", &package, false);
                 }
+                UiMsg::Launch(items) => self.launched(ui, &items),
                 UiMsg::Toast(text, false) => self.toast(text),
                 UiMsg::Toast(text, true) => self.toast_error(text),
                 UiMsg::Captcha(request, reply) => crate::captcha::push(self, ui, request, reply),
@@ -1078,6 +1083,23 @@ impl App {
                 }
             }
         }
+    }
+
+    /// Links handed over by Windows: add them and bring the window forward.
+    fn launched(&mut self, ui: &AppWindow, items: &[String]) {
+        let urls = crate::launch::to_urls(items);
+        if !urls.is_empty() {
+            let added = self.add_links(urls, "Windows", false);
+            self.toast(format!("{} {added}", t("Links added:")));
+            ui.set_page(if self.settings.auto_start_grabbed { 0 } else { 1 });
+            self.refresh_grabber(ui, true);
+        }
+        if let Some(mini) = &self.mini {
+            let _ = mini.hide();
+        }
+        let _ = ui.show();
+        ui.window().set_minimized(false);
+        ui.window().with_winit_window(|w| w.focus_window());
     }
 
     /// Starts or stops the Click'n'Load listener to match the module state.

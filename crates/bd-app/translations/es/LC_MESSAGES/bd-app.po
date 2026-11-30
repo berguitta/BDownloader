@@ -1570,3 +1570,27 @@ msgstr "{}p vídeo + audio"
 msgid "Start {}"
 msgstr "Iniciar {}"
 
+msgid "BDownloader runs as administrator, so FancyZones and other tools cannot move its window. Start it without administrator rights."
+msgstr "BDownloader se ejecuta como administrador, así que FancyZones y otras herramientas no pueden mover su ventana. Inícialo sin permisos de administrador."
+
+msgid "Open magnet links with BDownloader"
+msgstr "Abrir enlaces magnet con BDownloader"
+
+msgid "For your Windows account. Windows may ask you to confirm the app the first time."
+msgstr "Para tu cuenta de Windows. Windows puede pedir que confirmes la aplicación la primera vez."
+
+msgid "Open .torrent files with BDownloader"
+msgstr "Abrir archivos .torrent con BDownloader"
+
+msgid "Double-clicking a .torrent file adds it to the link grabber."
+msgstr "Al hacer doble clic en un archivo .torrent se añade al capturador de enlaces."
+
+msgid "Nothing is downloading"
+msgstr "No se está descargando nada"
+
+msgid "Scheduler: downloads paused"
+msgstr "Programador: descargas en pausa"
+
+msgid "Scheduler: downloads resumed"
+msgstr "Programador: descargas reanudadas"
+

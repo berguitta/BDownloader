@@ -1567,3 +1567,27 @@ msgstr "{}p 영상 + 오디오"
 msgid "Start {}"
 msgstr "{}개 시작"
 
+msgid "BDownloader runs as administrator, so FancyZones and other tools cannot move its window. Start it without administrator rights."
+msgstr "BDownloader가 관리자 권한으로 실행 중이라 FancyZones 등 다른 도구가 창을 옮길 수 없습니다. 관리자 권한 없이 실행하세요."
+
+msgid "Open magnet links with BDownloader"
+msgstr "마그넷 링크를 BDownloader로 열기"
+
+msgid "For your Windows account. Windows may ask you to confirm the app the first time."
+msgstr "내 Windows 계정에 적용됩니다. 처음에는 Windows가 앱 확인을 요청할 수 있습니다."
+
+msgid "Open .torrent files with BDownloader"
+msgstr ".torrent 파일을 BDownloader로 열기"
+
+msgid "Double-clicking a .torrent file adds it to the link grabber."
+msgstr ".torrent 파일을 두 번 클릭하면 링크 수집기에 추가됩니다."
+
+msgid "Nothing is downloading"
+msgstr "다운로드 중인 항목이 없습니다"
+
+msgid "Scheduler: downloads paused"
+msgstr "예약: 다운로드 일시 중지됨"
+
+msgid "Scheduler: downloads resumed"
+msgstr "예약: 다운로드 재개됨"
+

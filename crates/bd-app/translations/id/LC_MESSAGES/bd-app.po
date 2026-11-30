@@ -1567,3 +1567,27 @@ msgstr "{}p video + audio"
 msgid "Start {}"
 msgstr "Mulai {}"
 
+msgid "BDownloader runs as administrator, so FancyZones and other tools cannot move its window. Start it without administrator rights."
+msgstr "BDownloader berjalan sebagai administrator, jadi FancyZones dan alat lain tidak bisa memindahkan jendelanya. Jalankan tanpa hak administrator."
+
+msgid "Open magnet links with BDownloader"
+msgstr "Buka tautan magnet dengan BDownloader"
+
+msgid "For your Windows account. Windows may ask you to confirm the app the first time."
+msgstr "Untuk akun Windows Anda. Windows mungkin meminta konfirmasi aplikasi pada kali pertama."
+
+msgid "Open .torrent files with BDownloader"
+msgstr "Buka file .torrent dengan BDownloader"
+
+msgid "Double-clicking a .torrent file adds it to the link grabber."
+msgstr "Klik dua kali file .torrent untuk menambahkannya ke pengumpul tautan."
+
+msgid "Nothing is downloading"
+msgstr "Tidak ada yang sedang diunduh"
+
+msgid "Scheduler: downloads paused"
+msgstr "Penjadwal: unduhan dijeda"
+
+msgid "Scheduler: downloads resumed"
+msgstr "Penjadwal: unduhan dilanjutkan"
+

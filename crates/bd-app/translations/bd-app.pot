@@ -137,6 +137,9 @@ msgstr ""
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr ""
 
+msgid "BDownloader runs as administrator, so FancyZones and other tools cannot move its window. Start it without administrator rights."
+msgstr ""
+
 msgid "Best available"
 msgstr ""
 
@@ -374,6 +377,9 @@ msgstr ""
 msgid "Done · {} files"
 msgstr ""
 
+msgid "Double-clicking a .torrent file adds it to the link grabber."
+msgstr ""
+
 msgid "Down"
 msgstr ""
 
@@ -519,6 +525,9 @@ msgid "Follow Windows"
 msgstr ""
 
 msgid "For packages with several files."
+msgstr ""
+
+msgid "For your Windows account. Windows may ask you to confirm the app the first time."
 msgstr ""
 
 msgid "Force start"
@@ -776,6 +785,9 @@ msgstr ""
 msgid "Nothing extracted yet. Archives appear here when their package finishes."
 msgstr ""
 
+msgid "Nothing is downloading"
+msgstr ""
+
 msgid "Notifications"
 msgstr ""
 
@@ -809,6 +821,9 @@ msgstr ""
 msgid "Only when every archive of the package extracted fine."
 msgstr ""
 
+msgid "Open .torrent files with BDownloader"
+msgstr ""
+
 msgid "Open BDownloader"
 msgstr ""
 
@@ -816,6 +831,9 @@ msgid "Open file"
 msgstr ""
 
 msgid "Open folder"
+msgstr ""
+
+msgid "Open magnet links with BDownloader"
 msgstr ""
 
 msgid "Open the page"
@@ -1068,6 +1086,12 @@ msgid "Saving to"
 msgstr ""
 
 msgid "Scheduler"
+msgstr ""
+
+msgid "Scheduler: downloads paused"
+msgstr ""
+
+msgid "Scheduler: downloads resumed"
 msgstr ""
 
 msgid "Search all settings"

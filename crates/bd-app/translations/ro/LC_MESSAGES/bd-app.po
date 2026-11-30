@@ -1573,3 +1573,27 @@ msgstr "{}p video + audio"
 msgid "Start {}"
 msgstr "Pornește {}"
 
+msgid "BDownloader runs as administrator, so FancyZones and other tools cannot move its window. Start it without administrator rights."
+msgstr "BDownloader rulează ca administrator, așa că FancyZones și alte instrumente nu îi pot muta fereastra. Pornește-l fără drepturi de administrator."
+
+msgid "Open magnet links with BDownloader"
+msgstr "Deschide linkurile magnet cu BDownloader"
+
+msgid "For your Windows account. Windows may ask you to confirm the app the first time."
+msgstr "Pentru contul tău Windows. Prima dată Windows poate cere confirmarea aplicației."
+
+msgid "Open .torrent files with BDownloader"
+msgstr "Deschide fișierele .torrent cu BDownloader"
+
+msgid "Double-clicking a .torrent file adds it to the link grabber."
+msgstr "Un dublu clic pe un fișier .torrent îl adaugă în colectorul de linkuri."
+
+msgid "Nothing is downloading"
+msgstr "Nu se descarcă nimic"
+
+msgid "Scheduler: downloads paused"
+msgstr "Planificator: descărcări în pauză"
+
+msgid "Scheduler: downloads resumed"
+msgstr "Planificator: descărcări reluate"
+
