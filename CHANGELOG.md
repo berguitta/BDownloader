@@ -43,6 +43,13 @@ Releases are tagged `vX.Y.Z` on `main`.
 - One instance at a time: a magnet link clicked or a `.torrent` file opened
   while BDownloader runs goes to the running window (link grabber, window
   brought to the front); a second plain launch just shows the window.
+- Torrent detail pane: selecting a torrent shows its source, progress, package,
+  save path and priority, and on the right a piece map (owned, partly owned
+  and missing pieces, grouped into at most 400 cells for big torrents), live
+  download and upload speeds, seeds and peers connected versus known, uploaded
+  bytes, ratio, ETA, pieces owned, piece size, the 20 fastest peers (address,
+  client, speeds) and the DHT routing table size. Read from librqbit once a
+  second, only for the selected torrent.
 - A warning when BDownloader runs as administrator, since tools like
   FancyZones cannot move an elevated window.
 - `CHANGELOG.md`, and the Git workflow (feature branches, Conventional Commits,
