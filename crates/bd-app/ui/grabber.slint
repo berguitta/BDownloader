@@ -375,7 +375,7 @@ component FilterPanel inherits Rectangle {
 export component GrabberPage inherits VerticalLayout {
     in property <length> avail: 1160px;
     property <bool> narrow: root.avail < 980px;
-    property <bool> panel: GrabberState.filter-open && root.avail >= 720px;
+    property <bool> panel: GrabberState.filter-open && root.avail >= 1050px;
 
     // Toolbar.
     Rectangle {
