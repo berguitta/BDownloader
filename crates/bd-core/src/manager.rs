@@ -412,6 +412,13 @@ impl DownloadManager {
         self.schedule();
     }
 
+    /// Pieces and peers of a running torrent job, for the detail pane. Asked
+    /// only for the selected job: it walks the peer list.
+    pub fn torrent_detail(&self, id: JobId) -> Option<crate::torrent::TorrentDetail> {
+        let slot = self.lock().jobs.iter().find(|j| j.id == id).and_then(|j| j.slot.clone())?;
+        slot.torrent_detail()
+    }
+
     /// Refreshes progress from running downloads and returns all jobs.
     pub fn snapshot(&self) -> Vec<JobSnapshot> {
         let mut inner = self.lock();

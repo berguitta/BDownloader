@@ -15,6 +15,10 @@ pub trait TaskControl: Send + Sync {
     fn cancel(&self);
     /// Per-download speed limit, when the runner supports it.
     fn set_speed_limit(&self, _bytes_per_sec: u64) {}
+    /// Swarm details for the detail pane, when the job is a torrent.
+    fn torrent_detail(&self) -> Option<crate::torrent::TorrentDetail> {
+        None
+    }
 }
 
 impl TaskControl for DownloadControl {
@@ -83,6 +87,11 @@ impl ControlSlot {
         if let Some(control) = self.control.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
             control.set_speed_limit(bytes_per_sec);
         }
+    }
+
+    /// Live swarm details of a torrent job (pieces, peers), on demand.
+    pub fn torrent_detail(&self) -> Option<crate::torrent::TorrentDetail> {
+        self.control.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|c| c.torrent_detail())
     }
 
     pub fn is_cancelled(&self) -> bool {
