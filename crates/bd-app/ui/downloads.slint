@@ -220,16 +220,16 @@ export component DownloadsPage inherits VerticalLayout {
     // Optional columns step aside when the window gets narrow (snapped to
     // half a screen, small zones), so the name stays readable.
     property <Columns> shown: {
-        hoster: DownloadsState.columns.hoster && root.avail >= 900px,
+        hoster: DownloadsState.columns.hoster && root.avail >= 1060px,
         size: DownloadsState.columns.size && root.avail >= 520px,
         progress: DownloadsState.columns.progress,
         speed: DownloadsState.columns.speed && root.avail >= 800px,
-        eta: DownloadsState.columns.eta && root.avail >= 900px,
+        eta: DownloadsState.columns.eta && root.avail >= 1060px,
         status: DownloadsState.columns.status && root.avail >= 460px,
-        package: DownloadsState.columns.package && root.avail >= 1060px,
-        added: DownloadsState.columns.added && root.avail >= 1160px,
-        downloaded: DownloadsState.columns.downloaded && root.avail >= 980px,
-        connections: DownloadsState.columns.connections && root.avail >= 1020px,
+        package: DownloadsState.columns.package && root.avail >= 1220px,
+        added: DownloadsState.columns.added && root.avail >= 1360px,
+        downloaded: DownloadsState.columns.downloaded && root.avail >= 1140px,
+        connections: DownloadsState.columns.connections && root.avail >= 1180px,
     };
     property <bool> narrow: root.avail < 820px;
     property <length> progress-width: root.avail < 900px ? 130px : 170px;
@@ -263,7 +263,8 @@ export component DownloadsPage inherits VerticalLayout {
             if root.avail >= 700px: VerticalLayout {
                 alignment: center;
                 Rectangle {
-                    width: 150px;
+                    preferred-width: 150px;
+                    min-width: 0;
                     height: 34px;
                     Path {
                         width: 100%;

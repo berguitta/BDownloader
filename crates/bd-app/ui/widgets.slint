@@ -78,9 +78,12 @@ export component Btn inherits Rectangle {
                 stroke: root.primary ? white : Theme.ink;
             }
         }
+        // Long labels shorten with "…" instead of widening the window.
         if root.text != "": Text {
             text: root.text;
             vertical-alignment: center;
+            overflow: elide;
+            min-width: 0;
             font-weight: 500;
             font-size: root.small ? 13px : 14px;
             color: root.primary ? white : Theme.ink;
