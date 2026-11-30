@@ -167,3 +167,20 @@ port and token in `instance.txt`); a later launch sends its links there and
 exits. Windows starts BDownloader with the link when the user enabled the
 handlers in Settings → Torrent (`platform::set_magnet_handler`,
 `set_torrent_files`, under `HKCU\Software\Classes`).
+
+## Torrent detail pane
+
+When a torrent job is selected, the app asks `DownloadManager::torrent_detail`
+once a second. It reaches the running `TorrentControl` (`bd-core/src/torrent.rs`)
+through the job's `ControlSlot`, which reads from librqbit:
+
+- the owned pieces (`Api::api_dump_haves`) and the piece size, turned into a
+  map of at most `PIECE_MAP_CELLS` cells by `piece_map`;
+- speeds, seeds, connected and known peers, uploaded bytes (`ManagedTorrent::stats`);
+- the connected peers (`per_peer_stats_snapshot`): address, client name and
+  byte counts, turned into speeds between two calls, fastest `PEERS_SHOWN`;
+- the DHT routing table size.
+
+librqbit does not expose per-peer progress, tracker states or the progress
+inside a piece, so the pane does not show them. In headless screenshots,
+`BD_SNAPSHOT_TORRENT=1` shows sample swarm data for a selected torrent.

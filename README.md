@@ -67,7 +67,9 @@ the ideas that made them great and drops the weight:
 - **Folder decrypters** for 1fichier, Gofile, Mediafire and Pixeldrain lists.
 - **Video sites** through yt-dlp (installed on demand): pick the quality, or
   audio only (original or MP3 with ffmpeg).
-- **BitTorrent and magnet links** next to the DDL queue. BDownloader can open
+- **BitTorrent and magnet links** next to the DDL queue, with a detail pane
+  showing the piece map, speeds, seeds, peers, ratio and the fastest peers.
+  BDownloader can open
   magnet links and `.torrent` files from the browser or Explorer (opt-in in
   **Settings → Torrent**); links clicked while it runs go to the open window.
 
