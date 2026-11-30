@@ -1594,3 +1594,54 @@ msgstr "Zeitplaner: Downloads pausiert"
 msgid "Scheduler: downloads resumed"
 msgstr "Zeitplaner: Downloads fortgesetzt"
 
+msgid "Client"
+msgstr "Client"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: {} Knoten"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Peer"
+msgstr "Peer"
+
+msgid "Peers"
+msgstr "Peers"
+
+msgid "Piece size"
+msgstr "Stückgröße"
+
+msgid "Pieces"
+msgstr "Stücke"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Stücke · {} Peers · Verhältnis {}"
+
+msgid "Ratio"
+msgstr "Verhältnis"
+
+msgid "Seeds"
+msgstr "Seeds"
+
+msgid "Source"
+msgstr "Quelle"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "Details zum Schwarm erscheinen, während der Torrent läuft."
+
+msgid "Torrent via BitTorrent"
+msgstr "Torrent über BitTorrent"
+
+msgid "Upload"
+msgstr "Upload"
+
+msgid "Uploaded"
+msgstr "Hochgeladen"
+
+msgid "{} of {}"
+msgstr "{} von {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} von {} · {} %"
+

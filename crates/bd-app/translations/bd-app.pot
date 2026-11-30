@@ -251,6 +251,9 @@ msgstr ""
 msgid "Click'n'Load port"
 msgstr ""
 
+msgid "Client"
+msgstr ""
+
 msgid "Clipboard & Click'n'Load"
 msgstr ""
 
@@ -335,6 +338,9 @@ msgstr ""
 msgid "Custom command"
 msgstr ""
 
+msgid "DHT: {} nodes"
+msgstr ""
+
 msgid "DNS over HTTPS address, like https://dns.example/dns-query"
 msgstr ""
 
@@ -381,6 +387,9 @@ msgid "Double-clicking a .torrent file adds it to the link grabber."
 msgstr ""
 
 msgid "Down"
+msgstr ""
+
+msgid "Download"
 msgstr ""
 
 msgid "Download failed"
@@ -905,6 +914,21 @@ msgstr ""
 msgid "Paused"
 msgstr ""
 
+msgid "Peer"
+msgstr ""
+
+msgid "Peers"
+msgstr ""
+
+msgid "Piece size"
+msgstr ""
+
+msgid "Pieces"
+msgstr ""
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr ""
+
 msgid "Planned"
 msgstr ""
 
@@ -963,6 +987,9 @@ msgid "Queued"
 msgstr ""
 
 msgid "Quit"
+msgstr ""
+
+msgid "Ratio"
 msgstr ""
 
 msgid "Re-check accounts every"
@@ -1100,6 +1127,9 @@ msgstr ""
 msgid "Secure DNS"
 msgstr ""
 
+msgid "Seeds"
+msgstr ""
+
 msgid "Select all"
 msgstr ""
 
@@ -1155,6 +1185,9 @@ msgid "Sleep"
 msgstr ""
 
 msgid "Some servers refuse too many simultaneous connections. BDownloader starts with this limit and lowers it by itself when a server answers \"too many requests\"."
+msgstr ""
+
+msgid "Source"
 msgstr ""
 
 msgid "Speed"
@@ -1238,6 +1271,9 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
+msgid "Swarm details appear while the torrent is running."
+msgstr ""
+
 msgid "Switch to dark theme"
 msgstr ""
 
@@ -1319,6 +1355,9 @@ msgstr ""
 msgid "Torrent"
 msgstr ""
 
+msgid "Torrent via BitTorrent"
+msgstr ""
+
 msgid "Tray icon"
 msgstr ""
 
@@ -1352,7 +1391,13 @@ msgstr ""
 msgid "Update"
 msgstr ""
 
+msgid "Upload"
+msgstr ""
+
 msgid "Upload limit"
+msgstr ""
+
+msgid "Uploaded"
 msgstr ""
 
 msgid "Use"
@@ -1574,7 +1619,13 @@ msgstr ""
 msgid "{} free mode needs a check in your browser: the page was opened there"
 msgstr ""
 
+msgid "{} of {}"
+msgstr ""
+
 msgid "{} of {} links shown, {} hidden by the filters"
+msgstr ""
+
+msgid "{} of {} · {}%"
 msgstr ""
 
 msgid "{} online"

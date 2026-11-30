@@ -1597,3 +1597,54 @@ msgstr "Planificator: descărcări în pauză"
 msgid "Scheduler: downloads resumed"
 msgstr "Planificator: descărcări reluate"
 
+msgid "Client"
+msgstr "Client"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: {} noduri"
+
+msgid "Download"
+msgstr "Descărcare"
+
+msgid "Peer"
+msgstr "Peer"
+
+msgid "Peers"
+msgstr "Peeri"
+
+msgid "Piece size"
+msgstr "Mărimea bucății"
+
+msgid "Pieces"
+msgstr "Bucăți"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Bucăți · {} peeri · raport {}"
+
+msgid "Ratio"
+msgstr "Raport"
+
+msgid "Seeds"
+msgstr "Seederi"
+
+msgid "Source"
+msgstr "Sursă"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "Detaliile roiului apar cât timp torrentul rulează."
+
+msgid "Torrent via BitTorrent"
+msgstr "Torrent prin BitTorrent"
+
+msgid "Upload"
+msgstr "Încărcare"
+
+msgid "Uploaded"
+msgstr "Încărcat"
+
+msgid "{} of {}"
+msgstr "{} din {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} din {} · {}%"
+

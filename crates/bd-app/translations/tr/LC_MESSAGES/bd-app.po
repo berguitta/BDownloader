@@ -1594,3 +1594,54 @@ msgstr "Zamanlayıcı: indirmeler duraklatıldı"
 msgid "Scheduler: downloads resumed"
 msgstr "Zamanlayıcı: indirmeler sürdürüldü"
 
+msgid "Client"
+msgstr "İstemci"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: {} düğüm"
+
+msgid "Download"
+msgstr "İndirme"
+
+msgid "Peer"
+msgstr "Eş"
+
+msgid "Peers"
+msgstr "Eşler"
+
+msgid "Piece size"
+msgstr "Parça boyutu"
+
+msgid "Pieces"
+msgstr "Parçalar"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Parçalar · {} eş · oran {}"
+
+msgid "Ratio"
+msgstr "Oran"
+
+msgid "Seeds"
+msgstr "Kaynaklar"
+
+msgid "Source"
+msgstr "Kaynak"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "Sürü ayrıntıları torrent çalışırken görünür."
+
+msgid "Torrent via BitTorrent"
+msgstr "BitTorrent üzerinden torrent"
+
+msgid "Upload"
+msgstr "Yükleme"
+
+msgid "Uploaded"
+msgstr "Yüklenen"
+
+msgid "{} of {}"
+msgstr "{} / {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} / {} · %{}"
+

@@ -1591,3 +1591,54 @@ msgstr "スケジューラー: ダウンロードを一時停止しました"
 msgid "Scheduler: downloads resumed"
 msgstr "スケジューラー: ダウンロードを再開しました"
 
+msgid "Client"
+msgstr "クライアント"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: {} ノード"
+
+msgid "Download"
+msgstr "受信"
+
+msgid "Peer"
+msgstr "ピア"
+
+msgid "Peers"
+msgstr "ピア"
+
+msgid "Piece size"
+msgstr "ピースサイズ"
+
+msgid "Pieces"
+msgstr "ピース"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "ピース · {} ピア · 比率 {}"
+
+msgid "Ratio"
+msgstr "比率"
+
+msgid "Seeds"
+msgstr "シード"
+
+msgid "Source"
+msgstr "ソース"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "スウォームの詳細はトレントの実行中に表示されます。"
+
+msgid "Torrent via BitTorrent"
+msgstr "BitTorrent 経由のトレント"
+
+msgid "Upload"
+msgstr "送信"
+
+msgid "Uploaded"
+msgstr "送信済み"
+
+msgid "{} of {}"
+msgstr "{} / {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} / {} · {}%"
+

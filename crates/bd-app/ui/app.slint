@@ -4,7 +4,7 @@ import { ComboBox, TextEdit, LineEdit, Palette } from "std-widgets.slint";
 import { Theme, Icons, Icon } from "theme.slint";
 import { Btn, IconBtn, NavItem, HLine, Tooltip, TipArea } from "widgets.slint";
 import { MenuState, MenuEntry, ContextMenuOverlay } from "menu.slint";
-import { DownloadsPage, DownloadsState, JobRow, KeyValue, Connection, Columns } from "downloads.slint";
+import { DownloadsPage, DownloadsState, JobRow, KeyValue, Connection, Columns, PeerRow } from "downloads.slint";
 import { GrabberPage, GrabberState, GrabRow } from "grabber.slint";
 import { AccountsPage, AccountsState, AccountRow } from "accounts.slint";
 import { ExtractionPage, ExtractionState, ExtractRow } from "extraction.slint";
@@ -12,7 +12,7 @@ import { SettingsPage, SettingsState, SettingItem, RuleRow } from "settings.slin
 
 import { FilterItem } from "grabber.slint";
 
-export { DownloadsState, JobRow, KeyValue, Connection, Columns, SettingsState, SettingItem, RuleRow, GrabberState, GrabRow, FilterItem, AccountsState, AccountRow, ExtractionState, ExtractRow, MenuState, MenuEntry, Icons, Tooltip }
+export { DownloadsState, JobRow, KeyValue, Connection, Columns, PeerRow, SettingsState, SettingItem, RuleRow, GrabberState, GrabRow, FilterItem, AccountsState, AccountRow, ExtractionState, ExtractRow, MenuState, MenuEntry, Icons, Tooltip }
 
 component AddLinksDialog inherits Rectangle {
     in-out property <string> text;
