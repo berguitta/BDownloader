@@ -1594,3 +1594,54 @@ msgstr "Planificateur : téléchargements en pause"
 msgid "Scheduler: downloads resumed"
 msgstr "Planificateur : téléchargements repris"
 
+msgid "Client"
+msgstr "Client"
+
+msgid "DHT: {} nodes"
+msgstr "DHT : {} nœuds"
+
+msgid "Download"
+msgstr "Réception"
+
+msgid "Peer"
+msgstr "Pair"
+
+msgid "Peers"
+msgstr "Pairs"
+
+msgid "Piece size"
+msgstr "Taille des pièces"
+
+msgid "Pieces"
+msgstr "Pièces"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Pièces · {} pairs · ratio {}"
+
+msgid "Ratio"
+msgstr "Ratio"
+
+msgid "Seeds"
+msgstr "Sources"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "Les détails de l'essaim apparaissent pendant que le torrent tourne."
+
+msgid "Torrent via BitTorrent"
+msgstr "Torrent via BitTorrent"
+
+msgid "Upload"
+msgstr "Envoi"
+
+msgid "Uploaded"
+msgstr "Envoyé"
+
+msgid "{} of {}"
+msgstr "{} sur {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} sur {} · {} %"
+

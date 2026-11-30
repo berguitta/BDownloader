@@ -1597,3 +1597,54 @@ msgstr "Планировщик: загрузки приостановлены"
 msgid "Scheduler: downloads resumed"
 msgstr "Планировщик: загрузки возобновлены"
 
+msgid "Client"
+msgstr "Клиент"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: узлов: {}"
+
+msgid "Download"
+msgstr "Приём"
+
+msgid "Peer"
+msgstr "Пир"
+
+msgid "Peers"
+msgstr "Пиры"
+
+msgid "Piece size"
+msgstr "Размер части"
+
+msgid "Pieces"
+msgstr "Части"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Части · пиров: {} · рейтинг {}"
+
+msgid "Ratio"
+msgstr "Рейтинг"
+
+msgid "Seeds"
+msgstr "Сиды"
+
+msgid "Source"
+msgstr "Источник"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "Сведения о рое появятся, пока торрент работает."
+
+msgid "Torrent via BitTorrent"
+msgstr "Торрент через BitTorrent"
+
+msgid "Upload"
+msgstr "Отдача"
+
+msgid "Uploaded"
+msgstr "Отдано"
+
+msgid "{} of {}"
+msgstr "{} из {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} из {} · {}%"
+

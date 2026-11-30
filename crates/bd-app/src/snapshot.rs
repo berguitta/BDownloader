@@ -9,7 +9,8 @@
 //! ```
 //! Optional: `BD_SNAPSHOT_PAGE` (0 downloads, 3 settings), `BD_SNAPSHOT_THEME`
 //! (1 light, 2 dark), `BD_SNAPSHOT_SELECT` (row index to select),
-//! `BD_SNAPSHOT_SIZE` (`1440x900`).
+//! `BD_SNAPSHOT_SIZE` (`1440x900`), `BD_SNAPSHOT_TORRENT` (sample swarm details
+//! for a selected torrent job, so the detail pane can be checked offline).
 
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -102,4 +103,41 @@ fn save_png(path: &PathBuf, pixels: &[PremultipliedRgbaColor], (width, height): 
     // The window background is opaque, so premultiplied RGB is plain RGB.
     let data: Vec<u8> = pixels.iter().flat_map(|p| [p.red, p.green, p.blue]).collect();
     writer.write_image_data(&data).map_err(std::io::Error::other)
+}
+
+/// Sample swarm shown for a selected torrent when `BD_SNAPSHOT_TORRENT` is
+/// set: screenshots must not depend on a live swarm.
+pub fn demo_torrent() -> Option<bd_core::torrent::TorrentDetail> {
+    std::env::var_os("BD_SNAPSHOT_TORRENT")?;
+    let pieces: Vec<bool> = (0..1490u32).map(|i| i < 820 || (i * 7919) % 13 < 5).collect();
+    let have = pieces.iter().filter(|p| **p).count() as u32;
+    let peer = |address: &str, client: &str, down: f64, up: f64| bd_core::torrent::PeerInfo {
+        address: address.to_owned(),
+        client: (!client.is_empty()).then(|| client.to_owned()),
+        down_bps: down,
+        up_bps: up,
+    };
+    Some(bd_core::torrent::TorrentDetail {
+        pieces_have: have,
+        pieces_total: pieces.len() as u32,
+        piece_size: 4 * 1024 * 1024,
+        map: bd_core::torrent::piece_map(pieces.into_iter(), bd_core::torrent::PIECE_MAP_CELLS),
+        down_bps: 7.4 * 1_048_576.0,
+        up_bps: 610.0 * 1024.0,
+        peers_live: 38,
+        seeds_live: 21,
+        peers_known: 214,
+        downloaded: 3_520_000_000,
+        uploaded: 1_310_000_000,
+        total: 6_250_000_000,
+        eta_secs: Some(368),
+        peers: vec![
+            peer("203.0.113.24:51413", "qBittorrent 5.0.1", 1_900_000.0, 12_000.0),
+            peer("198.51.100.7:6881", "Transmission 4.0.6", 1_200_000.0, 80_000.0),
+            peer("[2001:db8::42]:49160", "libtorrent 2.0.10", 860_000.0, 0.0),
+            peer("192.0.2.150:6889", "Deluge 2.1.1", 510_000.0, 240_000.0),
+            peer("203.0.113.91:51000", "", 220_000.0, 31_000.0),
+        ],
+        dht_nodes: Some(312),
+    })
 }

@@ -1594,3 +1594,54 @@ msgstr "Schemaläggare: nedladdningar pausade"
 msgid "Scheduler: downloads resumed"
 msgstr "Schemaläggare: nedladdningar återupptagna"
 
+msgid "Client"
+msgstr "Klient"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: {} noder"
+
+msgid "Download"
+msgstr "Nedladdning"
+
+msgid "Peer"
+msgstr "Peer"
+
+msgid "Peers"
+msgstr "Peers"
+
+msgid "Piece size"
+msgstr "Bitstorlek"
+
+msgid "Pieces"
+msgstr "Bitar"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Bitar · {} peers · kvot {}"
+
+msgid "Ratio"
+msgstr "Kvot"
+
+msgid "Seeds"
+msgstr "Seeds"
+
+msgid "Source"
+msgstr "Källa"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "Svärmens detaljer visas medan torrenten körs."
+
+msgid "Torrent via BitTorrent"
+msgstr "Torrent via BitTorrent"
+
+msgid "Upload"
+msgstr "Uppladdning"
+
+msgid "Uploaded"
+msgstr "Uppladdat"
+
+msgid "{} of {}"
+msgstr "{} av {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} av {} · {} %"
+

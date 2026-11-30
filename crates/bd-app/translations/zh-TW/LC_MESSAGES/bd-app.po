@@ -1591,3 +1591,54 @@ msgstr "排程器：下載已暫停"
 msgid "Scheduler: downloads resumed"
 msgstr "排程器：下載已繼續"
 
+msgid "Client"
+msgstr "用戶端"
+
+msgid "DHT: {} nodes"
+msgstr "DHT：{} 個節點"
+
+msgid "Download"
+msgstr "下載"
+
+msgid "Peer"
+msgstr "對等端"
+
+msgid "Peers"
+msgstr "對等端"
+
+msgid "Piece size"
+msgstr "區塊大小"
+
+msgid "Pieces"
+msgstr "區塊"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "區塊 · {} 個對等端 · 分享率 {}"
+
+msgid "Ratio"
+msgstr "分享率"
+
+msgid "Seeds"
+msgstr "做種者"
+
+msgid "Source"
+msgstr "來源"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "種子執行時會顯示群集詳細資訊。"
+
+msgid "Torrent via BitTorrent"
+msgstr "透過 BitTorrent 的種子"
+
+msgid "Upload"
+msgstr "上傳"
+
+msgid "Uploaded"
+msgstr "已上傳"
+
+msgid "{} of {}"
+msgstr "{} / {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} / {} · {}%"
+

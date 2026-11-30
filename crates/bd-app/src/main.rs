@@ -134,6 +134,7 @@ fn main() -> Result<()> {
         hidden_statuses: HashSet::new(),
         grab_folder: None,
         menu: Default::default(),
+        torrent_detail: None,
         saved_revision: 0,
         last_save: Instant::now(),
         messages,

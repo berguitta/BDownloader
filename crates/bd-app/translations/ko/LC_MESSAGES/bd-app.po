@@ -1591,3 +1591,54 @@ msgstr "예약: 다운로드 일시 중지됨"
 msgid "Scheduler: downloads resumed"
 msgstr "예약: 다운로드 재개됨"
 
+msgid "Client"
+msgstr "클라이언트"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: 노드 {}개"
+
+msgid "Download"
+msgstr "받기"
+
+msgid "Peer"
+msgstr "피어"
+
+msgid "Peers"
+msgstr "피어"
+
+msgid "Piece size"
+msgstr "조각 크기"
+
+msgid "Pieces"
+msgstr "조각"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "조각 · 피어 {}개 · 비율 {}"
+
+msgid "Ratio"
+msgstr "비율"
+
+msgid "Seeds"
+msgstr "시드"
+
+msgid "Source"
+msgstr "출처"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "토렌트가 실행되는 동안 스웜 정보가 표시됩니다."
+
+msgid "Torrent via BitTorrent"
+msgstr "BitTorrent를 통한 토렌트"
+
+msgid "Upload"
+msgstr "보내기"
+
+msgid "Uploaded"
+msgstr "보낸 양"
+
+msgid "{} of {}"
+msgstr "{} / {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} / {} · {}%"
+

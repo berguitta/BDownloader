@@ -1594,3 +1594,54 @@ msgstr "Planner: downloads gepauzeerd"
 msgid "Scheduler: downloads resumed"
 msgstr "Planner: downloads hervat"
 
+msgid "Client"
+msgstr "Client"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: {} nodes"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Peer"
+msgstr "Peer"
+
+msgid "Peers"
+msgstr "Peers"
+
+msgid "Piece size"
+msgstr "Stukgrootte"
+
+msgid "Pieces"
+msgstr "Stukken"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Stukken · {} peers · ratio {}"
+
+msgid "Ratio"
+msgstr "Ratio"
+
+msgid "Seeds"
+msgstr "Seeds"
+
+msgid "Source"
+msgstr "Bron"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "Details van de zwerm verschijnen terwijl de torrent loopt."
+
+msgid "Torrent via BitTorrent"
+msgstr "Torrent via BitTorrent"
+
+msgid "Upload"
+msgstr "Upload"
+
+msgid "Uploaded"
+msgstr "Geüpload"
+
+msgid "{} of {}"
+msgstr "{} van {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} van {} · {}%"
+

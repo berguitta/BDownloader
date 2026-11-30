@@ -1594,3 +1594,54 @@ msgstr "Agendador: downloads pausados"
 msgid "Scheduler: downloads resumed"
 msgstr "Agendador: downloads retomados"
 
+msgid "Client"
+msgstr "Cliente"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: {} nós"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Peer"
+msgstr "Par"
+
+msgid "Peers"
+msgstr "Pares"
+
+msgid "Piece size"
+msgstr "Tamanho da peça"
+
+msgid "Pieces"
+msgstr "Peças"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Peças · {} pares · proporção {}"
+
+msgid "Ratio"
+msgstr "Proporção"
+
+msgid "Seeds"
+msgstr "Seeds"
+
+msgid "Source"
+msgstr "Origem"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "Os detalhes do enxame aparecem enquanto o torrent está ativo."
+
+msgid "Torrent via BitTorrent"
+msgstr "Torrent via BitTorrent"
+
+msgid "Upload"
+msgstr "Upload"
+
+msgid "Uploaded"
+msgstr "Enviado"
+
+msgid "{} of {}"
+msgstr "{} de {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} de {} · {}%"
+

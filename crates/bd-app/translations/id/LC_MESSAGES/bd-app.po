@@ -1591,3 +1591,54 @@ msgstr "Penjadwal: unduhan dijeda"
 msgid "Scheduler: downloads resumed"
 msgstr "Penjadwal: unduhan dilanjutkan"
 
+msgid "Client"
+msgstr "Klien"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: {} node"
+
+msgid "Download"
+msgstr "Unduh"
+
+msgid "Peer"
+msgstr "Peer"
+
+msgid "Peers"
+msgstr "Peer"
+
+msgid "Piece size"
+msgstr "Ukuran potongan"
+
+msgid "Pieces"
+msgstr "Potongan"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Potongan · {} peer · rasio {}"
+
+msgid "Ratio"
+msgstr "Rasio"
+
+msgid "Seeds"
+msgstr "Seed"
+
+msgid "Source"
+msgstr "Sumber"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "Detail swarm muncul selama torrent berjalan."
+
+msgid "Torrent via BitTorrent"
+msgstr "Torrent lewat BitTorrent"
+
+msgid "Upload"
+msgstr "Unggah"
+
+msgid "Uploaded"
+msgstr "Diunggah"
+
+msgid "{} of {}"
+msgstr "{} dari {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} dari {} · {}%"
+

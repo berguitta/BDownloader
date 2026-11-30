@@ -1594,3 +1594,54 @@ msgstr "Ütemező: letöltések szüneteltetve"
 msgid "Scheduler: downloads resumed"
 msgstr "Ütemező: letöltések folytatva"
 
+msgid "Client"
+msgstr "Kliens"
+
+msgid "DHT: {} nodes"
+msgstr "DHT: {} csomópont"
+
+msgid "Download"
+msgstr "Letöltés"
+
+msgid "Peer"
+msgstr "Társ"
+
+msgid "Peers"
+msgstr "Társak"
+
+msgid "Piece size"
+msgstr "Darabméret"
+
+msgid "Pieces"
+msgstr "Darabok"
+
+msgid "Pieces · {} peers · ratio {}"
+msgstr "Darabok · {} társ · arány {}"
+
+msgid "Ratio"
+msgstr "Arány"
+
+msgid "Seeds"
+msgstr "Seederek"
+
+msgid "Source"
+msgstr "Forrás"
+
+msgid "Swarm details appear while the torrent is running."
+msgstr "A raj részletei a torrent futása közben jelennek meg."
+
+msgid "Torrent via BitTorrent"
+msgstr "Torrent BitTorrenten át"
+
+msgid "Upload"
+msgstr "Feltöltés"
+
+msgid "Uploaded"
+msgstr "Feltöltve"
+
+msgid "{} of {}"
+msgstr "{} / {}"
+
+msgid "{} of {} · {}%"
+msgstr "{} / {} · {}%"
+
