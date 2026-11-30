@@ -1,10 +1,12 @@
-//! BitTorrent and magnet links through librqbit, next to the DDL queue.
+//! BitTorrent and magnet links through librqbit, next to the DDL queue, and
+//! the swarm details shown in the detail pane (piece map, peers, speeds).
 
+use std::collections::HashMap;
 use std::net::SocketAddr;
 use std::num::NonZeroU32;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use bd_net::{Progress, SegmentProgress};
 use futures_util::future::BoxFuture;
@@ -27,6 +29,84 @@ pub fn magnet_name(url: &Url) -> Option<String> {
     (url.scheme() == "magnet")
         .then(|| url.query_pairs().find(|(k, _)| k == "dn").map(|(_, v)| v.into_owned()))
         .flatten()
+}
+
+/// Cells of the piece map at most; more pieces are grouped per cell.
+pub const PIECE_MAP_CELLS: usize = 400;
+/// Peers listed in the detail pane, fastest first.
+pub const PEERS_SHOWN: usize = 20;
+
+/// What the swarm looks like right now, for the detail pane. Only what
+/// librqbit reports: per-peer progress and tracker states are not available.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct TorrentDetail {
+    pub pieces_have: u32,
+    pub pieces_total: u32,
+    pub piece_size: u32,
+    /// Share of pieces owned in each cell of the map, 0 to 1.
+    pub map: Vec<f32>,
+    pub down_bps: f64,
+    pub up_bps: f64,
+    pub peers_live: u32,
+    pub seeds_live: u32,
+    /// Peers heard of (connected or not).
+    pub peers_known: u32,
+    pub downloaded: u64,
+    pub uploaded: u64,
+    pub total: u64,
+    pub eta_secs: Option<u64>,
+    /// Fastest connected peers.
+    pub peers: Vec<PeerInfo>,
+    /// Nodes in the DHT routing table, when DHT runs.
+    pub dht_nodes: Option<usize>,
+}
+
+impl TorrentDetail {
+    pub fn ratio(&self) -> f64 {
+        if self.total == 0 {
+            0.0
+        } else {
+            self.uploaded as f64 / self.total as f64
+        }
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct PeerInfo {
+    pub address: String,
+    pub client: Option<String>,
+    pub down_bps: f64,
+    pub up_bps: f64,
+}
+
+/// Groups owned pieces into at most `cells` cells, each the share of its
+/// pieces that are owned.
+pub fn piece_map(have: impl ExactSizeIterator<Item = bool>, cells: usize) -> Vec<f32> {
+    let total = have.len();
+    if total == 0 || cells == 0 {
+        return Vec::new();
+    }
+    let count = total.min(cells);
+    let mut owned = vec![0u32; count];
+    let mut sizes = vec![0u32; count];
+    for (i, piece) in have.enumerate() {
+        let cell = i * count / total;
+        sizes[cell] += 1;
+        owned[cell] += u32::from(piece);
+    }
+    owned.iter().zip(&sizes).map(|(o, s)| if *s == 0 { 0.0 } else { *o as f32 / *s as f32 }).collect()
+}
+
+/// When peer byte counts were read, and the counts (down, up) per address.
+type PeerSamples = (Instant, HashMap<String, (u64, u64)>);
+
+/// Bytes per second from two cumulative byte counts.
+fn rate(now: u64, before: u64, seconds: f64) -> f64 {
+    if seconds <= 0.0 {
+        0.0
+    } else {
+        now.saturating_sub(before) as f64 / seconds
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -113,8 +193,10 @@ impl TorrentBackend {
             slot.set_status(None);
             let control = Arc::new(TorrentControl {
                 handle: handle.clone(),
+                session: session.clone(),
                 cancel: CancellationToken::new(),
                 last: Mutex::default(),
+                peer_samples: Mutex::new((Instant::now(), HashMap::new())),
             });
             slot.set(control.clone());
 
@@ -151,8 +233,11 @@ impl TorrentBackend {
 
 struct TorrentControl {
     handle: Arc<ManagedTorrent>,
+    session: Arc<Session>,
     cancel: CancellationToken,
     last: Mutex<Progress>,
+    /// Last byte counts per peer, to turn them into speeds.
+    peer_samples: Mutex<PeerSamples>,
 }
 
 impl TaskControl for TorrentControl {
@@ -170,6 +255,64 @@ impl TaskControl for TorrentControl {
     fn cancel(&self) {
         self.cancel.cancel();
     }
+
+    fn torrent_detail(&self) -> Option<TorrentDetail> {
+        const MIB: f64 = 1024.0 * 1024.0;
+        let stats = self.handle.stats();
+        let mut detail = TorrentDetail {
+            downloaded: stats.progress_bytes,
+            uploaded: stats.uploaded_bytes,
+            total: stats.total_bytes,
+            dht_nodes: self.session.get_dht().map(|d| d.stats().routing_table_size),
+            ..TorrentDetail::default()
+        };
+        if let Some(live) = &stats.live {
+            let peers = &live.snapshot.peer_stats;
+            detail.down_bps = live.download_speed.mbps * MIB;
+            detail.up_bps = live.upload_speed.mbps * MIB;
+            detail.peers_live = peers.live;
+            detail.seeds_live = peers.live_seeders;
+            detail.peers_known = peers.seen;
+            let left = stats.total_bytes.saturating_sub(stats.progress_bytes);
+            detail.eta_secs = (detail.down_bps >= 1.0 && left > 0).then(|| (left as f64 / detail.down_bps) as u64);
+        }
+        if let Ok(size) = self.handle.with_metadata(|m| m.lengths().default_piece_length()) {
+            detail.piece_size = size;
+        }
+        let api = librqbit::Api::new(self.session.clone(), None);
+        if let Ok((have, total)) = api.api_dump_haves(librqbit::api::TorrentIdOrHash::Id(self.handle.id())) {
+            let total = (total as usize).min(have.len());
+            detail.pieces_total = total as u32;
+            detail.pieces_have = have.iter().take(total).filter(|b| **b).count() as u32;
+            detail.map = piece_map(have.iter().take(total).map(|b| *b), PIECE_MAP_CELLS);
+        }
+        if let Some(live) = self.handle.live() {
+            let snapshot = live.per_peer_stats_snapshot(Default::default());
+            let mut samples = self.peer_samples.lock().unwrap_or_else(|e| e.into_inner());
+            let seconds = samples.0.elapsed().as_secs_f64();
+            let mut next = HashMap::with_capacity(snapshot.peers.len());
+            let mut peers: Vec<PeerInfo> = snapshot
+                .peers
+                .into_iter()
+                .map(|(address, peer)| {
+                    let (down, up) = (peer.counters.fetched_bytes, peer.counters.uploaded_bytes);
+                    let (down_before, up_before) = samples.1.get(&address).copied().unwrap_or((down, up));
+                    next.insert(address.clone(), (down, up));
+                    PeerInfo {
+                        address,
+                        client: peer.client_name,
+                        down_bps: rate(down, down_before, seconds),
+                        up_bps: rate(up, up_before, seconds),
+                    }
+                })
+                .collect();
+            *samples = (Instant::now(), next);
+            peers.sort_by(|a, b| (b.down_bps + b.up_bps).total_cmp(&(a.down_bps + a.up_bps)));
+            peers.truncate(PEERS_SHOWN);
+            detail.peers = peers;
+        }
+        Some(detail)
+    }
 }
 
 #[cfg(test)]
@@ -183,5 +326,19 @@ mod tests {
         assert_eq!(magnet_name(&magnet).as_deref(), Some("debian-13.iso"));
         assert!(is_torrent_url(&Url::parse("https://example.com/x.torrent").unwrap()));
         assert!(!is_torrent_url(&Url::parse("https://example.com/x.zip").unwrap()));
+    }
+
+    #[test]
+    fn piece_map_keeps_or_groups_pieces() {
+        let small = piece_map([true, false, true].into_iter(), 400);
+        assert_eq!(small, vec![1.0, 0.0, 1.0], "one cell per piece when they fit");
+        let many: Vec<bool> = (0..1000).map(|i| i < 500 || i % 2 == 0).collect();
+        let map = piece_map(many.into_iter(), 400);
+        assert_eq!(map.len(), 400);
+        assert_eq!(map[0], 1.0, "first half is owned");
+        assert!((map[399] - 0.5).abs() < 0.34, "second half is half owned: {}", map[399]);
+        assert!(piece_map(std::iter::empty(), 400).is_empty());
+        assert_eq!(rate(3_000, 1_000, 2.0), 1_000.0);
+        assert_eq!(rate(1_000, 3_000, 2.0), 0.0, "a reconnected peer starts again");
     }
 }
