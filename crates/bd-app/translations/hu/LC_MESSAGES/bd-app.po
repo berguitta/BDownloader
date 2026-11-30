@@ -1570,3 +1570,27 @@ msgstr "{}p videó + hang"
 msgid "Start {}"
 msgstr "{} indítása"
 
+msgid "BDownloader runs as administrator, so FancyZones and other tools cannot move its window. Start it without administrator rights."
+msgstr "A BDownloader rendszergazdaként fut, ezért a FancyZones és más eszközök nem tudják mozgatni az ablakát. Indítsd rendszergazdai jogok nélkül."
+
+msgid "Open magnet links with BDownloader"
+msgstr "Magnet linkek megnyitása a BDownloaderrel"
+
+msgid "For your Windows account. Windows may ask you to confirm the app the first time."
+msgstr "A Windows-fiókodhoz. Első alkalommal a Windows megerősítést kérhet az alkalmazáshoz."
+
+msgid "Open .torrent files with BDownloader"
+msgstr ".torrent fájlok megnyitása a BDownloaderrel"
+
+msgid "Double-clicking a .torrent file adds it to the link grabber."
+msgstr "Egy .torrent fájlra duplán kattintva a linkgyűjtőbe kerül."
+
+msgid "Nothing is downloading"
+msgstr "Nincs folyamatban letöltés"
+
+msgid "Scheduler: downloads paused"
+msgstr "Ütemező: letöltések szüneteltetve"
+
+msgid "Scheduler: downloads resumed"
+msgstr "Ütemező: letöltések folytatva"
+

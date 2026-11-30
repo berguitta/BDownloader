@@ -1567,3 +1567,27 @@ msgstr "{}p 视频 + 音频"
 msgid "Start {}"
 msgstr "开始 {} 个"
 
+msgid "BDownloader runs as administrator, so FancyZones and other tools cannot move its window. Start it without administrator rights."
+msgstr "BDownloader 正以管理员身份运行，因此 FancyZones 等工具无法移动其窗口。请不要以管理员身份启动它。"
+
+msgid "Open magnet links with BDownloader"
+msgstr "用 BDownloader 打开磁力链接"
+
+msgid "For your Windows account. Windows may ask you to confirm the app the first time."
+msgstr "适用于你的 Windows 账户。首次使用时 Windows 可能会要求你确认应用。"
+
+msgid "Open .torrent files with BDownloader"
+msgstr "用 BDownloader 打开 .torrent 文件"
+
+msgid "Double-clicking a .torrent file adds it to the link grabber."
+msgstr "双击 .torrent 文件即可将其添加到链接收集器。"
+
+msgid "Nothing is downloading"
+msgstr "没有正在下载的内容"
+
+msgid "Scheduler: downloads paused"
+msgstr "计划任务：下载已暂停"
+
+msgid "Scheduler: downloads resumed"
+msgstr "计划任务：下载已继续"
+

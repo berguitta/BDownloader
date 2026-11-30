@@ -313,6 +313,20 @@ pub const DEFS: &[Def] = &[
         "1 means you give back as much as you downloaded. 0 stops at once.",
         num(1, 0, 10, "×"),
     ),
+    d(
+        7,
+        "magnet-handler",
+        "Open magnet links with BDownloader",
+        "For your Windows account. Windows may ask you to confirm the app the first time.",
+        Kind::Toggle(false),
+    ),
+    d(
+        7,
+        "torrent-files",
+        "Open .torrent files with BDownloader",
+        "Double-clicking a .torrent file adds it to the link grabber.",
+        Kind::Toggle(false),
+    ),
     // Clipboard & Click'n'Load
     d(
         8,

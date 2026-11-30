@@ -86,7 +86,9 @@ fn rust_texts() -> Vec<String> {
             while let Some(pos) = rest.find(call) {
                 let before = rest[..pos].chars().next_back();
                 rest = &rest[pos + call.len()..];
-                if before.is_some_and(|c| c.is_alphanumeric() || c == '_' || c == '.' || c == ':') {
+                let qualified =
+                    rest[..0].is_empty() && source[..source.len() - rest.len() - call.len()].ends_with("i18n::");
+                if !qualified && before.is_some_and(|c| c.is_alphanumeric() || c == '_' || c == '.' || c == ':') {
                     continue;
                 }
                 if let Some((text, _)) = literal(rest.trim_start()) {

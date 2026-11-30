@@ -9,6 +9,8 @@ mod favicon;
 mod format;
 mod frame;
 mod i18n;
+mod instance;
+mod launch;
 mod menu;
 mod mini;
 mod platform;
@@ -46,7 +48,21 @@ fn main() -> Result<()> {
         .with_env_filter(tracing_subscriber::EnvFilter::try_from_env("BD_LOG").unwrap_or_else(|_| "info".into()))
         .init();
 
+    let launch = launch::parse(std::env::args().skip(1));
     let settings_path = Settings::default_path();
+
+    // One instance: a magnet link clicked while BDownloader runs goes to the
+    // running window instead of starting a second app.
+    let headless = std::env::var_os("BD_SNAPSHOT").is_some();
+    let primary = match settings_path.as_deref().and_then(|p| p.parent()) {
+        Some(dir) if !headless => match instance::acquire(dir, &launch.items) {
+            Some(instance::Instance::Forwarded) => return Ok(()),
+            Some(instance::Instance::Primary(primary)) => Some(primary),
+            None => None,
+        },
+        _ => None,
+    };
+
     let settings = settings_path.as_deref().map(Settings::load_from).unwrap_or_default();
     let modules = ModuleRegistry::builtin().with_states(&settings.modules);
     let accounts = AccountStore::load(AccountStore::default_path(), Box::new(SystemKeyring));
@@ -172,7 +188,30 @@ fn main() -> Result<()> {
             }
         }
     }
-    let start_hidden = std::env::args().any(|a| a == "--minimized") && app.borrow().tray.is_some();
+    let start_hidden = launch.minimized && launch.items.is_empty() && app.borrow().tray.is_some();
+    {
+        let a = app.borrow();
+        if let Some(primary) = primary {
+            primary.serve(a.sender.clone());
+        }
+        // Links given on the command line (magnet link, .torrent file).
+        if !launch.items.is_empty() {
+            let _ = a.sender.send(app::UiMsg::Launch(launch.items.clone()));
+        }
+        // Keep the Windows link handlers pointing at this executable.
+        if a.settings.flag("magnet-handler", false) {
+            platform::set_magnet_handler(true);
+        }
+        if a.settings.flag("torrent-files", false) {
+            platform::set_torrent_files(true);
+        }
+    }
+    if platform::is_elevated() {
+        tracing::warn!("running as administrator: other tools cannot move or snap the window");
+        app.borrow_mut().toast_error(i18n::t(
+            "BDownloader runs as administrator, so FancyZones and other tools cannot move its window. Start it without administrator rights.",
+        ));
+    }
 
     #[cfg(feature = "snapshot")]
     if let Some(snapshot) = &snapshot {
@@ -345,6 +384,9 @@ fn apply_snapshot_options(ui: &AppWindow, app: &Rc<RefCell<App>>, snapshot: &sna
                 tracing::info!(min_width = ui.get_content_min_width(), page = ui.get_page(), "snapshot layout");
             }
         });
+    }
+    if std::env::var("BD_SNAPSHOT_SPEED").is_ok() {
+        ui.invoke_show_speed_popup();
     }
     if std::env::var("BD_SNAPSHOT_START").is_ok() {
         let (weak, a) = (ui.as_weak(), app.clone());

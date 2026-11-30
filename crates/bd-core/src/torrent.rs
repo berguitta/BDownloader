@@ -87,9 +87,17 @@ impl TorrentBackend {
             slot.set_status(Some("Connecting to peers…"));
             let session = backend.session().await.map_err(RunError::Failed)?;
             tokio::fs::create_dir_all(&dest_dir).await.map_err(|e| RunError::Failed(e.to_string()))?;
+            // A .torrent file opened from Windows comes as a file:// link.
+            let source = match url.to_file_path() {
+                Ok(path) if url.scheme() == "file" => {
+                    let bytes = tokio::fs::read(&path).await.map_err(|e| RunError::Failed(e.to_string()))?;
+                    AddTorrent::from_bytes(bytes)
+                }
+                _ => AddTorrent::from_url(url.as_str()),
+            };
             let added = session
                 .add_torrent(
-                    AddTorrent::from_url(url.as_str()),
+                    source,
                     Some(AddTorrentOptions {
                         output_folder: Some(dest_dir.to_string_lossy().into_owned()),
                         overwrite: true,
