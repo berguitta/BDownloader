@@ -36,6 +36,15 @@ Releases are tagged `vX.Y.Z` on `main`.
   outside click, and kept inside the window.
 - Tooltips for icon buttons, the sidebar in icon mode, link statuses and text
   fields whose value does not fit.
+- Magnet links and `.torrent` files can open in BDownloader: two opt-in
+  settings in **Settings → Torrent** register BDownloader for the current
+  Windows user (no administrator rights). Turning them off removes only
+  handlers that point to BDownloader.
+- One instance at a time: a magnet link clicked or a `.torrent` file opened
+  while BDownloader runs goes to the running window (link grabber, window
+  brought to the front); a second plain launch just shows the window.
+- A warning when BDownloader runs as administrator, since tools like
+  FancyZones cannot move an elevated window.
 - `CHANGELOG.md`, and the Git workflow (feature branches, Conventional Commits,
   SemVer) in `CONTRIBUTING.md` and `AGENTS.md`.
 
@@ -56,10 +65,18 @@ Releases are tagged `vX.Y.Z` on `main`.
 - A finished download showed thin light lines inside its green progress bar
   (gaps between connection blocks). Finished, paused and failed bars are now
   one solid fill; blocks are only drawn while downloading.
-- The window could not be snapped by PowerToys FancyZones or Windows Snap to
-  zones narrower than 960 px. The minimum size is now 600 × 420: optional
-  download columns hide, toolbars switch to icons, the sidebar becomes an icon
-  bar, and long texts no longer widen the window.
+- The window could not be snapped by PowerToys FancyZones or Windows Snap. Two
+  causes: the layout forced a minimum width of 960 px and more (up to 1343 px
+  in Russian, so the window could never get narrower than its wide layout),
+  and an app started from an administrator terminal cannot be moved by a
+  non-elevated FancyZones. The minimum size is now 600 × 420, each layout fits
+  the width that selects it (optional columns hide, toolbars switch to icons,
+  the sidebar becomes an icon bar, long labels shorten with "…"), and the
+  executable embeds an `asInvoker` manifest so it never asks for elevation.
+- The speed box of the status bar: its buttons overflowed in long languages.
+  It is now drawn in the window, sizes to its content, and pause/resume are
+  icon buttons with tooltips.
+- Clicking a magnet link did nothing: no handler was registered with Windows.
 - The speed button at the bottom right had a hover colour almost identical to
   the status bar and a hit area that did not match its label. It now covers
   the whole label with padding and uses the same hover and pressed look as the

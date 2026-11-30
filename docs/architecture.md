@@ -148,6 +148,22 @@ usable near that width:
 - long texts (paths, labels) have `min-width: 0` or elide, so they never set
   the window's minimum width.
 
-The snapshot mode logs `snapshot layout min_width=…` to check it. FancyZones
-cannot move windows of programs running as administrator unless PowerToys
-also runs as administrator.
+Each layout must fit the width that selects it: if the wide layout needs more
+than the width where the narrow one starts, Slint raises the window minimum
+and the window can never shrink back. The snapshot mode logs
+`snapshot layout min_width=…` to check it at several widths and languages.
+
+FancyZones cannot move windows of programs running as administrator unless
+PowerToys also runs as administrator. The executable embeds an `asInvoker`
+manifest (`build.rs`) and the app warns when it is elevated anyway (started
+from an administrator terminal).
+
+## Launch arguments and single instance
+
+`src/launch.rs` reads `--minimized`, magnet links, web links and `.torrent`
+paths from the command line. `src/instance.rs` keeps one instance: the first
+holds `instance.lock` next to the settings and listens on 127.0.0.1 (random
+port and token in `instance.txt`); a later launch sends its links there and
+exits. Windows starts BDownloader with the link when the user enabled the
+handlers in Settings → Torrent (`platform::set_magnet_handler`,
+`set_torrent_files`, under `HKCU\Software\Classes`).
