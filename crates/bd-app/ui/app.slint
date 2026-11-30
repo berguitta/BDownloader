@@ -362,8 +362,9 @@ export component AppWindow inherits Window {
             Palette.color-scheme = root.system-dark ? ColorScheme.dark : ColorScheme.light;
         }
     }
+    in-out property <bool> speed-open;
     public function show-speed-popup() {
-        speed-popup.show();
+        root.speed-open = true;
     }
     init => {
         root.win-width = root.width;
@@ -485,7 +486,7 @@ export component AppWindow inherits Window {
                         speed-ta := TipArea {
                             tip: @tr("Speed limit");
                             mouse-cursor: pointer;
-                            clicked => { speed-popup.show(); }
+                            clicked => { root.speed-open = true; }
                         }
                         speed-row := HorizontalLayout {
                             padding-left: 10px;
@@ -500,49 +501,68 @@ export component AppWindow inherits Window {
         }
     }
 
-    speed-popup := PopupWindow {
-        x: max(6px, root.width - 300px);
-        y: root.height - 32px - 230px;
-        width: 290px;
-        height: 222px;
-        close-policy: close-on-click-outside;
-        Rectangle {
+    // Speed box of the status bar, drawn in the window so it sizes to its
+    // content in every language and shows tooltips.
+    if root.speed-open: Rectangle {
+        width: 100%;
+        height: 100%;
+        TouchArea {
+            pointer-event(e) => {
+                if e.kind == PointerEventKind.down { root.speed-open = false; }
+            }
+        }
+        speed-keys := FocusScope {
+            key-pressed(event) => {
+                if event.text == Key.Escape { root.speed-open = false; return accept; }
+                reject
+            }
+        }
+        speed-panel := Rectangle {
+            width: min(320px, root.width - 12px);
+            height: speed-box.preferred-height;
+            x: root.width - self.width - 6px;
+            y: root.height - 32px - self.height - 6px;
             border-radius: 10px;
             border-width: 1px;
             border-color: Theme.ln;
             background: Theme.win;
             drop-shadow-blur: 18px;
-            drop-shadow-color: #00000044;
-            VerticalLayout {
+            drop-shadow-offset-y: 6px;
+            drop-shadow-color: Theme.dark ? #00000099 : #0000003a;
+            // Clicks inside the box do not close it.
+            TouchArea {}
+            speed-box := VerticalLayout {
                 padding: 14px;
                 spacing: 10px;
                 Text { text: @tr("Speed limit"); font-weight: 600; color: Theme.ink; }
-                Text { text: @tr("Any value, for all downloads together."); font-size: 12px; color: Theme.mut; }
+                Text { text: @tr("Any value, for all downloads together."); font-size: 12px; color: Theme.mut; wrap: word-wrap; }
                 HorizontalLayout {
                     spacing: 8px;
                     LineEdit {
+                        min-width: 80px;
                         input-type: decimal;
                         placeholder-text: @tr("e.g. 2.5");
                         text <=> root.speed-input;
-                        accepted => { root.apply-speed-limit(root.speed-input, root.speed-unit); speed-popup.close(); }
+                        accepted => { root.apply-speed-limit(root.speed-input, root.speed-unit); root.speed-open = false; }
                     }
                     ComboBox { width: 90px; model: ["KB/s", "MB/s"]; current-index <=> root.speed-unit; }
                 }
                 HorizontalLayout {
                     spacing: 8px;
-                    Btn { primary: true; small: true; text: @tr("Apply"); clicked => { root.apply-speed-limit(root.speed-input, root.speed-unit); speed-popup.close(); } }
-                    Btn { small: true; text: @tr("Unlimited"); clicked => { root.clear-speed-limit(); speed-popup.close(); } }
+                    Btn { primary: true; small: true; horizontal-stretch: 1; text: @tr("Apply"); clicked => { root.apply-speed-limit(root.speed-input, root.speed-unit); root.speed-open = false; } }
+                    Btn { small: true; horizontal-stretch: 1; text: @tr("Unlimited"); clicked => { root.clear-speed-limit(); root.speed-open = false; } }
                 }
                 HLine {}
                 HorizontalLayout {
                     spacing: 8px;
-                    Btn { small: true; icon: Icons.pause; text: @tr("Pause all"); clicked => { root.pause-all(); speed-popup.close(); } }
-                    Btn { small: true; icon: Icons.play; text: @tr("Resume all"); clicked => { root.resume-all(); speed-popup.close(); } }
+                    alignment: start;
+                    Btn { small: true; icon: Icons.pause; tooltip: @tr("Pause all"); clicked => { root.pause-all(); root.speed-open = false; } }
+                    Btn { small: true; icon: Icons.play; tooltip: @tr("Resume all"); clicked => { root.resume-all(); root.speed-open = false; } }
                 }
             }
         }
+        init => { speed-keys.focus(); }
     }
-
     if root.add-dialog-open: AddLinksDialog {
         width: 100%;
         height: 100%;
