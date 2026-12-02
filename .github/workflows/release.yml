@@ -4,12 +4,17 @@ name: Release
 # DRAFT GitHub release for a vX.Y.Z tag. The maintainer reviews the draft and
 # publishes it; the app only offers published releases. See docs/releasing.md.
 #
-# Run it by hand (Actions → Release → Run workflow) for a dry run: same build,
-# files kept as a workflow artifact, no release.
+# Dry runs (same build, files kept as a workflow artifact, no release): a pull
+# request that changes this workflow or the installer, or a manual run
+# (Actions → Release → Run workflow).
 
 on:
   push:
     tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  pull_request:
+    paths:
+      - ".github/workflows/release.yml"
+      - "packaging/**"
   workflow_dispatch:
 
 # Read-only by default; only the publish job may write (to create the draft).

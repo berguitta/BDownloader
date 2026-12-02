@@ -48,9 +48,9 @@ A tag that was pushed by mistake: delete the draft release and the tag
 (`git push origin :refs/tags/vX.Y.Z`) before anything is published. Never
 reuse a version number that was published.
 
-**Dry run**: **Actions → Release → Run workflow** builds everything from the
-chosen branch and keeps the files as a workflow artifact, without a release.
-Use it after changing the workflow or the installer.
+**Dry run**: a pull request that changes the workflow or `packaging/` runs
+the same build and keeps the files as a workflow artifact, without a release.
+**Actions → Release → Run workflow** does the same by hand.
 
 ## Code signing
 
