@@ -84,6 +84,17 @@ Releases are tagged `vX.Y.Z` on `main`.
   FancyZones cannot move an elevated window.
 - `CHANGELOG.md`, and the Git workflow (feature branches, Conventional Commits,
   SemVer) in `CONTRIBUTING.md` and `AGENTS.md`.
+- Prebuilt releases: a `vX.Y.Z` tag builds a Windows installer (`.msi`,
+  per-user, no administrator rights) and a portable zip in GitHub Actions,
+  with SHA-256 checksums and the notes of this changelog, as a draft release
+  to review before publishing. The files are code signed once a certificate
+  is configured. See `docs/releasing.md`.
+- Update check: about 10 seconds after start and then once a day,
+  BDownloader asks GitHub Releases for a newer version. An **Update
+  available** button in the title bar opens the release notes, with
+  **Download the update** (the installer, or the zip for a portable copy, in
+  the browser), **Later** and **Skip this version**. Nothing is installed by
+  the app. **Settings → General** turns the check off or runs it at once.
 
 ### Changed
 
