@@ -1,4 +1,5 @@
-//! Actions started from buttons and modules: reconnect, event scripts.
+//! Actions started from buttons and modules: reconnect, event scripts,
+//! update check.
 
 use std::sync::Arc;
 
@@ -13,6 +14,7 @@ pub fn button(app: &mut App, _ui: &AppWindow, id: &str) {
     match id {
         "reconnect-now" => reconnect(app),
         "event-test" => send_event(app, "test", "BDownloader", "", "", true),
+        "check-updates-now" => crate::update::check(app, true),
         _ => {}
     }
 }

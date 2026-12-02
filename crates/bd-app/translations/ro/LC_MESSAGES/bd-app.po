@@ -118,6 +118,9 @@ msgstr "Parola arhivei"
 msgid "Archive queue"
 msgstr "Coada de arhive"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "Verifică GitHub o dată pe zi. Nimic nu se descarcă sau se instalează fără tine."
+
 msgid "Audio only"
 msgstr "Doar audio"
 
@@ -133,8 +136,14 @@ msgstr "Extragere automată"
 msgid "Avoids fragmentation on hard drives."
 msgstr "Evită fragmentarea pe hard diskuri."
 
+msgid "BDownloader is up to date ({})"
+msgstr "BDownloader este actualizat ({})"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "BDownloader nu rezolvă niciodată un captcha în locul tău. Codurile și imaginile de copiat apar în BDownloader. Casetele „Nu sunt robot” (reCAPTCHA, hCaptcha, Turnstile) funcționează doar într-un browser: BDownloader deschide pagina, te anunță sau sare peste fișier. Un cont debrid le evită."
+
+msgid "BDownloader {} is available"
+msgstr "BDownloader {} este disponibil"
 
 msgid "Best available"
 msgstr "Cea mai bună disponibilă"
@@ -172,6 +181,9 @@ msgstr "Răsfoiește…"
 msgid "Cancel"
 msgstr "Anulează"
 
+msgid "Cannot check for updates: {}"
+msgstr "Nu se pot căuta actualizări: {}"
+
 msgid "Captcha"
 msgstr "Captcha"
 
@@ -193,11 +205,23 @@ msgstr "Verifică și salvează"
 msgid "Check failed"
 msgstr "Verificare eșuată"
 
+msgid "Check for updates"
+msgstr "Caută actualizări"
+
+msgid "Check for updates now"
+msgstr "Caută actualizări acum"
+
+msgid "Check now"
+msgstr "Verifică"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "Verifică din nou linkurile afișate care sunt offline, necunoscute sau eșuate"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "Verificat pe unitatea folderului de descărcare. 0 dezactivează."
+
+msgid "Checking for updates…"
+msgstr "Se caută actualizări…"
 
 msgid "Checking {} links again"
 msgstr "Se verifică din nou {} linkuri"
@@ -240,6 +264,9 @@ msgstr "Golește lista"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "Apasă Adaugă linkuri și lipește unul sau mai multe linkuri, sau un bloc întreg de text."
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "Apasă pe Actualizare disponibilă în bara de titlu pentru a vedea noutățile."
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "Click'n'Load permite site-urilor de descărcare să trimită linkurile direct în BDownloader: când apeși butonul Click'n'Load al site-ului, linkurile apar în colectorul de linkuri. BDownloader ascultă doar pe computerul tău (127.0.0.1), niciodată în rețea."
@@ -384,6 +411,9 @@ msgstr "Descărcare terminată"
 
 msgid "Download subtitles"
 msgstr "Descarcă subtitrările"
+
+msgid "Download the update"
+msgstr "Descarcă actualizarea"
 
 msgid "Downloaded"
 msgstr "Descărcat"
@@ -652,6 +682,9 @@ msgstr "Ține la zi starea premium și data expirării."
 msgid "Language"
 msgstr "Limbă"
 
+msgid "Later"
+msgstr "Mai târziu"
+
 msgid "Launch with Windows"
 msgstr "Pornește cu Windows"
 
@@ -892,6 +925,9 @@ msgstr "Planificat"
 msgid "Port {}: {}"
 msgstr "Portul {}: {}"
 
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "Copie portabilă: închide BDownloader, apoi dezarhivează noua versiune în acest dosar. Dosarul data este păstrat."
+
 msgid "Portable mode"
 msgstr "Mod portabil"
 
@@ -1129,6 +1165,9 @@ msgstr "Sari"
 msgid "Skip the file (no captcha at all)"
 msgstr "Sari peste fișier (fără captcha)"
 
+msgid "Skip this version"
+msgstr "Omite această versiune"
+
 msgid "Sleep"
 msgstr "Repaus"
 
@@ -1249,6 +1288,9 @@ msgstr "Formatul videoclipurilor combinate. mp4 rulează oriunde; mkv acceptă m
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "Mărimea completă a fișierului este rezervată pe disc de la început: fișierul nu se fragmentează și știi imediat dacă ai destul spațiu."
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "Programul de instalare înlocuiește această versiune și păstrează setările, coada și conturile."
+
 msgid "The link grabber is empty"
 msgstr "Colectorul de linkuri este gol"
 
@@ -1326,6 +1368,9 @@ msgstr "Extrage pachetele RAR, ZIP și 7z terminate, încearcă parola pachetulu
 
 msgid "Update"
 msgstr "Actualizează"
+
+msgid "Update available"
+msgstr "Actualizare disponibilă"
 
 msgid "Upload limit"
 msgstr "Limită de încărcare"
@@ -1437,6 +1482,12 @@ msgstr "Cu un cont premium și un serviciu debrid pentru același serviciu, folo
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "Fără cont, BDownloader descarcă în fundal ca un vizitator al site-ului: trece prin paginile de descărcare gratuită și așteaptă timpii impuși (numărătoarea inversă apare în listă). Când site-ul cere copierea unui cod, o fereastră mică îți permite să-l tastezi în BDownloader."
+
+msgid "You have version {}."
+msgstr "Ai versiunea {}."
+
+msgid "You have version {}. Released on {}."
+msgstr "Ai versiunea {}. Publicată pe {}."
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube și site-uri similare: alege calitatea sau doar audio. yt-dlp este descărcat la nevoie."

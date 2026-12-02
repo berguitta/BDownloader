@@ -151,6 +151,14 @@ pub const DEFS: &[Def] = &[
         "Click'n'Load links always go to the link grabber.",
         Kind::Toggle(false),
     ),
+    d(
+        0,
+        "check-updates",
+        "Check for updates",
+        "Asks GitHub once a day. Nothing is downloaded or installed without you.",
+        Kind::Toggle(true),
+    ),
+    d(0, "check-updates-now", "Check for updates now", "", Kind::Button("Check now")),
     // Connection
     d(1, "parallel", "Parallel downloads", "Files downloading at the same time.", num(4, 1, 50, "files")),
     d(1, "connections", "Connections per file", "Used when the hoster or account allows it.", num(8, 1, 32, "max")),

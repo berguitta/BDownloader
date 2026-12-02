@@ -13,6 +13,7 @@
 //! for a selected torrent job, so the detail pane can be checked offline),
 //! `BD_SNAPSHOT_KEYS` (keys pressed halfway through, comma-separated: a chord
 //! such as `Control+K` or `Down`, or plain text to type, e.g. `Control+K,pau`).
+//! `BD_SNAPSHOT_UPDATE` (the "Update available" dialog with a sample release).
 
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -201,5 +202,21 @@ pub fn demo_torrent() -> Option<bd_core::torrent::TorrentDetail> {
             peer("203.0.113.91:51000", "", 220_000.0, 31_000.0),
         ],
         dht_nodes: Some(312),
+    })
+}
+
+/// Sample release shown in the "Update available" dialog when
+/// `BD_SNAPSHOT_UPDATE` is set, so the dialog can be checked offline.
+pub fn demo_release() -> Option<bd_core::update::Release> {
+    std::env::var_os("BD_SNAPSHOT_UPDATE")?;
+    let notes = "### Added\n\n- **Update check**: BDownloader asks GitHub Releases once a day and shows\n  the release notes before you download.\n- Signed MSI installer and portable zip for every release.\n\n### Fixed\n\n- The speed box keeps its content inside its panel.\n";
+    Some(bd_core::update::Release {
+        version: bd_core::update::Version::parse("9.9.0")?,
+        tag: "v9.9.0".to_owned(),
+        notes: bd_core::update::plain_notes(notes),
+        page: bd_core::update::RELEASES_PAGE.to_owned(),
+        published: "2026-12-24".to_owned(),
+        installer: None,
+        portable: None,
     })
 }

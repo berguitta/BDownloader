@@ -118,6 +118,9 @@ msgstr "Arşiv parolası"
 msgid "Archive queue"
 msgstr "Arşiv kuyruğu"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "GitHub'a günde bir kez sorar. Sizin onayınız olmadan hiçbir şey indirilmez veya kurulmaz."
+
 msgid "Audio only"
 msgstr "Yalnızca ses"
 
@@ -133,8 +136,14 @@ msgstr "Otomatik çıkarma"
 msgid "Avoids fragmentation on hard drives."
 msgstr "Sabit disklerde parçalanmayı önler."
 
+msgid "BDownloader is up to date ({})"
+msgstr "BDownloader güncel ({})"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "BDownloader sizin yerinize asla captcha çözmez. Kopyalanacak kodlar ve resimler BDownloader'da gösterilir. \"Ben robot değilim\" kutuları (reCAPTCHA, hCaptcha, Turnstile) yalnızca bir tarayıcıda çalışır: BDownloader sayfayı açar, sizi bilgilendirir veya dosyayı atlar. Bir debrid hesabı bunlardan kaçınmanızı sağlar."
+
+msgid "BDownloader {} is available"
+msgstr "BDownloader {} kullanılabilir"
 
 msgid "Best available"
 msgstr "Mevcut en iyi"
@@ -172,6 +181,9 @@ msgstr "Gözat…"
 msgid "Cancel"
 msgstr "İptal"
 
+msgid "Cannot check for updates: {}"
+msgstr "Güncellemeler denetlenemiyor: {}"
+
 msgid "Captcha"
 msgstr "Captcha"
 
@@ -193,11 +205,23 @@ msgstr "Denetle ve kaydet"
 msgid "Check failed"
 msgstr "Denetim başarısız"
 
+msgid "Check for updates"
+msgstr "Güncellemeleri denetle"
+
+msgid "Check for updates now"
+msgstr "Güncellemeleri şimdi denetle"
+
+msgid "Check now"
+msgstr "Denetle"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "Gösterilen çevrim dışı, bilinmeyen veya başarısız bağlantıları yeniden denetle"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "İndirme klasörünün sürücüsünde denetlenir. 0 kapatır."
+
+msgid "Checking for updates…"
+msgstr "Güncellemeler denetleniyor…"
 
 msgid "Checking {} links again"
 msgstr "{} bağlantı yeniden denetleniyor"
@@ -240,6 +264,9 @@ msgstr "Listeyi temizle"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "Bağlantı ekle'ye tıklayın ve bir veya daha fazla bağlantı ya da bütün bir metin bloğu yapıştırın."
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "Yenilikleri görmek için başlık çubuğunda Güncelleme var düğmesine tıklayın."
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "Click'n'Load, indirme sitelerinin bağlantılarını doğrudan BDownloader'a göndermesini sağlar: sitenin Click'n'Load düğmesine tıkladığınızda bağlantılar bağlantı toplayıcıda görünür. BDownloader yalnızca kendi bilgisayarınızda (127.0.0.1) dinler, asla ağda dinlemez."
@@ -384,6 +411,9 @@ msgstr "İndirme bitti"
 
 msgid "Download subtitles"
 msgstr "Altyazıları indir"
+
+msgid "Download the update"
+msgstr "Güncellemeyi indir"
 
 msgid "Downloaded"
 msgstr "İndirilen"
@@ -652,6 +682,9 @@ msgstr "Premium durumunu ve bitiş tarihini güncel tutar."
 msgid "Language"
 msgstr "Dil"
 
+msgid "Later"
+msgstr "Sonra"
+
 msgid "Launch with Windows"
 msgstr "Windows ile başlat"
 
@@ -892,6 +925,9 @@ msgstr "Planlandı"
 msgid "Port {}: {}"
 msgstr "Port {}: {}"
 
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "Taşınabilir kopya: BDownloader'ı kapatın, ardından yeni sürümü bu klasöre çıkarın. data klasörü korunur."
+
 msgid "Portable mode"
 msgstr "Taşınabilir mod"
 
@@ -1129,6 +1165,9 @@ msgstr "Atla"
 msgid "Skip the file (no captcha at all)"
 msgstr "Dosyayı atla (hiç captcha yok)"
 
+msgid "Skip this version"
+msgstr "Bu sürümü atla"
+
 msgid "Sleep"
 msgstr "Uyku"
 
@@ -1249,6 +1288,9 @@ msgstr "Birleştirilen videoların dosya biçimi. mp4 her yerde oynatılır; mkv
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "Tam dosya boyutu başlangıçta diskte ayrılır: dosya parçalanmaz ve yeterli alan olup olmadığını hemen öğrenirsiniz."
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "Yükleyici bu sürümü değiştirir; ayarlarınızı, kuyruğunuzu ve hesaplarınızı korur."
+
 msgid "The link grabber is empty"
 msgstr "Bağlantı toplayıcı boş"
 
@@ -1326,6 +1368,9 @@ msgstr "Biten RAR, ZIP ve 7z paketlerini açar, paket parolasını ve listenizi 
 
 msgid "Update"
 msgstr "Güncelle"
+
+msgid "Update available"
+msgstr "Güncelleme var"
 
 msgid "Upload limit"
 msgstr "Yükleme sınırı"
@@ -1437,6 +1482,12 @@ msgstr "Aynı barındırıcı için hem premium hesap hem debrid hizmeti varsa �
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "Hesap olmadan BDownloader sitenin bir ziyaretçisi gibi arka planda indirir: ücretsiz indirme sayfalarını geçer ve sitenin dayattığı süreleri bekler (geri sayım listede görünür). Site bir kod yazmanızı istediğinde, küçük bir pencere kodu BDownloader'a yazmanıza olanak tanır."
+
+msgid "You have version {}."
+msgstr "Sürümünüz: {}."
+
+msgid "You have version {}. Released on {}."
+msgstr "Sürümünüz: {}. Yayın tarihi: {}."
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube ve benzeri siteler: kaliteyi veya yalnızca sesi seçin. yt-dlp gerektiğinde indirilir."

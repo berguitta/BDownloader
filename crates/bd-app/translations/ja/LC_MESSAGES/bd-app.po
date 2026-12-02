@@ -118,6 +118,9 @@ msgstr "アーカイブのパスワード"
 msgid "Archive queue"
 msgstr "アーカイブのキュー"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "1 日に 1 回 GitHub を確認します。許可なく何かをダウンロードやインストールすることはありません。"
+
 msgid "Audio only"
 msgstr "音声のみ"
 
@@ -133,8 +136,14 @@ msgstr "自動展開"
 msgid "Avoids fragmentation on hard drives."
 msgstr "ハードディスクの断片化を防ぎます。"
 
+msgid "BDownloader is up to date ({})"
+msgstr "BDownloader は最新です ({})"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "BDownloader が代わりに CAPTCHA を解くことはありません。書き写すコードや画像は BDownloader に表示されます。「私はロボットではありません」のボックス (reCAPTCHA、hCaptcha、Turnstile) はブラウザーでしか動きません。BDownloader はページを開くか、通知するか、ファイルをスキップします。debrid アカウントがあれば回避できます。"
+
+msgid "BDownloader {} is available"
+msgstr "BDownloader {} が利用可能です"
 
 msgid "Best available"
 msgstr "利用可能な最高画質"
@@ -172,6 +181,9 @@ msgstr "参照…"
 msgid "Cancel"
 msgstr "キャンセル"
 
+msgid "Cannot check for updates: {}"
+msgstr "更新を確認できません: {}"
+
 msgid "Captcha"
 msgstr "CAPTCHA"
 
@@ -193,11 +205,23 @@ msgstr "確認して保存"
 msgid "Check failed"
 msgstr "確認に失敗"
 
+msgid "Check for updates"
+msgstr "更新を確認する"
+
+msgid "Check for updates now"
+msgstr "今すぐ更新を確認"
+
+msgid "Check now"
+msgstr "確認"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "表示中のオフライン、不明、失敗のリンクを再確認"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "ダウンロードフォルダーのドライブで確認します。0 で無効。"
+
+msgid "Checking for updates…"
+msgstr "更新を確認しています…"
 
 msgid "Checking {} links again"
 msgstr "{} 件のリンクを再確認しています"
@@ -240,6 +264,9 @@ msgstr "リストを空にする"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "「リンクを追加」をクリックし、1 つ以上のリンクまたはテキストのまとまりを貼り付けてください。"
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "タイトルバーの「更新があります」をクリックすると変更点を確認できます。"
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "Click'n'Load を使うと、ダウンロードサイトがリンクを直接 BDownloader に送れます。サイトの Click'n'Load ボタンを押すと、リンクがリンクグラバーに表示されます。BDownloader は自分のコンピューター (127.0.0.1) でのみ待ち受け、ネットワークには公開しません。"
@@ -384,6 +411,9 @@ msgstr "ダウンロード完了"
 
 msgid "Download subtitles"
 msgstr "字幕をダウンロード"
+
+msgid "Download the update"
+msgstr "更新をダウンロード"
 
 msgid "Downloaded"
 msgstr "ダウンロード済み"
@@ -652,6 +682,9 @@ msgstr "プレミアムの状態と有効期限を最新に保ちます。"
 msgid "Language"
 msgstr "言語"
 
+msgid "Later"
+msgstr "後で"
+
 msgid "Launch with Windows"
 msgstr "Windows と同時に起動"
 
@@ -892,6 +925,9 @@ msgstr "予定"
 msgid "Port {}: {}"
 msgstr "ポート {}: {}"
 
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "ポータブル版: BDownloader を閉じてから、新しいバージョンをこのフォルダーに展開してください。data フォルダーはそのまま残ります。"
+
 msgid "Portable mode"
 msgstr "ポータブルモード"
 
@@ -1129,6 +1165,9 @@ msgstr "スキップ"
 msgid "Skip the file (no captcha at all)"
 msgstr "ファイルをスキップ (CAPTCHA なし)"
 
+msgid "Skip this version"
+msgstr "このバージョンをスキップ"
+
 msgid "Sleep"
 msgstr "スリープ"
 
@@ -1249,6 +1288,9 @@ msgstr "結合した動画のファイル形式。mp4 はどこでも再生で�
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "最初にファイル全体のサイズをディスク上に確保します。ファイルが断片化せず、容量が足りるかすぐにわかります。"
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "インストーラーはこのバージョンを置き換え、設定、キュー、アカウントを引き継ぎます。"
+
 msgid "The link grabber is empty"
 msgstr "リンクグラバーは空です"
 
@@ -1326,6 +1368,9 @@ msgstr "完了した RAR、ZIP、7z パッケージを展開し、パッケー�
 
 msgid "Update"
 msgstr "更新"
+
+msgid "Update available"
+msgstr "更新があります"
 
 msgid "Upload limit"
 msgstr "アップロード制限"
@@ -1437,6 +1482,12 @@ msgstr "同じホスターにプレミアムアカウントと debrid サービ�
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "アカウントがない場合、BDownloader はサイトの訪問者と同じようにバックグラウンドでダウンロードします。無料ダウンロードのページを進め、サイトが課す待ち時間を待ちます (カウントダウンはリストに表示されます)。サイトがコードの入力を求めたときは、小さなウィンドウから BDownloader に入力できます。"
+
+msgid "You have version {}."
+msgstr "現在のバージョンは {} です。"
+
+msgid "You have version {}. Released on {}."
+msgstr "現在のバージョンは {} です。{} にリリースされました。"
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube などのサイト: 画質または音声のみを選びます。yt-dlp は必要なときに取得します。"
