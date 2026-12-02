@@ -8,6 +8,7 @@
 //! - [`video`] and [`tools`]: video sites through yt-dlp and ffmpeg.
 //! - [`extract`]: automatic extraction of finished packages.
 //! - [`clicknload`]: the local Click'n'Load listener.
+//! - [`update`]: the check for a new BDownloader release on GitHub.
 
 pub mod accounts;
 pub mod checksum;
@@ -26,6 +27,7 @@ pub mod settings;
 pub mod task;
 pub mod tools;
 pub mod torrent;
+pub mod update;
 pub mod video;
 
 pub use manager::{DownloadManager, JobId, JobKind, JobSnapshot, JobSpec, JobState};
