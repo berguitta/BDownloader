@@ -190,7 +190,17 @@ pool in the link grabber.
    cargo test -p bd-core --test free_live -- --ignored --nocapture
    ```
 
-4. Run the [CI checks](building.md#the-checks-ci-runs).
+4. **Weekly check**: add a public test link for the hoster to
+   `crates/bd-core/tests/hosters_live.toml` so CI notices when the site
+   changes (see [weekly hoster checks](building.md#weekly-hoster-checks)).
+   Check it locally first:
+
+   ```powershell
+   $env:BD_HOSTER_ONLY = "Examplehost"
+   cargo test -p bd-core --test hosters_live -- --ignored --nocapture
+   ```
+
+5. Run the [CI checks](building.md#the-checks-ci-runs).
 
 In the pull request, say which hoster, what changed on the site, and how you
 tested it (live test output is welcome, without private links).

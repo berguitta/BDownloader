@@ -1,0 +1,140 @@
+# Weekly live checks of the supported hosters.
+#
+# Resolves the public test links of crates/bd-core/tests/hosters_live.toml
+# with the free mode only (no secrets, no accounts) and keeps one issue per
+# broken hoster: opened when it breaks, commented while it stays broken,
+# closed when it works again. Never runs on pull requests.
+name: Hoster checks
+
+on:
+  schedule:
+    # Mondays at 06:17 UTC.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Hosters to check, comma-separated (empty: all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hoster-checks
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: Live hoster checks (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo test -p bd-core --test hosters_live --locked --no-run
+      - name: Check hosters
+        # A broken hoster is reported through issues, not as a failed run.
+        continue-on-error: true
+        env:
+          BD_HOSTER_ONLY: ${{ inputs.only }}
+          BD_HOSTER_REPORT: ${{ runner.temp }}/hoster-report.json
+        run: cargo test -p bd-core --test hosters_live --locked -- --ignored --nocapture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoster-report
+          path: ${{ runner.temp }}/hoster-report.json
+          if-no-files-found: error
+          retention-days: 30
+
+  issues:
+    name: Open or close hoster issues
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hoster-report
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const report = JSON.parse(fs.readFileSync('hoster-report.json', 'utf8'));
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+
+            const labels = [
+              { name: 'hoster', color: 'fbca04', description: 'A file hoster stopped working' },
+              { name: 'hoster-check', color: 'd93f0b', description: 'Opened by the weekly hoster check' },
+            ];
+            for (const label of labels) {
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name: label.name });
+              } catch (e) {
+                if (e.status !== 404) throw e;
+                await github.rest.issues.createLabel({ owner, repo, ...label });
+              }
+            }
+
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'open', labels: 'hoster-check', per_page: 100,
+            });
+            const why = {
+              offline: 'The test link is offline: replace it in `crates/bd-core/tests/hosters_live.toml`.',
+              captcha: 'Free mode now asks for a captcha, so it needs a browser. If this stays, switch the hoster to `Free::Browser`.',
+              failed: 'The free flow or the file page check failed: the site probably changed.',
+            };
+            // Hoster replies are shown as text, never as Markdown.
+            const quote = (text) => '```text\n' + String(text).replace(/`/g, "'").slice(0, 1500) + '\n```';
+
+            for (const r of report) {
+              const title = `Hoster check failed: ${r.hoster}`;
+              const issue = open.find((i) => i.title === title && !i.pull_request);
+              if (r.status === 'ok') {
+                if (issue) {
+                  await github.rest.issues.createComment({
+                    owner, repo, issue_number: issue.number,
+                    body: `${r.hoster} works again ([run](${run})).`,
+                  });
+                  await github.rest.issues.update({
+                    owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed',
+                  });
+                  core.info(`${r.hoster}: closed #${issue.number}`);
+                }
+                continue;
+              }
+              const details = [
+                `**Status:** ${r.status} (${r.kind}, ${r.seconds} s)`,
+                `**Test link:** ${r.url}`,
+                '',
+                why[r.status] ?? why.failed,
+                '',
+                quote(r.detail),
+                '',
+                `[Workflow run](${run})`,
+              ].join('\n');
+              if (issue) {
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: issue.number, body: `Still failing.\n\n${details}`,
+                });
+                core.info(`${r.hoster}: commented on #${issue.number}`);
+              } else {
+                const created = await github.rest.issues.create({
+                  owner, repo, title, labels: ['hoster', 'hoster-check'],
+                  body: `The weekly hoster check found a problem with **${r.hoster}**.\n\n${details}\n\n` +
+                    'This issue closes itself when the check passes again. ' +
+                    'See docs/building.md#weekly-hoster-checks.',
+                });
+                core.info(`${r.hoster}: opened #${created.data.number}`);
+              }
+            }
