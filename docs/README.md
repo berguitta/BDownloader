@@ -11,6 +11,7 @@ agents: short sections, real file paths, and explicit rules.
 | [adding-a-debrid-service.md](adding-a-debrid-service.md) | Add a debrid / multi-hoster service |
 | [free-mode-and-captchas.md](free-mode-and-captchas.md) | Understand what can be automated, what cannot, and why |
 | [translations.md](translations.md) | Translate the interface or add a language |
+| [releasing.md](releasing.md) | Publish a release (installer, portable zip, code signing) and understand the in-app update check |
 | [roadmap.md](roadmap.md) | See where the project is going and where help is needed |
 
 Also at the root of the repository:

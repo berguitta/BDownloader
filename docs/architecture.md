@@ -63,6 +63,7 @@ Dependencies only point down: `bd-net` knows nothing about hosters,
 | `extract.rs` | ZIP, 7z and RAR extraction with password lists |
 | `checksum.rs` | CRC / MD5 / SHA verification |
 | `reconnect.rs` | Asking the internet box for a new IP (UPnP or a custom command), optional |
+| `update.rs` | Latest GitHub release, version comparison, release notes as plain text |
 
 ### `bd-app`: the desktop application
 
@@ -72,6 +73,7 @@ Dependencies only point down: `bd-net` knows nothing about hosters,
 | `src/main.rs` | Start-up: settings, engine, manager, resolver, window, timers |
 | `src/app.rs` | `App` state shared by callbacks and the refresh timer; `UiMsg` messages from background tasks |
 | `src/wiring.rs` | All UI callbacks |
+| `src/update.rs` | "Update available": daily check, title bar button, release notes dialog |
 | `src/schema.rs` | Every option shown in Settings (English and French text, defaults, ranges). The Settings UI is generated from this table |
 | `src/captcha.rs` | In-app dialog for code and image captchas |
 | `src/i18n.rs`, `src/i18n/tests.rs` | Languages, `t`/`tf` for texts built in Rust (same gettext catalogues as Slint), translation checks |
