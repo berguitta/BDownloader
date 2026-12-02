@@ -53,6 +53,39 @@ Clippy warnings are errors in CI. `rustfmt.toml` sets `max_width = 120`.
   `https://` DoH URL) if your provider blocks the hoster. A code captcha is
   printed and left unanswered. Never commit real links to tests.
 
+## Weekly hoster checks
+
+`.github/workflows/hosters.yml` checks every hoster listed in
+`crates/bd-core/tests/hosters_live.toml` each Monday (and on demand from the
+Actions tab, optionally for some hosters only). It never runs on pull
+requests and needs no secrets or accounts:
+
+- hosters with a free flow are resolved with the free mode only (wait timers
+  honoured, captchas never answered), then the file server must send the
+  first bytes of the file;
+- hosters whose free mode always needs a browser (`Free::Browser`) are only
+  checked: the file page must show the file as online.
+
+When a hoster breaks, the workflow opens an issue titled
+`Hoster check failed: <hoster>` with the labels `hoster` and `hoster-check`,
+comments on it while it stays broken, and closes it when the check passes
+again. The status says what to do: `offline` (replace the test link),
+`captcha` (free mode now needs a browser) or `failed` (the site changed).
+
+Run the same checks locally:
+
+```powershell
+cargo test -p bd-core --test hosters_live -- --ignored --nocapture
+$env:BD_HOSTER_ONLY = "Pixeldrain,Gofile"        # only these hosters
+$env:BD_HOSTER_REPORT = "report.json"            # JSON report, as in CI
+```
+
+Test links must be small, harmless public files uploaded on purpose for this
+check; the rules are at the top of `hosters_live.toml`. `cargo test` checks
+that each link belongs to its hoster. GitHub runners use datacenter IP
+addresses, which some hosters block or treat as bots: a hoster that only
+fails in CI can be left out of the list.
+
 ## Useful environment variables
 
 | Variable | Effect |

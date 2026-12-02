@@ -10,6 +10,11 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Added
 
+- Weekly hoster checks in CI (`.github/workflows/hosters.yml`): the public
+  test links of `crates/bd-core/tests/hosters_live.toml` are resolved with the
+  free mode only, without secrets or accounts, and an issue is opened for
+  each hoster that breaks, then closed when it works again. Also runnable
+  locally with `cargo test -p bd-core --test hosters_live -- --ignored`.
 - Link grabber checks every link as soon as it arrives, 8 at a time and 2 per
   host: online, offline, unknown (the site hides the file behind a captcha or a
   browser check, explained in a tooltip) or check failed, with the file name and

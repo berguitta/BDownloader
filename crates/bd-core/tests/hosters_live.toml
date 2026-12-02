@@ -1,0 +1,23 @@
+# Test links for the weekly hoster checks (crates/bd-core/tests/hosters_live.rs,
+# run by .github/workflows/hosters.yml).
+#
+# One entry per hoster. Rules for a test link:
+# - a small, harmless file uploaded on purpose for this check (a text file of
+#   a few bytes is enough), public, and fine to publish in this repository;
+# - never a private link, a link with a token, or a file you do not own;
+# - `hoster` is the name exactly as in `HOSTERS` (crates/bd-core/src/hosters.rs).
+#
+# Optional: `timeout_secs` (default 300) for hosters with long wait timers.
+# `cargo test` checks that each link belongs to its hoster and that no hoster
+# is listed twice.
+#
+# Example:
+#
+# [[link]]
+# hoster = "Pixeldrain"
+# url = "https://pixeldrain.com/u/XXXXXXXX"
+#
+# [[link]]
+# hoster = "1fichier"
+# url = "https://1fichier.com/?xxxxxxxxxxxxxxxxxxxx"
+# timeout_secs = 600
