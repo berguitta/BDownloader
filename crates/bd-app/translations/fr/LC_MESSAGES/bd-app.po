@@ -118,6 +118,9 @@ msgstr "Mot de passe d'archive"
 msgid "Archive queue"
 msgstr "File d'archives"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "Interroge GitHub une fois par jour. Rien n'est téléchargé ni installé sans vous."
+
 msgid "Audio only"
 msgstr "Audio seul"
 
@@ -133,8 +136,14 @@ msgstr "Extraction automatique"
 msgid "Avoids fragmentation on hard drives."
 msgstr "Évite la fragmentation sur les disques durs."
 
+msgid "BDownloader is up to date ({})"
+msgstr "BDownloader est à jour ({})"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "BDownloader ne résout jamais un captcha à votre place. Les codes et images à recopier s'affichent dans BDownloader. Les cases « je ne suis pas un robot » (reCAPTCHA, hCaptcha, Turnstile) ne marchent que dans un navigateur : BDownloader ouvre la page, vous prévient, ou ignore le fichier. Un compte debrid les évite."
+
+msgid "BDownloader {} is available"
+msgstr "BDownloader {} est disponible"
 
 msgid "Best available"
 msgstr "Meilleure disponible"
@@ -169,6 +178,9 @@ msgstr "Parcourir…"
 msgid "Cancel"
 msgstr "Annuler"
 
+msgid "Cannot check for updates: {}"
+msgstr "Impossible de vérifier les mises à jour : {}"
+
 msgid "Captcha"
 msgstr "Captcha"
 
@@ -190,11 +202,23 @@ msgstr "Vérifier et enregistrer"
 msgid "Check failed"
 msgstr "Échec de la vérification"
 
+msgid "Check for updates"
+msgstr "Rechercher les mises à jour"
+
+msgid "Check for updates now"
+msgstr "Rechercher les mises à jour maintenant"
+
+msgid "Check now"
+msgstr "Vérifier"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "Revérifier les liens affichés hors ligne, inconnus ou en échec"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "Vérifié sur le disque du dossier de téléchargement. 0 désactive."
+
+msgid "Checking for updates…"
+msgstr "Recherche de mises à jour…"
 
 msgid "Checking {} links again"
 msgstr "Nouvelle vérification de {} liens"
@@ -237,6 +261,9 @@ msgstr "Vider la liste"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "Cliquez sur Ajouter des liens et collez un ou plusieurs liens, ou tout un bloc de texte."
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "Cliquez sur Mise à jour disponible dans la barre de titre pour voir les nouveautés."
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "Click'n'Load permet aux sites de téléchargement d'envoyer leurs liens directement à BDownloader : quand vous cliquez sur le bouton Click'n'Load du site, les liens arrivent dans la capture de liens. BDownloader n'écoute que sur votre propre ordinateur (127.0.0.1), jamais sur le réseau."
@@ -384,6 +411,9 @@ msgstr "Téléchargement terminé"
 
 msgid "Download subtitles"
 msgstr "Télécharger les sous-titres"
+
+msgid "Download the update"
+msgstr "Télécharger la mise à jour"
 
 msgid "Downloaded"
 msgstr "Téléchargé"
@@ -655,6 +685,9 @@ msgstr "Garde à jour le statut premium et l'échéance."
 msgid "Language"
 msgstr "Langue"
 
+msgid "Later"
+msgstr "Plus tard"
+
 msgid "Launch with Windows"
 msgstr "Lancer avec Windows"
 
@@ -892,6 +925,9 @@ msgstr "Prévu"
 msgid "Port {}: {}"
 msgstr "Port {} : {}"
 
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "Copie portable : fermez BDownloader, puis décompressez la nouvelle version dans ce dossier. Le dossier data est conservé."
+
 msgid "Portable mode"
 msgstr "Mode portable"
 
@@ -1126,6 +1162,9 @@ msgstr "Ignorer"
 msgid "Skip the file (no captcha at all)"
 msgstr "Ignorer le fichier (aucun captcha)"
 
+msgid "Skip this version"
+msgstr "Ignorer cette version"
+
 msgid "Sleep"
 msgstr "Mettre en veille"
 
@@ -1246,6 +1285,9 @@ msgstr "Le format des vidéos fusionnées. mp4 se lit partout ; mkv accepte plus
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "La taille complète du fichier est réservée sur le disque dès le début : le fichier n'est pas fragmenté et vous savez tout de suite s'il y a assez de place."
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "Le programme d'installation remplace cette version et conserve vos paramètres, votre file et vos comptes."
+
 msgid "The link grabber is empty"
 msgstr "La capture de liens est vide"
 
@@ -1323,6 +1365,9 @@ msgstr "Décompresse les paquets RAR, ZIP et 7z terminés, essaie le mot de pass
 
 msgid "Update"
 msgstr "Mettre à jour"
+
+msgid "Update available"
+msgstr "Mise à jour disponible"
 
 msgid "Upload limit"
 msgstr "Limite d'envoi"
@@ -1434,6 +1479,12 @@ msgstr "Avec à la fois un compte premium et un service debrid pour le même hé
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "Sans compte, BDownloader télécharge comme un visiteur du site, en arrière-plan : il passe les pages de téléchargement gratuit et attend les délais imposés (le compte à rebours s'affiche dans la liste). Quand le site demande de recopier un code, une petite fenêtre vous permet de le taper dans BDownloader."
+
+msgid "You have version {}."
+msgstr "Vous avez la version {}."
+
+msgid "You have version {}. Released on {}."
+msgstr "Vous avez la version {}. Publiée le {}."
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube et sites similaires : choisissez la qualité ou l'audio seul. yt-dlp est récupéré à la demande."

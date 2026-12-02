@@ -118,6 +118,9 @@ msgstr "압축 파일 비밀번호"
 msgid "Archive queue"
 msgstr "압축 파일 대기열"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "하루에 한 번 GitHub를 확인합니다. 사용자 동의 없이 아무것도 다운로드하거나 설치하지 않습니다."
+
 msgid "Audio only"
 msgstr "오디오만"
 
@@ -133,8 +136,14 @@ msgstr "자동 압축 해제"
 msgid "Avoids fragmentation on hard drives."
 msgstr "하드 디스크의 조각화를 막습니다."
 
+msgid "BDownloader is up to date ({})"
+msgstr "BDownloader가 최신 버전입니다 ({})"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "BDownloader는 절대 대신 캡차를 풀지 않습니다. 옮겨 적을 코드와 이미지는 BDownloader에 표시됩니다. \"로봇이 아닙니다\" 상자(reCAPTCHA, hCaptcha, Turnstile)는 브라우저에서만 작동합니다. BDownloader는 페이지를 열거나, 알려 주거나, 파일을 건너뜁니다. debrid 계정을 쓰면 피할 수 있습니다."
+
+msgid "BDownloader {} is available"
+msgstr "BDownloader {} 버전을 사용할 수 있습니다"
 
 msgid "Best available"
 msgstr "사용 가능한 최고 화질"
@@ -169,6 +178,9 @@ msgstr "찾아보기…"
 msgid "Cancel"
 msgstr "취소"
 
+msgid "Cannot check for updates: {}"
+msgstr "업데이트를 확인할 수 없습니다: {}"
+
 msgid "Captcha"
 msgstr "캡차"
 
@@ -190,11 +202,23 @@ msgstr "확인 후 저장"
 msgid "Check failed"
 msgstr "확인 실패"
 
+msgid "Check for updates"
+msgstr "업데이트 확인"
+
+msgid "Check for updates now"
+msgstr "지금 업데이트 확인"
+
+msgid "Check now"
+msgstr "확인"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "표시된 링크 중 오프라인, 알 수 없음, 실패 상태인 링크를 다시 확인"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "다운로드 폴더가 있는 드라이브를 확인합니다. 0이면 끕니다."
+
+msgid "Checking for updates…"
+msgstr "업데이트 확인 중…"
 
 msgid "Checking {} links again"
 msgstr "링크 {}개를 다시 확인하는 중"
@@ -237,6 +261,9 @@ msgstr "목록 비우기"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "링크 추가를 누르고 링크를 하나 이상, 또는 텍스트 덩어리를 통째로 붙여 넣으세요."
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "제목 표시줄에서 업데이트 있음을 클릭하면 변경 사항을 볼 수 있습니다."
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "Click'n'Load를 사용하면 다운로드 사이트가 링크를 BDownloader로 바로 보낼 수 있습니다. 사이트의 Click'n'Load 버튼을 누르면 링크가 링크 수집기에 나타납니다. BDownloader는 내 컴퓨터(127.0.0.1)에서만 대기하며 네트워크에는 열지 않습니다."
@@ -384,6 +411,9 @@ msgstr "다운로드 완료"
 
 msgid "Download subtitles"
 msgstr "자막 다운로드"
+
+msgid "Download the update"
+msgstr "업데이트 다운로드"
 
 msgid "Downloaded"
 msgstr "받은 양"
@@ -655,6 +685,9 @@ msgstr "프리미엄 상태와 만료일을 최신으로 유지합니다."
 msgid "Language"
 msgstr "언어"
 
+msgid "Later"
+msgstr "나중에"
+
 msgid "Launch with Windows"
 msgstr "Windows 시작 시 실행"
 
@@ -892,6 +925,9 @@ msgstr "예정"
 msgid "Port {}: {}"
 msgstr "포트 {}: {}"
 
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "포터블 버전: BDownloader를 닫은 다음 새 버전을 이 폴더에 압축 해제하세요. data 폴더는 유지됩니다."
+
 msgid "Portable mode"
 msgstr "포터블 모드"
 
@@ -1126,6 +1162,9 @@ msgstr "건너뛰기"
 msgid "Skip the file (no captcha at all)"
 msgstr "파일 건너뛰기 (캡차 전혀 없음)"
 
+msgid "Skip this version"
+msgstr "이 버전 건너뛰기"
+
 msgid "Sleep"
 msgstr "절전"
 
@@ -1246,6 +1285,9 @@ msgstr "병합한 동영상의 파일 형식. mp4는 어디서나 재생되고, 
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "처음에 파일 전체 크기를 디스크에 확보합니다. 파일이 조각나지 않고 공간이 충분한지 바로 알 수 있습니다."
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "설치 프로그램이 이 버전을 교체하며 설정, 대기열, 계정은 그대로 유지됩니다."
+
 msgid "The link grabber is empty"
 msgstr "링크 수집기가 비어 있습니다"
 
@@ -1323,6 +1365,9 @@ msgstr "완료된 RAR, ZIP, 7z 패키지의 압축을 풀고 패키지 비밀번
 
 msgid "Update"
 msgstr "업데이트"
+
+msgid "Update available"
+msgstr "업데이트 있음"
 
 msgid "Upload limit"
 msgstr "업로드 제한"
@@ -1434,6 +1479,12 @@ msgstr "같은 호스터에 프리미엄 계정과 debrid 서비스가 모두 �
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "계정이 없으면 BDownloader는 사이트 방문자처럼 백그라운드에서 받습니다. 무료 다운로드 페이지를 넘기고 사이트가 정한 대기 시간을 기다립니다(카운트다운은 목록에 표시). 사이트가 코드를 옮겨 적으라고 하면 작은 창에서 BDownloader에 입력할 수 있습니다."
+
+msgid "You have version {}."
+msgstr "현재 버전은 {}입니다."
+
+msgid "You have version {}. Released on {}."
+msgstr "현재 버전은 {}입니다. {}에 출시되었습니다."
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube 같은 사이트: 화질이나 오디오만을 고르세요. yt-dlp는 필요할 때 내려받습니다."

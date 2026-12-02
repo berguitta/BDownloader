@@ -764,6 +764,10 @@ fn wire_window(ui: &AppWindow, app: &Shared) {
     ui.on_open_help(move || run(&|app, _| app.toast(t("Documentation coming soon"))));
     let run = with(ui, app);
     ui.on_open_mini(move || run(&|app, ui| crate::mini::open(app, ui)));
+    let run = with(ui, app);
+    ui.on_update_download(move || run(&|app, ui| crate::update::download(app, ui)));
+    let run = with(ui, app);
+    ui.on_update_skip(move || run(&|app, ui| crate::update::skip(app, ui)));
 
     let s = ui.global::<SettingsState>();
     let run = with(ui, app);

@@ -96,6 +96,8 @@ the ideas that made them great and drops the weight:
   (Brazil), Dutch, Polish, Czech, Swedish, Romanian, Hungarian, Turkish,
   Russian, Ukrainian, Indonesian, Japanese, Korean, Simplified and Traditional
   Chinese.
+- **Update check**: a button in the title bar when a new version is out,
+  with its release notes; turn it off in Settings.
 - Light and dark themes, context menus in the app's style with keyboard
   navigation, tray icon with a quick menu, Windows notifications, mini window,
   portable mode.
@@ -105,8 +107,27 @@ the ideas that made them great and drops the weight:
 
 ## Getting started
 
-> **Status: v0.1.** There are no prebuilt releases yet; build from source.
-> Windows 10/11 only for now.
+> **Status: v0.1.** Windows 10/11 only for now.
+
+### Download
+
+Get the latest version from
+[Releases](https://github.com/berguitta/BDownloader/releases):
+
+- **`BDownloader-X.Y.Z-x64.msi`**: installer. Installs for your Windows
+  account only, without administrator rights, with a Start menu shortcut.
+- **`BDownloader-X.Y.Z-x64-portable.zip`**: portable copy. Unzip anywhere;
+  settings and data stay in a `data` folder next to the executable.
+
+BDownloader tells you when a new version is out (**Update available** in the
+title bar, with what changed). It never installs anything by itself, and the
+check can be turned off in **Settings → General**.
+
+Until the release files are code signed, Windows SmartScreen may warn on the
+first launch: click **More info**, then **Run anyway**. `SHA256SUMS.txt` in
+each release lets you check the files.
+
+### Build from source
 
 1. Install [Rust](https://rustup.rs) (stable, MSVC toolchain) and the
    Visual Studio Build Tools with the **Desktop development with C++**
