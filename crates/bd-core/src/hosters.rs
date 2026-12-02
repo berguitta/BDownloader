@@ -139,6 +139,50 @@ pub fn free_mode_of(url: &Url) -> Option<Free> {
     entry_of(url).map(|(_, _, free)| *free)
 }
 
+/// Resolves a known hoster link with the free mode only: no account, no
+/// debrid service. Used by the resolver as its last route and by the weekly
+/// live hoster checks (`crates/bd-core/tests/hosters_live.rs`).
+///
+/// Wait timers are honoured through `slot`. A captcha that only a browser
+/// can pass comes back as [`FreeError::Captcha`]; code captchas go to `ask`
+/// when given.
+pub async fn resolve_free(
+    url: &Url,
+    slot: &Arc<ControlSlot>,
+    reconnect: Option<&free::Reconnect>,
+    ask: Option<&free::CaptchaAsk>,
+) -> Result<Resolved, FreeError> {
+    let Some((hoster, _, free_mode)) = entry_of(url).copied() else {
+        return Err(FreeError::Other("not a known hoster link".into()));
+    };
+    if let Some(direct) = free_direct(url) {
+        return Ok(Resolved { via: format!("{hoster} (free)"), ..Resolved::direct(direct) });
+    }
+    free_flow(url, hoster, free_mode, slot, reconnect, ask).await
+}
+
+/// The free flow of one hoster, picked from its [`Free`] mode.
+async fn free_flow(
+    url: &Url,
+    hoster: &str,
+    free_mode: Free,
+    slot: &Arc<ControlSlot>,
+    reconnect: Option<&free::Reconnect>,
+    ask: Option<&free::CaptchaAsk>,
+) -> Result<Resolved, FreeError> {
+    match free_mode {
+        Free::OneFichier => free::onefichier(url, slot, reconnect).await,
+        Free::XFileSharing => free::xfilesharing(url, slot, &format!("{hoster} (free)"), ask).await,
+        Free::MediaFire => free::mediafire(url).await,
+        Free::Gofile => free::gofile(url).await,
+        Free::GoogleDrive => free::google_drive(url).await,
+        Free::Krakenfiles => free::krakenfiles(url).await,
+        Free::FuckingFast => free::fuckingfast(url).await,
+        Free::Pixeldrain | Free::Dropbox => Err(FreeError::Other("this link is not a file link".into())),
+        Free::Browser => Err(FreeError::Captcha(url.clone())),
+    }
+}
+
 /// Hosters whose links become direct without any page or account.
 fn free_direct(url: &Url) -> Option<Url> {
     match free_mode_of(url)? {
@@ -367,20 +411,8 @@ impl HosterResolver {
 
         if options.free_fallback {
             slot.set_status(Some("Free mode…"));
-            let result = match free_mode {
-                Free::OneFichier => free::onefichier(url, &slot, options.reconnect.as_ref()).await,
-                Free::XFileSharing => {
-                    let ask = self.captcha_ask(&options);
-                    free::xfilesharing(url, &slot, &format!("{hoster} (free)"), ask.as_ref()).await
-                }
-                Free::MediaFire => free::mediafire(url).await,
-                Free::Gofile => free::gofile(url).await,
-                Free::GoogleDrive => free::google_drive(url).await,
-                Free::Krakenfiles => free::krakenfiles(url).await,
-                Free::FuckingFast => free::fuckingfast(url).await,
-                Free::Pixeldrain | Free::Dropbox => Err(FreeError::Other("this link is not a file link".into())),
-                Free::Browser => Err(FreeError::Captcha(url.clone())),
-            };
+            let ask = self.captcha_ask(&options);
+            let result = free_flow(url, hoster, free_mode, &slot, options.reconnect.as_ref(), ask.as_ref()).await;
             slot.set_status(None);
             match result {
                 Ok(resolved) => return Ok(resolved),
