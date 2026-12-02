@@ -12,7 +12,7 @@
 //! `BD_SNAPSHOT_SIZE` (`1440x900`), `BD_SNAPSHOT_TORRENT` (sample swarm details
 //! for a selected torrent job, so the detail pane can be checked offline),
 //! `BD_SNAPSHOT_KEYS` (keys pressed halfway through, comma-separated: a chord
-//! such as `Control+K` or `Down`, or plain text to type, e.g. `Control+K,pau`).
+//! such as `Control+K` or `Down`, or plain text to type, e.g. `Control+K,pau`),
 //! `BD_SNAPSHOT_UPDATE` (the "Update available" dialog with a sample release).
 
 use std::path::PathBuf;

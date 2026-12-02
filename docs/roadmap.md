@@ -8,9 +8,14 @@ discuss or claim one.
 
 ## Now: make the project easy to contribute to and to use
 
-- [ ] **Prebuilt Windows releases** from CI (zip and installer), so users do
-      not need Rust.
-- [ ] **Update check** in the app (opt-in), pointing to new releases.
+- [x] **Prebuilt Windows releases** from CI (zip and installer), so users do
+      not need Rust. See [releasing.md](releasing.md).
+- [x] **Update check** in the app (can be turned off), pointing to new
+      releases.
+- [ ] **Code signing certificate** for the release files, so SmartScreen
+      stops warning (the workflow is ready, see [releasing.md](releasing.md#code-signing)).
+- [ ] **Install updates from the app**: download the installer and run it,
+      once releases are signed.
 - [ ] **Per-hoster fixtures**: a small saved HTML page for each free flow,
       tested offline in CI, so a site change shows up as a failing test.
 - [ ] **Hoster status table** in the docs, generated from `HOSTERS`
