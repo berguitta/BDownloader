@@ -1,6 +1,6 @@
 // BDownloader main window: custom title bar, sidebar, pages, status bar.
 
-import { ComboBox, TextEdit, LineEdit, Palette } from "std-widgets.slint";
+import { ComboBox, TextEdit, LineEdit, Palette, ScrollView } from "std-widgets.slint";
 import { Theme, Icons, Icon } from "theme.slint";
 import { Btn, IconBtn, NavItem, HLine, Tooltip, TipArea } from "widgets.slint";
 import { MenuState, MenuEntry, ContextMenuOverlay } from "menu.slint";
@@ -102,6 +102,61 @@ component InputDialog inherits Rectangle {
         }
     }
     init => { field.focus(); }
+}
+
+// "Update available": the new version, its release notes and a download
+// button. Nothing is installed by the app itself.
+component UpdateDialog inherits Rectangle {
+    in property <string> version;
+    in property <string> subtitle;
+    in property <string> notes;
+    in property <string> hint;
+    callback download();
+    callback skip();
+    callback later();
+    background: #00000066;
+    TouchArea {}
+    Rectangle {
+        width: min(560px, parent.width - 32px);
+        height: min(480px, parent.height - 32px);
+        border-radius: 12px;
+        border-width: 1px;
+        border-color: Theme.ln;
+        background: Theme.win;
+        drop-shadow-blur: 30px;
+        drop-shadow-color: #00000055;
+        VerticalLayout {
+            padding: 16px;
+            spacing: 10px;
+            Text { text: @tr("BDownloader {} is available", root.version); font-size: 16px; font-weight: 600; color: Theme.ink; wrap: word-wrap; }
+            Text { text: root.subtitle; color: Theme.mut; font-size: 12.5px; wrap: word-wrap; }
+            Rectangle {
+                vertical-stretch: 1;
+                border-radius: 8px;
+                border-width: 1px;
+                border-color: Theme.ln;
+                background: Theme.chr;
+                clip: true;
+                notes-view := ScrollView {
+                    content-width: self.visible-width;
+                    content-height: notes-layout.preferred-height;
+                    notes-layout := VerticalLayout {
+                        width: notes-view.visible-width;
+                        padding: 12px;
+                        Text { text: root.notes; color: Theme.ink; font-size: 13px; wrap: word-wrap; }
+                    }
+                }
+            }
+            Text { text: root.hint; color: Theme.mut; font-size: 12px; wrap: word-wrap; }
+            HorizontalLayout {
+                spacing: 8px;
+                Btn { text: @tr("Skip this version"); clicked => { root.skip(); } }
+                Rectangle { horizontal-stretch: 1; }
+                Btn { text: @tr("Later"); clicked => { root.later(); } }
+                Btn { primary: true; icon: Icons.dl; text: @tr("Download the update"); clicked => { root.download(); } }
+            }
+        }
+    }
 }
 
 // One character of a code captcha, drawn where the site places it.
@@ -321,6 +376,16 @@ export component AppWindow inherits Window {
     callback add-dialog-edited(string);
     callback add-dialog-confirm(string);
 
+    // A newer release found on GitHub (see src/update.rs).
+    in property <bool> update-available;
+    in-out property <bool> update-dialog-open;
+    in property <string> update-version;
+    in property <string> update-subtitle;
+    in property <string> update-notes;
+    in property <string> update-hint;
+    callback update-download();
+    callback update-skip();
+
     in-out property <bool> input-open;
     in property <string> input-title;
     in property <string> input-hint;
@@ -401,6 +466,19 @@ export component AppWindow inherits Window {
                     Text { text: "BDownloader"; font-size: 14px; font-weight: 700; vertical-alignment: center; color: Theme.ink; }
                 }
                 Text { text: "v" + root.version; font-size: 12px; color: Theme.mut; vertical-alignment: center; }
+                if root.update-available: VerticalLayout {
+                    alignment: center;
+                    horizontal-stretch: 0;
+                    Btn {
+                        horizontal-stretch: 0;
+                        small: true;
+                        primary: true;
+                        icon: Icons.dl;
+                        text: @tr("Update available");
+                        tooltip: @tr("BDownloader {} is available", root.update-version);
+                        clicked => { root.update-dialog-open = true; }
+                    }
+                }
                 Rectangle { horizontal-stretch: 1; }
                 VerticalLayout { alignment: center; IconBtn { size: 30px; icon: Icons.mini; tooltip: @tr("Mini mode"); clicked => { root.open-mini(); } } }
                 VerticalLayout { alignment: center; IconBtn { size: 30px; icon: Icons.help; tooltip: @tr("Help and documentation"); clicked => { root.open-help(); } } }
@@ -581,6 +659,18 @@ export component AppWindow inherits Window {
         value <=> root.input-value;
         confirm(v) => { root.input-open = false; root.input-confirm(v); }
         cancel => { root.input-open = false; }
+    }
+
+    if root.update-dialog-open: UpdateDialog {
+        width: 100%;
+        height: 100%;
+        version: root.update-version;
+        subtitle: root.update-subtitle;
+        notes: root.update-notes;
+        hint: root.update-hint;
+        download => { root.update-download(); }
+        skip => { root.update-skip(); }
+        later => { root.update-dialog-open = false; }
     }
 
     if root.captcha-open: CaptchaDialog {

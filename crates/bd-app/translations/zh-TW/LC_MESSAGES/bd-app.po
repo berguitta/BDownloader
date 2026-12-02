@@ -118,6 +118,9 @@ msgstr "壓縮檔密碼"
 msgid "Archive queue"
 msgstr "壓縮檔佇列"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "每天檢查一次 GitHub。未經您同意，不會下載或安裝任何內容。"
+
 msgid "Audio only"
 msgstr "僅音訊"
 
@@ -133,8 +136,14 @@ msgstr "自動解壓縮"
 msgid "Avoids fragmentation on hard drives."
 msgstr "避免傳統硬碟產生碎片。"
 
+msgid "BDownloader is up to date ({})"
+msgstr "BDownloader 已是最新版本（{}）"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "BDownloader 絕不會替你破解驗證碼。需要輸入的驗證碼和圖片會顯示在 BDownloader 中。「我不是機器人」方塊（reCAPTCHA、hCaptcha、Turnstile）只能在瀏覽器中完成：BDownloader 會開啟頁面、通知你，或略過該檔案。使用 debrid 帳號即可避開它們。"
+
+msgid "BDownloader {} is available"
+msgstr "BDownloader {} 已發布"
 
 msgid "Best available"
 msgstr "最佳可用"
@@ -169,6 +178,9 @@ msgstr "瀏覽…"
 msgid "Cancel"
 msgstr "取消"
 
+msgid "Cannot check for updates: {}"
+msgstr "無法檢查更新：{}"
+
 msgid "Captcha"
 msgstr "驗證碼"
 
@@ -190,11 +202,23 @@ msgstr "檢查並儲存"
 msgid "Check failed"
 msgstr "檢查失敗"
 
+msgid "Check for updates"
+msgstr "檢查更新"
+
+msgid "Check for updates now"
+msgstr "立即檢查更新"
+
+msgid "Check now"
+msgstr "檢查"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "重新檢查目前顯示的離線、未知或失敗連結"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "在下載資料夾所在磁碟上檢查。0 表示關閉。"
+
+msgid "Checking for updates…"
+msgstr "正在檢查更新…"
 
 msgid "Checking {} links again"
 msgstr "正在重新檢查 {} 個連結"
@@ -237,6 +261,9 @@ msgstr "清空清單"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "按一下「新增連結」，貼上一個或多個連結，或整段文字。"
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "按一下標題列中的「有可用的更新」查看更新內容。"
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "Click'n'Load 讓下載網站把連結直接傳給 BDownloader：按下網站上的 Click'n'Load 按鈕後，連結會出現在連結收集器中。BDownloader 只在你自己的電腦（127.0.0.1）上監聽，從不在網路上監聽。"
@@ -384,6 +411,9 @@ msgstr "下載完成"
 
 msgid "Download subtitles"
 msgstr "下載字幕"
+
+msgid "Download the update"
+msgstr "下載更新"
 
 msgid "Downloaded"
 msgstr "已下載"
@@ -655,6 +685,9 @@ msgstr "讓進階會員狀態與到期日保持最新。"
 msgid "Language"
 msgstr "語言"
 
+msgid "Later"
+msgstr "稍後"
+
 msgid "Launch with Windows"
 msgstr "隨 Windows 啟動"
 
@@ -892,6 +925,9 @@ msgstr "規劃中"
 msgid "Port {}: {}"
 msgstr "連接埠 {}：{}"
 
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "可攜版：關閉 BDownloader，然後將新版本解壓縮到此資料夾。data 資料夾會保留。"
+
 msgid "Portable mode"
 msgstr "可攜模式"
 
@@ -1126,6 +1162,9 @@ msgstr "略過"
 msgid "Skip the file (no captcha at all)"
 msgstr "略過檔案（完全不處理驗證碼）"
 
+msgid "Skip this version"
+msgstr "略過此版本"
+
 msgid "Sleep"
 msgstr "睡眠"
 
@@ -1246,6 +1285,9 @@ msgstr "合併後影片的檔案格式。mp4 到處都能播放；mkv 支援更�
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "一開始就在磁碟上預留完整檔案大小：檔案不會產生碎片，也能立即知道空間是否足夠。"
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "安裝程式會取代此版本，並保留您的設定、佇列和帳號。"
+
 msgid "The link grabber is empty"
 msgstr "連結收集器是空的"
 
@@ -1323,6 +1365,9 @@ msgstr "解壓縮已完成的 RAR、ZIP 和 7z 封包，嘗試封包密碼與你
 
 msgid "Update"
 msgstr "更新"
+
+msgid "Update available"
+msgstr "有可用的更新"
 
 msgid "Upload limit"
 msgstr "上傳限制"
@@ -1434,6 +1479,12 @@ msgstr "同一空間同時有進階帳號與 debrid 服務時，優先使用 deb
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "沒有帳號時，BDownloader 會像網站訪客一樣在背景下載：點過免費下載頁面並等待網站規定的時間（倒數會顯示在清單中）。當網站要求輸入驗證碼時，會跳出小視窗讓你在 BDownloader 中輸入。"
+
+msgid "You have version {}."
+msgstr "您的版本為 {}。"
+
+msgid "You have version {}. Released on {}."
+msgstr "您的版本為 {}。發布於 {}。"
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube 與類似網站：選擇畫質或僅音訊。yt-dlp 會在需要時取得。"
