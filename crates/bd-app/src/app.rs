@@ -66,6 +66,11 @@ pub enum UiMsg {
     /// Links from the command line or from a second launch (magnet link,
     /// .torrent file). Empty: just show the window.
     Launch(Vec<String>),
+    /// Answer of an update check; `manual` when asked from Settings.
+    Update {
+        result: Result<Option<bd_core::update::Release>, String>,
+        manual: bool,
+    },
 }
 
 /// One archive on the Extraction screen.
@@ -134,6 +139,8 @@ pub struct App {
     pub awake: bool,
     pub mini: Option<crate::MiniWindow>,
     pub captchas: crate::captcha::Queue,
+    /// Update check state and the newer release, if any.
+    pub update: crate::update::State,
 }
 
 impl App {
@@ -424,6 +431,7 @@ impl App {
     /// Every ten seconds: scheduler, free disk space, accounts, anti-standby.
     fn slow_tick(&mut self) {
         crate::scheduler::tick(self);
+        crate::update::tick(self);
 
         let min_gb = self.settings.number("min-free", 5).max(0) as u64;
         let downloading = self.jobs.iter().any(|j| j.state == JobState::Downloading);
@@ -1159,6 +1167,7 @@ impl App {
                     crate::actions::send_event(self, "extracted", &package, "", &package, false);
                 }
                 UiMsg::Launch(items) => self.launched(ui, &items),
+                UiMsg::Update { result, manual } => crate::update::handle(self, ui, result, manual),
                 UiMsg::Toast(text, false) => self.toast(text),
                 UiMsg::Toast(text, true) => self.toast_error(text),
                 UiMsg::Captcha(request, reply) => crate::captcha::push(self, ui, request, reply),

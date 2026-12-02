@@ -118,6 +118,9 @@ msgstr "Heslo archivu"
 msgid "Archive queue"
 msgstr "Fronta archivů"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "Jednou denně se zeptá GitHubu. Bez vás se nic nestahuje ani neinstaluje."
+
 msgid "Audio only"
 msgstr "Jen zvuk"
 
@@ -133,8 +136,14 @@ msgstr "Automatické rozbalování"
 msgid "Avoids fragmentation on hard drives."
 msgstr "Zabraňuje fragmentaci na pevných discích."
 
+msgid "BDownloader is up to date ({})"
+msgstr "BDownloader je aktuální ({})"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "BDownloader za vás nikdy captchu neřeší. Kódy a obrázky k opsání se zobrazují v BDownloaderu. Políčka „Nejsem robot“ (reCAPTCHA, hCaptcha, Turnstile) fungují jen v prohlížeči: BDownloader otevře stránku, upozorní vás, nebo soubor přeskočí. Účet debrid se jim vyhne."
+
+msgid "BDownloader {} is available"
+msgstr "Je k dispozici BDownloader {}"
 
 msgid "Best available"
 msgstr "Nejlepší dostupná"
@@ -172,6 +181,9 @@ msgstr "Procházet…"
 msgid "Cancel"
 msgstr "Zrušit"
 
+msgid "Cannot check for updates: {}"
+msgstr "Nelze zkontrolovat aktualizace: {}"
+
 msgid "Captcha"
 msgstr "Captcha"
 
@@ -193,11 +205,23 @@ msgstr "Ověřit a uložit"
 msgid "Check failed"
 msgstr "Kontrola selhala"
 
+msgid "Check for updates"
+msgstr "Kontrolovat aktualizace"
+
+msgid "Check for updates now"
+msgstr "Zkontrolovat aktualizace nyní"
+
+msgid "Check now"
+msgstr "Zkontrolovat"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "Znovu zkontrolovat zobrazené odkazy, které jsou offline, neznámé nebo selhaly"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "Kontroluje se na disku složky pro stahování. 0 vypne."
+
+msgid "Checking for updates…"
+msgstr "Hledání aktualizací…"
 
 msgid "Checking {} links again"
 msgstr "Opětovná kontrola odkazů: {}"
@@ -240,6 +264,9 @@ msgstr "Vymazat seznam"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "Klikněte na Přidat odkazy a vložte jeden či více odkazů nebo celý blok textu."
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "Klikněte v záhlaví okna na Je k dispozici aktualizace a uvidíte, co je nového."
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "Click'n'Load umožňuje stránkám se soubory posílat odkazy přímo do BDownloaderu: když kliknete na tlačítko Click'n'Load na stránce, odkazy se objeví ve sběrači odkazů. BDownloader naslouchá jen na vašem počítači (127.0.0.1), nikdy v síti."
@@ -384,6 +411,9 @@ msgstr "Stahování dokončeno"
 
 msgid "Download subtitles"
 msgstr "Stáhnout titulky"
+
+msgid "Download the update"
+msgstr "Stáhnout aktualizaci"
 
 msgid "Downloaded"
 msgstr "Staženo"
@@ -652,6 +682,9 @@ msgstr "Udržuje aktuální stav premium a datum vypršení."
 msgid "Language"
 msgstr "Jazyk"
 
+msgid "Later"
+msgstr "Později"
+
 msgid "Launch with Windows"
 msgstr "Spouštět s Windows"
 
@@ -892,6 +925,9 @@ msgstr "Plánováno"
 msgid "Port {}: {}"
 msgstr "Port {}: {}"
 
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "Přenosná verze: zavřete BDownloader a rozbalte novou verzi do této složky. Složka data zůstane zachována."
+
 msgid "Portable mode"
 msgstr "Přenosný režim"
 
@@ -1129,6 +1165,9 @@ msgstr "Přeskočit"
 msgid "Skip the file (no captcha at all)"
 msgstr "Přeskočit soubor (žádná captcha)"
 
+msgid "Skip this version"
+msgstr "Přeskočit tuto verzi"
+
 msgid "Sleep"
 msgstr "Uspat"
 
@@ -1249,6 +1288,9 @@ msgstr "Formát spojených videí. mp4 přehraje cokoli; mkv podporuje více zvu
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "Celá velikost souboru se na začátku rezervuje na disku: soubor se nefragmentuje a hned víte, zda je dost místa."
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "Instalátor nahradí tuto verzi a zachová vaše nastavení, frontu a účty."
+
 msgid "The link grabber is empty"
 msgstr "Sběrač odkazů je prázdný"
 
@@ -1326,6 +1368,9 @@ msgstr "Rozbalí dokončené balíky RAR, ZIP a 7z, zkusí heslo balíku a váš
 
 msgid "Update"
 msgstr "Aktualizovat"
+
+msgid "Update available"
+msgstr "Je k dispozici aktualizace"
 
 msgid "Upload limit"
 msgstr "Limit odesílání"
@@ -1437,6 +1482,12 @@ msgstr "Máte-li účet premium i službu debrid pro stejné úložiště, použ
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "Bez účtu stahuje BDownloader na pozadí jako návštěvník stránky: proklikává bezplatné stahovací stránky a čeká vynucené doby (odpočet je vidět v seznamu). Když stránka žádá opsat kód, malé okno vám ho dovolí zadat v BDownloaderu."
+
+msgid "You have version {}."
+msgstr "Máte verzi {}."
+
+msgid "You have version {}. Released on {}."
+msgstr "Máte verzi {}. Vydána {}."
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube a podobné weby: zvolte kvalitu nebo jen zvuk. yt-dlp se stáhne, když je potřeba."

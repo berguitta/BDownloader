@@ -118,6 +118,9 @@ msgstr "Arkivlösenord"
 msgid "Archive queue"
 msgstr "Arkivkö"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "Frågar GitHub en gång om dagen. Inget laddas ner eller installeras utan dig."
+
 msgid "Audio only"
 msgstr "Endast ljud"
 
@@ -133,8 +136,14 @@ msgstr "Automatisk uppackning"
 msgid "Avoids fragmentation on hard drives."
 msgstr "Undviker fragmentering på hårddiskar."
 
+msgid "BDownloader is up to date ({})"
+msgstr "BDownloader är uppdaterat ({})"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "BDownloader löser aldrig en captcha åt dig. Koder och bilder att skriva av visas i BDownloader. Rutorna ”Jag är inte en robot” (reCAPTCHA, hCaptcha, Turnstile) fungerar bara i en webbläsare: BDownloader öppnar sidan, meddelar dig eller hoppar över filen. Ett debrid-konto undviker dem."
+
+msgid "BDownloader {} is available"
+msgstr "BDownloader {} finns tillgänglig"
 
 msgid "Best available"
 msgstr "Bästa tillgängliga"
@@ -172,6 +181,9 @@ msgstr "Bläddra…"
 msgid "Cancel"
 msgstr "Avbryt"
 
+msgid "Cannot check for updates: {}"
+msgstr "Kan inte söka efter uppdateringar: {}"
+
 msgid "Captcha"
 msgstr "Captcha"
 
@@ -193,11 +205,23 @@ msgstr "Kontrollera och spara"
 msgid "Check failed"
 msgstr "Kontrollen misslyckades"
 
+msgid "Check for updates"
+msgstr "Sök efter uppdateringar"
+
+msgid "Check for updates now"
+msgstr "Sök efter uppdateringar nu"
+
+msgid "Check now"
+msgstr "Kontrollera"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "Kontrollera visade länkar som är offline, okända eller misslyckade igen"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "Kontrolleras på nedladdningsmappens enhet. 0 stänger av."
+
+msgid "Checking for updates…"
+msgstr "Söker efter uppdateringar…"
 
 msgid "Checking {} links again"
 msgstr "Kontrollerar {} länkar igen"
@@ -240,6 +264,9 @@ msgstr "Töm listan"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "Klicka på Lägg till länkar och klistra in en eller flera länkar, eller ett helt textblock."
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "Klicka på Uppdatering tillgänglig i namnlisten för att se vad som är nytt."
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "Med Click'n'Load kan nedladdningssajter skicka sina länkar direkt till BDownloader: när du klickar på sajtens Click'n'Load-knapp visas länkarna i länkinsamlaren. BDownloader lyssnar bara på din egen dator (127.0.0.1), aldrig på nätverket."
@@ -384,6 +411,9 @@ msgstr "Nedladdningen klar"
 
 msgid "Download subtitles"
 msgstr "Ladda ner undertexter"
+
+msgid "Download the update"
+msgstr "Ladda ner uppdateringen"
 
 msgid "Downloaded"
 msgstr "Nedladdat"
@@ -652,6 +682,9 @@ msgstr "Håller premiumstatus och utgångsdatum uppdaterade."
 msgid "Language"
 msgstr "Språk"
 
+msgid "Later"
+msgstr "Senare"
+
 msgid "Launch with Windows"
 msgstr "Starta med Windows"
 
@@ -892,6 +925,9 @@ msgstr "Planerad"
 msgid "Port {}: {}"
 msgstr "Port {}: {}"
 
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "Portabel kopia: stäng BDownloader och packa upp den nya versionen i den här mappen. Mappen data behålls."
+
 msgid "Portable mode"
 msgstr "Portabelt läge"
 
@@ -1129,6 +1165,9 @@ msgstr "Hoppa över"
 msgid "Skip the file (no captcha at all)"
 msgstr "Hoppa över filen (ingen captcha alls)"
 
+msgid "Skip this version"
+msgstr "Hoppa över den här versionen"
+
 msgid "Sleep"
 msgstr "Strömsparläge"
 
@@ -1249,6 +1288,9 @@ msgstr "Filformatet för sammanslagna videor. mp4 spelas överallt; mkv stöder 
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "Hela filstorleken reserveras på disken från början: filen fragmenteras inte och du vet direkt om det finns tillräckligt med utrymme."
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "Installationsprogrammet ersätter den här versionen och behåller dina inställningar, din kö och dina konton."
+
 msgid "The link grabber is empty"
 msgstr "Länkinsamlaren är tom"
 
@@ -1326,6 +1368,9 @@ msgstr "Packar upp färdiga RAR-, ZIP- och 7z-paket och prövar paketets löseno
 
 msgid "Update"
 msgstr "Uppdatera"
+
+msgid "Update available"
+msgstr "Uppdatering tillgänglig"
 
 msgid "Upload limit"
 msgstr "Uppladdningsgräns"
@@ -1437,6 +1482,12 @@ msgstr "Med både ett premiumkonto och en debrid-tjänst för samma värd, anvä
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "Utan konto laddar BDownloader ner som en besökare på sajten, i bakgrunden: den klickar sig igenom gratissidorna och väntar ut sajtens väntetider (nedräkningen syns i listan). När sajten ber dig skriva av en kod kan du skriva in den i ett litet fönster i BDownloader."
+
+msgid "You have version {}."
+msgstr "Du har version {}."
+
+msgid "You have version {}. Released on {}."
+msgstr "Du har version {}. Släppt {}."
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube och liknande sajter: välj kvalitet eller endast ljud. yt-dlp hämtas vid behov."

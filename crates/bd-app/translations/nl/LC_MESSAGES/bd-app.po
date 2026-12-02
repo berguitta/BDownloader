@@ -118,6 +118,9 @@ msgstr "Archiefwachtwoord"
 msgid "Archive queue"
 msgstr "Archiefwachtrij"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "Vraagt GitHub één keer per dag. Er wordt niets gedownload of geïnstalleerd zonder jou."
+
 msgid "Audio only"
 msgstr "Alleen audio"
 
@@ -133,8 +136,14 @@ msgstr "Automatisch uitpakken"
 msgid "Avoids fragmentation on hard drives."
 msgstr "Voorkomt fragmentatie op harde schijven."
 
+msgid "BDownloader is up to date ({})"
+msgstr "BDownloader is up-to-date ({})"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "BDownloader lost nooit een captcha voor je op. Over te typen codes en afbeeldingen worden in BDownloader getoond. De „Ik ben geen robot”-vakjes (reCAPTCHA, hCaptcha, Turnstile) werken alleen in een browser: BDownloader opent de pagina, waarschuwt je of slaat het bestand over. Een debrid-account vermijdt ze."
+
+msgid "BDownloader {} is available"
+msgstr "BDownloader {} is beschikbaar"
 
 msgid "Best available"
 msgstr "Beste beschikbare"
@@ -172,6 +181,9 @@ msgstr "Bladeren…"
 msgid "Cancel"
 msgstr "Annuleren"
 
+msgid "Cannot check for updates: {}"
+msgstr "Kan niet op updates controleren: {}"
+
 msgid "Captcha"
 msgstr "Captcha"
 
@@ -193,11 +205,23 @@ msgstr "Controleren en opslaan"
 msgid "Check failed"
 msgstr "Controle mislukt"
 
+msgid "Check for updates"
+msgstr "Op updates controleren"
+
+msgid "Check for updates now"
+msgstr "Nu op updates controleren"
+
+msgid "Check now"
+msgstr "Nu controleren"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "Getoonde links die offline, onbekend of mislukt zijn opnieuw controleren"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "Gecontroleerd op de schijf van de downloadmap. 0 zet het uit."
+
+msgid "Checking for updates…"
+msgstr "Zoeken naar updates…"
 
 msgid "Checking {} links again"
 msgstr "{} links worden opnieuw gecontroleerd"
@@ -240,6 +264,9 @@ msgstr "Lijst leegmaken"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "Klik op Links toevoegen en plak een of meer links, of een heel blok tekst."
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "Klik in de titelbalk op Update beschikbaar om te zien wat er nieuw is."
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "Met Click'n'Load sturen downloadsites hun links rechtstreeks naar BDownloader: als je op de Click'n'Load-knop van de site klikt, verschijnen de links in de linkverzamelaar. BDownloader luistert alleen op je eigen computer (127.0.0.1), nooit op het netwerk."
@@ -384,6 +411,9 @@ msgstr "Download voltooid"
 
 msgid "Download subtitles"
 msgstr "Ondertitels downloaden"
+
+msgid "Download the update"
+msgstr "Update downloaden"
 
 msgid "Downloaded"
 msgstr "Gedownload"
@@ -652,6 +682,9 @@ msgstr "Houdt de premiumstatus en vervaldatum bij."
 msgid "Language"
 msgstr "Taal"
 
+msgid "Later"
+msgstr "Later"
+
 msgid "Launch with Windows"
 msgstr "Starten met Windows"
 
@@ -892,6 +925,9 @@ msgstr "Gepland"
 msgid "Port {}: {}"
 msgstr "Poort {}: {}"
 
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "Draagbare versie: sluit BDownloader en pak de nieuwe versie uit in deze map. De map data blijft behouden."
+
 msgid "Portable mode"
 msgstr "Draagbare modus"
 
@@ -1129,6 +1165,9 @@ msgstr "Overslaan"
 msgid "Skip the file (no captcha at all)"
 msgstr "Bestand overslaan (helemaal geen captcha)"
 
+msgid "Skip this version"
+msgstr "Deze versie overslaan"
+
 msgid "Sleep"
 msgstr "Slaapstand"
 
@@ -1249,6 +1288,9 @@ msgstr "Het bestandsformaat van samengevoegde video's. mp4 speelt overal af; mkv
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "De volledige bestandsgrootte wordt bij het begin op de schijf gereserveerd: het bestand raakt niet gefragmenteerd en je weet meteen of er genoeg ruimte is."
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "Het installatieprogramma vervangt deze versie en behoudt je instellingen, wachtrij en accounts."
+
 msgid "The link grabber is empty"
 msgstr "De linkverzamelaar is leeg"
 
@@ -1326,6 +1368,9 @@ msgstr "Pakt voltooide RAR-, ZIP- en 7z-pakketten uit en probeert het pakketwach
 
 msgid "Update"
 msgstr "Bijwerken"
+
+msgid "Update available"
+msgstr "Update beschikbaar"
 
 msgid "Upload limit"
 msgstr "Uploadlimiet"
@@ -1437,6 +1482,12 @@ msgstr "Met zowel een premiumaccount als een debrid-dienst voor dezelfde hoster 
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "Zonder account downloadt BDownloader op de achtergrond als een bezoeker van de site: het klikt door de gratis downloadpagina's en wacht de opgelegde tijden af (het aftellen staat in de lijst). Als de site vraagt een code over te typen, kun je die in een klein venster in BDownloader invoeren."
+
+msgid "You have version {}."
+msgstr "Je hebt versie {}."
+
+msgid "You have version {}. Released on {}."
+msgstr "Je hebt versie {}. Uitgebracht op {}."
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube en vergelijkbare sites: kies de kwaliteit of alleen audio. yt-dlp wordt opgehaald wanneer nodig."
