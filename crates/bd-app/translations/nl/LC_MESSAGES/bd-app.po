@@ -325,9 +325,6 @@ msgstr "Kopieer links waar dan ook, plak een blok tekst of gebruik Click'n'Load:
 msgid "Core"
 msgstr "Kern"
 
-msgid "Create a folder per package"
-msgstr "Een map per pakket maken"
-
 msgid "Custom command"
 msgstr "Eigen opdracht"
 
@@ -516,9 +513,6 @@ msgstr "Map- en lijstontsleutelaars"
 
 msgid "Follow Windows"
 msgstr "Zoals Windows"
-
-msgid "For packages with several files."
-msgstr "Voor pakketten met meerdere bestanden."
 
 msgid "Force start"
 msgstr "Starten forceren"
@@ -1644,4 +1638,34 @@ msgstr "{} van {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} van {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "Altijd, ook bij één bestand"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Klik om op te slaan in een submap met de pakketnaam."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Elk pakket kan nog in de linkverzamelaar worden omgezet."
+
+msgid "Never"
+msgstr "Nooit"
+
+msgid "Package name"
+msgstr "Pakketnaam"
+
+msgid "Packages with several files"
+msgstr "Pakketten met meerdere bestanden"
+
+msgid "Rename package…"
+msgstr "Pakket hernoemen…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Elk pakket opslaan in een submap met zijn naam"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Opgeslagen in een submap met de pakketnaam. Klik om direct in de map op te slaan."
+
+msgid "Sub-folder named after the package"
+msgstr "Submap met de pakketnaam"
 

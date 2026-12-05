@@ -325,9 +325,6 @@ msgstr "Copiază linkuri oriunde, lipește un bloc de text sau folosește Click'
 msgid "Core"
 msgstr "Nucleu"
 
-msgid "Create a folder per package"
-msgstr "Creează un folder pentru fiecare pachet"
-
 msgid "Custom command"
 msgstr "Comandă personalizată"
 
@@ -516,9 +513,6 @@ msgstr "Decodoare de foldere și liste"
 
 msgid "Follow Windows"
 msgstr "Ca Windows"
-
-msgid "For packages with several files."
-msgstr "Pentru pachete cu mai multe fișiere."
 
 msgid "Force start"
 msgstr "Forțează pornirea"
@@ -1647,4 +1641,34 @@ msgstr "{} din {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} din {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "Mereu, și pentru un singur fișier"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Faceți clic pentru a salva într-un subfolder cu numele pachetului."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Fiecare pachet poate fi schimbat în colectorul de linkuri."
+
+msgid "Never"
+msgstr "Niciodată"
+
+msgid "Package name"
+msgstr "Numele pachetului"
+
+msgid "Packages with several files"
+msgstr "Pachete cu mai multe fișiere"
+
+msgid "Rename package…"
+msgstr "Redenumire pachet…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Salvează fiecare pachet într-un subfolder cu numele lui"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Salvat într-un subfolder cu numele pachetului. Faceți clic pentru a salva direct în folder."
+
+msgid "Sub-folder named after the package"
+msgstr "Subfolder cu numele pachetului"
 

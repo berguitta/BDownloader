@@ -82,6 +82,40 @@ struct Inner {
     passwords: Vec<(String, String)>,
     /// Save folder chosen for a package in the grabber.
     folders: Vec<(String, PathBuf)>,
+    /// Sub-folder switch the user flipped for a package; other packages
+    /// follow the [`SubfolderRule`].
+    subfolders: Vec<(String, bool)>,
+}
+
+/// When a package is saved in a sub-folder named after it.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SubfolderRule {
+    Never,
+    /// Only packages with several files (parts of one release, a folder link).
+    #[default]
+    SeveralFiles,
+    /// Every package, a single file too.
+    Always,
+}
+
+impl SubfolderRule {
+    /// Reads the `package-folders` setting value ("never", "several",
+    /// "always").
+    pub fn from_setting(value: &str) -> Self {
+        match value {
+            "never" => SubfolderRule::Never,
+            "always" => SubfolderRule::Always,
+            _ => SubfolderRule::SeveralFiles,
+        }
+    }
+
+    fn applies(self, files: usize) -> bool {
+        match self {
+            SubfolderRule::Never => false,
+            SubfolderRule::SeveralFiles => files > 1,
+            SubfolderRule::Always => true,
+        }
+    }
 }
 
 /// Limits for the background checks.
@@ -433,6 +467,21 @@ impl Grabber {
         for link in inner.links.iter_mut().filter(|l| l.package == old) {
             link.package = new.to_owned();
         }
+        // Password, folder and sub-folder choice follow the new name.
+        if old != new {
+            inner.passwords.retain(|(p, _)| p != new);
+            inner.folders.retain(|(p, _)| p != new);
+            inner.subfolders.retain(|(p, _)| p != new);
+            for (p, _) in inner.passwords.iter_mut().filter(|(p, _)| p == old) {
+                *p = new.to_owned();
+            }
+            for (p, _) in inner.folders.iter_mut().filter(|(p, _)| p == old) {
+                *p = new.to_owned();
+            }
+            for (p, _) in inner.subfolders.iter_mut().filter(|(p, _)| p == old) {
+                *p = new.to_owned();
+            }
+        }
         inner.revision += 1;
     }
 
@@ -461,6 +510,42 @@ impl Grabber {
 
     pub fn package_folder(&self, package: &str) -> Option<PathBuf> {
         self.lock().folders.iter().find(|(p, _)| p == package).map(|(_, f)| f.clone())
+    }
+
+    /// Saves a package in a sub-folder named after it, or not, whatever the
+    /// [`SubfolderRule`] says.
+    pub fn set_package_subfolder(&self, package: &str, on: bool) {
+        let mut inner = self.lock();
+        inner.subfolders.retain(|(p, _)| p != package);
+        inner.subfolders.push((package.to_owned(), on));
+        inner.revision += 1;
+    }
+
+    /// Whether a package goes to a sub-folder named after it.
+    pub fn package_subfolder(&self, package: &str, rule: SubfolderRule) -> bool {
+        Self::uses_subfolder(&self.lock(), package, rule)
+    }
+
+    /// Folder the files of a package are saved to: its own folder or `root`,
+    /// plus a sub-folder named after the package when it uses one.
+    pub fn package_dir(&self, package: &str, root: &Path, rule: SubfolderRule) -> PathBuf {
+        Self::dir_of(&self.lock(), package, root, rule)
+    }
+
+    fn uses_subfolder(inner: &Inner, package: &str, rule: SubfolderRule) -> bool {
+        match inner.subfolders.iter().find(|(p, _)| p == package) {
+            Some((_, on)) => *on,
+            None => rule.applies(inner.links.iter().filter(|l| l.package == package).count()),
+        }
+    }
+
+    fn dir_of(inner: &Inner, package: &str, root: &Path, rule: SubfolderRule) -> PathBuf {
+        let base = inner.folders.iter().find(|(p, _)| p == package).map(|(_, f)| f.as_path()).unwrap_or(root);
+        if Self::uses_subfolder(inner, package, rule) {
+            base.join(subfolder_name(package))
+        } else {
+            base.to_path_buf()
+        }
     }
 
     pub fn remove(&self, ids: &[GrabId]) {
@@ -494,30 +579,21 @@ impl Grabber {
     }
 
     /// Takes the selected links that `visible` keeps out of the grabber as
-    /// jobs. A package with its own folder goes there; otherwise packages with
-    /// several files get their own sub-folder of `root`.
+    /// jobs, saved to [`Grabber::package_dir`].
     pub fn take_selected(
         &self,
         root: &Path,
-        folder_per_package: bool,
+        rule: SubfolderRule,
         visible: &dyn Fn(&GrabbedLink) -> bool,
     ) -> Vec<JobSpec> {
         let mut inner = self.lock();
-        let counts = |package: &str, links: &[GrabbedLink]| links.iter().filter(|l| l.package == package).count();
         let mut specs = Vec::new();
         let mut taken = Vec::new();
         for link in inner.links.iter() {
             if !Self::is_startable(link) || !visible(link) {
                 continue;
             }
-            let own = inner.folders.iter().find(|(p, _)| p == &link.package).map(|(_, f)| f.clone());
-            let dir: PathBuf = match own {
-                Some(folder) => folder,
-                None if folder_per_package && counts(&link.package, &inner.links) > 1 => {
-                    root.join(sanitize_file_name(&link.package))
-                }
-                None => root.to_path_buf(),
-            };
+            let dir = Self::dir_of(&inner, &link.package, root, rule);
             let kind = match &link.video {
                 Some(info) => JobKind::Video { format: info.choices[link.video_choice].format.clone() },
                 None if crate::torrent::is_torrent_url(&link.url) => JobKind::Torrent,
@@ -535,6 +611,12 @@ impl Grabber {
         inner.revision += 1;
         specs
     }
+}
+
+/// Name of the sub-folder of a package: the package name, made safe for
+/// Windows.
+pub fn subfolder_name(package: &str) -> String {
+    sanitize_file_name(package)
 }
 
 enum Update {
@@ -656,7 +738,7 @@ mod tests {
             inner.links[3].selected = false;
         }
         grabber.set_package_password("Movie", "secret");
-        let specs = grabber.take_selected(Path::new("D:/dl"), true, &|_| true);
+        let specs = grabber.take_selected(Path::new("D:/dl"), SubfolderRule::SeveralFiles, &|_| true);
         assert_eq!(specs.len(), 3);
         assert_eq!(specs[0].dest_dir, Path::new("D:/dl").join("Movie"));
         assert_eq!(specs[0].password.as_deref(), Some("secret"));
@@ -677,10 +759,59 @@ mod tests {
             inner.links[2].status = LinkStatus::Unknown("captcha".into());
         }
         grabber.set_package_folder("Show", Some(PathBuf::from("E:/series")));
-        let specs = grabber.take_selected(Path::new("D:/dl"), true, &|l| l.url.host_str() == Some("a.example"));
+        let specs = grabber
+            .take_selected(Path::new("D:/dl"), SubfolderRule::SeveralFiles, &|l| l.url.host_str() == Some("a.example"));
         assert_eq!(specs.len(), 2, "hidden hoster stays, unknown links can start");
-        assert_eq!(specs[0].dest_dir, Path::new("E:/series"));
+        assert_eq!(specs[0].dest_dir, Path::new("E:/series").join("Show"), "sub-folder inside its own folder");
         assert_eq!(specs[1].dest_dir, Path::new("D:/dl"));
         assert_eq!(grabber.snapshot().len(), 1);
+    }
+
+    #[tokio::test]
+    async fn subfolder_rule_and_per_package_switch() {
+        let grabber = Grabber::new(Engine::new().unwrap(), Handle::current());
+        {
+            let mut inner = grabber.lock();
+            inner.links = vec![
+                link(1, "https://a.example/Release.part1.rar", "Release.part1.rar", Some(1)),
+                link(2, "https://b.example/Release.part2.rar", "Release.part2.rar", Some(1)),
+                link(3, "https://a.example/single.iso", "single.iso", Some(1)),
+            ];
+        }
+        let root = Path::new("D:/dl");
+        assert!(grabber.package_subfolder("Release", SubfolderRule::SeveralFiles));
+        assert!(!grabber.package_subfolder("single", SubfolderRule::SeveralFiles));
+        assert!(grabber.package_subfolder("single", SubfolderRule::Always));
+        assert!(!grabber.package_subfolder("Release", SubfolderRule::Never));
+        assert_eq!(grabber.package_dir("single", root, SubfolderRule::Always), root.join("single"));
+
+        // The switch of a package wins over the rule.
+        grabber.set_package_subfolder("single", true);
+        grabber.set_package_subfolder("Release", false);
+        assert_eq!(grabber.package_dir("single", root, SubfolderRule::Never), root.join("single"));
+        assert_eq!(grabber.package_dir("Release", root, SubfolderRule::Always), root);
+
+        let specs = grabber.take_selected(root, SubfolderRule::SeveralFiles, &|_| true);
+        assert_eq!(specs[0].dest_dir, root);
+        assert_eq!(specs[2].dest_dir, root.join("single"));
+    }
+
+    #[tokio::test]
+    async fn renamed_package_keeps_its_choices_and_names_the_subfolder() {
+        let grabber = Grabber::new(Engine::new().unwrap(), Handle::current());
+        {
+            let mut inner = grabber.lock();
+            inner.links = vec![link(1, "https://a.example/x.part1.rar", "x.part1.rar", Some(1))];
+        }
+        grabber.set_package_subfolder("x", true);
+        grabber.set_package_password("x", "pw");
+        grabber.rename_package("x", "My: Release?");
+        assert_eq!(grabber.package_password("My: Release?").as_deref(), Some("pw"));
+        assert!(grabber.package_subfolder("My: Release?", SubfolderRule::Never));
+        assert_eq!(
+            grabber.package_dir("My: Release?", Path::new("D:/dl"), SubfolderRule::Never),
+            Path::new("D:/dl").join("My_ Release_"),
+            "names unsafe on Windows are cleaned"
+        );
     }
 }

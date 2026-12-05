@@ -325,9 +325,6 @@ msgstr "Kopiuj linki gdziekolwiek, wklej blok tekstu lub użyj Click'n'Load: poj
 msgid "Core"
 msgstr "Rdzeń"
 
-msgid "Create a folder per package"
-msgstr "Twórz folder dla każdej paczki"
-
 msgid "Custom command"
 msgstr "Własne polecenie"
 
@@ -516,9 +513,6 @@ msgstr "Dekodery folderów i list"
 
 msgid "Follow Windows"
 msgstr "Jak w Windows"
-
-msgid "For packages with several files."
-msgstr "Dla paczek z wieloma plikami."
 
 msgid "Force start"
 msgstr "Wymuś start"
@@ -1647,4 +1641,34 @@ msgstr "{} z {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} z {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "Zawsze, także pojedynczy plik"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Kliknij, aby zapisać w podfolderze o nazwie paczki."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Każdą paczkę można nadal przełączyć w zbieraczu linków."
+
+msgid "Never"
+msgstr "Nigdy"
+
+msgid "Package name"
+msgstr "Nazwa paczki"
+
+msgid "Packages with several files"
+msgstr "Paczki z kilkoma plikami"
+
+msgid "Rename package…"
+msgstr "Zmień nazwę paczki…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Zapisuj każdą paczkę w podfolderze o jej nazwie"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Zapisywana w podfolderze o nazwie paczki. Kliknij, aby zapisać bezpośrednio w folderze."
+
+msgid "Sub-folder named after the package"
+msgstr "Podfolder o nazwie paczki"
 

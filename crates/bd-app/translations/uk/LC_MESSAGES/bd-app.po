@@ -325,9 +325,6 @@ msgstr "Копіюйте посилання будь-де, вставте бло
 msgid "Core"
 msgstr "Ядро"
 
-msgid "Create a folder per package"
-msgstr "Створювати теку для кожного пакета"
-
 msgid "Custom command"
 msgstr "Власна команда"
 
@@ -516,9 +513,6 @@ msgstr "Розшифрувальники тек і списків"
 
 msgid "Follow Windows"
 msgstr "Як у Windows"
-
-msgid "For packages with several files."
-msgstr "Для пакетів із кількох файлів."
 
 msgid "Force start"
 msgstr "Примусовий запуск"
@@ -1647,4 +1641,34 @@ msgstr "{} з {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} з {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "Завжди, навіть для одного файлу"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Натисніть, щоб зберегти в підтеку з назвою пакета."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Для кожного пакета це можна змінити у збирачі посилань."
+
+msgid "Never"
+msgstr "Ніколи"
+
+msgid "Package name"
+msgstr "Назва пакета"
+
+msgid "Packages with several files"
+msgstr "Пакети з кількох файлів"
+
+msgid "Rename package…"
+msgstr "Перейменувати пакет…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Зберігати кожен пакет у підтеку з його назвою"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Зберігається в підтеку з назвою пакета. Натисніть, щоб зберігати прямо в теку."
+
+msgid "Sub-folder named after the package"
+msgstr "Підтека з назвою пакета"
 

@@ -89,6 +89,9 @@ msgstr ""
 msgid "All downloads paused"
 msgstr ""
 
+msgid "Always, a single file too"
+msgstr ""
+
 msgid "Anti-standby"
 msgstr ""
 
@@ -242,6 +245,9 @@ msgstr ""
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr ""
 
+msgid "Click to save in a sub-folder named after the package."
+msgstr ""
+
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr ""
 
@@ -330,9 +336,6 @@ msgid "Copy links anywhere, paste a block of text, or use Click'n'Load: they app
 msgstr ""
 
 msgid "Core"
-msgstr ""
-
-msgid "Create a folder per package"
 msgstr ""
 
 msgid "Custom command"
@@ -426,6 +429,9 @@ msgid "Downloads torrents next to your DDL queue, then seeds up to the ratio you
 msgstr ""
 
 msgid "ETA"
+msgstr ""
+
+msgid "Each package can still be switched in the link grabber."
 msgstr ""
 
 msgid "Embed thumbnail and metadata"
@@ -531,9 +537,6 @@ msgid "Folder and list decrypters"
 msgstr ""
 
 msgid "Follow Windows"
-msgstr ""
-
-msgid "For packages with several files."
 msgstr ""
 
 msgid "For your Windows account. Windows may ask you to confirm the app the first time."
@@ -764,6 +767,9 @@ msgstr ""
 msgid "Network error"
 msgstr ""
 
+msgid "Never"
+msgstr ""
+
 msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
 msgstr ""
 
@@ -879,6 +885,12 @@ msgid "Package finished: {}"
 msgstr ""
 
 msgid "Package folder"
+msgstr ""
+
+msgid "Package name"
+msgstr ""
+
+msgid "Packages with several files"
 msgstr ""
 
 msgid "Parallel"
@@ -1046,6 +1058,9 @@ msgstr ""
 msgid "Rename"
 msgstr ""
 
+msgid "Rename package…"
+msgstr ""
+
 msgid "Rename the new file"
 msgstr ""
 
@@ -1088,6 +1103,9 @@ msgstr ""
 msgid "Saturday"
 msgstr ""
 
+msgid "Save each package in a sub-folder named after it"
+msgstr ""
+
 msgid "Save folder: default"
 msgstr ""
 
@@ -1101,6 +1119,9 @@ msgid "Saved"
 msgstr ""
 
 msgid "Saved as"
+msgstr ""
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
 msgstr ""
 
 msgid "Saved, checked on first download"
@@ -1260,6 +1281,9 @@ msgid "Stream {}"
 msgstr ""
 
 msgid "Streams"
+msgstr ""
+
+msgid "Sub-folder named after the package"
 msgstr ""
 
 msgid "Sub-folder per archive"

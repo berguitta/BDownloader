@@ -1,7 +1,7 @@
 //! Application state shared by the UI callbacks and the refresh timer.
 
 use std::collections::{HashMap, HashSet, VecDeque};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, Sender};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -830,6 +830,7 @@ impl App {
             }
         }
         let default_folder = self.grab_root();
+        let rule = crate::schema::subfolder_rule(&self.settings);
         let mut rows = Vec::new();
         let mut targets = Vec::new();
         let mut selected = 0;
@@ -842,6 +843,8 @@ impl App {
             let all_checked = members.iter().all(|l| l.selected || l.status.is_offline());
             let name = if package == "Videos" { t("Videos") } else { package.clone() };
             let own_folder = self.grabber.package_folder(package);
+            let subfolder = self.grabber.package_subfolder(package, rule);
+            let dir = self.grabber.package_dir(package, &default_folder, rule);
             rows.push(GrabRow {
                 is_package: true,
                 id: -1,
@@ -856,16 +859,14 @@ impl App {
                 archive: members.iter().any(|l| bd_core::packages::is_archive_part(&l.name)),
                 files: members.len() as i32,
                 online: online as i32,
-                folder: own_folder
-                    .as_ref()
-                    .map(|f| f.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or(f.display().to_string()))
-                    .unwrap_or_default()
-                    .into(),
-                folder_path: match &own_folder {
-                    Some(folder) => folder.display().to_string(),
-                    None => tf("Default folder: {}", &[&default_folder.display()]),
+                folder: folder_label(own_folder.as_deref(), &dir, subfolder).into(),
+                folder_path: if own_folder.is_none() && !subfolder {
+                    tf("Default folder: {}", &[&default_folder.display()])
+                } else {
+                    dir.display().to_string()
                 }
                 .into(),
+                subfolder,
                 ..Default::default()
             });
             targets.push(crate::menu::Target::GrabPackage(package.clone()));
@@ -1417,4 +1418,27 @@ fn sparkline(history: &VecDeque<f64>) -> (String, String) {
         .collect();
     let area = format!("{line}L150 34L0 34Z");
     (line, area)
+}
+
+/// Short name of where a grabber package is saved: "" for the default folder,
+/// else the name of the last folder (the package's sub-folder when it has
+/// one). The row's tooltip shows the full path.
+fn folder_label(own: Option<&Path>, dir: &Path, subfolder: bool) -> String {
+    if own.is_none() && !subfolder {
+        return String::new();
+    }
+    dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or(dir.display().to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn folder_labels() {
+        assert_eq!(folder_label(None, Path::new("D:/dl"), false), "");
+        assert_eq!(folder_label(None, Path::new("D:/dl/Movie"), true), "Movie");
+        assert_eq!(folder_label(Some(Path::new("E:/series")), Path::new("E:/series"), false), "series");
+        assert_eq!(folder_label(Some(Path::new("E:/series")), Path::new("E:/series/Show"), true), "Show");
+    }
 }

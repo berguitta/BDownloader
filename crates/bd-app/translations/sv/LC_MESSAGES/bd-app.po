@@ -325,9 +325,6 @@ msgstr "Kopiera länkar var som helst, klistra in ett textblock eller använd Cl
 msgid "Core"
 msgstr "Kärna"
 
-msgid "Create a folder per package"
-msgstr "Skapa en mapp per paket"
-
 msgid "Custom command"
 msgstr "Eget kommando"
 
@@ -516,9 +513,6 @@ msgstr "Avkodare för mappar och listor"
 
 msgid "Follow Windows"
 msgstr "Som Windows"
-
-msgid "For packages with several files."
-msgstr "För paket med flera filer."
 
 msgid "Force start"
 msgstr "Tvinga start"
@@ -1644,4 +1638,34 @@ msgstr "{} av {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} av {} · {} %"
+
+msgid "Always, a single file too"
+msgstr "Alltid, även en enda fil"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Klicka för att spara i en undermapp med paketets namn."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Varje paket kan fortfarande ändras i länkinsamlaren."
+
+msgid "Never"
+msgstr "Aldrig"
+
+msgid "Package name"
+msgstr "Paketnamn"
+
+msgid "Packages with several files"
+msgstr "Paket med flera filer"
+
+msgid "Rename package…"
+msgstr "Byt namn på paket…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Spara varje paket i en undermapp med dess namn"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Sparas i en undermapp med paketets namn. Klicka för att spara direkt i mappen."
+
+msgid "Sub-folder named after the package"
+msgstr "Undermapp med paketets namn"
 

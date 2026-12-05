@@ -293,11 +293,13 @@ pub fn grab_link_items(ui: &AppWindow, link: &bd_core::grabber::GrabbedLink) -> 
 }
 
 /// Entries for a package of the grabber.
-pub fn grab_package_items(ui: &AppWindow, open: bool, own_folder: bool) -> Vec<Item> {
+pub fn grab_package_items(ui: &AppWindow, open: bool, own_folder: bool, subfolder: bool) -> Vec<Item> {
     let icons = ui.global::<Icons>();
     vec![
         Item::new("folder", t("Save package to…")).icon(icons.get_folder()),
         Item::new("folder-default", t("Use the default folder")).enabled(own_folder),
+        Item::new("subfolder", t("Sub-folder named after the package")).checked(subfolder),
+        Item::new("rename", t("Rename package…")).icon(icons.get_edit()),
         Item::new("recheck", t("Check again")).icon(icons.get_retry()),
         Item::new("toggle", if open { t("Collapse") } else { t("Expand") }).icon(if open {
             icons.get_chevron_down()

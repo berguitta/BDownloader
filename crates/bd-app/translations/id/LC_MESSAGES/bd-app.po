@@ -325,9 +325,6 @@ msgstr "Salin tautan di mana saja, tempel blok teks, atau gunakan Click'n'Load: 
 msgid "Core"
 msgstr "Inti"
 
-msgid "Create a folder per package"
-msgstr "Buat folder per paket"
-
 msgid "Custom command"
 msgstr "Perintah khusus"
 
@@ -516,9 +513,6 @@ msgstr "Pengurai folder dan daftar"
 
 msgid "Follow Windows"
 msgstr "Ikuti Windows"
-
-msgid "For packages with several files."
-msgstr "Untuk paket dengan beberapa file."
 
 msgid "Force start"
 msgstr "Paksa mulai"
@@ -1641,4 +1635,34 @@ msgstr "{} dari {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} dari {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "Selalu, satu file juga"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Klik untuk menyimpan di subfolder bernama paket."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Setiap paket masih bisa diubah di pengumpul tautan."
+
+msgid "Never"
+msgstr "Tidak pernah"
+
+msgid "Package name"
+msgstr "Nama paket"
+
+msgid "Packages with several files"
+msgstr "Paket dengan beberapa file"
+
+msgid "Rename package…"
+msgstr "Ganti nama paket…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Simpan setiap paket di subfolder dengan namanya"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Disimpan di subfolder bernama paket. Klik untuk menyimpan langsung di folder."
+
+msgid "Sub-folder named after the package"
+msgstr "Subfolder bernama paket"
 

@@ -325,9 +325,6 @@ msgstr "Copie links em qualquer lugar, cole um bloco de texto ou use o Click'n'L
 msgid "Core"
 msgstr "Núcleo"
 
-msgid "Create a folder per package"
-msgstr "Criar uma pasta por pacote"
-
 msgid "Custom command"
 msgstr "Comando personalizado"
 
@@ -516,9 +513,6 @@ msgstr "Decodificadores de pastas e listas"
 
 msgid "Follow Windows"
 msgstr "Igual ao Windows"
-
-msgid "For packages with several files."
-msgstr "Para pacotes com vários arquivos."
 
 msgid "Force start"
 msgstr "Forçar início"
@@ -1644,4 +1638,34 @@ msgstr "{} de {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} de {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "Sempre, até um único arquivo"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Clique para salvar em uma subpasta com o nome do pacote."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Cada pacote ainda pode ser alterado no capturador de links."
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "Package name"
+msgstr "Nome do pacote"
+
+msgid "Packages with several files"
+msgstr "Pacotes com vários arquivos"
+
+msgid "Rename package…"
+msgstr "Renomear pacote…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Salvar cada pacote em uma subpasta com o nome dele"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Salvo em uma subpasta com o nome do pacote. Clique para salvar direto na pasta."
+
+msgid "Sub-folder named after the package"
+msgstr "Subpasta com o nome do pacote"
 

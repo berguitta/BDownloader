@@ -33,9 +33,12 @@ export struct GrabRow {
     archive: bool,
     files: int,
     online: int,
-    // Package saved to its own folder: short name and full path.
+    // Where the package is saved: short name ("" for the default folder)
+    // and full path.
     folder: string,
     folder-path: string,
+    // Package saved in a sub-folder named after it.
+    subfolder: bool,
 }
 
 // One line of the filter panel (a hoster or a status).
@@ -85,6 +88,10 @@ export global GrabberState {
     callback choose-format(int, int);
     callback package-password(string, string);
     callback package-folder(string);
+    callback package-subfolder(string, bool);
+    // Package being renamed in its row ("" when none).
+    in-out property <string> renaming;
+    callback rename-package(string, string);
     callback clipboard-toggled(bool);
     callback clicknload-toggled(bool);
     callback auto-start-toggled(bool);
@@ -177,8 +184,24 @@ component GrabRowView inherits Rectangle {
                     }
                 }
             }
-            Cell { text: item.name; font-weight: item.is-package ? 600 : 400; horizontal-stretch: 1; min-width: 0; }
-            if item.is-package && !root.narrow: Cell { text: @tr("{n} file" | "{n} files" % item.files) + " · " + @tr("{} online", item.online); font-size: 12px; color: Theme.mut; overflow: clip; }
+            if !(item.is-package && GrabberState.renaming == item.package): Cell { text: item.name; font-weight: item.is-package ? 600 : 400; horizontal-stretch: 1; min-width: 0; }
+            if item.is-package && GrabberState.renaming == item.package: VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 1;
+                min-width: 0;
+                name-field := LineEdit {
+                    text: item.name;
+                    placeholder-text: @tr("Package name");
+                    init => { self.focus(); self.select-all(); }
+                    accepted(text) => { GrabberState.rename-package(item.package, text); }
+                    key-pressed(e) => {
+                        if e.text == Key.Escape { GrabberState.renaming = ""; return accept; }
+                        reject
+                    }
+                    changed has-focus => { if !self.has-focus { GrabberState.renaming = ""; } }
+                }
+            }
+            if item.is-package && !root.narrow && GrabberState.renaming != item.package: Cell { text: @tr("{n} file" | "{n} files" % item.files) + " · " + @tr("{} online", item.online); font-size: 12px; color: Theme.mut; overflow: clip; }
         }
 
         if item.is-package && !item.archive: Rectangle { width: root.narrow ? 150px : 190px; }
@@ -201,10 +224,32 @@ component GrabRowView inherits Rectangle {
 
         Cell { text: item.size; width: 82px; horizontal-alignment: right; font-weight: item.is-package ? 600 : 400; }
 
-        // Package: where it will be saved.
-        if item.is-package: VerticalLayout {
-            alignment: center;
+        // Package: sub-folder switch and where it will be saved.
+        if item.is-package: HorizontalLayout {
             width: root.narrow ? 180px : 230px;
+            spacing: 2px;
+            VerticalLayout {
+                alignment: center;
+                Rectangle {
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 6px;
+                    background: sub-ta.pressed ? Theme.ln : item.subfolder ? Theme.acc.with-alpha(0.14) : sub-ta.has-hover ? Theme.trk : transparent;
+                    accessible-role: checkbox;
+                    accessible-checked: item.subfolder;
+                    accessible-label: @tr("Sub-folder named after the package");
+                    sub-ta := TipArea {
+                        tip: item.subfolder ? @tr("Saved in a sub-folder named after the package. Click to save straight into the folder.") : @tr("Click to save in a sub-folder named after the package.");
+                        mouse-cursor: pointer;
+                        clicked => { GrabberState.package-subfolder(item.package, !item.subfolder); }
+                    }
+                    Icon { width: 16px; height: 16px; commands: Icons.folder-sub; stroke: item.subfolder ? Theme.acc : sub-ta.has-hover ? Theme.ink : Theme.mut; }
+                }
+            }
+            VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            min-width: 0;
             folder-btn := Rectangle {
                 height: 26px;
                 border-radius: 6px;
@@ -230,6 +275,7 @@ component GrabRowView inherits Rectangle {
                         horizontal-stretch: 1;
                     }
                 }
+            }
             }
         }
         if !item.is-package && item.is-video: VerticalLayout {
