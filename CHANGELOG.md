@@ -10,6 +10,11 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Added
 
+- Link grabber lists the files of a magnet or `.torrent` link before it is
+  started: the torrent's metadata is fetched (from peers, for a magnet) and
+  the link shows its real name, total size and a "N files" chip that opens
+  the list of paths and sizes. Short lists open by themselves. When no peer
+  answers within 90 seconds the link stays addable with an "Unknown" status.
 - Weekly hoster checks in CI (`.github/workflows/hosters.yml`): the public
   test links of `crates/bd-core/tests/hosters_live.toml` are resolved with the
   free mode only, without secrets or accounts, and an issue is opened for

@@ -168,6 +168,19 @@ exits. Windows starts BDownloader with the link when the user enabled the
 handlers in Settings → Torrent (`platform::set_magnet_handler`,
 `set_torrent_files`, under `HKCU\Software\Classes`).
 
+## Torrent file list in the grabber
+
+When the torrent module is on, the grabber hands magnet and `.torrent` links
+to `TorrentBackend::list_files` (`bd-core/src/torrent.rs`). It adds the link
+to the shared librqbit session with `list_only`, which fetches the metadata
+(from peers through DHT and trackers for a magnet) without starting the
+download, and gives up after `LIST_TIMEOUT`. `listing` turns the metadata
+into `TorrentFile`s (path inside the torrent, size, librqbit file id) and
+leaves out BEP 47 padding files. The grabber stores them in
+`GrabbedLink::torrent_files`; `refresh_grabber` adds one indented row per
+file under the link when its list is open. The file id is kept so a later
+change can download only the files the user picks (`only_files`).
+
 ## Torrent detail pane
 
 When a torrent job is selected, the app asks `DownloadManager::torrent_detail`

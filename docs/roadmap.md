@@ -49,6 +49,11 @@ move hoster definitions out of the binary:
 - [ ] **Sandboxed plugins** (for example WebAssembly) for flows that rules
       cannot describe.
 
+## Torrents
+
+- [ ] **Pick the files of a torrent** in the link grabber (the grabber already
+      lists them; librqbit can download a subset with `only_files`).
+
 ## Platform and interface
 
 - [ ] **Linux and macOS ports**: the UI (Slint) and the engine are portable;
