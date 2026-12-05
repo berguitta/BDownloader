@@ -234,14 +234,15 @@ impl App {
         let backend = self.video_backend();
         self.manager.set_video_backend(backend.clone());
         self.grabber.set_video_backend(backend);
-        // Torrent session: created once, its port and upload limit apply at
-        // the next start.
+        // Torrent session: created once, its port, upload limit and sharing
+        // switch apply at the next start.
         if self.modules.is_enabled("torrent") {
             if self.torrent.is_none() {
                 let options = bd_core::torrent::TorrentOptions {
                     port: self.settings.number("torrent-port", 51413).clamp(1024, 65535) as u16,
                     upload_kib: self.settings.number("torrent-upload", 2048).clamp(0, u32::MAX as i64) as u32,
                     ratio: self.settings.number("torrent-ratio", 1).max(0) as f64,
+                    seed: self.settings.flag("torrent-seed", true),
                 };
                 self.torrent = Some(bd_core::torrent::TorrentBackend::new(options, self.settings.download_dir.clone()));
             }

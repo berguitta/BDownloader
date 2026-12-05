@@ -154,6 +154,9 @@ msgstr "최대 720p 중 최고"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent 및 마그넷 링크"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent는 공유로 동작합니다. 다운로드하는 동안 다른 피어가 내게서 조각을 받고, 다운로드 후에도 아래 비율까지 계속 공유할 수 있습니다. 다운로드만 하려면 끄세요. BDownloader는 아무것도 보내지 않고 토렌트가 완료되는 즉시 스웜을 떠납니다. 일부 피어는 전혀 공유하지 않는 클라이언트에 덜 보내므로 다운로드가 느려질 수 있습니다."
+
 msgid "Bottom left"
 msgstr "왼쪽 아래"
 
@@ -790,6 +793,9 @@ msgstr "확인"
 msgid "Off (DNS of the network card)"
 msgstr "끔 (네트워크 카드의 DNS)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "끄기: 다운로드만 하며 아무것도 보내지 않습니다."
+
 msgid "Offline"
 msgstr "오프라인"
 
@@ -1104,6 +1110,9 @@ msgstr "설정을 JSON으로 복사했습니다"
 
 msgid "Settings file: {}"
 msgstr "설정 파일: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "다른 피어와 공유(시딩)"
 
 msgid "Show advanced"
 msgstr "고급 표시"
