@@ -305,6 +305,13 @@ pub const DEFS: &[Def] = &[
     ),
     // Torrent
     restart(d(7, "torrent-port", "Listening port", "", num(51413, 1024, 65535, ""))),
+    restart(d(
+        7,
+        "torrent-seed",
+        "Share with other peers (seeding)",
+        "Off: download only, nothing is sent.",
+        Kind::Toggle(true),
+    )),
     restart(d(7, "torrent-upload", "Upload limit", "0 means unlimited.", num(2048, 0, 1_000_000, "KB/s"))),
     d(
         7,
@@ -475,6 +482,7 @@ pub fn info(id: &str) -> Option<&'static str> {
         "free-fallback" => "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader.",
         "captcha-mode" => "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them.",
         "video-container" => "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks.",
+        "torrent-seed" => "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower.",
         "torrent-ratio" => "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive.",
         "reconnect-method" => "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box.",
         "script-command" => "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files.",

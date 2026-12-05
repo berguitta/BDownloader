@@ -154,6 +154,9 @@ msgstr "最高 720p まで"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent とマグネットリンク"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent は共有で成り立っています。ダウンロード中は他のピアがあなたからピースを受け取り、ダウンロード後も下の比率まで共有を続けられます。ダウンロードだけにするにはオフにします。BDownloader は何も送信せず、トレントが完了した時点でスウォームから離れます。共有しないクライアントには送信を減らすピアもいるため、ダウンロードが遅くなることがあります。"
+
 msgid "Bottom left"
 msgstr "左下"
 
@@ -790,6 +793,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "オフ (ネットワークカードの DNS)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "オフ：ダウンロードのみで、何も送信しません。"
+
 msgid "Offline"
 msgstr "オフライン"
 
@@ -1104,6 +1110,9 @@ msgstr "設定を JSON としてコピーしました"
 
 msgid "Settings file: {}"
 msgstr "設定ファイル: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "他のピアと共有する（シード）"
 
 msgid "Show advanced"
 msgstr "詳細設定を表示"

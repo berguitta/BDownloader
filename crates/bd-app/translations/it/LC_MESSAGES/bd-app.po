@@ -154,6 +154,9 @@ msgstr "Migliore fino a 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent e link magnet"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent funziona con la condivisione: mentre scarichi, altri peer ricevono parti da te, e dopo il download puoi continuare a condividere fino al rapporto qui sotto. Disattivalo per scaricare soltanto: BDownloader non invia nulla e lascia lo sciame appena il torrent è completo. Alcuni peer danno meno ai client che non condividono mai, quindi i download possono essere più lenti."
+
 msgid "Bottom left"
 msgstr "In basso a sinistra"
 
@@ -790,6 +793,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Disattivato (DNS della scheda di rete)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Disattivato: solo download, non viene inviato nulla."
+
 msgid "Offline"
 msgstr "Offline"
 
@@ -1104,6 +1110,9 @@ msgstr "Impostazioni copiate come JSON"
 
 msgid "Settings file: {}"
 msgstr "File delle impostazioni: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "Condividi con gli altri peer (seeding)"
 
 msgid "Show advanced"
 msgstr "Mostra avanzate"

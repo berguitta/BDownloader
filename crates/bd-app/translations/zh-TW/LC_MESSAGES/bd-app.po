@@ -154,6 +154,9 @@ msgstr "最高 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent 與磁力連結"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent 依靠分享運作：下載時，其他使用者會從你這裡取得區塊，下載完成後你還可以繼續分享，直到達到下方的分享率。關閉此項則只下載：BDownloader 不傳送任何資料，並在種子完成後立即離開使用者群。有些使用者會減少給從不分享的用戶端的資料，因此下載可能會變慢。"
+
 msgid "Bottom left"
 msgstr "左下"
 
@@ -790,6 +793,9 @@ msgstr "確定"
 msgid "Off (DNS of the network card)"
 msgstr "關閉（網路卡的 DNS）"
 
+msgid "Off: download only, nothing is sent."
+msgstr "關閉：僅下載，不傳送任何資料。"
+
 msgid "Offline"
 msgstr "離線"
 
@@ -1104,6 +1110,9 @@ msgstr "設定已複製為 JSON"
 
 msgid "Settings file: {}"
 msgstr "設定檔：{}"
+
+msgid "Share with other peers (seeding)"
+msgstr "與其他使用者分享（做種）"
 
 msgid "Show advanced"
 msgstr "顯示進階選項"

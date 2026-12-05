@@ -154,6 +154,9 @@ msgstr "Cea mai bună până la 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent și linkuri magnet"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent funcționează prin partajare: în timp ce descarci, alți peeri primesc bucăți de la tine, iar după descărcare poți continua să partajezi până la raportul de mai jos. Dezactivează opțiunea pentru a doar descărca: BDownloader nu mai trimite nimic și părăsește roiul imediat ce torrentul este complet. Unii peeri oferă mai puțin clienților care nu partajează niciodată, așa că descărcările pot fi mai lente."
+
 msgid "Bottom left"
 msgstr "Stânga jos"
 
@@ -790,6 +793,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Dezactivat (DNS-ul plăcii de rețea)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Dezactivat: doar descărcare, nu se trimite nimic."
+
 msgid "Offline"
 msgstr "Offline"
 
@@ -1104,6 +1110,9 @@ msgstr "Setări copiate ca JSON"
 
 msgid "Settings file: {}"
 msgstr "Fișier de setări: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "Partajează cu alți peeri (seeding)"
 
 msgid "Show advanced"
 msgstr "Arată avansate"

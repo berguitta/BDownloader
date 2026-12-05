@@ -169,6 +169,19 @@ exits. Windows starts BDownloader with the link when the user enabled the
 handlers in Settings → Torrent (`platform::set_magnet_handler`,
 `set_torrent_files`, under `HKCU\Software\Classes`).
 
+## Torrent sharing
+
+`TorrentBackend` holds one librqbit session, created on the first torrent
+with the options read from Settings → Torrent (`TorrentOptions`): listening
+port, upload limit, stop ratio and `seed`. With `seed` off
+(`torrent-seed = false`) the session is built with librqbit's
+`disable_upload` (cargo feature `disable-upload`): no bitfield or have
+messages are sent, piece requests from peers are refused, and peers are
+dropped once the torrent is complete. `TorrentOptions::keep_seeding` then
+ends the job right after the download instead of seeding up to the ratio.
+The session is not rebuilt while the app runs, so these options apply at the
+next start.
+
 ## Torrent detail pane
 
 When a torrent job is selected, the app asks `DownloadManager::torrent_detail`
