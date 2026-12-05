@@ -10,6 +10,11 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Added
 
+- Torrent sharing switch: **Settings → Torrent → Share with other peers
+  (seeding)**, on by default. Turned off, BDownloader only downloads: it sends
+  no data to other peers (librqbit's upload is disabled) and leaves the swarm
+  as soon as the torrent is complete, ignoring the stop ratio. Applies at the
+  next start.
 - Weekly hoster checks in CI (`.github/workflows/hosters.yml`): the public
   test links of `crates/bd-core/tests/hosters_live.toml` are resolved with the
   free mode only, without secrets or accounts, and an issue is opened for
