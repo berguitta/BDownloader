@@ -76,6 +76,7 @@ Dependencies only point down: `bd-net` knows nothing about hosters,
 | `src/captcha.rs` | In-app dialog for code and image captchas |
 | `src/i18n.rs`, `src/i18n/tests.rs` | Languages, `t`/`tf` for texts built in Rust (same gettext catalogues as Slint), translation checks |
 | `src/menu.rs`, `ui/menu.slint` | Context menus drawn by the app (entries built in Rust, keyboard navigation) |
+| `src/commands.rs`, `ui/app.slint` (`shortcuts`) | Keyboard shortcuts and the command palette: the command table, palette search, commands run in Rust; the `KeyBinding` elements live in `app.slint`. See [keyboard-shortcuts.md](keyboard-shortcuts.md) |
 | `src/tray.rs`, `mini.rs`, `platform.rs`, `scheduler.rs` | Tray icon, mini window, Windows specifics, scheduler |
 | `src/snapshot.rs` | Headless screenshots (`snapshot` feature) |
 | `translations/` | gettext `.po` files (one per language) bundled at build time, and the `bd-app.pot` template |
