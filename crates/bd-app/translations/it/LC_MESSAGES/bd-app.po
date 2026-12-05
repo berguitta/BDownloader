@@ -1645,3 +1645,45 @@ msgstr "{} di {}"
 msgid "{} of {} · {}%"
 msgstr "{} di {} · {}%"
 
+
+msgid "Command palette ({})"
+msgstr "Tavolozza dei comandi ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Canc"
+
+msgid "End"
+msgstr "Fine"
+
+msgid "Enter"
+msgstr "Invio"
+
+msgid "Go to"
+msgstr "Vai a"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Nessun link trovato negli appunti"
+
+msgid "No matching command"
+msgstr "Nessun comando corrispondente"
+
+msgid "Pause or resume"
+msgstr "Metti in pausa o riprendi"
+
+msgid "Selected download"
+msgstr "Download selezionato"
+
+msgid "Shift"
+msgstr "Maiusc"
+
+msgid "Space"
+msgstr "Spazio"
+
+msgid "Type a command"
+msgstr "Digita un comando"

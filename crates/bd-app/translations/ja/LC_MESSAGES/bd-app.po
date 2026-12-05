@@ -1642,3 +1642,45 @@ msgstr "{} / {}"
 msgid "{} of {} · {}%"
 msgstr "{} / {} · {}%"
 
+
+msgid "Command palette ({})"
+msgstr "コマンドパレット ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "移動"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "クリップボードにリンクが見つかりません"
+
+msgid "No matching command"
+msgstr "一致するコマンドがありません"
+
+msgid "Pause or resume"
+msgstr "一時停止 / 再開"
+
+msgid "Selected download"
+msgstr "選択したダウンロード"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Space"
+
+msgid "Type a command"
+msgstr "コマンドを入力"

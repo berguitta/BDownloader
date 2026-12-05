@@ -1648,3 +1648,45 @@ msgstr "{} z {}"
 msgid "{} of {} · {}%"
 msgstr "{} z {} · {} %"
 
+
+msgid "Command palette ({})"
+msgstr "Paleta příkazů ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Přejít na"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Ve schránce nebyl nalezen žádný odkaz"
+
+msgid "No matching command"
+msgstr "Žádný odpovídající příkaz"
+
+msgid "Pause or resume"
+msgstr "Pozastavit nebo pokračovat"
+
+msgid "Selected download"
+msgstr "Vybrané stahování"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Mezerník"
+
+msgid "Type a command"
+msgstr "Zadejte příkaz"

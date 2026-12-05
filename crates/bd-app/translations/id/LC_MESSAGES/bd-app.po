@@ -1642,3 +1642,45 @@ msgstr "{} dari {}"
 msgid "{} of {} · {}%"
 msgstr "{} dari {} · {}%"
 
+
+msgid "Command palette ({})"
+msgstr "Palet perintah ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Buka"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Tidak ada tautan di papan klip"
+
+msgid "No matching command"
+msgstr "Tidak ada perintah yang cocok"
+
+msgid "Pause or resume"
+msgstr "Jeda atau lanjutkan"
+
+msgid "Selected download"
+msgstr "Unduhan terpilih"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Spasi"
+
+msgid "Type a command"
+msgstr "Ketik perintah"

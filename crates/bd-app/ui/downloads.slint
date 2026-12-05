@@ -89,6 +89,13 @@ export global DownloadsState {
     in-out property <int> filter: 0;
     in-out property <string> query;
     in-out property <int> parallel: 4;
+    // Keyboard: Ctrl+F puts the cursor in the filter field; a click on a row
+    // gives the keyboard back to the list shortcuts; the row moved to with
+    // the arrows is scrolled into view (see src/commands.rs).
+    in-out property <int> focus-filter-request;
+    in-out property <int> list-focus-request;
+    in property <int> scroll-row: -1;
+    in-out property <int> scroll-request;
 
     callback filter-changed();
     callback parallel-changed(int);
@@ -306,6 +313,11 @@ export component DownloadsPage inherits VerticalLayout {
     property <bool> narrow: root.avail < 820px;
     property <length> progress-width: root.avail < 900px ? 130px : 170px;
     property <length> status-width: root.avail < 760px ? 130px : root.shown.hoster ? 190px : 150px;
+    property <int> focus-filter: DownloadsState.focus-filter-request;
+    changed focus-filter => {
+        filter-edit.focus();
+        filter-edit.select-all();
+    }
 
     // Toolbar.
     Rectangle {
@@ -398,7 +410,7 @@ export component DownloadsPage inherits VerticalLayout {
 
             VerticalLayout {
                 alignment: center;
-                LineEdit {
+                filter-edit := LineEdit {
                     width: root.narrow ? 150px : 240px;
                     placeholder-text: @tr("Filter by name or hoster");
                     text <=> DownloadsState.query;
@@ -468,6 +480,15 @@ export component DownloadsPage inherits VerticalLayout {
         if DownloadsState.total-jobs > 0: ListView {
             width: 100%;
             height: 100%;
+            property <length> row-height: root.compact ? 26px : 34px;
+            property <int> scroll-request: DownloadsState.scroll-request;
+            changed scroll-request => {
+                if DownloadsState.scroll-row * self.row-height < -self.content-y {
+                    self.content-y = -DownloadsState.scroll-row * self.row-height;
+                } else if (DownloadsState.scroll-row + 1) * self.row-height > -self.content-y + self.visible-height {
+                    self.content-y = self.visible-height - (DownloadsState.scroll-row + 1) * self.row-height;
+                }
+            }
             for job[i] in DownloadsState.rows: DownloadRow {
                 job: job;
                 compact: root.compact;
@@ -475,7 +496,10 @@ export component DownloadsPage inherits VerticalLayout {
                 progress-width: root.progress-width;
                 status-width: root.status-width;
                 menu(x, y) => { DownloadsState.open-menu(i, x, y); }
-                select => { DownloadsState.select(i); }
+                select => {
+                    DownloadsState.select(i);
+                    DownloadsState.list-focus-request += 1;
+                }
                 activate => { DownloadsState.activate(i); }
                 pause-resume => { DownloadsState.pause-resume(i); }
                 action(name) => { DownloadsState.row-action(i, name); }

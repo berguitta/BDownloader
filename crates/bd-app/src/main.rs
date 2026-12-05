@@ -5,6 +5,7 @@
 mod actions;
 mod app;
 mod captcha;
+mod commands;
 mod favicon;
 mod format;
 mod frame;

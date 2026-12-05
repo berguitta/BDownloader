@@ -1642,3 +1642,45 @@ msgstr "{} / {}"
 msgid "{} of {} · {}%"
 msgstr "{} / {} · {}%"
 
+
+msgid "Command palette ({})"
+msgstr "命令面板 ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "前往"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "剪貼簿中找不到連結"
+
+msgid "No matching command"
+msgstr "沒有符合的命令"
+
+msgid "Pause or resume"
+msgstr "暫停或繼續"
+
+msgid "Selected download"
+msgstr "所選下載"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "空白鍵"
+
+msgid "Type a command"
+msgstr "輸入命令"
