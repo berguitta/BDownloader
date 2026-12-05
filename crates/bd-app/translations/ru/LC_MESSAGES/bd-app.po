@@ -325,6 +325,9 @@ msgstr "Копируйте ссылки где угодно, вставьте б
 msgid "Core"
 msgstr "Ядро"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "Не удалось прочитать список файлов торрента (ни один пир не ответил вовремя)."
+
 msgid "Create a folder per package"
 msgstr "Создавать папку для каждого пакета"
 

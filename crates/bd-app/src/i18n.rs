@@ -98,6 +98,7 @@ pub const CORE_TEXTS: &[&str] = &[
     bd_core::hosters::UNKNOWN_NO_INFO,
     bd_core::hosters::UNKNOWN_SESSION,
     bd_core::hosters::UNKNOWN_HOSTER,
+    bd_core::grabber::TORRENT_LIST_FAILED,
     "Premium",
     "Free account",
     "Saved, checked on first download",

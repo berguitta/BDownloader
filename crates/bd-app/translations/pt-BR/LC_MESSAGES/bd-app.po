@@ -325,6 +325,9 @@ msgstr "Copie links em qualquer lugar, cole um bloco de texto ou use o Click'n'L
 msgid "Core"
 msgstr "Núcleo"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "Não foi possível ler a lista de arquivos do torrent (nenhum par respondeu a tempo)."
+
 msgid "Create a folder per package"
 msgstr "Criar uma pasta por pacote"
 

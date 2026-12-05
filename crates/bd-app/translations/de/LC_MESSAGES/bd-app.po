@@ -325,6 +325,9 @@ msgstr "Kopieren Sie Links irgendwo, fügen Sie einen Textblock ein oder nutzen 
 msgid "Core"
 msgstr "Kern"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "Die Dateiliste des Torrents konnte nicht gelesen werden (kein Peer hat rechtzeitig geantwortet)."
+
 msgid "Create a folder per package"
 msgstr "Ordner pro Paket anlegen"
 

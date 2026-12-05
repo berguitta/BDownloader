@@ -325,6 +325,9 @@ msgstr "Copiază linkuri oriunde, lipește un bloc de text sau folosește Click'
 msgid "Core"
 msgstr "Nucleu"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "Lista de fișiere a torrentului nu a putut fi citită (niciun peer nu a răspuns la timp)."
+
 msgid "Create a folder per package"
 msgstr "Creează un folder pentru fiecare pachet"
 

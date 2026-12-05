@@ -325,6 +325,9 @@ msgstr "어디서든 링크를 복사하거나, 텍스트를 붙여 넣거나, C
 msgid "Core"
 msgstr "핵심"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "토렌트의 파일 목록을 읽을 수 없습니다(제시간에 응답한 피어가 없음)."
+
 msgid "Create a folder per package"
 msgstr "패키지마다 폴더 만들기"
 

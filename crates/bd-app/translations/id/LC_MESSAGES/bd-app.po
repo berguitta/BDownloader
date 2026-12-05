@@ -325,6 +325,9 @@ msgstr "Salin tautan di mana saja, tempel blok teks, atau gunakan Click'n'Load: 
 msgid "Core"
 msgstr "Inti"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "Tidak dapat membaca daftar file torrent (tidak ada peer yang menjawab tepat waktu)."
+
 msgid "Create a folder per package"
 msgstr "Buat folder per paket"
 

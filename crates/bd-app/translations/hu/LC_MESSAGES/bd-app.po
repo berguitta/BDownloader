@@ -325,6 +325,9 @@ msgstr "Másolj linkeket bárhonnan, illessz be egy szövegblokkot, vagy haszná
 msgid "Core"
 msgstr "Alap"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "Nem sikerült beolvasni a torrent fájllistáját (egy peer sem válaszolt időben)."
+
 msgid "Create a folder per package"
 msgstr "Mappa létrehozása csomagonként"
 
