@@ -72,6 +72,8 @@ the ideas that made them great and drops the weight:
   BDownloader can open
   magnet links and `.torrent` files from the browser or Explorer (opt-in in
   **Settings → Torrent**); links clicked while it runs go to the open window.
+  Sharing (seeding) can be turned off to only download: nothing is sent and
+  a finished torrent leaves the swarm at once.
 
 **Hosters and accounts**
 - **8 debrid services**: Real-Debrid, AllDebrid, Premiumize, Debrid-Link,
