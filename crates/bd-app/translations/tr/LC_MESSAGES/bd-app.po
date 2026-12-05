@@ -154,6 +154,9 @@ msgstr "720p'ye kadar en iyi"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent ve magnet bağlantıları"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent paylaşımla çalışır: siz indirirken diğer eşler sizden parçalar alır ve indirmeden sonra aşağıdaki orana kadar paylaşmaya devam edebilirsiniz. Yalnızca indirmek için bunu kapatın: BDownloader hiçbir şey göndermez ve torrent tamamlanır tamamlanmaz sürüden ayrılır. Bazı eşler hiç paylaşmayan istemcilere daha az verir, bu yüzden indirmeler daha yavaş olabilir."
+
 msgid "Bottom left"
 msgstr "Sol alt"
 
@@ -784,6 +787,9 @@ msgstr "Tamam"
 msgid "Off (DNS of the network card)"
 msgstr "Kapalı (ağ kartının DNS'i)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Kapalı: yalnızca indirir, hiçbir şey gönderilmez."
+
 msgid "Offline"
 msgstr "Çevrim dışı"
 
@@ -1098,6 +1104,9 @@ msgstr "Ayarlar JSON olarak kopyalandı"
 
 msgid "Settings file: {}"
 msgstr "Ayar dosyası: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "Diğer eşlerle paylaş (seed)"
 
 msgid "Show advanced"
 msgstr "Gelişmişleri göster"
@@ -1669,3 +1678,45 @@ msgstr "Paket adını taşıyan bir alt klasöre kaydedilir. Doğrudan klasöre 
 msgid "Sub-folder named after the package"
 msgstr "Paket adını taşıyan alt klasör"
 
+
+msgid "Command palette ({})"
+msgstr "Komut paleti ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Git"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Panoda bağlantı bulunamadı"
+
+msgid "No matching command"
+msgstr "Eşleşen komut yok"
+
+msgid "Pause or resume"
+msgstr "Duraklat veya sürdür"
+
+msgid "Selected download"
+msgstr "Seçili indirme"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Boşluk"
+
+msgid "Type a command"
+msgstr "Bir komut yazın"

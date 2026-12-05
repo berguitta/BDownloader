@@ -66,8 +66,9 @@ pub fn init_ui(ui: &AppWindow, app: &Shared) {
     app.refresh_modules(ui);
 }
 
-/// Account form texts that depend on the language.
+/// Account form texts and the palette shortcut, which depend on the language.
 pub fn set_service_texts(ui: &AppWindow) {
+    ui.set_palette_keys(crate::commands::keys_label("Ctrl+K").into());
     let a = ui.global::<AccountsState>();
     a.set_service_secret_labels(ModelRc::new(VecModel::from(
         SERVICES.iter().map(|s| SharedString::from(t(s.secret_label))).collect::<Vec<_>>(),
@@ -110,7 +111,7 @@ fn columns_from(list: &str) -> Columns {
     }
 }
 
-fn toggle(app: &App, job: &JobSnapshot) {
+pub fn toggle(app: &App, job: &JobSnapshot) {
     match job.state {
         JobState::Downloading | JobState::Queued => app.manager.pause(job.id),
         JobState::Paused | JobState::Failed(_) => app.manager.resume(job.id),
@@ -791,6 +792,11 @@ fn wire_window(ui: &AppWindow, app: &Shared) {
     ui.on_open_help(move || run(&|app, _| app.toast(t("Documentation coming soon"))));
     let run = with(ui, app);
     ui.on_open_mini(move || run(&|app, ui| crate::mini::open(app, ui)));
+
+    let run = with(ui, app);
+    ui.on_palette_search(move |query| run(&|app, ui| crate::commands::fill_palette(app, ui, &query)));
+    let run = with(ui, app);
+    ui.on_command(move |id| run(&|app, ui| crate::commands::run(app, ui, &id)));
 
     let s = ui.global::<SettingsState>();
     let run = with(ui, app);

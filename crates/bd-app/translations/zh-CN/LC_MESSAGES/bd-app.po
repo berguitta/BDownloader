@@ -154,6 +154,9 @@ msgstr "最高 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent 和磁力链接"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent 依靠共享运作：下载时，其他用户会从你这里获取分块，下载完成后你还可以继续共享，直到达到下方的分享率。关闭此项则只下载：BDownloader 不发送任何数据，并在种子完成后立即离开用户群。有些用户会减少给从不共享的客户端的数据，因此下载可能会变慢。"
+
 msgid "Bottom left"
 msgstr "左下"
 
@@ -784,6 +787,9 @@ msgstr "确定"
 msgid "Off (DNS of the network card)"
 msgstr "关闭（网卡的 DNS）"
 
+msgid "Off: download only, nothing is sent."
+msgstr "关闭：仅下载，不发送任何数据。"
+
 msgid "Offline"
 msgstr "离线"
 
@@ -1098,6 +1104,9 @@ msgstr "设置已复制为 JSON"
 
 msgid "Settings file: {}"
 msgstr "设置文件：{}"
+
+msgid "Share with other peers (seeding)"
+msgstr "与其他用户共享（做种）"
 
 msgid "Show advanced"
 msgstr "显示高级选项"
@@ -1666,3 +1675,45 @@ msgstr "保存到以包名命名的子文件夹。点击可直接保存到文件
 msgid "Sub-folder named after the package"
 msgstr "以包名命名的子文件夹"
 
+
+msgid "Command palette ({})"
+msgstr "命令面板 ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "转到"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "剪贴板中未找到链接"
+
+msgid "No matching command"
+msgstr "没有匹配的命令"
+
+msgid "Pause or resume"
+msgstr "暂停或继续"
+
+msgid "Selected download"
+msgstr "所选下载"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "空格"
+
+msgid "Type a command"
+msgstr "输入命令"

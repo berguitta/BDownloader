@@ -154,6 +154,9 @@ msgstr "Найкраща до 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent і magnet-посилання"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent працює завдяки обміну: поки ви завантажуєте, інші піри отримують від вас частини, а після завантаження ви можете продовжувати роздавати до вказаного нижче рейтингу. Вимкніть, щоб лише завантажувати: BDownloader тоді нічого не надсилає і покидає рій, щойно торрент завантажено повністю. Деякі піри віддають менше клієнтам, які ніколи не роздають, тому завантаження може бути повільнішим."
+
 msgid "Bottom left"
 msgstr "Внизу ліворуч"
 
@@ -784,6 +787,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Вимкнено (DNS мережевої карти)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Вимк.: лише завантаження, нічого не надсилається."
+
 msgid "Offline"
 msgstr "Недоступне"
 
@@ -1098,6 +1104,9 @@ msgstr "Налаштування скопійовано як JSON"
 
 msgid "Settings file: {}"
 msgstr "Файл налаштувань: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "Роздавати іншим пірам (сидування)"
 
 msgid "Show advanced"
 msgstr "Показати додаткові"
@@ -1672,3 +1681,45 @@ msgstr "Зберігається в підтеку з назвою пакета.
 msgid "Sub-folder named after the package"
 msgstr "Підтека з назвою пакета"
 
+
+msgid "Command palette ({})"
+msgstr "Палітра команд ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Перейти"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "У буфері обміну не знайдено посилань"
+
+msgid "No matching command"
+msgstr "Немає відповідних команд"
+
+msgid "Pause or resume"
+msgstr "Пауза або продовжити"
+
+msgid "Selected download"
+msgstr "Вибране завантаження"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Пробіл"
+
+msgid "Type a command"
+msgstr "Введіть команду"

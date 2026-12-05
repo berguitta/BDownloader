@@ -75,6 +75,8 @@ the ideas that made them great and drops the weight:
   BDownloader can open
   magnet links and `.torrent` files from the browser or Explorer (opt-in in
   **Settings → Torrent**); links clicked while it runs go to the open window.
+  Sharing (seeding) can be turned off to only download: nothing is sent and
+  a finished torrent leaves the swarm at once.
 
 **Hosters and accounts**
 - **8 debrid services**: Real-Debrid, AllDebrid, Premiumize, Debrid-Link,
@@ -99,9 +101,12 @@ the ideas that made them great and drops the weight:
   (Brazil), Dutch, Polish, Czech, Swedish, Romanian, Hungarian, Turkish,
   Russian, Ukrainian, Indonesian, Japanese, Korean, Simplified and Traditional
   Chinese.
+- **Keyboard first**: a command palette (Ctrl+K) and
+  [shortcuts](docs/keyboard-shortcuts.md) for the pages, the queue and the
+  selected download (Space, Del, F2, Ctrl+V to add the copied links…).
 - Light and dark themes, context menus in the app's style with keyboard
-  navigation, tray icon with a quick menu, Windows notifications, mini window,
-  portable mode.
+  navigation and their shortcuts, tray icon with a quick menu, Windows
+  notifications, mini window, portable mode.
 - Works with Windows Snap and PowerToys FancyZones: the window shrinks to
   about 600 px wide, optional columns step aside and the sidebar becomes an
   icon bar.

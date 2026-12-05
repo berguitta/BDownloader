@@ -154,6 +154,9 @@ msgstr "Terbaik hingga 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent dan tautan magnet"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent bekerja dengan berbagi: saat Anda mengunduh, peer lain menerima bagian dari Anda, dan setelah unduhan Anda bisa terus berbagi hingga rasio di bawah. Matikan ini untuk hanya mengunduh: BDownloader tidak mengirim apa pun dan keluar dari swarm begitu torrent selesai. Beberapa peer memberi lebih sedikit kepada klien yang tidak pernah berbagi, jadi unduhan bisa lebih lambat."
+
 msgid "Bottom left"
 msgstr "Kiri bawah"
 
@@ -784,6 +787,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Mati (DNS kartu jaringan)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Mati: hanya mengunduh, tidak ada yang dikirim."
+
 msgid "Offline"
 msgstr "Offline"
 
@@ -1098,6 +1104,9 @@ msgstr "Pengaturan disalin sebagai JSON"
 
 msgid "Settings file: {}"
 msgstr "File pengaturan: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "Bagikan ke peer lain (seeding)"
 
 msgid "Show advanced"
 msgstr "Tampilkan lanjutan"
@@ -1666,3 +1675,45 @@ msgstr "Disimpan di subfolder bernama paket. Klik untuk menyimpan langsung di fo
 msgid "Sub-folder named after the package"
 msgstr "Subfolder bernama paket"
 
+
+msgid "Command palette ({})"
+msgstr "Palet perintah ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Buka"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Tidak ada tautan di papan klip"
+
+msgid "No matching command"
+msgstr "Tidak ada perintah yang cocok"
+
+msgid "Pause or resume"
+msgstr "Jeda atau lanjutkan"
+
+msgid "Selected download"
+msgstr "Unduhan terpilih"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Spasi"
+
+msgid "Type a command"
+msgstr "Ketik perintah"

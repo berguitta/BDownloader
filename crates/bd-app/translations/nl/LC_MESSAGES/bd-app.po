@@ -154,6 +154,9 @@ msgstr "Beste tot 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent en magnetlinks"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent werkt door te delen: terwijl je downloadt, krijgen andere peers stukken van jou, en na de download kun je blijven delen tot de verhouding hieronder. Zet dit uit om alleen te downloaden: BDownloader verzendt dan niets en verlaat de zwerm zodra de torrent compleet is. Sommige peers geven minder aan clients die nooit delen, dus downloads kunnen trager zijn."
+
 msgid "Bottom left"
 msgstr "Linksonder"
 
@@ -784,6 +787,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Uit (DNS van de netwerkkaart)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Uit: alleen downloaden, er wordt niets verzonden."
+
 msgid "Offline"
 msgstr "Offline"
 
@@ -1098,6 +1104,9 @@ msgstr "Instellingen gekopieerd als JSON"
 
 msgid "Settings file: {}"
 msgstr "Instellingenbestand: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "Delen met andere peers (seeden)"
 
 msgid "Show advanced"
 msgstr "Geavanceerde tonen"
@@ -1669,3 +1678,45 @@ msgstr "Opgeslagen in een submap met de pakketnaam. Klik om direct in de map op 
 msgid "Sub-folder named after the package"
 msgstr "Submap met de pakketnaam"
 
+
+msgid "Command palette ({})"
+msgstr "Opdrachtenpalet ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Ga naar"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Geen link gevonden op het klembord"
+
+msgid "No matching command"
+msgstr "Geen overeenkomende opdracht"
+
+msgid "Pause or resume"
+msgstr "Pauzeren of hervatten"
+
+msgid "Selected download"
+msgstr "Geselecteerde download"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Spatie"
+
+msgid "Type a command"
+msgstr "Typ een opdracht"

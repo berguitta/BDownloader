@@ -119,7 +119,10 @@ Other variables: `BD_SNAPSHOT_SECONDS`, `BD_SNAPSHOT_LINKS`,
 (`de`, `ja`…), `BD_SNAPSHOT_CATEGORY` (settings section),
 `BD_SNAPSHOT_MENU` (`row,x,y`: open the context menu of a download row, `-1`
 for the column header) with `BD_SNAPSHOT_SUBMENU` (entry index), and
-`BD_SNAPSHOT_TIP` (`x,y,text`: show the tooltip). The log line
+`BD_SNAPSHOT_TIP` (`x,y,text`: show the tooltip), and `BD_SNAPSHOT_KEYS`
+(keys pressed halfway through, comma-separated: chords such as `Control+K`
+or `Down`, or text to type, e.g. `Control+K,pause` to show the palette). The
+log line
 `snapshot layout min_width=…` gives the narrowest width the page allows;
 keep it near 600 px so the window still fits half a screen and FancyZones
 zones. See `crates/bd-app/src/snapshot.rs` and `apply_snapshot_options` in

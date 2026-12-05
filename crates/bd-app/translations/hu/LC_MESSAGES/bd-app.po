@@ -154,6 +154,9 @@ msgstr "Legjobb 720p-ig"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent és magnet linkek"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "A BitTorrent megosztással működik: letöltés közben más peerek részeket kapnak tőled, a letöltés után pedig az alábbi arányig folytathatod a megosztást. Kapcsold ki, ha csak letölteni szeretnél: a BDownloader ekkor semmit nem küld, és kilép a rajból, amint a torrent elkészült. Egyes peerek kevesebbet adnak azoknak a klienseknek, amelyek soha nem osztanak meg, így a letöltés lassabb lehet."
+
 msgid "Bottom left"
 msgstr "Bal alsó"
 
@@ -784,6 +787,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Ki (a hálózati kártya DNS-e)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Ki: csak letöltés, semmi nem lesz elküldve."
+
 msgid "Offline"
 msgstr "Offline"
 
@@ -1098,6 +1104,9 @@ msgstr "Beállítások másolva JSON-ként"
 
 msgid "Settings file: {}"
 msgstr "Beállításfájl: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "Megosztás más peerekkel (seedelés)"
 
 msgid "Show advanced"
 msgstr "Speciálisak megjelenítése"
@@ -1669,3 +1678,45 @@ msgstr "A csomag nevét viselő almappába menti. Kattintson, hogy közvetlenül
 msgid "Sub-folder named after the package"
 msgstr "A csomag nevét viselő almappa"
 
+
+msgid "Command palette ({})"
+msgstr "Parancspaletta ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Ugrás"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Nem található hivatkozás a vágólapon"
+
+msgid "No matching command"
+msgstr "Nincs egyező parancs"
+
+msgid "Pause or resume"
+msgstr "Szüneteltetés vagy folytatás"
+
+msgid "Selected download"
+msgstr "Kijelölt letöltés"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Szóköz"
+
+msgid "Type a command"
+msgstr "Írjon be egy parancsot"

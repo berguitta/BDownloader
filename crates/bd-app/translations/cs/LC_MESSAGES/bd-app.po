@@ -154,6 +154,9 @@ msgstr "Nejlepší do 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent a magnet odkazy"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent funguje díky sdílení: zatímco stahujete, ostatní peeři od vás dostávají části a po stažení můžete dál sdílet až do poměru níže. Vypněte to, chcete-li pouze stahovat: BDownloader pak nic neodesílá a opustí roj, jakmile je torrent kompletní. Někteří peeři dávají méně klientům, kteří nikdy nesdílejí, takže stahování může být pomalejší."
+
 msgid "Bottom left"
 msgstr "Vlevo dole"
 
@@ -784,6 +787,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Vypnuto (DNS síťové karty)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Vypnuto: pouze stahování, nic se neodesílá."
+
 msgid "Offline"
 msgstr "Offline"
 
@@ -1098,6 +1104,9 @@ msgstr "Nastavení zkopírováno jako JSON"
 
 msgid "Settings file: {}"
 msgstr "Soubor nastavení: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "Sdílet s ostatními peery (seedování)"
 
 msgid "Show advanced"
 msgstr "Zobrazit pokročilé"
@@ -1672,3 +1681,45 @@ msgstr "Ukládá se do podsložky s názvem balíku. Kliknutím uložíte přím
 msgid "Sub-folder named after the package"
 msgstr "Podsložka s názvem balíku"
 
+
+msgid "Command palette ({})"
+msgstr "Paleta příkazů ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Přejít na"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Ve schránce nebyl nalezen žádný odkaz"
+
+msgid "No matching command"
+msgstr "Žádný odpovídající příkaz"
+
+msgid "Pause or resume"
+msgstr "Pozastavit nebo pokračovat"
+
+msgid "Selected download"
+msgstr "Vybrané stahování"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Mezerník"
+
+msgid "Type a command"
+msgstr "Zadejte příkaz"

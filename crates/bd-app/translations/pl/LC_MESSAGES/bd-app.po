@@ -154,6 +154,9 @@ msgstr "Najlepsza do 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent i linki magnet"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent działa dzięki udostępnianiu: podczas pobierania inni peerzy dostają od ciebie fragmenty, a po pobraniu możesz dalej udostępniać aż do poniższego współczynnika. Wyłącz to, aby tylko pobierać: BDownloader niczego wtedy nie wysyła i opuszcza rój, gdy tylko torrent jest kompletny. Niektórzy peerzy dają mniej klientom, które nigdy nie udostępniają, więc pobieranie może być wolniejsze."
+
 msgid "Bottom left"
 msgstr "Lewy dolny"
 
@@ -784,6 +787,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Wyłączony (DNS karty sieciowej)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Wyłączone: tylko pobieranie, nic nie jest wysyłane."
+
 msgid "Offline"
 msgstr "Offline"
 
@@ -1098,6 +1104,9 @@ msgstr "Ustawienia skopiowane jako JSON"
 
 msgid "Settings file: {}"
 msgstr "Plik ustawień: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "Udostępniaj innym peerom (seedowanie)"
 
 msgid "Show advanced"
 msgstr "Pokaż zaawansowane"
@@ -1672,3 +1681,45 @@ msgstr "Zapisywana w podfolderze o nazwie paczki. Kliknij, aby zapisać bezpośr
 msgid "Sub-folder named after the package"
 msgstr "Podfolder o nazwie paczki"
 
+
+msgid "Command palette ({})"
+msgstr "Paleta poleceń ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Przejdź do"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Nie znaleziono linku w schowku"
+
+msgid "No matching command"
+msgstr "Brak pasującego polecenia"
+
+msgid "Pause or resume"
+msgstr "Wstrzymaj lub wznów"
+
+msgid "Selected download"
+msgstr "Wybrane pobieranie"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Spacja"
+
+msgid "Type a command"
+msgstr "Wpisz polecenie"

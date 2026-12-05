@@ -154,6 +154,9 @@ msgstr "Jusqu'à 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent et liens magnet"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent fonctionne par le partage : pendant que vous téléchargez, d'autres pairs reçoivent des morceaux de votre part, et après le téléchargement vous pouvez continuer à partager jusqu'au ratio ci-dessous. Désactivez cette option pour seulement télécharger : BDownloader n'envoie alors rien et quitte l'essaim dès que le torrent est complet. Certains pairs donnent moins aux clients qui ne partagent jamais, les téléchargements peuvent donc être plus lents."
+
 msgid "Bottom left"
 msgstr "En bas à gauche"
 
@@ -784,6 +787,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Désactivé (DNS de la carte réseau)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Désactivé : téléchargement seul, rien n'est envoyé."
+
 msgid "Offline"
 msgstr "Hors ligne"
 
@@ -1098,6 +1104,9 @@ msgstr "Réglages copiés en JSON"
 
 msgid "Settings file: {}"
 msgstr "Fichier de réglages : {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "Partager avec les autres pairs (seed)"
 
 msgid "Show advanced"
 msgstr "Afficher les options avancées"
@@ -1669,3 +1678,45 @@ msgstr "Enregistré dans un sous-dossier au nom du paquet. Cliquez pour enregist
 msgid "Sub-folder named after the package"
 msgstr "Sous-dossier au nom du paquet"
 
+
+msgid "Command palette ({})"
+msgstr "Palette de commandes ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Suppr"
+
+msgid "End"
+msgstr "Fin"
+
+msgid "Enter"
+msgstr "Entrée"
+
+msgid "Go to"
+msgstr "Aller à"
+
+msgid "Home"
+msgstr "Origine"
+
+msgid "No link found in the clipboard"
+msgstr "Aucun lien trouvé dans le presse-papiers"
+
+msgid "No matching command"
+msgstr "Aucune commande correspondante"
+
+msgid "Pause or resume"
+msgstr "Mettre en pause ou reprendre"
+
+msgid "Selected download"
+msgstr "Téléchargement sélectionné"
+
+msgid "Shift"
+msgstr "Maj"
+
+msgid "Space"
+msgstr "Espace"
+
+msgid "Type a command"
+msgstr "Tapez une commande"
