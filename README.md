@@ -63,7 +63,10 @@ the ideas that made them great and drops the weight:
   file behind a captcha, with name and size), grouped into packages with their
   mirrors, and start only when you pick them. Filter by hoster and status,
   check links again, and choose the save folder (per package too, with recent
-  folders). A web page link becomes a pool of the files it lists.
+  folders). Each package can go to a sub-folder named after it (the parts of
+  one release end up together): the row shows the folder name, a click turns
+  it on or off, and the package can be renamed to change it. A web page link
+  becomes a pool of the files it lists.
 - **Folder decrypters** for 1fichier, Gofile, Mediafire and Pixeldrain lists.
 - **Video sites** through yt-dlp (installed on demand): pick the quality, or
   audio only (original or MP3 with ffmpeg).
