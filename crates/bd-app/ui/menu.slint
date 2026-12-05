@@ -15,6 +15,8 @@ export struct MenuEntry {
     // Opens a submenu on hover or with the right arrow key.
     has-sub: bool,
     danger: bool,
+    // Keyboard shortcut shown on the right ("" for none).
+    shortcut: string,
 }
 
 export global MenuState {
@@ -96,6 +98,12 @@ component MenuItemView inherits Rectangle {
                 overflow: elide;
                 font-size: 13.5px;
                 color: !entry.enabled ? Theme.mut.with-alpha(0.6) : entry.danger ? Theme.er : Theme.ink;
+            }
+            if entry.shortcut != "": Text {
+                text: entry.shortcut;
+                vertical-alignment: center;
+                font-size: 12px;
+                color: Theme.mut.with-alpha(entry.enabled ? 1 : 0.6);
             }
             if entry.has-sub: VerticalLayout {
                 alignment: center;
