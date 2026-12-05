@@ -118,7 +118,7 @@ Other variables: `BD_SNAPSHOT_SECONDS`, `BD_SNAPSHOT_LINKS`,
 `BD_SNAPSHOT_SELECT`, `BD_SNAPSHOT_SIZE` (`1440x900`), `BD_SNAPSHOT_LANG`
 (`de`, `ja`…), `BD_SNAPSHOT_CATEGORY` (settings section),
 `BD_SNAPSHOT_MENU` (`row,x,y`: open the context menu of a download row, `-1`
-for the column header) with `BD_SNAPSHOT_SUBMENU` (entry index), and
+for the column header) with `BD_SNAPSHOT_SUBMENU` (entry index),
 `BD_SNAPSHOT_TIP` (`x,y,text`: show the tooltip), `BD_SNAPSHOT_TORRENT`
 (sample swarm details), `BD_SNAPSHOT_UPDATE` (the "Update available" dialog
 with a sample release) and `BD_SNAPSHOT_KEYS` (keys pressed halfway through,

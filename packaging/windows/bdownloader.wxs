@@ -14,7 +14,9 @@
     RepoDir  repository root (icon and licenses)
 
   Never change the UpgradeCode: it ties every version together so a new
-  installer replaces the old one.
+  installer replaces the old one. Components that hold files have fixed
+  GUIDs (WiX cannot generate them next to a registry key path): keep them,
+  and give a new component a new GUID.
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package
@@ -44,18 +46,18 @@
 
     <!-- Per-user components use a registry value as key path (ICE38). -->
     <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
-      <Component Id="App">
+      <Component Id="App" Guid="9BE078F9-CDB1-4A65-9C09-CDD42FD404FF">
         <File Id="BDownloaderExe" Source="$(var.BinDir)\bdownloader.exe" />
         <RegistryValue Root="HKCU" Key="Software\BDownloader\Installer" Name="App" Type="integer" Value="1" KeyPath="yes" />
         <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
         <!-- Programs is shared with other apps: removed only when empty. -->
         <RemoveFolder Id="RemoveProgramsFolder" Directory="ProgramsFolder" On="uninstall" />
       </Component>
-      <Component Id="Cli">
+      <Component Id="Cli" Guid="49C32253-DB3E-47BC-80F3-471CE757EAF7">
         <File Id="BdlExe" Source="$(var.BinDir)\bdl.exe" />
         <RegistryValue Root="HKCU" Key="Software\BDownloader\Installer" Name="Cli" Type="integer" Value="1" KeyPath="yes" />
       </Component>
-      <Component Id="Docs">
+      <Component Id="Docs" Guid="2029F130-CCCC-4CD4-888B-E70C36B8B9F2">
         <File Id="LicenseMit" Source="$(var.RepoDir)\LICENSE-MIT" />
         <File Id="LicenseApache" Source="$(var.RepoDir)\LICENSE-APACHE" />
         <File Id="Readme" Source="$(var.RepoDir)\README.md" />
