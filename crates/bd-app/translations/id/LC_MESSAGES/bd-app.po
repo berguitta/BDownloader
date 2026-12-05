@@ -118,6 +118,9 @@ msgstr "Kata sandi arsip"
 msgid "Archive queue"
 msgstr "Antrean arsip"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "Memeriksa GitHub sekali sehari. Tidak ada yang diunduh atau dipasang tanpa Anda."
+
 msgid "Audio only"
 msgstr "Hanya audio"
 
@@ -133,8 +136,14 @@ msgstr "Ekstraksi otomatis"
 msgid "Avoids fragmentation on hard drives."
 msgstr "Mencegah fragmentasi pada hard disk."
 
+msgid "BDownloader is up to date ({})"
+msgstr "BDownloader sudah terbaru ({})"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "BDownloader tidak pernah memecahkan captcha untuk Anda. Kode dan gambar yang perlu disalin ditampilkan di BDownloader. Kotak \"Saya bukan robot\" (reCAPTCHA, hCaptcha, Turnstile) hanya bekerja di peramban: BDownloader membuka halaman, memberi tahu Anda, atau melewati file. Akun debrid menghindarinya."
+
+msgid "BDownloader {} is available"
+msgstr "BDownloader {} tersedia"
 
 msgid "Best available"
 msgstr "Terbaik yang tersedia"
@@ -154,6 +163,9 @@ msgstr "Terbaik hingga 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent dan tautan magnet"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent bekerja dengan berbagi: saat Anda mengunduh, peer lain menerima bagian dari Anda, dan setelah unduhan Anda bisa terus berbagi hingga rasio di bawah. Matikan ini untuk hanya mengunduh: BDownloader tidak mengirim apa pun dan keluar dari swarm begitu torrent selesai. Beberapa peer memberi lebih sedikit kepada klien yang tidak pernah berbagi, jadi unduhan bisa lebih lambat."
+
 msgid "Bottom left"
 msgstr "Kiri bawah"
 
@@ -168,6 +180,9 @@ msgstr "Telusuri…"
 
 msgid "Cancel"
 msgstr "Batal"
+
+msgid "Cannot check for updates: {}"
+msgstr "Tidak dapat memeriksa pembaruan: {}"
 
 msgid "Captcha"
 msgstr "Captcha"
@@ -190,11 +205,23 @@ msgstr "Periksa dan simpan"
 msgid "Check failed"
 msgstr "Pemeriksaan gagal"
 
+msgid "Check for updates"
+msgstr "Periksa pembaruan"
+
+msgid "Check for updates now"
+msgstr "Periksa pembaruan sekarang"
+
+msgid "Check now"
+msgstr "Periksa"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "Periksa lagi tautan yang ditampilkan yang offline, tidak diketahui, atau gagal"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "Diperiksa pada drive folder unduhan. 0 mematikannya."
+
+msgid "Checking for updates…"
+msgstr "Memeriksa pembaruan…"
 
 msgid "Checking {} links again"
 msgstr "Memeriksa ulang {} tautan"
@@ -237,6 +264,9 @@ msgstr "Kosongkan daftar"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "Klik Tambah tautan lalu tempel satu atau beberapa tautan, atau seluruh blok teks."
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "Klik Pembaruan tersedia di bilah judul untuk melihat apa yang baru."
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "Click'n'Load memungkinkan situs unduhan mengirim tautannya langsung ke BDownloader: saat Anda mengklik tombol Click'n'Load di situs, tautan muncul di pengumpul tautan. BDownloader hanya mendengarkan di komputer Anda sendiri (127.0.0.1), tidak pernah di jaringan."
@@ -328,9 +358,6 @@ msgstr "Inti"
 msgid "Could not read the torrent's file list (no peer answered in time)."
 msgstr "Tidak dapat membaca daftar file torrent (tidak ada peer yang menjawab tepat waktu)."
 
-msgid "Create a folder per package"
-msgstr "Buat folder per paket"
-
 msgid "Custom command"
 msgstr "Perintah khusus"
 
@@ -387,6 +414,9 @@ msgstr "Unduhan selesai"
 
 msgid "Download subtitles"
 msgstr "Unduh subtitel"
+
+msgid "Download the update"
+msgstr "Unduh pembaruan"
 
 msgid "Downloaded"
 msgstr "Terunduh"
@@ -519,9 +549,6 @@ msgstr "Pengurai folder dan daftar"
 
 msgid "Follow Windows"
 msgstr "Ikuti Windows"
-
-msgid "For packages with several files."
-msgstr "Untuk paket dengan beberapa file."
 
 msgid "Force start"
 msgstr "Paksa mulai"
@@ -658,6 +685,9 @@ msgstr "Menjaga status premium dan masa berlaku tetap terbaru."
 msgid "Language"
 msgstr "Bahasa"
 
+msgid "Later"
+msgstr "Nanti"
+
 msgid "Launch with Windows"
 msgstr "Mulai bersama Windows"
 
@@ -793,6 +823,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Mati (DNS kartu jaringan)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Mati: hanya mengunduh, tidak ada yang dikirim."
+
 msgid "Offline"
 msgstr "Offline"
 
@@ -894,6 +927,9 @@ msgstr "Direncanakan"
 
 msgid "Port {}: {}"
 msgstr "Port {}: {}"
+
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "Salinan portabel: tutup BDownloader, lalu ekstrak versi baru ke folder ini. Folder data tetap disimpan."
 
 msgid "Portable mode"
 msgstr "Mode portabel"
@@ -1108,6 +1144,9 @@ msgstr "Pengaturan disalin sebagai JSON"
 msgid "Settings file: {}"
 msgstr "File pengaturan: {}"
 
+msgid "Share with other peers (seeding)"
+msgstr "Bagikan ke peer lain (seeding)"
+
 msgid "Show advanced"
 msgstr "Tampilkan lanjutan"
 
@@ -1128,6 +1167,9 @@ msgstr "Lewati"
 
 msgid "Skip the file (no captcha at all)"
 msgstr "Lewati file (tanpa captcha sama sekali)"
+
+msgid "Skip this version"
+msgstr "Lewati versi ini"
 
 msgid "Sleep"
 msgstr "Tidur"
@@ -1249,6 +1291,9 @@ msgstr "Format file video yang digabung. mp4 diputar di mana saja; mkv mendukung
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "Ukuran file penuh dipesan di disk sejak awal: file tidak terfragmentasi dan Anda langsung tahu apakah ruangnya cukup."
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "Penginstal mengganti versi ini dan menyimpan pengaturan, antrean, dan akun Anda."
+
 msgid "The link grabber is empty"
 msgstr "Pengumpul tautan kosong"
 
@@ -1326,6 +1371,9 @@ msgstr "Mengekstrak paket RAR, ZIP, dan 7z yang selesai, mencoba kata sandi pake
 
 msgid "Update"
 msgstr "Perbarui"
+
+msgid "Update available"
+msgstr "Pembaruan tersedia"
 
 msgid "Upload limit"
 msgstr "Batas unggah"
@@ -1437,6 +1485,12 @@ msgstr "Jika ada akun premium dan layanan debrid untuk hoster yang sama, pakai l
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "Tanpa akun, BDownloader mengunduh seperti pengunjung situs, di latar belakang: ia melewati halaman unduhan gratis dan menunggu waktu yang ditetapkan situs (hitung mundur tampil di daftar). Saat situs meminta menyalin kode, jendela kecil memungkinkan Anda mengetiknya di BDownloader."
+
+msgid "You have version {}."
+msgstr "Versi Anda {}."
+
+msgid "You have version {}. Released on {}."
+msgstr "Versi Anda {}. Dirilis pada {}."
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube dan situs serupa: pilih kualitas atau hanya audio. yt-dlp diambil saat diperlukan."
@@ -1645,3 +1699,75 @@ msgstr "{} dari {}"
 msgid "{} of {} · {}%"
 msgstr "{} dari {} · {}%"
 
+msgid "Always, a single file too"
+msgstr "Selalu, satu file juga"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Klik untuk menyimpan di subfolder bernama paket."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Setiap paket masih bisa diubah di pengumpul tautan."
+
+msgid "Never"
+msgstr "Tidak pernah"
+
+msgid "Package name"
+msgstr "Nama paket"
+
+msgid "Packages with several files"
+msgstr "Paket dengan beberapa file"
+
+msgid "Rename package…"
+msgstr "Ganti nama paket…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Simpan setiap paket di subfolder dengan namanya"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Disimpan di subfolder bernama paket. Klik untuk menyimpan langsung di folder."
+
+msgid "Sub-folder named after the package"
+msgstr "Subfolder bernama paket"
+
+
+msgid "Command palette ({})"
+msgstr "Palet perintah ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Buka"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Tidak ada tautan di papan klip"
+
+msgid "No matching command"
+msgstr "Tidak ada perintah yang cocok"
+
+msgid "Pause or resume"
+msgstr "Jeda atau lanjutkan"
+
+msgid "Selected download"
+msgstr "Unduhan terpilih"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Spasi"
+
+msgid "Type a command"
+msgstr "Ketik perintah"

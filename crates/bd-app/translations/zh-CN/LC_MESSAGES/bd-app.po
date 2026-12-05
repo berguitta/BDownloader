@@ -118,6 +118,9 @@ msgstr "压缩包密码"
 msgid "Archive queue"
 msgstr "压缩包队列"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "每天检查一次 GitHub。未经您同意，不会下载或安装任何内容。"
+
 msgid "Audio only"
 msgstr "仅音频"
 
@@ -133,8 +136,14 @@ msgstr "自动解压"
 msgid "Avoids fragmentation on hard drives."
 msgstr "避免机械硬盘产生碎片。"
 
+msgid "BDownloader is up to date ({})"
+msgstr "BDownloader 已是最新版本（{}）"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "BDownloader 从不替你破解验证码。需要输入的验证码和图片会显示在 BDownloader 中。“我不是机器人”复选框（reCAPTCHA、hCaptcha、Turnstile）只能在浏览器中完成：BDownloader 会打开页面、通知你，或跳过该文件。使用 debrid 账户可以避开它们。"
+
+msgid "BDownloader {} is available"
+msgstr "BDownloader {} 已发布"
 
 msgid "Best available"
 msgstr "最佳可用"
@@ -154,6 +163,9 @@ msgstr "最高 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent 和磁力链接"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent 依靠共享运作：下载时，其他用户会从你这里获取分块，下载完成后你还可以继续共享，直到达到下方的分享率。关闭此项则只下载：BDownloader 不发送任何数据，并在种子完成后立即离开用户群。有些用户会减少给从不共享的客户端的数据，因此下载可能会变慢。"
+
 msgid "Bottom left"
 msgstr "左下"
 
@@ -168,6 +180,9 @@ msgstr "浏览…"
 
 msgid "Cancel"
 msgstr "取消"
+
+msgid "Cannot check for updates: {}"
+msgstr "无法检查更新：{}"
 
 msgid "Captcha"
 msgstr "验证码"
@@ -190,11 +205,23 @@ msgstr "检查并保存"
 msgid "Check failed"
 msgstr "检查失败"
 
+msgid "Check for updates"
+msgstr "检查更新"
+
+msgid "Check for updates now"
+msgstr "立即检查更新"
+
+msgid "Check now"
+msgstr "检查"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "重新检查当前显示的离线、未知或失败的链接"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "在下载文件夹所在磁盘上检查。0 表示关闭。"
+
+msgid "Checking for updates…"
+msgstr "正在检查更新…"
 
 msgid "Checking {} links again"
 msgstr "正在重新检查 {} 个链接"
@@ -237,6 +264,9 @@ msgstr "清空列表"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "点击“添加链接”，粘贴一个或多个链接，或整段文字。"
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "点击标题栏中的“有可用更新”查看更新内容。"
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "Click'n'Load 让下载网站把链接直接发送到 BDownloader：点击网站上的 Click'n'Load 按钮后，链接会出现在链接收集器中。BDownloader 只在你自己的电脑（127.0.0.1）上监听，从不在网络上监听。"
@@ -328,9 +358,6 @@ msgstr "核心"
 msgid "Could not read the torrent's file list (no peer answered in time)."
 msgstr "无法读取种子的文件列表（没有节点及时响应）。"
 
-msgid "Create a folder per package"
-msgstr "为每个包创建文件夹"
-
 msgid "Custom command"
 msgstr "自定义命令"
 
@@ -387,6 +414,9 @@ msgstr "下载完成"
 
 msgid "Download subtitles"
 msgstr "下载字幕"
+
+msgid "Download the update"
+msgstr "下载更新"
 
 msgid "Downloaded"
 msgstr "已下载"
@@ -519,9 +549,6 @@ msgstr "文件夹和列表解析器"
 
 msgid "Follow Windows"
 msgstr "跟随 Windows"
-
-msgid "For packages with several files."
-msgstr "适用于包含多个文件的包。"
 
 msgid "Force start"
 msgstr "强制开始"
@@ -658,6 +685,9 @@ msgstr "保持高级会员状态和到期时间为最新。"
 msgid "Language"
 msgstr "语言"
 
+msgid "Later"
+msgstr "稍后"
+
 msgid "Launch with Windows"
 msgstr "随 Windows 启动"
 
@@ -793,6 +823,9 @@ msgstr "确定"
 msgid "Off (DNS of the network card)"
 msgstr "关闭（网卡的 DNS）"
 
+msgid "Off: download only, nothing is sent."
+msgstr "关闭：仅下载，不发送任何数据。"
+
 msgid "Offline"
 msgstr "离线"
 
@@ -894,6 +927,9 @@ msgstr "计划中"
 
 msgid "Port {}: {}"
 msgstr "端口 {}：{}"
+
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "便携版：关闭 BDownloader，然后将新版本解压到此文件夹。data 文件夹会保留。"
 
 msgid "Portable mode"
 msgstr "便携模式"
@@ -1108,6 +1144,9 @@ msgstr "设置已复制为 JSON"
 msgid "Settings file: {}"
 msgstr "设置文件：{}"
 
+msgid "Share with other peers (seeding)"
+msgstr "与其他用户共享（做种）"
+
 msgid "Show advanced"
 msgstr "显示高级选项"
 
@@ -1128,6 +1167,9 @@ msgstr "跳过"
 
 msgid "Skip the file (no captcha at all)"
 msgstr "跳过文件（不处理任何验证码）"
+
+msgid "Skip this version"
+msgstr "跳过此版本"
 
 msgid "Sleep"
 msgstr "睡眠"
@@ -1249,6 +1291,9 @@ msgstr "合并后视频的文件格式。mp4 随处可播放；mkv 支持更多�
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "开始时在磁盘上预留完整文件大小：文件不会产生碎片，也能立即知道空间是否足够。"
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "安装程序会替换此版本，并保留您的设置、队列和账户。"
+
 msgid "The link grabber is empty"
 msgstr "链接收集器为空"
 
@@ -1326,6 +1371,9 @@ msgstr "解压已完成的 RAR、ZIP 和 7z 包，尝试包的密码和你的列
 
 msgid "Update"
 msgstr "更新"
+
+msgid "Update available"
+msgstr "有可用更新"
 
 msgid "Upload limit"
 msgstr "上传限制"
@@ -1437,6 +1485,12 @@ msgstr "同一网盘同时有高级账户和 debrid 服务时，优先使用 deb
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "没有账户时，BDownloader 会像网站访客一样在后台下载：点过免费下载页面并等待网站规定的时间（倒计时显示在列表中）。当网站要求输入验证码时，会弹出一个小窗口让你在 BDownloader 中输入。"
+
+msgid "You have version {}."
+msgstr "您的版本为 {}。"
+
+msgid "You have version {}. Released on {}."
+msgstr "您的版本为 {}。发布于 {}。"
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube 和类似网站：选择画质或仅音频。yt-dlp 会在需要时获取。"
@@ -1645,3 +1699,75 @@ msgstr "{} / {}"
 msgid "{} of {} · {}%"
 msgstr "{} / {} · {}%"
 
+msgid "Always, a single file too"
+msgstr "总是（单个文件也是）"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "点击以保存到以包名命名的子文件夹。"
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "每个包仍可在链接收集器中单独切换。"
+
+msgid "Never"
+msgstr "从不"
+
+msgid "Package name"
+msgstr "包名称"
+
+msgid "Packages with several files"
+msgstr "包含多个文件的包"
+
+msgid "Rename package…"
+msgstr "重命名包…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "将每个包保存到以其名称命名的子文件夹"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "保存到以包名命名的子文件夹。点击可直接保存到文件夹。"
+
+msgid "Sub-folder named after the package"
+msgstr "以包名命名的子文件夹"
+
+
+msgid "Command palette ({})"
+msgstr "命令面板 ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "转到"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "剪贴板中未找到链接"
+
+msgid "No matching command"
+msgstr "没有匹配的命令"
+
+msgid "Pause or resume"
+msgstr "暂停或继续"
+
+msgid "Selected download"
+msgstr "所选下载"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "空格"
+
+msgid "Type a command"
+msgstr "输入命令"

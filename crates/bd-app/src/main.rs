@@ -5,6 +5,7 @@
 mod actions;
 mod app;
 mod captcha;
+mod commands;
 mod favicon;
 mod format;
 mod frame;
@@ -20,6 +21,7 @@ mod settings_view;
 #[cfg(feature = "snapshot")]
 mod snapshot;
 mod tray;
+mod update;
 mod wiring;
 
 use std::cell::RefCell;
@@ -159,6 +161,7 @@ fn main() -> Result<()> {
         awake: false,
         mini: None,
         captchas: Default::default(),
+        update: Default::default(),
     }));
     {
         let mut a = app.borrow_mut();
@@ -322,6 +325,9 @@ fn apply_snapshot_options(ui: &AppWindow, app: &Rc<RefCell<App>>, snapshot: &sna
     if let Some(page) = snapshot.page {
         ui.set_page(page);
     }
+    if let Some(release) = snapshot::demo_release() {
+        update::handle(&mut app.borrow_mut(), ui, Ok(Some(release)), true);
+    }
     if let Some(row) = snapshot.select {
         let (weak, a) = (ui.as_weak(), app.clone());
         Timer::single_shot(Duration::from_millis(1500), move || {
@@ -350,6 +356,7 @@ fn apply_snapshot_options(ui: &AppWindow, app: &Rc<RefCell<App>>, snapshot: &sna
         ui.set_font_family(i18n::font_of(code).into());
         app.borrow_mut().settings.language = lang.clone();
         settings_view::refresh(&app.borrow(), ui);
+        update::retranslate(&app.borrow(), ui);
     }
     if let Some((row, x, y)) = std::env::var("BD_SNAPSHOT_MENU").ok().and_then(|v| {
         let mut parts = v.split(',').map(|p| p.trim().parse::<f32>().ok());

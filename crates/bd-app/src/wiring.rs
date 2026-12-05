@@ -66,8 +66,9 @@ pub fn init_ui(ui: &AppWindow, app: &Shared) {
     app.refresh_modules(ui);
 }
 
-/// Account form texts that depend on the language.
+/// Account form texts and the palette shortcut, which depend on the language.
 pub fn set_service_texts(ui: &AppWindow) {
+    ui.set_palette_keys(crate::commands::keys_label("Ctrl+K").into());
     let a = ui.global::<AccountsState>();
     a.set_service_secret_labels(ModelRc::new(VecModel::from(
         SERVICES.iter().map(|s| SharedString::from(t(s.secret_label))).collect::<Vec<_>>(),
@@ -110,7 +111,7 @@ fn columns_from(list: &str) -> Columns {
     }
 }
 
-fn toggle(app: &App, job: &JobSnapshot) {
+pub fn toggle(app: &App, job: &JobSnapshot) {
     match job.state {
         JobState::Downloading | JobState::Queued => app.manager.pause(job.id),
         JobState::Paused | JobState::Failed(_) => app.manager.resume(job.id),
@@ -270,7 +271,7 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
         run(&|app, ui| {
             let root = app.grab_root();
             let visible = |link: &bd_core::grabber::GrabbedLink| app.grab_visible(link);
-            let specs = app.grabber.take_selected(&root, app.settings.flag("folder-per-package", true), &visible);
+            let specs = app.grabber.take_selected(&root, crate::schema::subfolder_rule(&app.settings), &visible);
             let count = specs.len();
             for spec in specs {
                 app.manager.add_spec(spec);
@@ -374,6 +375,15 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
     });
     let run = with(ui, app);
     g.on_package_folder(move |package| run(&|app, ui| choose_package_folder(app, ui, &package)));
+    let run = with(ui, app);
+    g.on_package_subfolder(move |package, on| {
+        run(&|app, ui| {
+            app.grabber.set_package_subfolder(&package, on);
+            app.refresh_grabber(ui, true);
+        })
+    });
+    let run = with(ui, app);
+    g.on_rename_package(move |old, new| run(&|app, ui| rename_package(app, ui, &old, &new)));
 
     // Filters.
     let run = with(ui, app);
@@ -456,6 +466,7 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
                     ui,
                     !app.closed_packages.contains(package),
                     app.grabber.package_folder(package).is_some(),
+                    app.grabber.package_subfolder(package, crate::schema::subfolder_rule(&app.settings)),
                 ),
                 _ => return,
             };
@@ -479,6 +490,18 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
 fn set_grab_folder(app: &mut App, ui: &AppWindow, folder: PathBuf) {
     ui.global::<GrabberState>().set_folder(folder.display().to_string().into());
     app.grab_folder = Some(folder);
+    app.refresh_grabber(ui, true);
+}
+
+fn rename_package(app: &mut App, ui: &AppWindow, old: &str, new: &str) {
+    ui.global::<GrabberState>().set_renaming(SharedString::new());
+    let new = new.trim();
+    if !new.is_empty() && new != old {
+        app.grabber.rename_package(old, new);
+        if app.closed_packages.remove(old) {
+            app.closed_packages.insert(new.to_owned());
+        }
+    }
     app.refresh_grabber(ui, true);
 }
 
@@ -524,6 +547,11 @@ fn menu_activated(app: &mut App, ui: &AppWindow, id: &str) {
             match id {
                 "folder" => choose_package_folder(app, ui, &package),
                 "folder-default" => app.grabber.set_package_folder(&package, None),
+                "subfolder" => {
+                    let on = app.grabber.package_subfolder(&package, crate::schema::subfolder_rule(&app.settings));
+                    app.grabber.set_package_subfolder(&package, !on);
+                }
+                "rename" => ui.global::<GrabberState>().set_renaming(package.as_str().into()),
                 "recheck" => {
                     let ids: Vec<u64> =
                         app.grabber.snapshot().iter().filter(|l| l.package == package).map(|l| l.id).collect();
@@ -774,6 +802,15 @@ fn wire_window(ui: &AppWindow, app: &Shared) {
     ui.on_open_help(move || run(&|app, _| app.toast(t("Documentation coming soon"))));
     let run = with(ui, app);
     ui.on_open_mini(move || run(&|app, ui| crate::mini::open(app, ui)));
+    let run = with(ui, app);
+    ui.on_update_download(move || run(&|app, ui| crate::update::download(app, ui)));
+    let run = with(ui, app);
+    ui.on_update_skip(move || run(&|app, ui| crate::update::skip(app, ui)));
+
+    let run = with(ui, app);
+    ui.on_palette_search(move |query| run(&|app, ui| crate::commands::fill_palette(app, ui, &query)));
+    let run = with(ui, app);
+    ui.on_command(move |id| run(&|app, ui| crate::commands::run(app, ui, &id)));
 
     let s = ui.global::<SettingsState>();
     let run = with(ui, app);

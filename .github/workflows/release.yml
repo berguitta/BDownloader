@@ -1,0 +1,195 @@
+name: Release
+
+# Builds the Windows installer (.msi) and the portable zip, and creates a
+# DRAFT GitHub release for a vX.Y.Z tag. The maintainer reviews the draft and
+# publishes it; the app only offers published releases. See docs/releasing.md.
+#
+# Dry runs (same build, files kept as a workflow artifact, no release): a pull
+# request that changes this workflow or the installer, or a manual run
+# (Actions → Release → Run workflow).
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  pull_request:
+    paths:
+      - ".github/workflows/release.yml"
+      - "packaging/**"
+  workflow_dispatch:
+
+# Read-only by default; only the publish job may write (to create the draft).
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  RUST_BACKTRACE: short
+  WIX_VERSION: "5.0.2"
+
+jobs:
+  build:
+    name: Build installer and portable zip (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      # No build cache here: a release is built from a clean state.
+
+      - name: Read the version
+        id: version
+        shell: pwsh
+        run: |
+          $meta = cargo metadata --no-deps --format-version 1 --locked | ConvertFrom-Json
+          $version = ($meta.packages | Where-Object name -eq 'bd-app').version
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match the version in Cargo.toml ($version)."
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Release notes from CHANGELOG.md
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $text = Get-Content CHANGELOG.md -Raw
+          $pattern = "(?ms)^## \[$([regex]::Escape($env:VERSION))\][^\n]*\n(.*?)(?=^## \[|^\[[^\]]+\]: |\z)"
+          $match = [regex]::Match($text, $pattern)
+          $notes = if ($match.Success) { $match.Groups[1].Value.Trim() } else { '' }
+          if (-not $notes) {
+            if ($env:GITHUB_REF_TYPE -eq 'tag') { throw "CHANGELOG.md has no section for $env:VERSION." }
+            $notes = 'Development build, not a release.'
+          }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Set-Content -Path dist/notes.md -Value $notes -Encoding utf8NoBOM
+
+      - name: Tests
+        run: cargo test --workspace --locked
+
+      - name: Build
+        run: cargo build --release --locked -p bd-app -p bd-cli
+
+      # Code signing runs only when the certificate secrets exist. Without
+      # them the files are unsigned and Windows SmartScreen warns on first
+      # launch. See docs/releasing.md.
+      - name: Load the signing certificate
+        id: cert
+        shell: pwsh
+        env:
+          CERT_BASE64: ${{ secrets.WINDOWS_CERTIFICATE }}
+        run: |
+          if (-not $env:CERT_BASE64) {
+            Write-Output "::warning::No WINDOWS_CERTIFICATE secret: the release files are not signed."
+            "signed=false" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          $pfx = Join-Path $env:RUNNER_TEMP 'cert.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:CERT_BASE64))
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |
+            Sort-Object FullName | Select-Object -Last 1
+          if (-not $signtool) { throw 'signtool.exe not found.' }
+          "signed=true" >> $env:GITHUB_OUTPUT
+          "pfx=$pfx" >> $env:GITHUB_OUTPUT
+          "signtool=$($signtool.FullName)" >> $env:GITHUB_OUTPUT
+
+      - name: Sign the executables
+        if: steps.cert.outputs.signed == 'true'
+        shell: pwsh
+        env:
+          CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+          SIGNTOOL: ${{ steps.cert.outputs.signtool }}
+          PFX: ${{ steps.cert.outputs.pfx }}
+        run: |
+          & $env:SIGNTOOL sign /f $env:PFX /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d BDownloader target\release\bdownloader.exe target\release\bdl.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Signing failed.' }
+
+      - name: Portable zip
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $name = "BDownloader-$env:VERSION-x64-portable"
+          $stage = Join-Path $env:RUNNER_TEMP $name
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          Copy-Item target\release\bdownloader.exe, target\release\bdl.exe, LICENSE-MIT, LICENSE-APACHE, README.md, CHANGELOG.md $stage
+          # portable.flag keeps settings and data in a "data" folder next to the .exe.
+          New-Item -ItemType File (Join-Path $stage 'portable.flag') | Out-Null
+          Compress-Archive -Path $stage -DestinationPath "dist\$name.zip"
+
+      - name: Installer (MSI)
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          dotnet tool install --global wix --version $env:WIX_VERSION
+          wix build packaging\windows\bdownloader.wxs -arch x64 `
+            -d "Version=$env:VERSION" -d "BinDir=target\release" -d "RepoDir=$PWD" `
+            -o "dist\BDownloader-$env:VERSION-x64.msi"
+          if ($LASTEXITCODE -ne 0) { throw 'WiX build failed.' }
+          Remove-Item dist\*.wixpdb -ErrorAction SilentlyContinue
+
+      - name: Sign the installer
+        if: steps.cert.outputs.signed == 'true'
+        shell: pwsh
+        env:
+          CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+          SIGNTOOL: ${{ steps.cert.outputs.signtool }}
+          PFX: ${{ steps.cert.outputs.pfx }}
+        run: |
+          & $env:SIGNTOOL sign /f $env:PFX /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d BDownloader (Get-ChildItem dist\*.msi).FullName
+          if ($LASTEXITCODE -ne 0) { throw 'Signing failed.' }
+
+      - name: Remove the certificate
+        if: always() && steps.cert.outputs.pfx != ''
+        shell: pwsh
+        env:
+          PFX: ${{ steps.cert.outputs.pfx }}
+        run: Remove-Item $env:PFX -Force -ErrorAction SilentlyContinue
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem dist -File -Include *.msi, *.zip -Recurse | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+          } | Set-Content dist\SHA256SUMS.txt -Encoding ascii
+          Get-Content dist\SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bdownloader-${{ steps.version.outputs.version }}
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Create the draft release
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bdownloader-${{ needs.build.outputs.version }}
+          path: dist
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "$TAG" --draft --verify-tag \
+            --title "BDownloader $VERSION" \
+            --notes-file dist/notes.md \
+            dist/*.msi dist/*.zip dist/SHA256SUMS.txt

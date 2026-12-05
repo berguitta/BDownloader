@@ -1,6 +1,6 @@
 // BDownloader main window: custom title bar, sidebar, pages, status bar.
 
-import { ComboBox, TextEdit, LineEdit, Palette } from "std-widgets.slint";
+import { ComboBox, TextEdit, LineEdit, ListView, Palette, ScrollView } from "std-widgets.slint";
 import { Theme, Icons, Icon } from "theme.slint";
 import { Btn, IconBtn, NavItem, HLine, Tooltip, TipArea } from "widgets.slint";
 import { MenuState, MenuEntry, ContextMenuOverlay } from "menu.slint";
@@ -12,7 +12,7 @@ import { SettingsPage, SettingsState, SettingItem, RuleRow } from "settings.slin
 
 import { FilterItem } from "grabber.slint";
 
-export { DownloadsState, JobRow, KeyValue, Connection, Columns, PeerRow, SettingsState, SettingItem, RuleRow, GrabberState, GrabRow, FilterItem, AccountsState, AccountRow, ExtractionState, ExtractRow, MenuState, MenuEntry, Icons, Tooltip }
+export { Theme, DownloadsState, JobRow, KeyValue, Connection, Columns, PeerRow, SettingsState, SettingItem, RuleRow, GrabberState, GrabRow, FilterItem, AccountsState, AccountRow, ExtractionState, ExtractRow, MenuState, MenuEntry, Icons, Tooltip }
 
 component AddLinksDialog inherits Rectangle {
     in-out property <string> text;
@@ -24,42 +24,56 @@ component AddLinksDialog inherits Rectangle {
     background: #00000077;
     // Swallow clicks behind the dialog.
     TouchArea {}
-
-    Rectangle {
-        width: min(560px, parent.width - 32px);
-        height: 380px;
-        border-radius: 12px;
-        border-width: 1px;
-        border-color: Theme.ln;
-        background: Theme.win;
-        drop-shadow-blur: 30px;
-        drop-shadow-color: #00000055;
-        drop-shadow-offset-y: 10px;
-
-        VerticalLayout {
-            padding: 16px;
-            spacing: 10px;
-            Text { text: @tr("Add links"); font-size: 17px; font-weight: 600; color: Theme.ink; }
-            Text {
-                text: @tr("Paste links, a list, or any text containing links: BDownloader finds them.");
-                color: Theme.mut;
-                wrap: word-wrap;
+    // Esc closes the dialog, even while the text field has the focus, and
+    // Ctrl+Enter adds the links (Enter starts a new line).
+    FocusScope {
+        capture-key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.cancel();
+                return accept;
             }
-            input := TextEdit {
-                vertical-stretch: 1;
-                text <=> root.text;
-                edited(t) => { root.edited(t); }
+            if event.text == Key.Return && event.modifiers.control {
+                root.confirm(root.text);
+                return accept;
             }
-            HorizontalLayout {
-                spacing: 8px;
+            reject
+        }
+        Rectangle {
+            width: min(560px, parent.width - 32px);
+            height: 380px;
+            border-radius: 12px;
+            border-width: 1px;
+            border-color: Theme.ln;
+            background: Theme.win;
+            drop-shadow-blur: 30px;
+            drop-shadow-color: #00000055;
+            drop-shadow-offset-y: 10px;
+
+            VerticalLayout {
+                padding: 16px;
+                spacing: 10px;
+                Text { text: @tr("Add links"); font-size: 17px; font-weight: 600; color: Theme.ink; }
                 Text {
-                    text: root.detected == 0 ? @tr("No link detected yet") : @tr("{n} link detected" | "{n} links detected" % root.detected);
-                    color: root.detected > 0 ? Theme.ok : Theme.mut;
-                    vertical-alignment: center;
-                    horizontal-stretch: 1;
+                    text: @tr("Paste links, a list, or any text containing links: BDownloader finds them.");
+                    color: Theme.mut;
+                    wrap: word-wrap;
                 }
-                Btn { text: @tr("Cancel"); clicked => { root.cancel(); } }
-                Btn { primary: true; icon: Icons.plus; text: root.detected > 1 ? @tr("Add {} links", root.detected) : @tr("Add"); clicked => { root.confirm(root.text); } }
+                input := TextEdit {
+                    vertical-stretch: 1;
+                    text <=> root.text;
+                    edited(t) => { root.edited(t); }
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    Text {
+                        text: root.detected == 0 ? @tr("No link detected yet") : @tr("{n} link detected" | "{n} links detected" % root.detected);
+                        color: root.detected > 0 ? Theme.ok : Theme.mut;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    Btn { text: @tr("Cancel"); clicked => { root.cancel(); } }
+                    Btn { primary: true; icon: Icons.plus; text: root.detected > 1 ? @tr("Add {} links", root.detected) : @tr("Add"); clicked => { root.confirm(root.text); } }
+                }
             }
         }
     }
@@ -75,9 +89,60 @@ component InputDialog inherits Rectangle {
     callback cancel();
     background: #00000066;
     TouchArea {}
+    // Esc closes the dialog, even while the text field has the focus.
+    FocusScope {
+        capture-key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.cancel();
+                return accept;
+            }
+            reject
+        }
+        Rectangle {
+            width: min(440px, parent.width - 32px);
+            height: 190px;
+            border-radius: 12px;
+            border-width: 1px;
+            border-color: Theme.ln;
+            background: Theme.win;
+            drop-shadow-blur: 30px;
+            drop-shadow-color: #00000055;
+            VerticalLayout {
+                padding: 16px;
+                spacing: 10px;
+                Text { text: root.title; font-size: 16px; font-weight: 600; color: Theme.ink; }
+                Text { text: root.hint; color: Theme.mut; font-size: 12.5px; wrap: word-wrap; }
+                field := LineEdit {
+                    text <=> root.value;
+                    accepted => { root.confirm(root.value); }
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: end;
+                    Btn { text: @tr("Cancel"); clicked => { root.cancel(); } }
+                    Btn { primary: true; text: @tr("OK"); clicked => { root.confirm(root.value); } }
+                }
+            }
+        }
+    }
+    init => { field.focus(); }
+}
+
+// "Update available": the new version, its release notes and a download
+// button. Nothing is installed by the app itself.
+component UpdateDialog inherits Rectangle {
+    in property <string> version;
+    in property <string> subtitle;
+    in property <string> notes;
+    in property <string> hint;
+    callback download();
+    callback skip();
+    callback later();
+    background: #00000066;
+    TouchArea {}
     Rectangle {
-        width: min(440px, parent.width - 32px);
-        height: 190px;
+        width: min(560px, parent.width - 32px);
+        height: min(480px, parent.height - 32px);
         border-radius: 12px;
         border-width: 1px;
         border-color: Theme.ln;
@@ -87,21 +152,35 @@ component InputDialog inherits Rectangle {
         VerticalLayout {
             padding: 16px;
             spacing: 10px;
-            Text { text: root.title; font-size: 16px; font-weight: 600; color: Theme.ink; }
-            Text { text: root.hint; color: Theme.mut; font-size: 12.5px; wrap: word-wrap; }
-            field := LineEdit {
-                text <=> root.value;
-                accepted => { root.confirm(root.value); }
+            Text { text: @tr("BDownloader {} is available", root.version); font-size: 16px; font-weight: 600; color: Theme.ink; wrap: word-wrap; }
+            Text { text: root.subtitle; color: Theme.mut; font-size: 12.5px; wrap: word-wrap; }
+            Rectangle {
+                vertical-stretch: 1;
+                border-radius: 8px;
+                border-width: 1px;
+                border-color: Theme.ln;
+                background: Theme.chr;
+                clip: true;
+                notes-view := ScrollView {
+                    content-width: self.visible-width;
+                    content-height: notes-layout.preferred-height;
+                    notes-layout := VerticalLayout {
+                        width: notes-view.visible-width;
+                        padding: 12px;
+                        Text { text: root.notes; color: Theme.ink; font-size: 13px; wrap: word-wrap; }
+                    }
+                }
             }
+            Text { text: root.hint; color: Theme.mut; font-size: 12px; wrap: word-wrap; }
             HorizontalLayout {
                 spacing: 8px;
-                alignment: end;
-                Btn { text: @tr("Cancel"); clicked => { root.cancel(); } }
-                Btn { primary: true; text: @tr("OK"); clicked => { root.confirm(root.value); } }
+                Btn { text: @tr("Skip this version"); clicked => { root.skip(); } }
+                Rectangle { horizontal-stretch: 1; }
+                Btn { text: @tr("Later"); clicked => { root.later(); } }
+                Btn { primary: true; icon: Icons.dl; text: @tr("Download the update"); clicked => { root.download(); } }
             }
         }
     }
-    init => { field.focus(); }
 }
 
 // One character of a code captcha, drawn where the site places it.
@@ -181,6 +260,150 @@ component CaptchaDialog inherits Rectangle {
                 Btn { text: @tr("Open the page"); clicked => { root.open-page(); } }
                 Btn { text: @tr("Skip"); clicked => { root.skip(); } }
                 Btn { primary: true; text: @tr("OK"); clicked => { root.confirm(root.value); } }
+            }
+        }
+    }
+    init => { field.focus(); }
+}
+
+// One command of the palette, with its shortcut ("" when it has none).
+export struct PaletteEntry { id: string, label: string, keys: string, section: string }
+
+// Command palette (Ctrl+K): type a few letters of a command, run it with
+// Enter. The list is filtered in Rust (src/commands.rs).
+component CommandPalette inherits Rectangle {
+    in-out property <string> query;
+    in property <[PaletteEntry]> entries;
+    in-out property <int> current;
+    callback search(string);
+    callback run(string);
+    callback cancel();
+
+    background: #00000055;
+    TouchArea { clicked => { root.cancel(); } }
+
+    function pick() {
+        if root.current >= 0 && root.current < root.entries.length {
+            root.run(root.entries[root.current].id);
+        }
+    }
+    function move(step: int) {
+        if root.entries.length > 0 {
+            root.current = Math.mod(root.current + step, root.entries.length);
+            // Keep the highlighted entry in view.
+            if root.current * 38px < -list.content-y {
+                list.content-y = -root.current * 38px;
+            } else if (root.current + 1) * 38px > -list.content-y + list.visible-height {
+                list.content-y = list.visible-height - (root.current + 1) * 38px;
+            }
+        }
+    }
+
+    panel := Rectangle {
+        width: min(560px, root.width - 32px);
+        height: min(layout.preferred-height, root.height - 96px);
+        x: (root.width - self.width) / 2;
+        y: min(80px, root.height / 8);
+        border-radius: 12px;
+        border-width: 1px;
+        border-color: Theme.ln;
+        background: Theme.win;
+        drop-shadow-blur: 30px;
+        drop-shadow-color: #00000055;
+        drop-shadow-offset-y: 10px;
+        clip: true;
+        // Clicks inside the panel do not close it.
+        TouchArea {}
+        FocusScope {
+            // Arrows and Enter drive the list while the text field has the
+            // focus; everything else is typed into the field.
+            capture-key-pressed(event) => {
+                if event.text == Key.DownArrow { root.move(1); return accept; }
+                if event.text == Key.UpArrow { root.move(-1); return accept; }
+                if event.text == Key.PageDown { root.move(8); return accept; }
+                if event.text == Key.PageUp { root.move(-8); return accept; }
+                if event.text == Key.Return { root.pick(); return accept; }
+                if event.text == Key.Escape { root.cancel(); return accept; }
+                reject
+            }
+            layout := VerticalLayout {
+                padding: 8px;
+                spacing: 6px;
+                field := LineEdit {
+                    placeholder-text: @tr("Type a command");
+                    text <=> root.query;
+                    edited(t) => {
+                        root.current = 0;
+                        list.content-y = 0;
+                        root.search(t);
+                    }
+                }
+                if root.entries.length == 0: Text {
+                    text: @tr("No matching command");
+                    color: Theme.mut;
+                    horizontal-alignment: center;
+                    height: 38px;
+                    vertical-alignment: center;
+                }
+                list := ListView {
+                    height: min(root.entries.length * 38px, 9.5 * 38px);
+                    for entry[i] in root.entries: Rectangle {
+                        height: 38px;
+                        border-radius: 7px;
+                        background: root.current == i ? Theme.accs : entry-ta.has-hover ? Theme.hov : transparent;
+                        entry-ta := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => {
+                                root.current = i;
+                                root.pick();
+                            }
+                        }
+                        HorizontalLayout {
+                            padding-left: 10px;
+                            padding-right: 10px;
+                            spacing: 10px;
+                            Text {
+                                text: entry.label;
+                                color: Theme.ink;
+                                font-size: 13.5px;
+                                vertical-alignment: center;
+                                overflow: elide;
+                                horizontal-stretch: 1;
+                                min-width: 0;
+                            }
+                            Text {
+                                text: entry.section;
+                                color: Theme.mut;
+                                font-size: 12px;
+                                vertical-alignment: center;
+                                horizontal-alignment: right;
+                                overflow: elide;
+                                width: min(130px, panel.width / 4);
+                            }
+                            // Fixed column, so the shortcuts line up.
+                            HorizontalLayout {
+                                width: 96px;
+                                alignment: end;
+                                if entry.keys != "": VerticalLayout {
+                                    alignment: center;
+                                    Rectangle {
+                                        height: 22px;
+                                        width: keys-text.preferred-width + 12px;
+                                        border-radius: 5px;
+                                        border-width: 1px;
+                                        border-color: Theme.ln;
+                                        background: Theme.chr;
+                                        keys-text := Text {
+                                            text: entry.keys;
+                                            color: Theme.mut;
+                                            font-size: 12px;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -321,6 +544,16 @@ export component AppWindow inherits Window {
     callback add-dialog-edited(string);
     callback add-dialog-confirm(string);
 
+    // A newer release found on GitHub (see src/update.rs).
+    in property <bool> update-available;
+    in-out property <bool> update-dialog-open;
+    in property <string> update-version;
+    in property <string> update-subtitle;
+    in property <string> update-notes;
+    in property <string> update-hint;
+    callback update-download();
+    callback update-skip();
+
     in-out property <bool> input-open;
     in property <string> input-title;
     in property <string> input-hint;
@@ -351,6 +584,63 @@ export component AppWindow inherits Window {
     callback open-help();
     callback open-mini();
 
+    // Command palette and keyboard shortcuts (src/commands.rs).
+    in-out property <bool> palette-open;
+    in-out property <string> palette-query;
+    in property <[PaletteEntry]> palette-entries;
+    in-out property <int> palette-current;
+    // Shortcut of the palette, as shown in the title bar tooltip.
+    in property <string> palette-keys: "Ctrl+K";
+    callback palette-search(string);
+    // Commands carried out in Rust.
+    callback command(string);
+
+    public function open-palette() {
+        root.palette-query = "";
+        root.palette-current = 0;
+        root.palette-search("");
+        root.palette-open = true;
+    }
+
+    // Runs a command of the palette or a shortcut. Commands that only touch
+    // the window run here; the others go to Rust.
+    public function run-command(id: string) {
+        if id == "palette" {
+            root.open-palette();
+        } else if id == "add-links" {
+            root.add-dialog-open = true;
+        } else if id == "start-all" {
+            DownloadsState.start-all();
+        } else if id == "pause-all" {
+            DownloadsState.pause-all();
+        } else if id == "remove-finished" {
+            DownloadsState.clear-finished();
+        } else if id == "speed-limit" {
+            root.speed-open = true;
+        } else if id == "toggle-theme" {
+            root.toggle-theme();
+        } else if id == "mini-mode" {
+            root.open-mini();
+        } else if id == "help" {
+            root.open-help();
+        } else if id == "page-downloads" {
+            root.page = 0;
+        } else if id == "page-grabber" {
+            root.page = 1;
+        } else if id == "page-accounts" {
+            root.page = 2;
+        } else if id == "page-extraction" {
+            root.page = 3;
+        } else if id == "page-settings" {
+            root.page = 4;
+        } else if id == "focus-filter" {
+            root.page = 0;
+            DownloadsState.focus-filter-request += 1;
+        } else {
+            root.command(id);
+        }
+    }
+
     // Theme handling: remember the system scheme before overriding it.
     property <bool> system-dark;
     public function apply-theme(mode: int) {
@@ -362,138 +652,218 @@ export component AppWindow inherits Window {
             Palette.color-scheme = root.system-dark ? ColorScheme.dark : ColorScheme.light;
         }
     }
+    function toggle-theme() {
+        SettingsState.theme-mode = Theme.dark ? 1 : 2;
+        root.apply-theme(SettingsState.theme-mode);
+        SettingsState.theme-changed(SettingsState.theme-mode);
+    }
     in-out property <bool> speed-open;
     public function show-speed-popup() {
         root.speed-open = true;
     }
+
+    // The shortcuts get the keyboard back when a dialog, menu or page that
+    // had it goes away, and when the list asks for it (a click on a row).
+    property <bool> overlay-open: root.palette-open || root.add-dialog-open || root.input-open || root.captcha-open || root.speed-open || MenuState.open;
+    changed overlay-open => {
+        if !self.overlay-open {
+            shortcuts.focus();
+        }
+    }
+    changed page => {
+        shortcuts.focus();
+    }
+    property <int> list-focus: DownloadsState.list-focus-request;
+    changed list-focus => {
+        shortcuts.focus();
+    }
+
     init => {
         root.win-width = root.width;
         root.system-dark = Palette.color-scheme == ColorScheme.dark;
         root.apply-theme(SettingsState.theme-mode);
+        shortcuts.focus();
     }
 
     // Smallest width the current page allows (development check).
     out property <length> content-min-width: main-layout.min-width;
 
-    main-layout := VerticalLayout {
-        // Title bar, part of the app like Discord.
-        Rectangle {
-            height: 40px;
-            background: Theme.chr;
-            HLine { y: parent.height - 1px; }
-            drag := TouchArea {
-                pointer-event(e) => {
-                    if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
-                        root.window-drag();
+    // Keyboard shortcuts of the whole window. The scope holds the keyboard
+    // focus whenever no dialog, menu or text field has it; keys that a text
+    // field uses (typing, Ctrl+C, Delete…) never reach these bindings. Keep
+    // one binding per line: src/commands.rs checks them against its table.
+    shortcuts := FocusScope {
+        KeyBinding { keys: @keys(Control + K); activated => { root.run-command("palette"); } }
+        KeyBinding { keys: @keys(Control + Shift + P); activated => { root.run-command("palette"); } }
+        KeyBinding { keys: @keys(Control + N); activated => { root.run-command("add-links"); } }
+        KeyBinding { keys: @keys(Control + V); activated => { root.run-command("paste-links"); } }
+        KeyBinding { keys: @keys(Control + R); activated => { root.run-command("start-all"); } }
+        KeyBinding { keys: @keys(Control + P); activated => { root.run-command("pause-all"); } }
+        KeyBinding { keys: @keys(Control + L); activated => { root.run-command("speed-limit"); } }
+        KeyBinding { keys: @keys(Control + T); activated => { root.run-command("toggle-theme"); } }
+        KeyBinding { keys: @keys(Control + M); activated => { root.run-command("mini-mode"); } }
+        KeyBinding { keys: @keys(F1); activated => { root.run-command("help"); } }
+        KeyBinding { keys: @keys(Control + "1"); activated => { root.run-command("page-downloads"); } }
+        KeyBinding { keys: @keys(Control + "2"); activated => { root.run-command("page-grabber"); } }
+        KeyBinding { keys: @keys(Control + "3"); activated => { root.run-command("page-accounts"); } }
+        KeyBinding { keys: @keys(Control + "4"); activated => { root.run-command("page-extraction"); } }
+        KeyBinding { keys: @keys(Control + "5"); activated => { root.run-command("page-settings"); } }
+        KeyBinding { keys: @keys(Control + ","); activated => { root.run-command("page-settings"); } }
+        // The same digits on an AZERTY keyboard, where they need Shift.
+        KeyBinding { keys: @keys(Control + "&"); activated => { root.run-command("page-downloads"); } }
+        KeyBinding { keys: @keys(Control + "é"); activated => { root.run-command("page-grabber"); } }
+        KeyBinding { keys: @keys(Control + "\""); activated => { root.run-command("page-accounts"); } }
+        KeyBinding { keys: @keys(Control + "'"); activated => { root.run-command("page-extraction"); } }
+        KeyBinding { keys: @keys(Control + "("); activated => { root.run-command("page-settings"); } }
+        // Download list.
+        KeyBinding { enabled: root.page == 0; keys: @keys(Control + F); activated => { root.run-command("focus-filter"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(DownArrow); activated => { root.run-command("select-next"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(UpArrow); activated => { root.run-command("select-previous"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(Home); activated => { root.run-command("select-first"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(End); activated => { root.run-command("select-last"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(Space); activated => { root.run-command("job-toggle"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(Return); activated => { root.run-command("job-activate"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(Delete); activated => { root.run-command("job-remove"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(F2); activated => { root.run-command("job-rename"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(Control + C); activated => { root.run-command("job-copy-link"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(Control + E); activated => { root.run-command("job-open-folder"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(Control + UpArrow); activated => { root.run-command("job-move-up"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(Control + DownArrow); activated => { root.run-command("job-move-down"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(Control + Home); activated => { root.run-command("job-move-top"); } }
+        KeyBinding { enabled: root.page == 0; keys: @keys(Control + End); activated => { root.run-command("job-move-bottom"); } }
+        // Esc in a text field of a page gives the keyboard back to the list.
+        KeyBinding { keys: @keys(Escape); activated => { shortcuts.focus(); } }
+
+        main-layout := VerticalLayout {
+            // Title bar, part of the app like Discord.
+            Rectangle {
+                height: 40px;
+                background: Theme.chr;
+                HLine { y: parent.height - 1px; }
+                drag := TouchArea {
+                    pointer-event(e) => {
+                        if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
+                            root.window-drag();
+                        }
                     }
+                    double-clicked => { root.window-toggle-maximize(); }
                 }
-                double-clicked => { root.window-toggle-maximize(); }
-            }
-            HorizontalLayout {
-                padding-left: 12px;
-                spacing: 10px;
                 HorizontalLayout {
-                    spacing: 8px;
+                    padding-left: 12px;
+                    spacing: 10px;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        VerticalLayout {
+                            alignment: center;
+                            Image { width: 22px; height: 22px; source: @image-url("../../../assets/logo-64.png"); }
+                        }
+                        Text { text: "BDownloader"; font-size: 14px; font-weight: 700; vertical-alignment: center; color: Theme.ink; }
+                    }
+                    Text { text: "v" + root.version; font-size: 12px; color: Theme.mut; vertical-alignment: center; }
+                    if root.update-available: VerticalLayout {
+                        alignment: center;
+                        horizontal-stretch: 0;
+                        Btn {
+                            horizontal-stretch: 0;
+                            small: true;
+                            primary: true;
+                            icon: Icons.dl;
+                            text: @tr("Update available");
+                            tooltip: @tr("BDownloader {} is available", root.update-version);
+                            clicked => { root.update-dialog-open = true; }
+                        }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                    VerticalLayout { alignment: center; IconBtn { size: 30px; icon: Icons.command; tooltip: @tr("Command palette ({})", root.palette-keys); clicked => { root.open-palette(); } } }
+                    VerticalLayout { alignment: center; IconBtn { size: 30px; icon: Icons.mini; tooltip: @tr("Mini mode"); clicked => { root.open-mini(); } } }
+                    VerticalLayout { alignment: center; IconBtn { size: 30px; icon: Icons.help; tooltip: @tr("Help and documentation"); clicked => { root.open-help(); } } }
                     VerticalLayout {
                         alignment: center;
-                        Image { width: 22px; height: 22px; source: @image-url("../../../assets/logo-64.png"); }
-                    }
-                    Text { text: "BDownloader"; font-size: 14px; font-weight: 700; vertical-alignment: center; color: Theme.ink; }
-                }
-                Text { text: "v" + root.version; font-size: 12px; color: Theme.mut; vertical-alignment: center; }
-                Rectangle { horizontal-stretch: 1; }
-                VerticalLayout { alignment: center; IconBtn { size: 30px; icon: Icons.mini; tooltip: @tr("Mini mode"); clicked => { root.open-mini(); } } }
-                VerticalLayout { alignment: center; IconBtn { size: 30px; icon: Icons.help; tooltip: @tr("Help and documentation"); clicked => { root.open-help(); } } }
-                VerticalLayout {
-                    alignment: center;
-                    IconBtn {
-                        size: 30px;
-                        tooltip: Theme.dark ? @tr("Switch to light theme") : @tr("Switch to dark theme");
-                        icon: Theme.dark ? Icons.sun : Icons.moon;
-                        clicked => {
-                            SettingsState.theme-mode = Theme.dark ? 1 : 2;
-                            root.apply-theme(SettingsState.theme-mode);
-                            SettingsState.theme-changed(SettingsState.theme-mode);
+                        IconBtn {
+                            size: 30px;
+                            tooltip: Theme.dark ? @tr("Switch to light theme") : @tr("Switch to dark theme");
+                            icon: Theme.dark ? Icons.sun : Icons.moon;
+                            clicked => { root.toggle-theme(); }
                         }
                     }
-                }
-                if root.custom-frame: HorizontalLayout {
-                    WindowButton { icon: Icons.win-min; clicked => { root.window-minimize(); } }
-                    WindowButton { icon: root.is-max ? Icons.win-restore : Icons.win-max; clicked => { root.window-toggle-maximize(); } }
-                    WindowButton { icon: Icons.win-close; danger: true; clicked => { root.window-close(); } }
-                }
-            }
-        }
-
-        HorizontalLayout {
-            vertical-stretch: 1;
-
-            // Sidebar.
-            Rectangle {
-                width: root.rail ? 56px : 200px;
-                background: Theme.chr;
-                Rectangle { x: parent.width - 1px; width: 1px; background: Theme.ln; }
-                VerticalLayout {
-                    padding: 8px;
-                    padding-top: 10px;
-                    spacing: 2px;
-                    NavItem { rail: root.rail; icon: Icons.dl; text: @tr("Downloads"); badge: root.nav-badge; active: root.page == 0; clicked => { root.page = 0; } }
-                    NavItem { rail: root.rail; icon: Icons.link; text: @tr("Link grabber"); badge: root.grab-badge; active: root.page == 1; clicked => { root.page = 1; } }
-                    NavItem { rail: root.rail; icon: Icons.key; text: @tr("Accounts"); active: root.page == 2; clicked => { root.page = 2; } }
-                    NavItem { rail: root.rail; icon: Icons.box; text: @tr("Extraction"); badge: root.extract-badge; active: root.page == 3; clicked => { root.page = 3; } }
-                    NavItem { rail: root.rail; icon: Icons.gear; text: @tr("Settings"); active: root.page == 4; clicked => { root.page = 4; } }
-                    Rectangle { vertical-stretch: 1; }
+                    if root.custom-frame: HorizontalLayout {
+                        WindowButton { icon: Icons.win-min; clicked => { root.window-minimize(); } }
+                        WindowButton { icon: root.is-max ? Icons.win-restore : Icons.win-max; clicked => { root.window-toggle-maximize(); } }
+                        WindowButton { icon: Icons.win-close; danger: true; clicked => { root.window-close(); } }
+                    }
                 }
             }
 
-            if root.page == 0: DownloadsPage { horizontal-stretch: 1; compact: root.compact; avail: root.avail; }
-            if root.page == 1: GrabberPage { horizontal-stretch: 1; avail: root.avail; }
-            if root.page == 2: AccountsPage { horizontal-stretch: 1; }
-            if root.page == 3: ExtractionPage { horizontal-stretch: 1; }
-            if root.page == 4: SettingsPage { horizontal-stretch: 1; avail: root.avail; }
-        }
-
-        // Status bar.
-        Rectangle {
-            height: 32px;
-            background: Theme.chr;
-            HLine { y: 0; }
             HorizontalLayout {
-                padding-left: 12px;
-                padding-right: 6px;
-                spacing: 16px;
-                HorizontalLayout { spacing: 4px; Text { text: @tr("Down"); font-size: 12.5px; color: Theme.mut; vertical-alignment: center; } Text { text: root.status-down; font-size: 12.5px; font-weight: 600; color: Theme.ink; vertical-alignment: center; } }
-                HorizontalLayout { spacing: 4px; Text { text: @tr("Active"); font-size: 12.5px; color: Theme.mut; vertical-alignment: center; } Text { text: root.status-active; font-size: 12.5px; font-weight: 600; color: Theme.ink; vertical-alignment: center; } }
-                HorizontalLayout { spacing: 4px; Text { text: @tr("Queued"); font-size: 12.5px; color: Theme.mut; vertical-alignment: center; } Text { text: root.status-queued; font-size: 12.5px; font-weight: 600; color: Theme.ink; vertical-alignment: center; } }
-                HorizontalLayout {
-                    spacing: 4px;
-                    horizontal-stretch: 1;
-                    min-width: 0;
-                    if !root.rail: Text { text: @tr("Saving to"); font-size: 12.5px; color: Theme.mut; vertical-alignment: center; }
-                    Text { text: root.status-folder; font-size: 12.5px; color: Theme.ink; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; min-width: 0; }
+                vertical-stretch: 1;
+
+                // Sidebar.
+                Rectangle {
+                    width: root.rail ? 56px : 200px;
+                    background: Theme.chr;
+                    Rectangle { x: parent.width - 1px; width: 1px; background: Theme.ln; }
+                    VerticalLayout {
+                        padding: 8px;
+                        padding-top: 10px;
+                        spacing: 2px;
+                        NavItem { rail: root.rail; icon: Icons.dl; text: @tr("Downloads"); badge: root.nav-badge; active: root.page == 0; clicked => { root.page = 0; } }
+                        NavItem { rail: root.rail; icon: Icons.link; text: @tr("Link grabber"); badge: root.grab-badge; active: root.page == 1; clicked => { root.page = 1; } }
+                        NavItem { rail: root.rail; icon: Icons.key; text: @tr("Accounts"); active: root.page == 2; clicked => { root.page = 2; } }
+                        NavItem { rail: root.rail; icon: Icons.box; text: @tr("Extraction"); badge: root.extract-badge; active: root.page == 3; clicked => { root.page = 3; } }
+                        NavItem { rail: root.rail; icon: Icons.gear; text: @tr("Settings"); active: root.page == 4; clicked => { root.page = 4; } }
+                        Rectangle { vertical-stretch: 1; }
+                    }
                 }
-                // Speed control: the whole label is the button, with the same
-                // hover and pressed look as the other buttons on the chrome.
-                VerticalLayout {
-                    alignment: center;
-                    speed-button := Rectangle {
-                        height: 26px;
-                        width: speed-row.preferred-width;
-                        border-radius: 6px;
-                        background: speed-ta.pressed ? Theme.ln : speed-ta.has-hover ? Theme.trk : transparent;
-                        accessible-role: button;
-                        accessible-label: @tr("Speed limit");
-                        speed-ta := TipArea {
-                            tip: @tr("Speed limit");
-                            mouse-cursor: pointer;
-                            clicked => { root.speed-open = true; }
-                        }
-                        speed-row := HorizontalLayout {
-                            padding-left: 10px;
-                            padding-right: 10px;
-                            spacing: 6px;
-                            VerticalLayout { alignment: center; Icon { width: 16px; height: 16px; commands: Icons.gauge; stroke: root.speed-limited ? Theme.wa : speed-ta.has-hover ? Theme.ink : Theme.mut; } }
-                            Text { text: root.speed-limit-label; font-size: 12.5px; vertical-alignment: center; color: root.speed-limited ? Theme.wa : Theme.ink; }
+
+                if root.page == 0: DownloadsPage { horizontal-stretch: 1; compact: root.compact; avail: root.avail; }
+                if root.page == 1: GrabberPage { horizontal-stretch: 1; avail: root.avail; }
+                if root.page == 2: AccountsPage { horizontal-stretch: 1; }
+                if root.page == 3: ExtractionPage { horizontal-stretch: 1; }
+                if root.page == 4: SettingsPage { horizontal-stretch: 1; avail: root.avail; }
+            }
+
+            // Status bar.
+            Rectangle {
+                height: 32px;
+                background: Theme.chr;
+                HLine { y: 0; }
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 6px;
+                    spacing: 16px;
+                    HorizontalLayout { spacing: 4px; Text { text: @tr("Down"); font-size: 12.5px; color: Theme.mut; vertical-alignment: center; } Text { text: root.status-down; font-size: 12.5px; font-weight: 600; color: Theme.ink; vertical-alignment: center; } }
+                    HorizontalLayout { spacing: 4px; Text { text: @tr("Active"); font-size: 12.5px; color: Theme.mut; vertical-alignment: center; } Text { text: root.status-active; font-size: 12.5px; font-weight: 600; color: Theme.ink; vertical-alignment: center; } }
+                    HorizontalLayout { spacing: 4px; Text { text: @tr("Queued"); font-size: 12.5px; color: Theme.mut; vertical-alignment: center; } Text { text: root.status-queued; font-size: 12.5px; font-weight: 600; color: Theme.ink; vertical-alignment: center; } }
+                    HorizontalLayout {
+                        spacing: 4px;
+                        horizontal-stretch: 1;
+                        min-width: 0;
+                        if !root.rail: Text { text: @tr("Saving to"); font-size: 12.5px; color: Theme.mut; vertical-alignment: center; }
+                        Text { text: root.status-folder; font-size: 12.5px; color: Theme.ink; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; min-width: 0; }
+                    }
+                    // Speed control: the whole label is the button, with the same
+                    // hover and pressed look as the other buttons on the chrome.
+                    VerticalLayout {
+                        alignment: center;
+                        speed-button := Rectangle {
+                            height: 26px;
+                            width: speed-row.preferred-width;
+                            border-radius: 6px;
+                            background: speed-ta.pressed ? Theme.ln : speed-ta.has-hover ? Theme.trk : transparent;
+                            accessible-role: button;
+                            accessible-label: @tr("Speed limit");
+                            speed-ta := TipArea {
+                                tip: @tr("Speed limit");
+                                mouse-cursor: pointer;
+                                clicked => { root.speed-open = true; }
+                            }
+                            speed-row := HorizontalLayout {
+                                padding-left: 10px;
+                                padding-right: 10px;
+                                spacing: 6px;
+                                VerticalLayout { alignment: center; Icon { width: 16px; height: 16px; commands: Icons.gauge; stroke: root.speed-limited ? Theme.wa : speed-ta.has-hover ? Theme.ink : Theme.mut; } }
+                                Text { text: root.speed-limit-label; font-size: 12.5px; vertical-alignment: center; color: root.speed-limited ? Theme.wa : Theme.ink; }
+                            }
                         }
                     }
                 }
@@ -581,6 +951,32 @@ export component AppWindow inherits Window {
         value <=> root.input-value;
         confirm(v) => { root.input-open = false; root.input-confirm(v); }
         cancel => { root.input-open = false; }
+    }
+
+    if root.palette-open: CommandPalette {
+        width: 100%;
+        height: 100%;
+        query <=> root.palette-query;
+        entries: root.palette-entries;
+        current <=> root.palette-current;
+        search(q) => { root.palette-search(q); }
+        run(id) => {
+            root.palette-open = false;
+            root.run-command(id);
+        }
+        cancel => { root.palette-open = false; }
+    }
+
+    if root.update-dialog-open: UpdateDialog {
+        width: 100%;
+        height: 100%;
+        version: root.update-version;
+        subtitle: root.update-subtitle;
+        notes: root.update-notes;
+        hint: root.update-hint;
+        download => { root.update-download(); }
+        skip => { root.update-skip(); }
+        later => { root.update-dialog-open = false; }
     }
 
     if root.captcha-open: CaptchaDialog {

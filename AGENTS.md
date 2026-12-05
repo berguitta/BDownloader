@@ -49,6 +49,9 @@ runs in one process; there is no web server.
 | UI callbacks / state | `crates/bd-app/src/wiring.rs`, `app.rs` |
 | Translations | `crates/bd-app/translations/<lang>/LC_MESSAGES/bd-app.po` (20 languages), `src/i18n.rs` (`t`, `tf`), checks in `src/i18n/tests.rs` |
 | Context menus | `crates/bd-app/src/menu.rs` (entries), `ui/menu.slint` (drawing) |
+| Keyboard shortcuts, command palette | `crates/bd-app/ui/app.slint` (`KeyBinding` lines of `shortcuts`), `crates/bd-app/src/commands.rs` (table, palette, Rust commands), [docs/keyboard-shortcuts.md](docs/keyboard-shortcuts.md) |
+| Update check | `crates/bd-core/src/update.rs` (GitHub API, versions), `crates/bd-app/src/update.rs` (UI) |
+| Releases, installer | `.github/workflows/release.yml`, `packaging/windows/bdownloader.wxs`, [docs/releasing.md](docs/releasing.md) |
 
 ## Commands
 

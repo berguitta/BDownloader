@@ -1,7 +1,7 @@
 //! Application state shared by the UI callbacks and the refresh timer.
 
 use std::collections::{HashMap, HashSet, VecDeque};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, Sender};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -68,6 +68,11 @@ pub enum UiMsg {
     /// Links from the command line or from a second launch (magnet link,
     /// .torrent file). Empty: just show the window.
     Launch(Vec<String>),
+    /// Answer of an update check; `manual` when asked from Settings.
+    Update {
+        result: Result<Option<bd_core::update::Release>, String>,
+        manual: bool,
+    },
 }
 
 /// One archive on the Extraction screen.
@@ -139,6 +144,8 @@ pub struct App {
     pub awake: bool,
     pub mini: Option<crate::MiniWindow>,
     pub captchas: crate::captcha::Queue,
+    /// Update check state and the newer release, if any.
+    pub update: crate::update::State,
 }
 
 impl App {
@@ -239,14 +246,15 @@ impl App {
         let backend = self.video_backend();
         self.manager.set_video_backend(backend.clone());
         self.grabber.set_video_backend(backend);
-        // Torrent session: created once, its port and upload limit apply at
-        // the next start.
+        // Torrent session: created once, its port, upload limit and sharing
+        // switch apply at the next start.
         if self.modules.is_enabled("torrent") {
             if self.torrent.is_none() {
                 let options = bd_core::torrent::TorrentOptions {
                     port: self.settings.number("torrent-port", 51413).clamp(1024, 65535) as u16,
                     upload_kib: self.settings.number("torrent-upload", 2048).clamp(0, u32::MAX as i64) as u32,
                     ratio: self.settings.number("torrent-ratio", 1).max(0) as f64,
+                    seed: self.settings.flag("torrent-seed", true),
                 };
                 self.torrent = Some(bd_core::torrent::TorrentBackend::new(options, self.settings.download_dir.clone()));
             }
@@ -430,6 +438,7 @@ impl App {
     /// Every ten seconds: scheduler, free disk space, accounts, anti-standby.
     fn slow_tick(&mut self) {
         crate::scheduler::tick(self);
+        crate::update::tick(self);
 
         let min_gb = self.settings.number("min-free", 5).max(0) as u64;
         let downloading = self.jobs.iter().any(|j| j.state == JobState::Downloading);
@@ -837,6 +846,7 @@ impl App {
             }
         }
         let default_folder = self.grab_root();
+        let rule = crate::schema::subfolder_rule(&self.settings);
         let mut rows = Vec::new();
         let mut targets = Vec::new();
         let mut selected = 0;
@@ -849,6 +859,8 @@ impl App {
             let all_checked = members.iter().all(|l| l.selected || l.status.is_offline());
             let name = if package == "Videos" { t("Videos") } else { package.clone() };
             let own_folder = self.grabber.package_folder(package);
+            let subfolder = self.grabber.package_subfolder(package, rule);
+            let dir = self.grabber.package_dir(package, &default_folder, rule);
             rows.push(GrabRow {
                 is_package: true,
                 id: -1,
@@ -863,16 +875,14 @@ impl App {
                 archive: members.iter().any(|l| bd_core::packages::is_archive_part(&l.name)),
                 files: members.len() as i32,
                 online: online as i32,
-                folder: own_folder
-                    .as_ref()
-                    .map(|f| f.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or(f.display().to_string()))
-                    .unwrap_or_default()
-                    .into(),
-                folder_path: match &own_folder {
-                    Some(folder) => folder.display().to_string(),
-                    None => tf("Default folder: {}", &[&default_folder.display()]),
+                folder: folder_label(own_folder.as_deref(), &dir, subfolder).into(),
+                folder_path: if own_folder.is_none() && !subfolder {
+                    tf("Default folder: {}", &[&default_folder.display()])
+                } else {
+                    dir.display().to_string()
                 }
                 .into(),
+                subfolder,
                 ..Default::default()
             });
             targets.push(crate::menu::Target::GrabPackage(package.clone()));
@@ -1187,6 +1197,7 @@ impl App {
                     crate::actions::send_event(self, "extracted", &package, "", &package, false);
                 }
                 UiMsg::Launch(items) => self.launched(ui, &items),
+                UiMsg::Update { result, manual } => crate::update::handle(self, ui, result, manual),
                 UiMsg::Toast(text, false) => self.toast(text),
                 UiMsg::Toast(text, true) => self.toast_error(text),
                 UiMsg::Captcha(request, reply) => crate::captcha::push(self, ui, request, reply),
@@ -1447,4 +1458,27 @@ fn sparkline(history: &VecDeque<f64>) -> (String, String) {
         .collect();
     let area = format!("{line}L150 34L0 34Z");
     (line, area)
+}
+
+/// Short name of where a grabber package is saved: "" for the default folder,
+/// else the name of the last folder (the package's sub-folder when it has
+/// one). The row's tooltip shows the full path.
+fn folder_label(own: Option<&Path>, dir: &Path, subfolder: bool) -> String {
+    if own.is_none() && !subfolder {
+        return String::new();
+    }
+    dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or(dir.display().to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn folder_labels() {
+        assert_eq!(folder_label(None, Path::new("D:/dl"), false), "");
+        assert_eq!(folder_label(None, Path::new("D:/dl/Movie"), true), "Movie");
+        assert_eq!(folder_label(Some(Path::new("E:/series")), Path::new("E:/series"), false), "series");
+        assert_eq!(folder_label(Some(Path::new("E:/series")), Path::new("E:/series/Show"), true), "Show");
+    }
 }

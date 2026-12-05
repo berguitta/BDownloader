@@ -118,6 +118,9 @@ msgstr "Archívum jelszava"
 msgid "Archive queue"
 msgstr "Archívumsor"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "Naponta egyszer megkérdezi a GitHubot. Nélküled semmi sem töltődik le és nem települ."
+
 msgid "Audio only"
 msgstr "Csak hang"
 
@@ -133,8 +136,14 @@ msgstr "Automatikus kibontás"
 msgid "Avoids fragmentation on hard drives."
 msgstr "Elkerüli a töredezettséget merevlemezeken."
 
+msgid "BDownloader is up to date ({})"
+msgstr "A BDownloader naprakész ({})"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "A BDownloader soha nem old meg helyetted captchát. A begépelendő kódok és képek a BDownloaderben jelennek meg. A „Nem vagyok robot” mezők (reCAPTCHA, hCaptcha, Turnstile) csak böngészőben működnek: a BDownloader megnyitja az oldalt, értesít, vagy kihagyja a fájlt. Debrid fiókkal elkerülhetők."
+
+msgid "BDownloader {} is available"
+msgstr "Elérhető a BDownloader {}"
 
 msgid "Best available"
 msgstr "Legjobb elérhető"
@@ -154,6 +163,9 @@ msgstr "Legjobb 720p-ig"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent és magnet linkek"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "A BitTorrent megosztással működik: letöltés közben más peerek részeket kapnak tőled, a letöltés után pedig az alábbi arányig folytathatod a megosztást. Kapcsold ki, ha csak letölteni szeretnél: a BDownloader ekkor semmit nem küld, és kilép a rajból, amint a torrent elkészült. Egyes peerek kevesebbet adnak azoknak a klienseknek, amelyek soha nem osztanak meg, így a letöltés lassabb lehet."
+
 msgid "Bottom left"
 msgstr "Bal alsó"
 
@@ -168,6 +180,9 @@ msgstr "Tallózás…"
 
 msgid "Cancel"
 msgstr "Mégse"
+
+msgid "Cannot check for updates: {}"
+msgstr "Nem sikerült frissítéseket keresni: {}"
 
 msgid "Captcha"
 msgstr "Captcha"
@@ -190,11 +205,23 @@ msgstr "Ellenőrzés és mentés"
 msgid "Check failed"
 msgstr "Sikertelen ellenőrzés"
 
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+msgid "Check for updates now"
+msgstr "Frissítések keresése most"
+
+msgid "Check now"
+msgstr "Ellenőrzés"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "A megjelenített offline, ismeretlen vagy sikertelen linkek újraellenőrzése"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "A letöltési mappa meghajtóján ellenőrizve. A 0 kikapcsolja."
+
+msgid "Checking for updates…"
+msgstr "Frissítések keresése…"
 
 msgid "Checking {} links again"
 msgstr "{} link újraellenőrzése"
@@ -237,6 +264,9 @@ msgstr "Lista ürítése"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "Kattints a Linkek hozzáadása gombra, és illessz be egy vagy több linket, vagy egy teljes szövegblokkot."
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "Kattints a címsorban a Frissítés érhető el gombra az újdonságokért."
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "A Click'n'Load lehetővé teszi, hogy a letöltőoldalak közvetlenül a BDownloadernek küldjék a linkjeiket: amikor megnyomod az oldal Click'n'Load gombját, a linkek megjelennek a linkgyűjtőben. A BDownloader csak a saját számítógépeden figyel (127.0.0.1), soha nem a hálózaton."
@@ -328,9 +358,6 @@ msgstr "Alap"
 msgid "Could not read the torrent's file list (no peer answered in time)."
 msgstr "Nem sikerült beolvasni a torrent fájllistáját (egy peer sem válaszolt időben)."
 
-msgid "Create a folder per package"
-msgstr "Mappa létrehozása csomagonként"
-
 msgid "Custom command"
 msgstr "Egyéni parancs"
 
@@ -387,6 +414,9 @@ msgstr "Letöltés kész"
 
 msgid "Download subtitles"
 msgstr "Feliratok letöltése"
+
+msgid "Download the update"
+msgstr "Frissítés letöltése"
 
 msgid "Downloaded"
 msgstr "Letöltve"
@@ -519,9 +549,6 @@ msgstr "Mappa- és listafeloldók"
 
 msgid "Follow Windows"
 msgstr "Windows szerint"
-
-msgid "For packages with several files."
-msgstr "Több fájlból álló csomagokhoz."
 
 msgid "Force start"
 msgstr "Indítás kényszerítése"
@@ -658,6 +685,9 @@ msgstr "Naprakészen tartja a prémium állapotot és a lejáratot."
 msgid "Language"
 msgstr "Nyelv"
 
+msgid "Later"
+msgstr "Később"
+
 msgid "Launch with Windows"
 msgstr "Indítás a Windowszal"
 
@@ -793,6 +823,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Ki (a hálózati kártya DNS-e)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Ki: csak letöltés, semmi nem lesz elküldve."
+
 msgid "Offline"
 msgstr "Offline"
 
@@ -894,6 +927,9 @@ msgstr "Tervezett"
 
 msgid "Port {}: {}"
 msgstr "{} port: {}"
+
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "Hordozható példány: zárd be a BDownloadert, majd csomagold ki az új verziót ebbe a mappába. A data mappa megmarad."
 
 msgid "Portable mode"
 msgstr "Hordozható mód"
@@ -1108,6 +1144,9 @@ msgstr "Beállítások másolva JSON-ként"
 msgid "Settings file: {}"
 msgstr "Beállításfájl: {}"
 
+msgid "Share with other peers (seeding)"
+msgstr "Megosztás más peerekkel (seedelés)"
+
 msgid "Show advanced"
 msgstr "Speciálisak megjelenítése"
 
@@ -1128,6 +1167,9 @@ msgstr "Kihagyás"
 
 msgid "Skip the file (no captcha at all)"
 msgstr "A fájl kihagyása (semmi captcha)"
+
+msgid "Skip this version"
+msgstr "Verzió kihagyása"
 
 msgid "Sleep"
 msgstr "Alvó állapot"
@@ -1249,6 +1291,9 @@ msgstr "Az összefésült videók fájlformátuma. Az mp4 mindenhol lejátszhat�
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "A teljes fájlméret az elején lefoglalásra kerül a lemezen: a fájl nem töredezik, és azonnal kiderül, van-e elég hely."
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "A telepítő lecseréli ezt a verziót, és megtartja a beállításokat, a sort és a fiókokat."
+
 msgid "The link grabber is empty"
 msgstr "A linkgyűjtő üres"
 
@@ -1326,6 +1371,9 @@ msgstr "Kibontja a kész RAR, ZIP és 7z csomagokat, kipróbálja a csomag jelsz
 
 msgid "Update"
 msgstr "Frissítés"
+
+msgid "Update available"
+msgstr "Frissítés érhető el"
 
 msgid "Upload limit"
 msgstr "Feltöltési korlát"
@@ -1437,6 +1485,12 @@ msgstr "Ha ugyanahhoz a tárhelyhez prémium fiók és debrid szolgáltatás is 
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "Fiók nélkül a BDownloader a háttérben úgy tölt le, mint az oldal látogatója: végigkattint az ingyenes letöltési oldalakon, és kivárja a kötelező időket (a visszaszámlálás a listában látható). Ha az oldal kód begépelését kéri, egy kis ablakban megadhatod a BDownloaderben."
+
+msgid "You have version {}."
+msgstr "A te verziód: {}."
+
+msgid "You have version {}. Released on {}."
+msgstr "A te verziód: {}. Megjelent: {}."
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube és hasonló oldalak: válassz minőséget vagy csak hangot. A yt-dlp szükség esetén töltődik le."
@@ -1648,3 +1702,75 @@ msgstr "{} / {}"
 msgid "{} of {} · {}%"
 msgstr "{} / {} · {}%"
 
+msgid "Always, a single file too"
+msgstr "Mindig, egyetlen fájlnál is"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Kattintson, hogy a csomag nevét viselő almappába mentsen."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Minden csomag külön is átállítható a linkgyűjtőben."
+
+msgid "Never"
+msgstr "Soha"
+
+msgid "Package name"
+msgstr "Csomag neve"
+
+msgid "Packages with several files"
+msgstr "Több fájlból álló csomagok"
+
+msgid "Rename package…"
+msgstr "Csomag átnevezése…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Minden csomag mentése a nevét viselő almappába"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "A csomag nevét viselő almappába menti. Kattintson, hogy közvetlenül a mappába mentsen."
+
+msgid "Sub-folder named after the package"
+msgstr "A csomag nevét viselő almappa"
+
+
+msgid "Command palette ({})"
+msgstr "Parancspaletta ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Ugrás"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Nem található hivatkozás a vágólapon"
+
+msgid "No matching command"
+msgstr "Nincs egyező parancs"
+
+msgid "Pause or resume"
+msgstr "Szüneteltetés vagy folytatás"
+
+msgid "Selected download"
+msgstr "Kijelölt letöltés"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Szóköz"
+
+msgid "Type a command"
+msgstr "Írjon be egy parancsot"

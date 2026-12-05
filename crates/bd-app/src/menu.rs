@@ -31,6 +31,8 @@ pub struct Item {
     pub checked: bool,
     pub danger: bool,
     pub separator: bool,
+    /// Keyboard shortcut, as written in `commands::commands` ("Ctrl+C").
+    pub keys: &'static str,
     pub sub: Vec<Item>,
 }
 
@@ -59,6 +61,11 @@ impl Item {
         self
     }
 
+    pub fn keys(mut self, keys: &'static str) -> Self {
+        self.keys = keys;
+        self
+    }
+
     pub fn sub(mut self, items: Vec<Item>) -> Self {
         self.sub = items;
         self
@@ -82,6 +89,7 @@ impl Item {
             separator: self.separator,
             has_sub: !self.sub.is_empty(),
             danger: self.danger,
+            shortcut: crate::commands::keys_label(self.keys).into(),
         }
     }
 }
@@ -217,9 +225,16 @@ pub fn job_items(ui: &AppWindow, job: &bd_core::JobSnapshot) -> Vec<Item> {
     let connections =
         [1, 2, 4, 8, 16].iter().map(|n| Item::new(&format!("connections:{n}"), n.to_string())).collect::<Vec<_>>();
     vec![
-        Item::new("start", t("Start")).icon(icons.get_play()).enabled(matches!(kind, 0 | 5 | 6)),
+        // Space toggles: it starts a paused or failed download, pauses the others.
+        Item::new("start", t("Start"))
+            .icon(icons.get_play())
+            .enabled(matches!(kind, 0 | 5 | 6))
+            .keys(if matches!(kind, 5 | 6) { "Space" } else { "" }),
         Item::new("force-start", t("Force start")).icon(icons.get_bolt()).enabled(kind != 1 && kind != 4),
-        Item::new("pause", t("Pause")).icon(icons.get_pause()).enabled(kind == 0 || kind == 1),
+        Item::new("pause", t("Pause"))
+            .icon(icons.get_pause())
+            .enabled(kind == 0 || kind == 1)
+            .keys(if kind == 0 || kind == 1 { "Space" } else { "" }),
         Item::new("reset", t("Stop and reset")).icon(icons.get_stop()).enabled(kind != 4),
         Item::new("restart", t("Restart from zero")).icon(icons.get_retry()),
         Item::separator(),
@@ -231,30 +246,34 @@ pub fn job_items(ui: &AppWindow, job: &bd_core::JobSnapshot) -> Vec<Item> {
             priority(-2, t("Lowest")),
         ]),
         Item::new("move", t("Move")).icon(icons.get_arrows()).sub(vec![
-            Item::new("move:top", t("To the top")),
-            Item::new("move:up", t("Move up")),
-            Item::new("move:down", t("Move down")),
-            Item::new("move:bottom", t("To the bottom")),
+            Item::new("move:top", t("To the top")).keys("Ctrl+Home"),
+            Item::new("move:up", t("Move up")).keys("Ctrl+Up"),
+            Item::new("move:down", t("Move down")).keys("Ctrl+Down"),
+            Item::new("move:bottom", t("To the bottom")).keys("Ctrl+End"),
         ]),
         Item::new("connections", t("Connections")).icon(icons.get_columns()).sub(connections),
         Item::new("file-limit", t("Speed limit for this file…")).icon(icons.get_gauge()),
         Item::new("file-limit:0", t("Remove speed limit")).enabled(job.spec.rate_limit > 0),
         Item::separator(),
-        Item::new("open-file", t("Open file")).icon(icons.get_file()).enabled(kind == 4),
-        Item::new("open-folder", t("Open folder")).icon(icons.get_folder()),
+        Item::new("open-file", t("Open file")).icon(icons.get_file()).enabled(kind == 4).keys(if kind == 4 {
+            "Enter"
+        } else {
+            ""
+        }),
+        Item::new("open-folder", t("Open folder")).icon(icons.get_folder()).keys("Ctrl+E"),
         Item::new("extract", t("Extract now"))
             .icon(icons.get_box())
             .enabled(kind == 4 && bd_core::packages::is_first_volume(&job.name)),
         Item::new("copy", t("Copy")).icon(icons.get_copy()).sub(vec![
-            Item::new("copy-link", t("Link")),
+            Item::new("copy-link", t("Link")).keys("Ctrl+C"),
             Item::new("copy-name", t("File name")),
             Item::new("copy-path", t("File path")),
         ]),
-        Item::new("rename", t("Rename…")).icon(icons.get_edit()),
+        Item::new("rename", t("Rename…")).icon(icons.get_edit()).keys("F2"),
         Item::new("change-folder", t("Change folder…")).icon(icons.get_folder()),
         Item::new("properties", t("Properties")).icon(icons.get_info()),
         Item::separator(),
-        Item::new("remove", t("Remove from list")).icon(icons.get_win_close()),
+        Item::new("remove", t("Remove from list")).icon(icons.get_win_close()).keys("Del"),
         Item::new("delete", t("Delete with files")).icon(icons.get_trash()).danger(),
         Item::new("clear-finished", t("Remove all finished")),
     ]
@@ -293,11 +312,13 @@ pub fn grab_link_items(ui: &AppWindow, link: &bd_core::grabber::GrabbedLink) -> 
 }
 
 /// Entries for a package of the grabber.
-pub fn grab_package_items(ui: &AppWindow, open: bool, own_folder: bool) -> Vec<Item> {
+pub fn grab_package_items(ui: &AppWindow, open: bool, own_folder: bool, subfolder: bool) -> Vec<Item> {
     let icons = ui.global::<Icons>();
     vec![
         Item::new("folder", t("Save package to…")).icon(icons.get_folder()),
         Item::new("folder-default", t("Use the default folder")).enabled(own_folder),
+        Item::new("subfolder", t("Sub-folder named after the package")).checked(subfolder),
+        Item::new("rename", t("Rename package…")).icon(icons.get_edit()),
         Item::new("recheck", t("Check again")).icon(icons.get_retry()),
         Item::new("toggle", if open { t("Collapse") } else { t("Expand") }).icon(if open {
             icons.get_chevron_down()

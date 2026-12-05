@@ -163,11 +163,22 @@ pub struct TorrentOptions {
     pub upload_kib: u32,
     /// Keep seeding until uploaded / size reaches this ratio (0 = stop at once).
     pub ratio: f64,
+    /// Send data to other peers. Off: download only, never upload, and leave
+    /// the swarm as soon as the torrent is complete.
+    pub seed: bool,
+}
+
+impl TorrentOptions {
+    /// Whether a finished torrent should stay in the swarm, given what it has
+    /// uploaded so far.
+    pub fn keep_seeding(&self, uploaded: u64, total: u64) -> bool {
+        self.seed && self.ratio > 0.0 && total > 0 && (uploaded as f64) < self.ratio * total as f64
+    }
 }
 
 impl Default for TorrentOptions {
     fn default() -> Self {
-        TorrentOptions { port: 51413, upload_kib: 2048, ratio: 1.0 }
+        TorrentOptions { port: 51413, upload_kib: 2048, ratio: 1.0, seed: true }
     }
 }
 
@@ -200,6 +211,7 @@ impl TorrentBackend {
                         download_bps: None,
                     },
                     client_name_and_version: Some(concat!("BDownloader ", env!("CARGO_PKG_VERSION")).to_owned()),
+                    disable_upload: !self.options.seed,
                     ..Default::default()
                 };
                 Session::new_with_opts(self.base_dir.clone(), options).await.map_err(|e| e.to_string())
@@ -275,14 +287,11 @@ impl TorrentBackend {
                 done = handle.wait_until_completed() => done.map_err(|e| RunError::Failed(e.to_string()))?,
             }
 
-            // Seed until the wanted ratio, then leave the swarm (files stay).
-            let ratio = backend.options.ratio;
+            // Seed until the wanted ratio (unless sharing is off), then leave
+            // the swarm (files stay).
             loop {
                 let stats = handle.stats();
-                if ratio <= 0.0
-                    || stats.total_bytes == 0
-                    || stats.uploaded_bytes as f64 >= ratio * stats.total_bytes as f64
-                {
+                if !backend.options.keep_seeding(stats.uploaded_bytes, stats.total_bytes) {
                     break;
                 }
                 slot.set_status(Some("Seeding"));
@@ -438,5 +447,15 @@ mod tests {
         assert!(piece_map(std::iter::empty(), 400).is_empty());
         assert_eq!(rate(3_000, 1_000, 2.0), 1_000.0);
         assert_eq!(rate(1_000, 3_000, 2.0), 0.0, "a reconnected peer starts again");
+    }
+
+    #[test]
+    fn seeding_stops_at_ratio_or_when_sharing_is_off() {
+        let options = TorrentOptions { ratio: 1.5, ..TorrentOptions::default() };
+        assert!(options.keep_seeding(1_000, 1_000), "below the ratio");
+        assert!(!options.keep_seeding(1_500, 1_000), "ratio reached");
+        assert!(!options.keep_seeding(0, 0), "unknown size");
+        assert!(!TorrentOptions { ratio: 0.0, ..options.clone() }.keep_seeding(0, 1_000), "ratio 0 stops at once");
+        assert!(!TorrentOptions { seed: false, ..options }.keep_seeding(0, 1_000), "sharing off never seeds");
     }
 }

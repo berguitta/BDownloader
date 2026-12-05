@@ -5,6 +5,7 @@
 //! Texts are written in English here and translated through the gettext
 //! catalogues with [`t`] (see `docs/translations.md`).
 
+use bd_core::grabber::SubfolderRule;
 use bd_core::{Settings, ThemeMode};
 
 use crate::i18n::t;
@@ -113,7 +114,20 @@ pub const DEFS: &[Def] = &[
     ),
     d(0, "minimize-to-tray", "Minimize hides the window to the tray", "", Kind::Toggle(false)),
     d(0, "download-dir", "Default download folder", "", Kind::Path),
-    d(0, "folder-per-package", "Create a folder per package", "For packages with several files.", Kind::Toggle(true)),
+    d(
+        0,
+        "package-folders",
+        "Save each package in a sub-folder named after it",
+        "Each package can still be switched in the link grabber.",
+        Kind::Select {
+            default: "several",
+            options: &[
+                ("never", "Never"),
+                ("several", "Packages with several files"),
+                ("always", "Always, a single file too"),
+            ],
+        },
+    ),
     d(
         0,
         "when-done",
@@ -137,6 +151,14 @@ pub const DEFS: &[Def] = &[
         "Click'n'Load links always go to the link grabber.",
         Kind::Toggle(false),
     ),
+    d(
+        0,
+        "check-updates",
+        "Check for updates",
+        "Asks GitHub once a day. Nothing is downloaded or installed without you.",
+        Kind::Toggle(true),
+    ),
+    d(0, "check-updates-now", "Check for updates now", "", Kind::Button("Check now")),
     // Connection
     d(1, "parallel", "Parallel downloads", "Files downloading at the same time.", num(4, 1, 50, "files")),
     d(1, "connections", "Connections per file", "Used when the hoster or account allows it.", num(8, 1, 32, "max")),
@@ -305,6 +327,13 @@ pub const DEFS: &[Def] = &[
     ),
     // Torrent
     restart(d(7, "torrent-port", "Listening port", "", num(51413, 1024, 65535, ""))),
+    restart(d(
+        7,
+        "torrent-seed",
+        "Share with other peers (seeding)",
+        "Off: download only, nothing is sent.",
+        Kind::Toggle(true),
+    )),
     restart(d(7, "torrent-upload", "Upload limit", "0 means unlimited.", num(2048, 0, 1_000_000, "KB/s"))),
     d(
         7,
@@ -475,6 +504,7 @@ pub fn info(id: &str) -> Option<&'static str> {
         "free-fallback" => "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader.",
         "captcha-mode" => "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them.",
         "video-container" => "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks.",
+        "torrent-seed" => "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower.",
         "torrent-ratio" => "After downloading, BDownloader keeps sharing until it has sent this many times the size of the torrent, then stops. Sharing back keeps torrents alive.",
         "reconnect-method" => "Free hosters count the downloads per IP address. Getting a new IP from your internet box lets you skip their wait timer. UPnP must be enabled on the box.",
         "script-command" => "Any program or script, started after the chosen events. Example: a script that converts videos with ffmpeg, or that moves files.",
@@ -539,6 +569,12 @@ pub fn get(s: &Settings, id: &str) -> String {
         "clicknload-port" => s.clicknload_port.to_string(),
         "language" => s.language.clone(),
         "after-extract" => if s.delete_archives { "delete" } else { "keep" }.to_owned(),
+        // Replaces the former "folder-per-package" switch.
+        "package-folders" => match s.option("package-folders") {
+            Some(v) => v.to_owned(),
+            None if !s.flag("folder-per-package", true) => "never".to_owned(),
+            None => default_text("package-folders"),
+        },
         "portable" => Settings::portable_dir().is_some().to_string(),
         "theme" => match s.theme {
             ThemeMode::System => "system",
@@ -562,6 +598,11 @@ pub fn default_text(id: &str) -> String {
         Some(Kind::Text(v)) => v.to_owned(),
         _ => String::new(),
     }
+}
+
+/// When the grabber saves a package in a sub-folder named after it.
+pub fn subfolder_rule(s: &Settings) -> SubfolderRule {
+    SubfolderRule::from_setting(&get(s, "package-folders"))
 }
 
 /// Stores a value given as text.

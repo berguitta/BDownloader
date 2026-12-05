@@ -118,6 +118,9 @@ msgstr "Senha do arquivo"
 msgid "Archive queue"
 msgstr "Fila de arquivos"
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr "Consulta o GitHub uma vez por dia. Nada é baixado ou instalado sem você."
+
 msgid "Audio only"
 msgstr "Somente áudio"
 
@@ -133,8 +136,14 @@ msgstr "Extração automática"
 msgid "Avoids fragmentation on hard drives."
 msgstr "Evita fragmentação em discos rígidos."
 
+msgid "BDownloader is up to date ({})"
+msgstr "O BDownloader está atualizado ({})"
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr "O BDownloader nunca resolve um captcha por você. Códigos e imagens para copiar são mostrados no BDownloader. As caixas \"Não sou um robô\" (reCAPTCHA, hCaptcha, Turnstile) só funcionam em um navegador: o BDownloader abre a página, avisa você ou pula o arquivo. Uma conta debrid evita esses casos."
+
+msgid "BDownloader {} is available"
+msgstr "BDownloader {} está disponível"
 
 msgid "Best available"
 msgstr "Melhor disponível"
@@ -154,6 +163,9 @@ msgstr "Melhor até 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent e links magnet"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "O BitTorrent funciona com compartilhamento: enquanto você baixa, outros pares recebem partes de você, e depois do download você pode continuar compartilhando até a proporção abaixo. Desligue para apenas baixar: o BDownloader não envia nada e sai do enxame assim que o torrent estiver completo. Alguns pares dão menos a clientes que nunca compartilham, então os downloads podem ficar mais lentos."
+
 msgid "Bottom left"
 msgstr "Inferior esquerdo"
 
@@ -168,6 +180,9 @@ msgstr "Procurar…"
 
 msgid "Cancel"
 msgstr "Cancelar"
+
+msgid "Cannot check for updates: {}"
+msgstr "Não foi possível procurar atualizações: {}"
 
 msgid "Captcha"
 msgstr "Captcha"
@@ -190,11 +205,23 @@ msgstr "Verificar e salvar"
 msgid "Check failed"
 msgstr "Falha na verificação"
 
+msgid "Check for updates"
+msgstr "Procurar atualizações"
+
+msgid "Check for updates now"
+msgstr "Procurar atualizações agora"
+
+msgid "Check now"
+msgstr "Verificar"
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr "Verificar de novo os links exibidos que estão offline, desconhecidos ou com falha"
 
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr "Verificado na unidade da pasta de downloads. 0 desativa."
+
+msgid "Checking for updates…"
+msgstr "Procurando atualizações…"
 
 msgid "Checking {} links again"
 msgstr "Verificando {} links de novo"
@@ -237,6 +264,9 @@ msgstr "Limpar a lista"
 
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr "Clique em Adicionar links e cole um ou mais links, ou um bloco inteiro de texto."
+
+msgid "Click Update available in the title bar to see what changed."
+msgstr "Clique em Atualização disponível na barra de título para ver as novidades."
 
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr "O Click'n'Load permite que sites de download enviem seus links direto para o BDownloader: quando você clica no botão Click'n'Load do site, os links aparecem no capturador de links. O BDownloader escuta apenas no seu próprio computador (127.0.0.1), nunca na rede."
@@ -328,9 +358,6 @@ msgstr "Núcleo"
 msgid "Could not read the torrent's file list (no peer answered in time)."
 msgstr "Não foi possível ler a lista de arquivos do torrent (nenhum par respondeu a tempo)."
 
-msgid "Create a folder per package"
-msgstr "Criar uma pasta por pacote"
-
 msgid "Custom command"
 msgstr "Comando personalizado"
 
@@ -387,6 +414,9 @@ msgstr "Download concluído"
 
 msgid "Download subtitles"
 msgstr "Baixar legendas"
+
+msgid "Download the update"
+msgstr "Baixar a atualização"
 
 msgid "Downloaded"
 msgstr "Baixado"
@@ -519,9 +549,6 @@ msgstr "Decodificadores de pastas e listas"
 
 msgid "Follow Windows"
 msgstr "Igual ao Windows"
-
-msgid "For packages with several files."
-msgstr "Para pacotes com vários arquivos."
 
 msgid "Force start"
 msgstr "Forçar início"
@@ -658,6 +685,9 @@ msgstr "Mantém o status premium e a validade atualizados."
 msgid "Language"
 msgstr "Idioma"
 
+msgid "Later"
+msgstr "Mais tarde"
+
 msgid "Launch with Windows"
 msgstr "Iniciar com o Windows"
 
@@ -793,6 +823,9 @@ msgstr "OK"
 msgid "Off (DNS of the network card)"
 msgstr "Desligado (DNS da placa de rede)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Desligado: só baixa, nada é enviado."
+
 msgid "Offline"
 msgstr "Offline"
 
@@ -894,6 +927,9 @@ msgstr "Planejado"
 
 msgid "Port {}: {}"
 msgstr "Porta {}: {}"
+
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
+msgstr "Cópia portátil: feche o BDownloader e descompacte a nova versão nesta pasta. A pasta data é mantida."
 
 msgid "Portable mode"
 msgstr "Modo portátil"
@@ -1108,6 +1144,9 @@ msgstr "Configurações copiadas como JSON"
 msgid "Settings file: {}"
 msgstr "Arquivo de configurações: {}"
 
+msgid "Share with other peers (seeding)"
+msgstr "Compartilhar com outros pares (seeding)"
+
 msgid "Show advanced"
 msgstr "Mostrar avançadas"
 
@@ -1128,6 +1167,9 @@ msgstr "Pular"
 
 msgid "Skip the file (no captcha at all)"
 msgstr "Pular o arquivo (nenhum captcha)"
+
+msgid "Skip this version"
+msgstr "Pular esta versão"
 
 msgid "Sleep"
 msgstr "Suspender"
@@ -1249,6 +1291,9 @@ msgstr "O formato dos vídeos unidos. mp4 toca em qualquer lugar; mkv aceita mai
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
 msgstr "O tamanho total do arquivo é reservado no disco logo no início: o arquivo não fica fragmentado e você sabe na hora se há espaço suficiente."
 
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
+msgstr "O instalador substitui esta versão e mantém suas configurações, fila e contas."
+
 msgid "The link grabber is empty"
 msgstr "O capturador de links está vazio"
 
@@ -1326,6 +1371,9 @@ msgstr "Extrai pacotes RAR, ZIP e 7z concluídos, testa a senha do pacote e sua 
 
 msgid "Update"
 msgstr "Atualizar"
+
+msgid "Update available"
+msgstr "Atualização disponível"
 
 msgid "Upload limit"
 msgstr "Limite de upload"
@@ -1437,6 +1485,12 @@ msgstr "Com uma conta premium e um serviço debrid para o mesmo servidor, usar p
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
 msgstr "Sem conta, o BDownloader baixa como um visitante do site, em segundo plano: passa pelas páginas de download gratuito e espera os tempos que o site impõe (a contagem regressiva aparece na lista). Quando o site pede para copiar um código, uma janelinha deixa você digitá-lo no BDownloader."
+
+msgid "You have version {}."
+msgstr "Você tem a versão {}."
+
+msgid "You have version {}. Released on {}."
+msgstr "Você tem a versão {}. Publicada em {}."
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."
 msgstr "YouTube e sites parecidos: escolha a qualidade ou só o áudio. O yt-dlp é obtido quando necessário."
@@ -1648,3 +1702,75 @@ msgstr "{} de {}"
 msgid "{} of {} · {}%"
 msgstr "{} de {} · {}%"
 
+msgid "Always, a single file too"
+msgstr "Sempre, até um único arquivo"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Clique para salvar em uma subpasta com o nome do pacote."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Cada pacote ainda pode ser alterado no capturador de links."
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "Package name"
+msgstr "Nome do pacote"
+
+msgid "Packages with several files"
+msgstr "Pacotes com vários arquivos"
+
+msgid "Rename package…"
+msgstr "Renomear pacote…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Salvar cada pacote em uma subpasta com o nome dele"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Salvo em uma subpasta com o nome do pacote. Clique para salvar direto na pasta."
+
+msgid "Sub-folder named after the package"
+msgstr "Subpasta com o nome do pacote"
+
+
+msgid "Command palette ({})"
+msgstr "Paleta de comandos ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Ir para"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Nenhum link encontrado na área de transferência"
+
+msgid "No matching command"
+msgstr "Nenhum comando correspondente"
+
+msgid "Pause or resume"
+msgstr "Pausar ou retomar"
+
+msgid "Selected download"
+msgstr "Download selecionado"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Espaço"
+
+msgid "Type a command"
+msgstr "Digite um comando"

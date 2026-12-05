@@ -89,6 +89,9 @@ msgstr ""
 msgid "All downloads paused"
 msgstr ""
 
+msgid "Always, a single file too"
+msgstr ""
+
 msgid "Anti-standby"
 msgstr ""
 
@@ -119,6 +122,9 @@ msgstr ""
 msgid "Archive queue"
 msgstr ""
 
+msgid "Asks GitHub once a day. Nothing is downloaded or installed without you."
+msgstr ""
+
 msgid "Audio only"
 msgstr ""
 
@@ -134,10 +140,16 @@ msgstr ""
 msgid "Avoids fragmentation on hard drives."
 msgstr ""
 
+msgid "BDownloader is up to date ({})"
+msgstr ""
+
 msgid "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them."
 msgstr ""
 
 msgid "BDownloader runs as administrator, so FancyZones and other tools cannot move its window. Start it without administrator rights."
+msgstr ""
+
+msgid "BDownloader {} is available"
 msgstr ""
 
 msgid "Best available"
@@ -158,6 +170,9 @@ msgstr ""
 msgid "BitTorrent and magnet links"
 msgstr ""
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr ""
+
 msgid "Bottom left"
 msgstr ""
 
@@ -171,6 +186,9 @@ msgid "Browse…"
 msgstr ""
 
 msgid "Cancel"
+msgstr ""
+
+msgid "Cannot check for updates: {}"
 msgstr ""
 
 msgid "Captcha"
@@ -194,10 +212,22 @@ msgstr ""
 msgid "Check failed"
 msgstr ""
 
+msgid "Check for updates"
+msgstr ""
+
+msgid "Check for updates now"
+msgstr ""
+
+msgid "Check now"
+msgstr ""
+
 msgid "Check the shown links that are offline, unknown or failed again"
 msgstr ""
 
 msgid "Checked on the download folder's drive. 0 turns it off."
+msgstr ""
+
+msgid "Checking for updates…"
 msgstr ""
 
 msgid "Checking {} links again"
@@ -242,6 +272,12 @@ msgstr ""
 msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr ""
 
+msgid "Click Update available in the title bar to see what changed."
+msgstr ""
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr ""
+
 msgid "Click'n'Load lets download sites send their links straight to BDownloader: when you click the site's Click'n'Load button, the links appear in the link grabber. BDownloader listens only on your own computer (127.0.0.1), never on the network."
 msgstr ""
 
@@ -282,6 +318,9 @@ msgid "Comfortable"
 msgstr ""
 
 msgid "Comma separated, e.g. en, fr."
+msgstr ""
+
+msgid "Command palette ({})"
 msgstr ""
 
 msgid "Command to run"
@@ -335,7 +374,7 @@ msgstr ""
 msgid "Could not read the torrent's file list (no peer answered in time)."
 msgstr ""
 
-msgid "Create a folder per package"
+msgid "Ctrl"
 msgstr ""
 
 msgid "Custom command"
@@ -357,6 +396,9 @@ msgid "Default download folder"
 msgstr ""
 
 msgid "Default folder: {}"
+msgstr ""
+
+msgid "Del"
 msgstr ""
 
 msgid "Delete archives"
@@ -404,6 +446,9 @@ msgstr ""
 msgid "Download subtitles"
 msgstr ""
 
+msgid "Download the update"
+msgstr ""
+
 msgid "Downloaded"
 msgstr ""
 
@@ -431,7 +476,16 @@ msgstr ""
 msgid "ETA"
 msgstr ""
 
+msgid "Each package can still be switched in the link grabber."
+msgstr ""
+
 msgid "Embed thumbnail and metadata"
+msgstr ""
+
+msgid "End"
+msgstr ""
+
+msgid "Enter"
 msgstr ""
 
 msgid "Error"
@@ -536,9 +590,6 @@ msgstr ""
 msgid "Follow Windows"
 msgstr ""
 
-msgid "For packages with several files."
-msgstr ""
-
 msgid "For your Windows account. Windows may ask you to confirm the app the first time."
 msgstr ""
 
@@ -593,6 +644,9 @@ msgstr ""
 msgid "Global speed limit"
 msgstr ""
 
+msgid "Go to"
+msgstr ""
+
 msgid "Help and documentation"
 msgstr ""
 
@@ -603,6 +657,9 @@ msgid "High"
 msgstr ""
 
 msgid "Highest"
+msgstr ""
+
+msgid "Home"
 msgstr ""
 
 msgid "Hoster"
@@ -675,6 +732,9 @@ msgid "Keeps the premium status and expiry up to date."
 msgstr ""
 
 msgid "Language"
+msgstr ""
+
+msgid "Later"
 msgstr ""
 
 msgid "Launch with Windows"
@@ -767,6 +827,9 @@ msgstr ""
 msgid "Network error"
 msgstr ""
 
+msgid "Never"
+msgstr ""
+
 msgid "No account yet. BDownloader works without one for direct links, Pixeldrain, Dropbox and video sites."
 msgstr ""
 
@@ -779,7 +842,13 @@ msgstr ""
 msgid "No link detected yet"
 msgstr ""
 
+msgid "No link found in the clipboard"
+msgstr ""
+
 msgid "No link found in the text"
+msgstr ""
+
+msgid "No matching command"
 msgstr ""
 
 msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
@@ -813,6 +882,9 @@ msgid "OK"
 msgstr ""
 
 msgid "Off (DNS of the network card)"
+msgstr ""
+
+msgid "Off: download only, nothing is sent."
 msgstr ""
 
 msgid "Offline"
@@ -884,6 +956,12 @@ msgstr ""
 msgid "Package folder"
 msgstr ""
 
+msgid "Package name"
+msgstr ""
+
+msgid "Packages with several files"
+msgstr ""
+
 msgid "Parallel"
 msgstr ""
 
@@ -911,6 +989,9 @@ msgstr ""
 msgid "Pause everything"
 msgstr ""
 
+msgid "Pause or resume"
+msgstr ""
+
 msgid "Pause when free disk space is under"
 msgstr ""
 
@@ -936,6 +1017,9 @@ msgid "Planned"
 msgstr ""
 
 msgid "Port {}: {}"
+msgstr ""
+
+msgid "Portable copy: close BDownloader, then unzip the new version over this folder. The data folder is kept."
 msgstr ""
 
 msgid "Portable mode"
@@ -1049,6 +1133,9 @@ msgstr ""
 msgid "Rename"
 msgstr ""
 
+msgid "Rename package…"
+msgstr ""
+
 msgid "Rename the new file"
 msgstr ""
 
@@ -1091,6 +1178,9 @@ msgstr ""
 msgid "Saturday"
 msgstr ""
 
+msgid "Save each package in a sub-folder named after it"
+msgstr ""
+
 msgid "Save folder: default"
 msgstr ""
 
@@ -1104,6 +1194,9 @@ msgid "Saved"
 msgstr ""
 
 msgid "Saved as"
+msgstr ""
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
 msgstr ""
 
 msgid "Saved, checked on first download"
@@ -1139,6 +1232,9 @@ msgstr ""
 msgid "Select none"
 msgstr ""
 
+msgid "Selected download"
+msgstr ""
+
 msgid "Send a test message"
 msgstr ""
 
@@ -1163,6 +1259,12 @@ msgstr ""
 msgid "Settings file: {}"
 msgstr ""
 
+msgid "Share with other peers (seeding)"
+msgstr ""
+
+msgid "Shift"
+msgstr ""
+
 msgid "Show advanced"
 msgstr ""
 
@@ -1184,6 +1286,9 @@ msgstr ""
 msgid "Skip the file (no captcha at all)"
 msgstr ""
 
+msgid "Skip this version"
+msgstr ""
+
 msgid "Sleep"
 msgstr ""
 
@@ -1191,6 +1296,9 @@ msgid "Some servers refuse too many simultaneous connections. BDownloader starts
 msgstr ""
 
 msgid "Source"
+msgstr ""
+
+msgid "Space"
 msgstr ""
 
 msgid "Speed"
@@ -1265,6 +1373,9 @@ msgstr ""
 msgid "Streams"
 msgstr ""
 
+msgid "Sub-folder named after the package"
+msgstr ""
+
 msgid "Sub-folder per archive"
 msgstr ""
 
@@ -1311,6 +1422,9 @@ msgid "The file format of merged videos. mp4 plays everywhere; mkv supports more
 msgstr ""
 
 msgid "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space."
+msgstr ""
+
+msgid "The installer replaces this version and keeps your settings, queue and accounts."
 msgstr ""
 
 msgid "The link grabber is empty"
@@ -1376,6 +1490,9 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
+msgid "Type a command"
+msgstr ""
+
 msgid "Type the code to continue the download"
 msgstr ""
 
@@ -1392,6 +1509,9 @@ msgid "Unpacks finished RAR, ZIP and 7z packages, tries the package password and
 msgstr ""
 
 msgid "Update"
+msgstr ""
+
+msgid "Update available"
 msgstr ""
 
 msgid "Upload"
@@ -1509,6 +1629,12 @@ msgid "With both a premium account and a debrid service for the same hoster, use
 msgstr ""
 
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr ""
+
+msgid "You have version {}."
+msgstr ""
+
+msgid "You have version {}. Released on {}."
 msgstr ""
 
 msgid "YouTube and similar sites: pick the quality or audio only. yt-dlp is fetched on demand."

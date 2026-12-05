@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Windows installer for BDownloader, built with WiX Toolset v5 by
+  .github/workflows/release.yml (see docs/releasing.md).
+
+  Per-user install in %LOCALAPPDATA%\Programs\BDownloader: no administrator
+  rights, like the app itself. Settings, queue and accounts live in
+  %APPDATA%\BDownloader and are never touched by the installer, so an upgrade
+  or an uninstall keeps them.
+
+  Variables passed with -d:
+    Version  numeric version, e.g. 0.2.0
+    BinDir   folder with bdownloader.exe and bdl.exe
+    RepoDir  repository root (icon and licenses)
+
+  Never change the UpgradeCode: it ties every version together so a new
+  installer replaces the old one. Components that hold files have fixed
+  GUIDs (WiX cannot generate them next to a registry key path): keep them,
+  and give a new component a new GUID.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="BDownloader"
+    Manufacturer="BDownloader"
+    Version="$(var.Version)"
+    UpgradeCode="A4285B21-113F-4348-9B07-33EC57544016"
+    Scope="perUser"
+    Language="1033"
+    Compressed="yes">
+    <SummaryInformation Description="BDownloader, a download manager for Windows" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of BDownloader is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="$(var.RepoDir)\assets\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/berguitta/BDownloader" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/berguitta/BDownloader/issues" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="BDownloader" />
+      </Directory>
+    </StandardDirectory>
+
+    <!-- Per-user components use a registry value as key path (ICE38). -->
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Component Id="App" Guid="9BE078F9-CDB1-4A65-9C09-CDD42FD404FF">
+        <File Id="BDownloaderExe" Source="$(var.BinDir)\bdownloader.exe" />
+        <RegistryValue Root="HKCU" Key="Software\BDownloader\Installer" Name="App" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+        <!-- Programs is shared with other apps: removed only when empty. -->
+        <RemoveFolder Id="RemoveProgramsFolder" Directory="ProgramsFolder" On="uninstall" />
+      </Component>
+      <Component Id="Cli" Guid="49C32253-DB3E-47BC-80F3-471CE757EAF7">
+        <File Id="BdlExe" Source="$(var.BinDir)\bdl.exe" />
+        <RegistryValue Root="HKCU" Key="Software\BDownloader\Installer" Name="Cli" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="Docs" Guid="2029F130-CCCC-4CD4-888B-E70C36B8B9F2">
+        <File Id="LicenseMit" Source="$(var.RepoDir)\LICENSE-MIT" />
+        <File Id="LicenseApache" Source="$(var.RepoDir)\LICENSE-APACHE" />
+        <File Id="Readme" Source="$(var.RepoDir)\README.md" />
+        <File Id="Changelog" Source="$(var.RepoDir)\CHANGELOG.md" />
+        <RegistryValue Root="HKCU" Key="Software\BDownloader\Installer" Name="Docs" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut">
+        <Shortcut
+          Id="AppShortcut"
+          Name="BDownloader"
+          Description="Download manager"
+          Target="[INSTALLFOLDER]bdownloader.exe"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\BDownloader\Installer" Name="Shortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="BDownloader">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+  </Package>
+</Wix>
