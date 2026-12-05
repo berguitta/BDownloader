@@ -328,9 +328,6 @@ msgstr "Kopírujte odkazy kdekoli, vložte blok textu nebo použijte Click'n'Loa
 msgid "Core"
 msgstr "Jádro"
 
-msgid "Create a folder per package"
-msgstr "Vytvořit složku pro každý balík"
-
 msgid "Custom command"
 msgstr "Vlastní příkaz"
 
@@ -519,9 +516,6 @@ msgstr "Dekodéry složek a seznamů"
 
 msgid "Follow Windows"
 msgstr "Podle Windows"
-
-msgid "For packages with several files."
-msgstr "Pro balíky s více soubory."
 
 msgid "Force start"
 msgstr "Vynutit spuštění"
@@ -1656,6 +1650,36 @@ msgstr "{} z {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} z {} · {} %"
+
+msgid "Always, a single file too"
+msgstr "Vždy, i jeden soubor"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Kliknutím uložíte do podsložky s názvem balíku."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Každý balík lze stále přepnout ve sběrači odkazů."
+
+msgid "Never"
+msgstr "Nikdy"
+
+msgid "Package name"
+msgstr "Název balíku"
+
+msgid "Packages with several files"
+msgstr "Balíky s více soubory"
+
+msgid "Rename package…"
+msgstr "Přejmenovat balík…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Ukládat každý balík do podsložky s jeho názvem"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Ukládá se do podsložky s názvem balíku. Kliknutím uložíte přímo do složky."
+
+msgid "Sub-folder named after the package"
+msgstr "Podsložka s názvem balíku"
 
 
 msgid "Command palette ({})"

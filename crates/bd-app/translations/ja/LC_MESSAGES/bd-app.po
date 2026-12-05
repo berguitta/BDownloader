@@ -328,9 +328,6 @@ msgstr "どこかでリンクをコピーするか、テキストを貼り付け
 msgid "Core"
 msgstr "コア"
 
-msgid "Create a folder per package"
-msgstr "パッケージごとにフォルダーを作る"
-
 msgid "Custom command"
 msgstr "カスタムコマンド"
 
@@ -519,9 +516,6 @@ msgstr "フォルダーとリストの展開"
 
 msgid "Follow Windows"
 msgstr "Windows に合わせる"
-
-msgid "For packages with several files."
-msgstr "複数ファイルのパッケージ用。"
 
 msgid "Force start"
 msgstr "強制開始"
@@ -1650,6 +1644,36 @@ msgstr "{} / {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} / {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "常に（ファイル1つでも）"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "クリックするとパッケージ名のサブフォルダーに保存します。"
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "パッケージごとにリンクグラバーで切り替えられます。"
+
+msgid "Never"
+msgstr "しない"
+
+msgid "Package name"
+msgstr "パッケージ名"
+
+msgid "Packages with several files"
+msgstr "複数ファイルのパッケージ"
+
+msgid "Rename package…"
+msgstr "パッケージ名を変更…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "各パッケージをその名前のサブフォルダーに保存"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "パッケージ名のサブフォルダーに保存します。クリックするとフォルダーに直接保存します。"
+
+msgid "Sub-folder named after the package"
+msgstr "パッケージ名のサブフォルダー"
 
 
 msgid "Command palette ({})"

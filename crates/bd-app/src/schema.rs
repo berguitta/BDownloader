@@ -5,6 +5,7 @@
 //! Texts are written in English here and translated through the gettext
 //! catalogues with [`t`] (see `docs/translations.md`).
 
+use bd_core::grabber::SubfolderRule;
 use bd_core::{Settings, ThemeMode};
 
 use crate::i18n::t;
@@ -113,7 +114,20 @@ pub const DEFS: &[Def] = &[
     ),
     d(0, "minimize-to-tray", "Minimize hides the window to the tray", "", Kind::Toggle(false)),
     d(0, "download-dir", "Default download folder", "", Kind::Path),
-    d(0, "folder-per-package", "Create a folder per package", "For packages with several files.", Kind::Toggle(true)),
+    d(
+        0,
+        "package-folders",
+        "Save each package in a sub-folder named after it",
+        "Each package can still be switched in the link grabber.",
+        Kind::Select {
+            default: "several",
+            options: &[
+                ("never", "Never"),
+                ("several", "Packages with several files"),
+                ("always", "Always, a single file too"),
+            ],
+        },
+    ),
     d(
         0,
         "when-done",
@@ -547,6 +561,12 @@ pub fn get(s: &Settings, id: &str) -> String {
         "clicknload-port" => s.clicknload_port.to_string(),
         "language" => s.language.clone(),
         "after-extract" => if s.delete_archives { "delete" } else { "keep" }.to_owned(),
+        // Replaces the former "folder-per-package" switch.
+        "package-folders" => match s.option("package-folders") {
+            Some(v) => v.to_owned(),
+            None if !s.flag("folder-per-package", true) => "never".to_owned(),
+            None => default_text("package-folders"),
+        },
         "portable" => Settings::portable_dir().is_some().to_string(),
         "theme" => match s.theme {
             ThemeMode::System => "system",
@@ -570,6 +590,11 @@ pub fn default_text(id: &str) -> String {
         Some(Kind::Text(v)) => v.to_owned(),
         _ => String::new(),
     }
+}
+
+/// When the grabber saves a package in a sub-folder named after it.
+pub fn subfolder_rule(s: &Settings) -> SubfolderRule {
+    SubfolderRule::from_setting(&get(s, "package-folders"))
 }
 
 /// Stores a value given as text.

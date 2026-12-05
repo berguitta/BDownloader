@@ -328,9 +328,6 @@ msgstr "Copia link ovunque, incolla un blocco di testo o usa Click'n'Load: compa
 msgid "Core"
 msgstr "Base"
 
-msgid "Create a folder per package"
-msgstr "Crea una cartella per pacchetto"
-
 msgid "Custom command"
 msgstr "Comando personalizzato"
 
@@ -519,9 +516,6 @@ msgstr "Decodificatori di cartelle ed elenchi"
 
 msgid "Follow Windows"
 msgstr "Come Windows"
-
-msgid "For packages with several files."
-msgstr "Per pacchetti con più file."
 
 msgid "Force start"
 msgstr "Forza l'avvio"
@@ -1653,6 +1647,36 @@ msgstr "{} di {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} di {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "Sempre, anche un solo file"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Fai clic per salvare in una sottocartella con il nome del pacchetto."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Ogni pacchetto si può ancora cambiare nel raccoglitore di link."
+
+msgid "Never"
+msgstr "Mai"
+
+msgid "Package name"
+msgstr "Nome del pacchetto"
+
+msgid "Packages with several files"
+msgstr "Pacchetti con più file"
+
+msgid "Rename package…"
+msgstr "Rinomina pacchetto…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Salva ogni pacchetto in una sottocartella con il suo nome"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Salvato in una sottocartella con il nome del pacchetto. Fai clic per salvare direttamente nella cartella."
+
+msgid "Sub-folder named after the package"
+msgstr "Sottocartella con il nome del pacchetto"
 
 
 msgid "Command palette ({})"

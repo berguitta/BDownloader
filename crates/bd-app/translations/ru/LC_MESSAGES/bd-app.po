@@ -328,9 +328,6 @@ msgstr "Копируйте ссылки где угодно, вставьте б
 msgid "Core"
 msgstr "Ядро"
 
-msgid "Create a folder per package"
-msgstr "Создавать папку для каждого пакета"
-
 msgid "Custom command"
 msgstr "Своя команда"
 
@@ -519,9 +516,6 @@ msgstr "Расшифровщики папок и списков"
 
 msgid "Follow Windows"
 msgstr "Как в Windows"
-
-msgid "For packages with several files."
-msgstr "Для пакетов из нескольких файлов."
 
 msgid "Force start"
 msgstr "Принудительный запуск"
@@ -1656,6 +1650,36 @@ msgstr "{} из {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} из {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "Всегда, даже для одного файла"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Нажмите, чтобы сохранить в подпапку с именем пакета."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Для каждого пакета это можно изменить в сборщике ссылок."
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "Package name"
+msgstr "Имя пакета"
+
+msgid "Packages with several files"
+msgstr "Пакеты из нескольких файлов"
+
+msgid "Rename package…"
+msgstr "Переименовать пакет…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Сохранять каждый пакет в подпапку с его именем"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Сохраняется в подпапку с именем пакета. Нажмите, чтобы сохранять прямо в папку."
+
+msgid "Sub-folder named after the package"
+msgstr "Подпапка с именем пакета"
 
 
 msgid "Command palette ({})"

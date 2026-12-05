@@ -328,9 +328,6 @@ msgstr "在任何地方複製連結、貼上一段文字或使用 Click'n'Load�
 msgid "Core"
 msgstr "核心"
 
-msgid "Create a folder per package"
-msgstr "為每個封包建立資料夾"
-
 msgid "Custom command"
 msgstr "自訂命令"
 
@@ -519,9 +516,6 @@ msgstr "資料夾與清單解析器"
 
 msgid "Follow Windows"
 msgstr "跟隨 Windows"
-
-msgid "For packages with several files."
-msgstr "適用於含多個檔案的封包。"
 
 msgid "Force start"
 msgstr "強制開始"
@@ -1650,6 +1644,36 @@ msgstr "{} / {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} / {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "一律（單一檔案也是）"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "按一下以儲存到以封包名稱命名的子資料夾。"
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "每個封包仍可在連結收集器中個別切換。"
+
+msgid "Never"
+msgstr "永不"
+
+msgid "Package name"
+msgstr "封包名稱"
+
+msgid "Packages with several files"
+msgstr "包含多個檔案的封包"
+
+msgid "Rename package…"
+msgstr "重新命名封包…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "將每個封包儲存到以其名稱命名的子資料夾"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "儲存到以封包名稱命名的子資料夾。按一下可直接儲存到資料夾。"
+
+msgid "Sub-folder named after the package"
+msgstr "以封包名稱命名的子資料夾"
 
 
 msgid "Command palette ({})"

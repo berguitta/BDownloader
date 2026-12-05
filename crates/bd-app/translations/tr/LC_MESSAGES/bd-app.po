@@ -328,9 +328,6 @@ msgstr "Bağlantıları herhangi bir yerde kopyalayın, bir metin bloğu yapış
 msgid "Core"
 msgstr "Çekirdek"
 
-msgid "Create a folder per package"
-msgstr "Her paket için bir klasör oluştur"
-
 msgid "Custom command"
 msgstr "Özel komut"
 
@@ -519,9 +516,6 @@ msgstr "Klasör ve liste çözücüler"
 
 msgid "Follow Windows"
 msgstr "Windows'u izle"
-
-msgid "For packages with several files."
-msgstr "Birkaç dosyalı paketler için."
 
 msgid "Force start"
 msgstr "Zorla başlat"
@@ -1653,6 +1647,36 @@ msgstr "{} / {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} / {} · %{}"
+
+msgid "Always, a single file too"
+msgstr "Her zaman, tek dosyada da"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Paket adını taşıyan bir alt klasöre kaydetmek için tıklayın."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Her paket bağlantı toplayıcıda ayrıca değiştirilebilir."
+
+msgid "Never"
+msgstr "Asla"
+
+msgid "Package name"
+msgstr "Paket adı"
+
+msgid "Packages with several files"
+msgstr "Birden çok dosyalı paketler"
+
+msgid "Rename package…"
+msgstr "Paketi yeniden adlandır…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Her paketi kendi adını taşıyan bir alt klasöre kaydet"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Paket adını taşıyan bir alt klasöre kaydedilir. Doğrudan klasöre kaydetmek için tıklayın."
+
+msgid "Sub-folder named after the package"
+msgstr "Paket adını taşıyan alt klasör"
 
 
 msgid "Command palette ({})"

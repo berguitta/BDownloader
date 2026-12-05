@@ -328,9 +328,6 @@ msgstr "Copia enlaces en cualquier sitio, pega un bloque de texto o usa Click'n'
 msgid "Core"
 msgstr "Núcleo"
 
-msgid "Create a folder per package"
-msgstr "Crear una carpeta por paquete"
-
 msgid "Custom command"
 msgstr "Comando personalizado"
 
@@ -519,9 +516,6 @@ msgstr "Descifradores de carpetas y listas"
 
 msgid "Follow Windows"
 msgstr "Igual que Windows"
-
-msgid "For packages with several files."
-msgstr "Para paquetes de varios archivos."
 
 msgid "Force start"
 msgstr "Forzar inicio"
@@ -1653,6 +1647,36 @@ msgstr "{} de {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} de {} · {} %"
+
+msgid "Always, a single file too"
+msgstr "Siempre, también un solo archivo"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Haz clic para guardar en una subcarpeta con el nombre del paquete."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Cada paquete se puede cambiar en el capturador de enlaces."
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "Package name"
+msgstr "Nombre del paquete"
+
+msgid "Packages with several files"
+msgstr "Paquetes con varios archivos"
+
+msgid "Rename package…"
+msgstr "Renombrar paquete…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Guardar cada paquete en una subcarpeta con su nombre"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Se guarda en una subcarpeta con el nombre del paquete. Haz clic para guardar directamente en la carpeta."
+
+msgid "Sub-folder named after the package"
+msgstr "Subcarpeta con el nombre del paquete"
 
 
 msgid "Command palette ({})"

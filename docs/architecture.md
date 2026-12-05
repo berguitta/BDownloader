@@ -50,7 +50,7 @@ Dependencies only point down: `bd-net` knows nothing about hosters,
 | `settings.rs` | `Settings` persisted as TOML; extra options live in a string map so new options never break old files |
 | `manager.rs` | `DownloadManager`: the queue (HTTP, video, torrent jobs), priorities, pause/resume, saved between sessions |
 | `task.rs` | `LinkResolver`, `Resolved`, `ControlSlot` (progress, status text, wait countdown, cancel) |
-| `grabber.rs` | Link grabber: online check (limited per host), packages, mirrors, package folders, selection |
+| `grabber.rs` | Link grabber: online check (limited per host), packages, mirrors, package folders and sub-folders (`SubfolderRule`, `package_dir`), selection |
 | `links.rs` | Finding links in any text (URL lists, forum posts, HTML), including `hxxp://` obfuscations |
 | `packages.rs` | Package names for multi-part archives, archive detection, file links in web pages |
 | `hosters.rs` | `HOSTERS` table, `HosterResolver` (debrid → premium → free), link checks, debrid and premium API clients |

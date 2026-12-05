@@ -328,9 +328,6 @@ msgstr "Másolj linkeket bárhonnan, illessz be egy szövegblokkot, vagy haszná
 msgid "Core"
 msgstr "Alap"
 
-msgid "Create a folder per package"
-msgstr "Mappa létrehozása csomagonként"
-
 msgid "Custom command"
 msgstr "Egyéni parancs"
 
@@ -519,9 +516,6 @@ msgstr "Mappa- és listafeloldók"
 
 msgid "Follow Windows"
 msgstr "Windows szerint"
-
-msgid "For packages with several files."
-msgstr "Több fájlból álló csomagokhoz."
 
 msgid "Force start"
 msgstr "Indítás kényszerítése"
@@ -1653,6 +1647,36 @@ msgstr "{} / {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} / {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "Mindig, egyetlen fájlnál is"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Kattintson, hogy a csomag nevét viselő almappába mentsen."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Minden csomag külön is átállítható a linkgyűjtőben."
+
+msgid "Never"
+msgstr "Soha"
+
+msgid "Package name"
+msgstr "Csomag neve"
+
+msgid "Packages with several files"
+msgstr "Több fájlból álló csomagok"
+
+msgid "Rename package…"
+msgstr "Csomag átnevezése…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Minden csomag mentése a nevét viselő almappába"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "A csomag nevét viselő almappába menti. Kattintson, hogy közvetlenül a mappába mentsen."
+
+msgid "Sub-folder named after the package"
+msgstr "A csomag nevét viselő almappa"
 
 
 msgid "Command palette ({})"

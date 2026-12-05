@@ -328,9 +328,6 @@ msgstr "Kopieren Sie Links irgendwo, fügen Sie einen Textblock ein oder nutzen 
 msgid "Core"
 msgstr "Kern"
 
-msgid "Create a folder per package"
-msgstr "Ordner pro Paket anlegen"
-
 msgid "Custom command"
 msgstr "Eigener Befehl"
 
@@ -519,9 +516,6 @@ msgstr "Ordner- und Listen-Entschlüssler"
 
 msgid "Follow Windows"
 msgstr "Wie Windows"
-
-msgid "For packages with several files."
-msgstr "Für Pakete mit mehreren Dateien."
 
 msgid "Force start"
 msgstr "Start erzwingen"
@@ -1653,6 +1647,36 @@ msgstr "{} von {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} von {} · {} %"
+
+msgid "Always, a single file too"
+msgstr "Immer, auch bei einer einzelnen Datei"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "Klicken, um in einem Unterordner mit dem Paketnamen zu speichern."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "Jedes Paket lässt sich im Link-Sammler einzeln umschalten."
+
+msgid "Never"
+msgstr "Nie"
+
+msgid "Package name"
+msgstr "Paketname"
+
+msgid "Packages with several files"
+msgstr "Pakete mit mehreren Dateien"
+
+msgid "Rename package…"
+msgstr "Paket umbenennen…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "Jedes Paket in einem Unterordner mit seinem Namen speichern"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "Wird in einem Unterordner mit dem Paketnamen gespeichert. Klicken, um direkt im Ordner zu speichern."
+
+msgid "Sub-folder named after the package"
+msgstr "Unterordner mit dem Paketnamen"
 
 
 msgid "Command palette ({})"

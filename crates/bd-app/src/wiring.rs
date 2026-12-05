@@ -271,7 +271,7 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
         run(&|app, ui| {
             let root = app.grab_root();
             let visible = |link: &bd_core::grabber::GrabbedLink| app.grab_visible(link);
-            let specs = app.grabber.take_selected(&root, app.settings.flag("folder-per-package", true), &visible);
+            let specs = app.grabber.take_selected(&root, crate::schema::subfolder_rule(&app.settings), &visible);
             let count = specs.len();
             for spec in specs {
                 app.manager.add_spec(spec);
@@ -365,6 +365,15 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
     });
     let run = with(ui, app);
     g.on_package_folder(move |package| run(&|app, ui| choose_package_folder(app, ui, &package)));
+    let run = with(ui, app);
+    g.on_package_subfolder(move |package, on| {
+        run(&|app, ui| {
+            app.grabber.set_package_subfolder(&package, on);
+            app.refresh_grabber(ui, true);
+        })
+    });
+    let run = with(ui, app);
+    g.on_rename_package(move |old, new| run(&|app, ui| rename_package(app, ui, &old, &new)));
 
     // Filters.
     let run = with(ui, app);
@@ -447,6 +456,7 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
                     ui,
                     !app.closed_packages.contains(package),
                     app.grabber.package_folder(package).is_some(),
+                    app.grabber.package_subfolder(package, crate::schema::subfolder_rule(&app.settings)),
                 ),
                 _ => return,
             };
@@ -470,6 +480,18 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
 fn set_grab_folder(app: &mut App, ui: &AppWindow, folder: PathBuf) {
     ui.global::<GrabberState>().set_folder(folder.display().to_string().into());
     app.grab_folder = Some(folder);
+    app.refresh_grabber(ui, true);
+}
+
+fn rename_package(app: &mut App, ui: &AppWindow, old: &str, new: &str) {
+    ui.global::<GrabberState>().set_renaming(SharedString::new());
+    let new = new.trim();
+    if !new.is_empty() && new != old {
+        app.grabber.rename_package(old, new);
+        if app.closed_packages.remove(old) {
+            app.closed_packages.insert(new.to_owned());
+        }
+    }
     app.refresh_grabber(ui, true);
 }
 
@@ -515,6 +537,11 @@ fn menu_activated(app: &mut App, ui: &AppWindow, id: &str) {
             match id {
                 "folder" => choose_package_folder(app, ui, &package),
                 "folder-default" => app.grabber.set_package_folder(&package, None),
+                "subfolder" => {
+                    let on = app.grabber.package_subfolder(&package, crate::schema::subfolder_rule(&app.settings));
+                    app.grabber.set_package_subfolder(&package, !on);
+                }
+                "rename" => ui.global::<GrabberState>().set_renaming(package.as_str().into()),
                 "recheck" => {
                     let ids: Vec<u64> =
                         app.grabber.snapshot().iter().filter(|l| l.package == package).map(|l| l.id).collect();

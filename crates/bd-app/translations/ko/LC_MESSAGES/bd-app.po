@@ -328,9 +328,6 @@ msgstr "어디서든 링크를 복사하거나, 텍스트를 붙여 넣거나, C
 msgid "Core"
 msgstr "핵심"
 
-msgid "Create a folder per package"
-msgstr "패키지마다 폴더 만들기"
-
 msgid "Custom command"
 msgstr "사용자 명령"
 
@@ -519,9 +516,6 @@ msgstr "폴더 및 목록 해독기"
 
 msgid "Follow Windows"
 msgstr "Windows 설정 따르기"
-
-msgid "For packages with several files."
-msgstr "파일이 여러 개인 패키지용입니다."
 
 msgid "Force start"
 msgstr "강제 시작"
@@ -1650,6 +1644,36 @@ msgstr "{} / {}"
 
 msgid "{} of {} · {}%"
 msgstr "{} / {} · {}%"
+
+msgid "Always, a single file too"
+msgstr "항상, 파일 하나도"
+
+msgid "Click to save in a sub-folder named after the package."
+msgstr "클릭하면 패키지 이름의 하위 폴더에 저장합니다."
+
+msgid "Each package can still be switched in the link grabber."
+msgstr "패키지마다 링크 수집기에서 바꿀 수 있습니다."
+
+msgid "Never"
+msgstr "안 함"
+
+msgid "Package name"
+msgstr "패키지 이름"
+
+msgid "Packages with several files"
+msgstr "파일이 여러 개인 패키지"
+
+msgid "Rename package…"
+msgstr "패키지 이름 바꾸기…"
+
+msgid "Save each package in a sub-folder named after it"
+msgstr "각 패키지를 그 이름의 하위 폴더에 저장"
+
+msgid "Saved in a sub-folder named after the package. Click to save straight into the folder."
+msgstr "패키지 이름의 하위 폴더에 저장합니다. 클릭하면 폴더에 바로 저장합니다."
+
+msgid "Sub-folder named after the package"
+msgstr "패키지 이름의 하위 폴더"
 
 
 msgid "Command palette ({})"

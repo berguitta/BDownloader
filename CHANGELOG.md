@@ -10,6 +10,12 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Added
 
+- Link grabber: save a package in a sub-folder named after it. Each package
+  row has a switch and shows the folder name (the full path in its tooltip),
+  and a package can be renamed from its menu to change the folder name. The
+  new **Settings → General → Save each package in a sub-folder named after
+  it** chooses the default: never, packages with several files (the former
+  behaviour), or always, a single file too.
 - Command palette (Ctrl+K or Ctrl+Shift+P, or the keyboard button of the title
   bar): type a few letters of a command and press Enter. It lists every
   command with its shortcut, and the commands on the selected download.
@@ -80,6 +86,11 @@ Releases are tagged `vX.Y.Z` on `main`.
   SemVer) in `CONTRIBUTING.md` and `AGENTS.md`.
 
 ### Changed
+
+- The "Create a folder per package" setting became the three-way "Save each
+  package in a sub-folder named after it"; a turned-off switch carries over as
+  "Never". A package saved to its own folder now gets its sub-folder inside
+  that folder too, when the sub-folder is on.
 
 - All texts built in Rust (statuses, notifications, settings, module names,
   account help, menus) now come from the same gettext catalogues as the Slint
