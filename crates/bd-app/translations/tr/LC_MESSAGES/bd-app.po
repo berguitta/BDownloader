@@ -355,6 +355,9 @@ msgstr "Bağlantıları herhangi bir yerde kopyalayın, bir metin bloğu yapış
 msgid "Core"
 msgstr "Çekirdek"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "Torrentin dosya listesi okunamadı (hiçbir eş zamanında yanıt vermedi)."
+
 msgid "Custom command"
 msgstr "Özel komut"
 

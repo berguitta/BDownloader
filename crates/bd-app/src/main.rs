@@ -131,6 +131,7 @@ fn main() -> Result<()> {
         grab_rows,
         grab_revision: u64::MAX,
         closed_packages: HashSet::new(),
+        toggled_torrents: HashSet::new(),
         grab_targets: Vec::new(),
         hidden_hosts: HashSet::new(),
         hidden_statuses: HashSet::new(),

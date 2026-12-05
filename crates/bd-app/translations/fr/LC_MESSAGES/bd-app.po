@@ -355,6 +355,9 @@ msgstr "Copiez des liens n'importe où, collez un bloc de texte ou utilisez Clic
 msgid "Core"
 msgstr "Base"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "Impossible de lire la liste des fichiers du torrent (aucun pair n'a répondu à temps)."
+
 msgid "Custom command"
 msgstr "Commande personnalisée"
 

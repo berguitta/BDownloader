@@ -10,6 +10,11 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Added
 
+- Link grabber lists the files of a magnet or `.torrent` link before it is
+  started: the torrent's metadata is fetched (from peers, for a magnet) and
+  the link shows its real name, total size and a "N files" chip that opens
+  the list of paths and sizes. Short lists open by themselves. When no peer
+  answers within 90 seconds the link stays addable with an "Unknown" status.
 - Link grabber: save a package in a sub-folder named after it. Each package
   row has a switch and shows the folder name (the full path in its tooltip),
   and a package can be renamed from its menu to change the folder name. The

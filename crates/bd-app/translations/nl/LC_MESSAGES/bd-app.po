@@ -355,6 +355,9 @@ msgstr "Kopieer links waar dan ook, plak een blok tekst of gebruik Click'n'Load:
 msgid "Core"
 msgstr "Kern"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "Kan de bestandslijst van de torrent niet lezen (geen peer antwoordde op tijd)."
+
 msgid "Custom command"
 msgstr "Eigen opdracht"
 

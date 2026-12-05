@@ -355,6 +355,9 @@ msgstr "Kopírujte odkazy kdekoli, vložte blok textu nebo použijte Click'n'Loa
 msgid "Core"
 msgstr "Jádro"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "Seznam souborů torrentu se nepodařilo načíst (žádný peer neodpověděl včas)."
+
 msgid "Custom command"
 msgstr "Vlastní příkaz"
 

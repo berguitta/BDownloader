@@ -355,6 +355,9 @@ msgstr "在任意位置复制链接、粘贴一段文字或使用 Click'n'Load�
 msgid "Core"
 msgstr "核心"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "无法读取种子的文件列表（没有节点及时响应）。"
+
 msgid "Custom command"
 msgstr "自定义命令"
 

@@ -355,6 +355,9 @@ msgstr "どこかでリンクをコピーするか、テキストを貼り付け
 msgid "Core"
 msgstr "コア"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "トレントのファイル一覧を読み込めませんでした（時間内に応答したピアがありません）。"
+
 msgid "Custom command"
 msgstr "カスタムコマンド"
 

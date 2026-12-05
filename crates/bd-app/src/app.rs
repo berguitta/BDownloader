@@ -32,6 +32,8 @@ use crate::{AccountsState, ExtractRow, ExtractionState, SettingsState};
 
 const TOAST_DURATION: Duration = Duration::from_millis(2600);
 pub const HISTORY_SECONDS: usize = 60;
+/// Torrents with at most this many files show their file list at once.
+const TORRENT_FILES_OPEN: usize = 30;
 
 /// Results of background work, handled on the UI thread.
 pub enum UiMsg {
@@ -104,6 +106,9 @@ pub struct App {
     pub grab_rows: std::rc::Rc<VecModel<GrabRow>>,
     pub grab_revision: u64,
     pub closed_packages: HashSet<String>,
+    /// Torrent links whose file list the user opened or closed (the default
+    /// depends on how many files there are).
+    pub toggled_torrents: HashSet<u64>,
     /// What each row of the grabber list stands for (link id or package).
     pub grab_targets: Vec<crate::menu::Target>,
     /// Grabber filters: hidden hoster names and status kinds.
@@ -254,8 +259,10 @@ impl App {
                 self.torrent = Some(bd_core::torrent::TorrentBackend::new(options, self.settings.download_dir.clone()));
             }
             self.manager.set_torrent_backend(self.torrent.clone());
+            self.grabber.set_torrent_backend(self.torrent.clone());
         } else {
             self.manager.set_torrent_backend(None);
+            self.grabber.set_torrent_backend(None);
         }
     }
 
@@ -929,9 +936,25 @@ impl App {
                     formats: ModelRc::new(VecModel::from(formats)),
                     format_index: link.video_choice as i32,
                     source: link.source.as_str().into(),
+                    torrent_files: if link.torrent_files.len() > 1 { link.torrent_files.len() as i32 } else { 0 },
+                    files_open: self.torrent_files_open(link),
                     ..Default::default()
                 });
                 targets.push(crate::menu::Target::GrabLink(link.id));
+                // What a torrent will download, one line per file.
+                if link.torrent_files.len() > 1 && self.torrent_files_open(link) {
+                    for file in &link.torrent_files {
+                        rows.push(GrabRow {
+                            is_file: true,
+                            id: link.id as i32,
+                            package: package.as_str().into(),
+                            name: file.path.as_str().into(),
+                            size: format::bytes(file.size).into(),
+                            ..Default::default()
+                        });
+                        targets.push(crate::menu::Target::GrabLink(link.id));
+                    }
+                }
             }
         }
         state.set_total(links.len() as i32);
@@ -949,6 +972,13 @@ impl App {
         self.grab_targets = targets;
         self.grab_rows.set_vec(rows);
     }
+
+    /// Whether the file list of a torrent link is shown: open by default
+    /// when it is short, unless the user toggled it.
+    pub fn torrent_files_open(&self, link: &GrabbedLink) -> bool {
+        (link.torrent_files.len() <= TORRENT_FILES_OPEN) != self.toggled_torrents.contains(&link.id)
+    }
+
     pub fn refresh_accounts(&self, ui: &AppWindow) {
         let state = ui.global::<AccountsState>();
         let rows: Vec<AccountRow> = self

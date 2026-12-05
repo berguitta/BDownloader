@@ -337,6 +337,16 @@ fn wire_grabber(ui: &AppWindow, app: &Shared) {
         })
     });
     let run = with(ui, app);
+    g.on_toggle_torrent_files(move |id| {
+        run(&|app, ui| {
+            let id = id as u64;
+            if !app.toggled_torrents.remove(&id) {
+                app.toggled_torrents.insert(id);
+            }
+            app.refresh_grabber(ui, true);
+        })
+    });
+    let run = with(ui, app);
     g.on_check_package(move |package, on| {
         run(&|app, ui| {
             for link in app.grabber.snapshot().iter().filter(|l| l.package == *package && app.grab_visible(l)) {

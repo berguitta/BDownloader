@@ -1,7 +1,9 @@
 //! Link grabber: links land here first (paste, clipboard, Click'n'Load), get
 //! checked online right away (name, size, online or offline), grouped into
 //! packages with their mirrors, and only start once the user picked which
-//! files to download and where to save them.
+//! files to download and where to save them. Magnet and .torrent links get
+//! their file list from the torrent's metadata, so the user sees what they
+//! will download.
 //!
 //! Checks run in the background with a global limit and a smaller limit per
 //! host, so a big paste does not hammer one hoster.
@@ -19,6 +21,7 @@ use url::Url;
 use crate::hosters::{hoster_of, HosterResolver, LinkCheck};
 use crate::manager::{JobKind, JobSpec};
 use crate::packages::{links_in_page, package_name};
+use crate::torrent::{TorrentBackend, TorrentFile, TorrentListing};
 use crate::video::{is_video_url, VideoBackend, VideoInfo};
 
 pub type GrabId = u64;
@@ -27,6 +30,8 @@ const MAX_PAGE_BYTES: usize = 2 * 1024 * 1024;
 /// Links checked at the same time, in total and per host.
 const CHECKS_AT_ONCE: usize = 8;
 const CHECKS_PER_HOST: usize = 2;
+/// Status reason when a torrent's file list could not be read.
+pub const TORRENT_LIST_FAILED: &str = "Could not read the torrent's file list (no peer answered in time).";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum LinkStatus {
@@ -62,6 +67,8 @@ pub struct GrabbedLink {
     /// Format picker for video sites.
     pub video: Option<VideoInfo>,
     pub video_choice: usize,
+    /// Files of a torrent, read from its metadata (empty until known).
+    pub torrent_files: Vec<TorrentFile>,
 }
 
 impl GrabbedLink {
@@ -132,6 +139,7 @@ pub struct Grabber {
     video: Arc<Mutex<Option<VideoBackend>>>,
     page_scan: Arc<std::sync::atomic::AtomicBool>,
     resolver: Arc<Mutex<Option<Arc<HosterResolver>>>>,
+    torrent: Arc<Mutex<Option<Arc<TorrentBackend>>>>,
     limits: Arc<Limits>,
 }
 
@@ -144,6 +152,7 @@ impl Grabber {
             video: Arc::default(),
             page_scan: Arc::new(std::sync::atomic::AtomicBool::new(true)),
             resolver: Arc::default(),
+            torrent: Arc::default(),
             limits: Arc::new(Limits { all: Semaphore::new(CHECKS_AT_ONCE), hosts: Mutex::default() }),
         }
     }
@@ -156,6 +165,11 @@ impl Grabber {
 
     fn lock(&self) -> MutexGuard<'_, Inner> {
         self.inner.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// `torrent` module: read the file list of magnet and .torrent links.
+    pub fn set_torrent_backend(&self, backend: Option<Arc<TorrentBackend>>) {
+        *self.torrent.lock().unwrap_or_else(|e| e.into_inner()) = backend;
     }
 
     pub fn set_video_backend(&self, backend: Option<VideoBackend>) {
@@ -205,6 +219,7 @@ impl Grabber {
                     source: source.to_owned(),
                     video: None,
                     video_choice: 0,
+                    torrent_files: Vec::new(),
                 });
                 ids.push(id);
             }
@@ -261,8 +276,18 @@ impl Grabber {
         let url = link.url.clone();
 
         if crate::torrent::is_torrent_url(&url) {
-            let name = crate::torrent::magnet_name(&url);
-            self.apply(id, Update::Online { name, size: None });
+            let backend = self.torrent.lock().unwrap_or_else(|e| e.into_inner()).clone();
+            let update = match backend {
+                Some(backend) => match backend.list_files(&url).await {
+                    Ok(listing) => Update::Torrent(listing),
+                    Err(e) => {
+                        tracing::debug!("torrent file list: {e}");
+                        Update::Unknown(TORRENT_LIST_FAILED.to_owned())
+                    }
+                },
+                None => Update::Online { name: crate::torrent::magnet_name(&url), size: None },
+            };
+            self.apply(id, update);
             return;
         }
 
@@ -391,7 +416,20 @@ impl Grabber {
                 link.size = size;
                 link.status = LinkStatus::Online;
             }
-            Update::Unknown(reason) => link.status = LinkStatus::Unknown(reason),
+            Update::Torrent(listing) => {
+                if let Some(name) = listing.name.clone().or_else(|| crate::torrent::magnet_name(&link.url)) {
+                    link.name = name;
+                }
+                link.size = (!listing.files.is_empty()).then(|| listing.total_size());
+                link.torrent_files = listing.files;
+                link.status = LinkStatus::Online;
+            }
+            Update::Unknown(reason) => {
+                if let Some(name) = crate::torrent::magnet_name(&link.url) {
+                    link.name = name;
+                }
+                link.status = LinkStatus::Unknown(reason)
+            }
             Update::Error(reason) => link.status = LinkStatus::Error(reason),
             Update::Video(info) => {
                 link.name = info.title.clone();
@@ -621,6 +659,7 @@ pub fn subfolder_name(package: &str) -> String {
 
 enum Update {
     Online { name: Option<String>, size: Option<u64> },
+    Torrent(TorrentListing),
     Unknown(String),
     Error(String),
     Video(VideoInfo),
@@ -708,7 +747,24 @@ mod tests {
             source: "Paste".into(),
             video: None,
             video_choice: 0,
+            torrent_files: Vec::new(),
         }
+    }
+
+    #[tokio::test]
+    async fn torrent_listing_names_and_sizes_the_link() {
+        let grabber = Grabber::new(Engine::new().unwrap(), Handle::current());
+        let magnet = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567";
+        grabber.lock().links = vec![link(1, magnet, "link", None)];
+        let files =
+            vec![(vec!["Show".to_owned(), "e01.mkv".to_owned()], 700, false), (vec!["e02.mkv".to_owned()], 300, false)];
+        grabber.apply(1, Update::Torrent(crate::torrent::listing(Some("Show S01".into()), files)));
+        let link = &grabber.snapshot()[0];
+        assert_eq!(link.name, "Show S01");
+        assert_eq!(link.size, Some(1000));
+        assert_eq!(link.status, LinkStatus::Online);
+        assert_eq!(link.torrent_files.len(), 2);
+        assert_eq!(link.torrent_files[0].path, "Show/e01.mkv");
     }
 
     #[test]

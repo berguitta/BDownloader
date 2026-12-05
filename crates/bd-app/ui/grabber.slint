@@ -33,6 +33,12 @@ export struct GrabRow {
     archive: bool,
     files: int,
     online: int,
+    // Torrent link: how many files its metadata lists (0 when not known or
+    // only one), and whether they are shown below it.
+    torrent-files: int,
+    files-open: bool,
+    // One file of the torrent above (`id` is the torrent link's id).
+    is-file: bool,
     // Where the package is saved: short name ("" for the default folder)
     // and full path.
     folder: string,
@@ -85,6 +91,8 @@ export global GrabberState {
     callback toggle-package(string);
     callback check-package(string, bool);
     callback check-link(int, bool);
+    // Shows or hides the file list of a torrent link (its id).
+    callback toggle-torrent-files(int);
     callback choose-format(int, int);
     callback package-password(string, string);
     callback package-folder(string);
@@ -125,11 +133,53 @@ global StatusLook {
     }
 }
 
+// "12 files" chip of a torrent link: shows or hides its file list.
+component FilesChip inherits Rectangle {
+    in property <int> count;
+    in property <bool> open;
+    callback clicked;
+    height: 20px;
+    border-radius: 10px;
+    background: chip-ta.pressed ? Theme.acc.with-alpha(0.24) : chip-ta.has-hover ? Theme.acc.with-alpha(0.2) : Theme.acc.with-alpha(0.14);
+    chip-ta := TipArea {
+        tip: root.open ? @tr("Collapse") : @tr("Expand");
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    HorizontalLayout {
+        padding-left: 4px;
+        padding-right: 8px;
+        spacing: 2px;
+        VerticalLayout { alignment: center; Icon { width: 14px; height: 14px; commands: root.open ? Icons.chevron-down : Icons.chevron; stroke: Theme.acc; } }
+        Text { text: @tr("{n} file" | "{n} files" % root.count); font-size: 12px; font-weight: 600; color: Theme.acc; vertical-alignment: center; }
+    }
+}
+
+// One file of a torrent, under its link: its path (over the hoster column,
+// paths are long), then its size under the size column of the links.
+component GrabFileLine inherits HorizontalLayout {
+    in property <GrabRow> item;
+    in property <bool> narrow;
+    padding-left: 12px;
+    padding-right: 12px;
+    spacing: 10px;
+    HorizontalLayout {
+        horizontal-stretch: 1;
+        min-width: 0;
+        spacing: 6px;
+        padding-left: 58px;
+        VerticalLayout { alignment: center; Icon { width: 14px; height: 14px; commands: Icons.file; stroke: Theme.mut; } }
+        Cell { text: item.name; font-size: 12.5px; color: Theme.mut; horizontal-stretch: 1; min-width: 0; }
+    }
+    Cell { text: item.size; font-size: 12.5px; color: Theme.mut; width: 82px; horizontal-alignment: right; }
+    Rectangle { width: root.narrow ? 180px : 230px; }
+}
+
 component GrabRowView inherits Rectangle {
     in property <GrabRow> item;
     in property <int> index;
     in property <bool> narrow;
-    height: 36px;
+    height: item.is-file ? 26px : 36px;
     background: item.is-package ? Theme.chr : ta.has-hover ? Theme.hov : transparent;
 
     ta := TouchArea {
@@ -140,9 +190,11 @@ component GrabRowView inherits Rectangle {
             }
         }
     }
-    HLine { y: parent.height - 1px; }
+    if !item.is-file: HLine { y: parent.height - 1px; }
 
-    HorizontalLayout {
+    if item.is-file: GrabFileLine { item: root.item; narrow: root.narrow; }
+
+    if !item.is-file: HorizontalLayout {
         padding-left: 12px;
         padding-right: 12px;
         spacing: 10px;
@@ -199,6 +251,14 @@ component GrabRowView inherits Rectangle {
                         reject
                     }
                     changed has-focus => { if !self.has-focus { GrabberState.renaming = ""; } }
+                }
+            }
+            if !item.is-package && item.torrent-files > 0: VerticalLayout {
+                alignment: center;
+                FilesChip {
+                    count: item.torrent-files;
+                    open: item.files-open;
+                    clicked => { GrabberState.toggle-torrent-files(item.id); }
                 }
             }
             if item.is-package && !root.narrow && GrabberState.renaming != item.package: Cell { text: @tr("{n} file" | "{n} files" % item.files) + " · " + @tr("{} online", item.online); font-size: 12px; color: Theme.mut; overflow: clip; }

@@ -355,6 +355,9 @@ msgstr "Kopiera länkar var som helst, klistra in ett textblock eller använd Cl
 msgid "Core"
 msgstr "Kärna"
 
+msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr "Kunde inte läsa torrentens fillista (ingen peer svarade i tid)."
+
 msgid "Custom command"
 msgstr "Eget kommando"
 
