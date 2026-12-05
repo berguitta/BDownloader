@@ -154,6 +154,9 @@ msgstr "Лучшее до 720p"
 msgid "BitTorrent and magnet links"
 msgstr "BitTorrent и magnet-ссылки"
 
+msgid "BitTorrent works by sharing: while you download, other peers get pieces from you, and after the download you can keep sharing up to the ratio below. Turn this off to only download: BDownloader then sends nothing and leaves the swarm as soon as the torrent is complete. Some peers give less to clients that never share, so downloads can be slower."
+msgstr "BitTorrent работает за счёт обмена: пока вы скачиваете, другие пиры получают от вас части, а после загрузки вы можете продолжать раздавать до указанного ниже рейтинга. Выключите, чтобы только скачивать: BDownloader тогда ничего не отправляет и покидает рой, как только торрент загружен полностью. Некоторые пиры отдают меньше клиентам, которые никогда не раздают, поэтому загрузка может быть медленнее."
+
 msgid "Bottom left"
 msgstr "Внизу слева"
 
@@ -790,6 +793,9 @@ msgstr "ОК"
 msgid "Off (DNS of the network card)"
 msgstr "Выключено (DNS сетевой карты)"
 
+msgid "Off: download only, nothing is sent."
+msgstr "Выкл.: только загрузка, ничего не отправляется."
+
 msgid "Offline"
 msgstr "Недоступен"
 
@@ -1104,6 +1110,9 @@ msgstr "Настройки скопированы как JSON"
 
 msgid "Settings file: {}"
 msgstr "Файл настроек: {}"
+
+msgid "Share with other peers (seeding)"
+msgstr "Раздавать другим пирам (сидирование)"
 
 msgid "Show advanced"
 msgstr "Показать дополнительные"
