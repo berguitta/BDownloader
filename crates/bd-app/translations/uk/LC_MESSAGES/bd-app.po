@@ -1657,3 +1657,45 @@ msgstr "{} з {}"
 msgid "{} of {} · {}%"
 msgstr "{} з {} · {}%"
 
+
+msgid "Command palette ({})"
+msgstr "Палітра команд ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Перейти"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "У буфері обміну не знайдено посилань"
+
+msgid "No matching command"
+msgstr "Немає відповідних команд"
+
+msgid "Pause or resume"
+msgstr "Пауза або продовжити"
+
+msgid "Selected download"
+msgstr "Вибране завантаження"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Пробіл"
+
+msgid "Type a command"
+msgstr "Введіть команду"

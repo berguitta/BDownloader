@@ -1654,3 +1654,45 @@ msgstr "{} / {}"
 msgid "{} of {} · {}%"
 msgstr "{} / {} · {}%"
 
+
+msgid "Command palette ({})"
+msgstr "Parancspaletta ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Ugrás"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Nem található hivatkozás a vágólapon"
+
+msgid "No matching command"
+msgstr "Nincs egyező parancs"
+
+msgid "Pause or resume"
+msgstr "Szüneteltetés vagy folytatás"
+
+msgid "Selected download"
+msgstr "Kijelölt letöltés"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Szóköz"
+
+msgid "Type a command"
+msgstr "Írjon be egy parancsot"

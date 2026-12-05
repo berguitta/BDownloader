@@ -1654,3 +1654,45 @@ msgstr "{} van {}"
 msgid "{} of {} · {}%"
 msgstr "{} van {} · {}%"
 
+
+msgid "Command palette ({})"
+msgstr "Opdrachtenpalet ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Ga naar"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Geen link gevonden op het klembord"
+
+msgid "No matching command"
+msgstr "Geen overeenkomende opdracht"
+
+msgid "Pause or resume"
+msgstr "Pauzeren of hervatten"
+
+msgid "Selected download"
+msgstr "Geselecteerde download"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Spatie"
+
+msgid "Type a command"
+msgstr "Typ een opdracht"

@@ -1657,3 +1657,45 @@ msgstr "{} din {}"
 msgid "{} of {} · {}%"
 msgstr "{} din {} · {}%"
 
+
+msgid "Command palette ({})"
+msgstr "Paleta de comenzi ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Mergi la"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Nu s-a găsit niciun link în clipboard"
+
+msgid "No matching command"
+msgstr "Nicio comandă potrivită"
+
+msgid "Pause or resume"
+msgstr "Pauză sau reluare"
+
+msgid "Selected download"
+msgstr "Descărcarea selectată"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Spațiu"
+
+msgid "Type a command"
+msgstr "Tastați o comandă"

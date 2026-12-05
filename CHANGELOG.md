@@ -10,6 +10,20 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Added
 
+- Command palette (Ctrl+K or Ctrl+Shift+P, or the keyboard button of the title
+  bar): type a few letters of a command and press Enter. It lists every
+  command with its shortcut, and the commands on the selected download.
+- Keyboard shortcuts: Ctrl+N add links, Ctrl+V add the links of the clipboard,
+  Ctrl+R start all, Ctrl+P pause all, Ctrl+L speed limit, Ctrl+T theme, Ctrl+M
+  mini mode, F1 help, Ctrl+1…5 and Ctrl+, for the pages (also on AZERTY
+  keyboards). In the downloads list: arrows, Home and End to select, Space to
+  pause or resume, Enter to open, Del to remove from the list, F2 to rename,
+  Ctrl+C to copy the link, Ctrl+E to open the folder, Ctrl+arrows, Ctrl+Home
+  and Ctrl+End to move in the queue, Ctrl+F to filter. Esc leaves a text field
+  and closes the Add links and Rename dialogs; Ctrl+Enter adds the links. The
+  right-click menu shows the shortcut of each entry. See
+  `docs/keyboard-shortcuts.md`.
+- `BD_SNAPSHOT_KEYS` presses keys in headless screenshots.
 - Torrent sharing switch: **Settings → Torrent → Share with other peers
   (seeding)**, on by default. Turned off, BDownloader only downloads: it sends
   no data to other peers (librqbit's upload is disabled) and leaves the swarm

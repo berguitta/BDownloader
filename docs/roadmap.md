@@ -56,6 +56,10 @@ move hoster definitions out of the binary:
       platform backends.
 - [ ] **More languages**, after generalising the Rust and Settings texts. See
       [translations.md](translations.md).
+- [x] Keyboard shortcuts and a command palette (Ctrl+K). See
+      [keyboard-shortcuts.md](keyboard-shortcuts.md).
+- [ ] Keyboard navigation in the link grabber list (Delete, Space to check or
+      uncheck, arrows).
 - [ ] Accessibility review of the UI (keyboard navigation, contrast, screen
       readers).
 

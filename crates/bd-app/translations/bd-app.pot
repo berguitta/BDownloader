@@ -287,6 +287,9 @@ msgstr ""
 msgid "Comma separated, e.g. en, fr."
 msgstr ""
 
+msgid "Command palette ({})"
+msgstr ""
+
 msgid "Command to run"
 msgstr ""
 
@@ -338,6 +341,9 @@ msgstr ""
 msgid "Create a folder per package"
 msgstr ""
 
+msgid "Ctrl"
+msgstr ""
+
 msgid "Custom command"
 msgstr ""
 
@@ -357,6 +363,9 @@ msgid "Default download folder"
 msgstr ""
 
 msgid "Default folder: {}"
+msgstr ""
+
+msgid "Del"
 msgstr ""
 
 msgid "Delete archives"
@@ -432,6 +441,12 @@ msgid "ETA"
 msgstr ""
 
 msgid "Embed thumbnail and metadata"
+msgstr ""
+
+msgid "End"
+msgstr ""
+
+msgid "Enter"
 msgstr ""
 
 msgid "Error"
@@ -593,6 +608,9 @@ msgstr ""
 msgid "Global speed limit"
 msgstr ""
 
+msgid "Go to"
+msgstr ""
+
 msgid "Help and documentation"
 msgstr ""
 
@@ -603,6 +621,9 @@ msgid "High"
 msgstr ""
 
 msgid "Highest"
+msgstr ""
+
+msgid "Home"
 msgstr ""
 
 msgid "Hoster"
@@ -779,7 +800,13 @@ msgstr ""
 msgid "No link detected yet"
 msgstr ""
 
+msgid "No link found in the clipboard"
+msgstr ""
+
 msgid "No link found in the text"
+msgstr ""
+
+msgid "No matching command"
 msgstr ""
 
 msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
@@ -912,6 +939,9 @@ msgid "Pause all downloads"
 msgstr ""
 
 msgid "Pause everything"
+msgstr ""
+
+msgid "Pause or resume"
 msgstr ""
 
 msgid "Pause when free disk space is under"
@@ -1142,6 +1172,9 @@ msgstr ""
 msgid "Select none"
 msgstr ""
 
+msgid "Selected download"
+msgstr ""
+
 msgid "Send a test message"
 msgstr ""
 
@@ -1167,6 +1200,9 @@ msgid "Settings file: {}"
 msgstr ""
 
 msgid "Share with other peers (seeding)"
+msgstr ""
+
+msgid "Shift"
 msgstr ""
 
 msgid "Show advanced"
@@ -1197,6 +1233,9 @@ msgid "Some servers refuse too many simultaneous connections. BDownloader starts
 msgstr ""
 
 msgid "Source"
+msgstr ""
+
+msgid "Space"
 msgstr ""
 
 msgid "Speed"
@@ -1380,6 +1419,9 @@ msgid "Turn off the computer"
 msgstr ""
 
 msgid "Type"
+msgstr ""
+
+msgid "Type a command"
 msgstr ""
 
 msgid "Type the code to continue the download"

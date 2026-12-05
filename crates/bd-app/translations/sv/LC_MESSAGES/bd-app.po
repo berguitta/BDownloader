@@ -1654,3 +1654,45 @@ msgstr "{} av {}"
 msgid "{} of {} · {}%"
 msgstr "{} av {} · {} %"
 
+
+msgid "Command palette ({})"
+msgstr "Kommandopalett ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Gå till"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Ingen länk hittades i urklipp"
+
+msgid "No matching command"
+msgstr "Inget matchande kommando"
+
+msgid "Pause or resume"
+msgstr "Pausa eller återuppta"
+
+msgid "Selected download"
+msgstr "Vald nedladdning"
+
+msgid "Shift"
+msgstr "Skift"
+
+msgid "Space"
+msgstr "Blanksteg"
+
+msgid "Type a command"
+msgstr "Skriv ett kommando"

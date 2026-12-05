@@ -1651,3 +1651,45 @@ msgstr "{} / {}"
 msgid "{} of {} · {}%"
 msgstr "{} / {} · {}%"
 
+
+msgid "Command palette ({})"
+msgstr "명령 팔레트 ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "이동"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "클립보드에서 링크를 찾을 수 없습니다"
+
+msgid "No matching command"
+msgstr "일치하는 명령이 없습니다"
+
+msgid "Pause or resume"
+msgstr "일시 정지 또는 재개"
+
+msgid "Selected download"
+msgstr "선택한 다운로드"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Space"
+
+msgid "Type a command"
+msgstr "명령 입력"

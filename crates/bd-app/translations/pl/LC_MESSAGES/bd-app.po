@@ -1657,3 +1657,45 @@ msgstr "{} z {}"
 msgid "{} of {} · {}%"
 msgstr "{} z {} · {}%"
 
+
+msgid "Command palette ({})"
+msgstr "Paleta poleceń ({})"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "End"
+msgstr "End"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Go to"
+msgstr "Przejdź do"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "No link found in the clipboard"
+msgstr "Nie znaleziono linku w schowku"
+
+msgid "No matching command"
+msgstr "Brak pasującego polecenia"
+
+msgid "Pause or resume"
+msgstr "Wstrzymaj lub wznów"
+
+msgid "Selected download"
+msgstr "Wybrane pobieranie"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Space"
+msgstr "Spacja"
+
+msgid "Type a command"
+msgstr "Wpisz polecenie"
