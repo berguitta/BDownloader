@@ -1,5 +1,6 @@
-//! BitTorrent and magnet links through librqbit, next to the DDL queue, and
-//! the swarm details shown in the detail pane (piece map, peers, speeds).
+//! BitTorrent and magnet links through librqbit, next to the DDL queue, the
+//! file list read from a torrent's metadata for the link grabber, and the
+//! swarm details shown in the detail pane (piece map, peers, speeds).
 
 use std::collections::HashMap;
 use std::net::SocketAddr;
@@ -29,6 +30,52 @@ pub fn magnet_name(url: &Url) -> Option<String> {
     (url.scheme() == "magnet")
         .then(|| url.query_pairs().find(|(k, _)| k == "dn").map(|(_, v)| v.into_owned()))
         .flatten()
+}
+
+/// How long the grabber waits for a magnet's metadata from the swarm.
+pub const LIST_TIMEOUT: Duration = Duration::from_secs(90);
+
+/// One file of a torrent, as listed in its metadata.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TorrentFile {
+    /// Position in the torrent's file list (librqbit's file id).
+    pub index: usize,
+    /// Path inside the torrent, folders joined with `/`.
+    pub path: String,
+    pub size: u64,
+}
+
+/// What a torrent will download: its name and its files.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct TorrentListing {
+    pub name: Option<String>,
+    pub files: Vec<TorrentFile>,
+}
+
+impl TorrentListing {
+    pub fn total_size(&self) -> u64 {
+        self.files.iter().map(|f| f.size).sum()
+    }
+}
+
+/// Builds the listing from `(path parts, size, is padding)` per file, in
+/// torrent order. Padding files (BEP 47) are not real files and are left out.
+pub fn listing<I, P>(name: Option<String>, files: I) -> TorrentListing
+where
+    I: IntoIterator<Item = (P, u64, bool)>,
+    P: IntoIterator<Item = String>,
+{
+    let files = files
+        .into_iter()
+        .enumerate()
+        .filter(|(_, (_, _, padding))| !padding)
+        .map(|(index, (parts, size, _))| TorrentFile {
+            index,
+            path: parts.into_iter().collect::<Vec<_>>().join("/"),
+            size,
+        })
+        .collect();
+    TorrentListing { name: name.filter(|n| !n.is_empty()), files }
 }
 
 /// Cells of the piece map at most; more pieces are grouped per cell.
@@ -161,20 +208,40 @@ impl TorrentBackend {
             .cloned()
     }
 
+    /// Reads the file list of a magnet or .torrent link without downloading
+    /// it. A magnet needs peers to send the metadata, so this can take a while;
+    /// it gives up after [`LIST_TIMEOUT`].
+    pub async fn list_files(&self, url: &Url) -> Result<TorrentListing, String> {
+        let session = self.session().await?;
+        let source = torrent_source(url).await?;
+        let options = AddTorrentOptions { list_only: true, ..Default::default() };
+        let added = tokio::time::timeout(LIST_TIMEOUT, session.add_torrent(source, Some(options)))
+            .await
+            .map_err(|_| "no peer sent the file list in time".to_owned())?
+            .map_err(|e| e.to_string())?;
+        match added {
+            AddTorrentResponse::ListOnly(list) => {
+                let info = &list.info;
+                let files = info.iter_file_details().map(|f| (f.filename.to_vec(), f.len, f.attrs().padding));
+                Ok(listing(info.name().map(|n| n.into_owned()), files))
+            }
+            // Already running in this session: read the list from it.
+            AddTorrentResponse::AlreadyManaged(_, handle) | AddTorrentResponse::Added(_, handle) => handle
+                .with_metadata(|m| {
+                    let files = m.info.iter_file_details().map(|f| (f.filename.to_vec(), f.len, f.attrs().padding));
+                    listing(m.info.name().map(|n| n.into_owned()), files)
+                })
+                .map_err(|e| e.to_string()),
+        }
+    }
+
     pub fn run(self: &Arc<Self>, url: Url, dest_dir: PathBuf, slot: Arc<ControlSlot>) -> BoxFuture<'static, RunResult> {
         let backend = self.clone();
         Box::pin(async move {
             slot.set_status(Some("Connecting to peers…"));
             let session = backend.session().await.map_err(RunError::Failed)?;
             tokio::fs::create_dir_all(&dest_dir).await.map_err(|e| RunError::Failed(e.to_string()))?;
-            // A .torrent file opened from Windows comes as a file:// link.
-            let source = match url.to_file_path() {
-                Ok(path) if url.scheme() == "file" => {
-                    let bytes = tokio::fs::read(&path).await.map_err(|e| RunError::Failed(e.to_string()))?;
-                    AddTorrent::from_bytes(bytes)
-                }
-                _ => AddTorrent::from_url(url.as_str()),
-            };
+            let source = torrent_source(&url).await.map_err(RunError::Failed)?;
             let added = session
                 .add_torrent(
                     source,
@@ -228,6 +295,18 @@ impl TorrentBackend {
             let _ = session.delete(handle.id().into(), false).await;
             Ok(dest_dir.join(name))
         })
+    }
+}
+
+/// What to hand librqbit for a link. A .torrent file opened from Windows
+/// comes as a file:// link.
+async fn torrent_source(url: &Url) -> Result<AddTorrent<'static>, String> {
+    match url.to_file_path() {
+        Ok(path) if url.scheme() == "file" => {
+            let bytes = tokio::fs::read(&path).await.map_err(|e| e.to_string())?;
+            Ok(AddTorrent::from_bytes(bytes))
+        }
+        _ => Ok(AddTorrent::from_url(url.as_str().to_owned())),
     }
 }
 
@@ -326,6 +405,25 @@ mod tests {
         assert_eq!(magnet_name(&magnet).as_deref(), Some("debian-13.iso"));
         assert!(is_torrent_url(&Url::parse("https://example.com/x.torrent").unwrap()));
         assert!(!is_torrent_url(&Url::parse("https://example.com/x.zip").unwrap()));
+    }
+
+    #[test]
+    fn lists_files_without_padding() {
+        let parts = |p: &[&str]| p.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        let list = listing(
+            Some("Album".into()),
+            vec![
+                (parts(&["CD1", "01.flac"]), 30, false),
+                (parts(&[".pad", "0"]), 2, true),
+                (parts(&["cover.jpg"]), 5, false),
+            ],
+        );
+        assert_eq!(list.name.as_deref(), Some("Album"));
+        assert_eq!(list.files.len(), 2, "padding file left out");
+        assert_eq!(list.files[0], TorrentFile { index: 0, path: "CD1/01.flac".into(), size: 30 });
+        assert_eq!(list.files[1].index, 2, "keeps librqbit's file id");
+        assert_eq!(list.total_size(), 35);
+        assert_eq!(listing(Some(String::new()), Vec::<(Vec<String>, u64, bool)>::new()).name, None);
     }
 
     #[test]
