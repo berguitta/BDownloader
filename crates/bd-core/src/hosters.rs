@@ -29,6 +29,11 @@ pub enum Free {
     FuckingFast,
     Pixeldrain,
     Dropbox,
+    /// No flow written for this site yet: an XFileSharing page is handled
+    /// as one, a direct file is downloaded, anything else is handed to the
+    /// browser. Listing the site still gets its links caught, checked and
+    /// sent to debrid services.
+    Auto,
     /// The site always asks for a captcha or uses encryption: the page is
     /// opened in the browser (or a debrid/premium account is used).
     Browser,
@@ -54,25 +59,52 @@ pub const HOSTERS: &[(&str, &[&str], Free)] = &[
         Free::OneFichier,
     ),
     ("Rapidgator", &["rapidgator.net", "rapidgator.asia", "rg.to"], Free::Browser),
-    ("Turbobit", &["turbobit.net", "turbobit.cc", "turbo.to", "turb.to", "turbobit.pw", "trbbt.net"], Free::Browser),
+    (
+        "Turbobit",
+        &[
+            "turbobit.net",
+            "turbobit.cc",
+            "turbo.to",
+            "turb.to",
+            "turbobit.pw",
+            "trbbt.net",
+            "turbobit.cloud",
+            "turbobit5.net",
+            "turbobita.net",
+            "turbobif.com",
+            "torbobit.net",
+            "trbt.cc",
+            "turb.cc",
+            "tbit.to",
+            "wayupload.com",
+        ],
+        Free::Browser,
+    ),
     ("Nitroflare", &["nitroflare.com", "nitro.download"], Free::Browser),
     ("Uploaded", &["uploaded.net", "uploaded.to", "ul.to"], Free::Browser),
-    ("Hitfile", &["hitfile.net", "hil.to"], Free::Browser),
+    ("Hitfile", &["hitfile.net", "hil.to", "hitf.cc", "hitf.to", "htfl.net"], Free::Browser),
     ("Mega", &["mega.nz", "mega.co.nz", "mega.io"], Free::Browser),
-    ("Uptobox", &["uptobox.com", "uptobox.eu", "uptostream.com"], Free::Browser),
+    (
+        "Uptobox",
+        &["uptobox.com", "uptobox.eu", "uptostream.com", "uptobox.fr", "uptostream.eu", "uptostream.fr"],
+        Free::Browser,
+    ),
     ("Fileboom", &["fileboom.me", "fboom.me"], Free::Browser),
-    ("Keep2Share", &["k2s.cc", "keep2share.cc", "keep2s.cc"], Free::Browser),
+    ("Keep2Share", &["k2s.cc", "keep2share.cc", "keep2s.cc", "k2share.cc"], Free::Browser),
     ("Tezfiles", &["tezfiles.com"], Free::Browser),
     ("Filefactory", &["filefactory.com"], Free::Browser),
     ("Wupfile", &["wupfile.com"], Free::XFileSharing),
     ("DataNodes", &["datanodes.to"], Free::XFileSharing),
     ("Filekeeper", &["filekeeper.net"], Free::XFileSharing),
-    ("Fastupload", &["fastupload.io"], Free::XFileSharing),
     ("Nelion", &["nelion.me"], Free::XFileSharing),
     ("DDownload", &["ddownload.com", "ddl.to"], Free::XFileSharing),
-    ("Katfile", &["katfile.com", "katfile.cloud"], Free::XFileSharing),
+    (
+        "Katfile",
+        &["katfile.com", "katfile.cloud", "katfile.co", "katfile.online", "katfile.space", "katfile.vip", "katfile.ws"],
+        Free::XFileSharing,
+    ),
     ("Uploady", &["uploady.io", "uploady.to"], Free::XFileSharing),
-    ("Dailyuploads", &["dailyuploads.net", "dailyupload.io", "dailyuploads.io"], Free::XFileSharing),
+    ("Dailyuploads", &["dailyuploads.net", "dailyupload.io", "dailyuploads.io", "dailyuploads.im"], Free::XFileSharing),
     ("Hexupload", &["hexupload.net", "hexload.com"], Free::XFileSharing),
     ("Uploadrar", &["uploadrar.com", "uploadrar.net"], Free::XFileSharing),
     ("Usersdrive", &["usersdrive.com"], Free::XFileSharing),
@@ -80,21 +112,41 @@ pub const HOSTERS: &[(&str, &[&str], Free)] = &[
     ("Drop.download", &["drop.download"], Free::XFileSharing),
     (
         "Clicknupload",
-        &["clicknupload.click", "clicknupload.to", "clicknupload.org", "clickndownload.click"],
+        &[
+            "clicknupload.click",
+            "clicknupload.to",
+            "clicknupload.org",
+            "clicknupload.cc",
+            "clicknupload.co",
+            "clicknupload.com",
+            "clicknupload.download",
+            "clicknupload.link",
+            "clicknupload.me",
+            "clicknupload.one",
+            "clicknupload.online",
+            "clicknupload.space",
+            "clicknupload.xyz",
+            "clickndownload.click",
+            "clickndownload.link",
+            "clickndownload.name",
+            "clickndownload.org",
+            "clickndownload.space",
+            "clickndownload.xyz",
+        ],
         Free::XFileSharing,
     ),
-    ("Filerio", &["filerio.in"], Free::XFileSharing),
-    ("Send.cm", &["send.cm", "send.now"], Free::XFileSharing),
+    ("Filerio", &["filerio.in", "filerio.com"], Free::XFileSharing),
+    ("Send.cm", &["send.cm", "send.now", "tusfiles.com", "tusfiles.net"], Free::XFileSharing),
     ("File-upload", &["file-upload.org", "file-upload.com"], Free::XFileSharing),
     ("Upload-4ever", &["upload-4ever.com"], Free::XFileSharing),
-    ("Worldbytez", &["worldbytez.com"], Free::XFileSharing),
+    ("Worldbytez", &["worldbytez.com", "worldbytez.net", "worldbytez.xyz"], Free::XFileSharing),
     ("Frdl", &["frdl.io", "frdl.to"], Free::XFileSharing),
     ("Uploadev", &["uploadev.org"], Free::XFileSharing),
     ("Filespace", &["filespace.com"], Free::XFileSharing),
     ("Rapidcloud", &["rapidcloud.cc"], Free::XFileSharing),
     ("Up-load", &["up-load.io"], Free::XFileSharing),
     ("Userload", &["userload.co"], Free::XFileSharing),
-    ("Vidoza", &["vidoza.net"], Free::XFileSharing),
+    ("Vidoza", &["vidoza.net", "vidoza.co", "vidoza.org"], Free::XFileSharing),
     ("Filefox", &["filefox.cc"], Free::XFileSharing),
     ("Isra.cloud", &["isra.cloud"], Free::XFileSharing),
     ("Fikper", &["fikper.com"], Free::Browser),
@@ -111,18 +163,57 @@ pub const HOSTERS: &[(&str, &[&str], Free)] = &[
     ("Icedrive", &["icedrive.net"], Free::Browser),
     ("Terabox", &["terabox.com", "1024terabox.com", "teraboxapp.com"], Free::Browser),
     ("Sendspace", &["sendspace.com"], Free::Browser),
-    ("Zippyshare", &["zippyshare.com"], Free::Browser),
-    ("Depositfiles", &["depositfiles.com", "dfiles.eu"], Free::Browser),
-    ("Easybytez", &["easybytez.com"], Free::Browser),
-    ("Mixdrop", &["mixdrop.co", "mixdrop.ag"], Free::Browser),
-    ("Streamtape", &["streamtape.com"], Free::Browser),
+    ("Depositfiles", &["depositfiles.com", "dfiles.eu", "depositfiles.org", "dfiles.ru"], Free::Browser),
+    ("Easybytez", &["easybytez.com", "easybytez.eu", "easybytez.me"], Free::Browser),
+    (
+        "Mixdrop",
+        &["mixdrop.co", "mixdrop.ag", "mixdrop.to", "mixdrop.sx", "mixdrop.club", "mixdrop.cfd"],
+        Free::Browser,
+    ),
+    (
+        "Streamtape",
+        &["streamtape.com", "streamtape.to", "watchadsontape.com", "adblockeronstreamtape.com"],
+        Free::Browser,
+    ),
     ("Doodstream", &["dood.la", "doodstream.com", "dood.wf"], Free::Browser),
-    ("Filestore", &["filestore.to"], Free::Browser),
+    ("Filestore", &["filestore.to", "filestore.me"], Free::Browser),
     ("Uploadgig", &["uploadgig.com"], Free::Browser),
     ("Alfafile", &["alfafile.net"], Free::Browser),
     ("Ex-load", &["ex-load.com"], Free::Browser),
     ("Prefiles", &["prefiles.com"], Free::Browser),
     ("Darkibox", &["darkibox.com"], Free::Browser),
+    // Free flow not written yet: handled by [`Free::Auto`].
+    ("Filer.net", &["filer.net"], Free::Auto),
+    ("Uloz.to", &["uloz.to", "ulozto.cz", "ulozto.net", "ulozto.sk"], Free::Auto),
+    ("File.al", &["file.al"], Free::Auto),
+    ("Rapidrar", &["rapidrar.com"], Free::Auto),
+    ("Upstore", &["upstore.net"], Free::Auto),
+    ("Filenext", &["filenext.com"], Free::Auto),
+    ("Hotlink.cc", &["hotlink.cc"], Free::Auto),
+    ("Uploadboy", &["uploadboy.com", "uploadboy.me"], Free::Auto),
+    ("Rockfile", &["rockfile.co", "rockfile.eu"], Free::Auto),
+    ("Takefile", &["takefile.link"], Free::Auto),
+    ("Wipfiles", &["wipfiles.net"], Free::Auto),
+    ("Xubster", &["xubster.com"], Free::Auto),
+    ("Ubiqfile", &["ubiqfile.com"], Free::Auto),
+    ("Daofile", &["daofile.com"], Free::Auto),
+    ("Fireget", &["fireget.com"], Free::Auto),
+    ("Wdupload", &["wdupload.com"], Free::Auto),
+    ("Uploadbox", &["uploadbox.io"], Free::Auto),
+    ("Solidfiles", &["solidfiles.com"], Free::Auto),
+    ("Simfileshare", &["simfileshare.net"], Free::Auto),
+    ("Gigapeta", &["gigapeta.com"], Free::Auto),
+    ("4shared", &["4shared.com"], Free::Auto),
+    ("Fshare", &["fshare.vn"], Free::Auto),
+    ("Free.fr", &["dl.free.fr"], Free::Auto),
+    ("Voe", &["voe.sx"], Free::Auto),
+    ("Mp4upload", &["mp4upload.com"], Free::Auto),
+    ("Upstream", &["upstream.to"], Free::Auto),
+    ("Buzzheavier", &["buzzheavier.com"], Free::Auto),
+    ("Qiwi", &["qiwi.gg"], Free::Auto),
+    ("Vikingfile", &["vikingfile.com"], Free::Auto),
+    ("1cloudfile", &["1cloudfile.com"], Free::Auto),
+    ("Akirabox", &["akirabox.com", "akirabox.to"], Free::Auto),
 ];
 
 fn entry_of(url: &Url) -> Option<&'static (&'static str, &'static [&'static str], Free)> {
@@ -179,6 +270,11 @@ async fn free_flow(
         Free::Krakenfiles => free::krakenfiles(url).await,
         Free::FuckingFast => free::fuckingfast(url).await,
         Free::Pixeldrain | Free::Dropbox => Err(FreeError::Other("this link is not a file link".into())),
+        Free::Auto => match free::sniff(url).await {
+            free::Sniff::Xfs => free::xfilesharing(url, slot, &format!("{hoster} (free)"), ask).await,
+            free::Sniff::File => Ok(Resolved { via: format!("{hoster} (free)"), ..Resolved::direct(url.clone()) }),
+            free::Sniff::Page | free::Sniff::Unknown => Err(FreeError::Captcha(url.clone())),
+        },
         Free::Browser => Err(FreeError::Captcha(url.clone())),
     }
 }
@@ -379,7 +475,13 @@ impl HosterResolver {
                         .await
                         .map_err(|e| format!("{name}: {e}"))
                 }
-                free::Sniff::Page => Err("this link is a web page, not a file".to_owned()),
+                // A hoster missing from `HOSTERS`: debrid services know far
+                // more hosters than this table, so let them try it.
+                free::Sniff::Page => match self.try_debrid(url, &slot).await {
+                    Ok(Some(resolved)) => Ok(resolved),
+                    Ok(None) => Err("this link is a web page, not a file".to_owned()),
+                    Err(e) => Err(e),
+                },
                 _ => Ok(Resolved::direct(url.clone())),
             };
         };
@@ -950,6 +1052,10 @@ mod tests {
         assert_eq!(hoster_of(&url("https://uploady.to/abc/file.zip")), Some("Uploady"));
         assert_eq!(hoster_of(&url("https://dailyuploads.net/abc")), Some("Dailyuploads"));
         assert_eq!(free_mode_of(&url("https://uploady.io/abc")), Some(Free::XFileSharing));
+        assert_eq!(hoster_of(&url("https://clicknupload.cc/abc")), Some("Clicknupload"));
+        assert_eq!(hoster_of(&url("https://tusfiles.com/abc")), Some("Send.cm"));
+        assert_eq!(hoster_of(&url("https://www.turbobit.cloud/download/free/abc")), Some("Turbobit"));
+        assert_eq!(free_mode_of(&url("https://uloz.to/file/abc/f-rar")), Some(Free::Auto));
         assert_eq!(hoster_of(&url("https://example.com/a.zip")), None);
     }
 

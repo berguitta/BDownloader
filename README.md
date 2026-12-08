@@ -87,7 +87,9 @@ the ideas that made them great and drops the weight:
 - **Free mode** for 1fichier, Mediafire, Gofile, Google Drive, Krakenfiles,
   Pixeldrain, Dropbox and 30+ XFileSharing-based hosters (DDownload, Katfile,
   Uploady, DataNodes, Clicknupload…). Unknown XFileSharing sites are detected
-  automatically.
+  automatically. About 30 more hosters are recognised so that their links
+  are caught and sent to your debrid service, and links to unknown hosters
+  are tried with it too.
 - **Secrets stay safe**: passwords and API keys live in the Windows Credential
   Manager, never in a plain file.
 - **Secure DNS** (DNS over HTTPS) for BDownloader's own connections, when your

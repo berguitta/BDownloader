@@ -120,6 +120,19 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Fixed
 
+- Hoster links were often not caught or were dropped from the link grabber.
+  Links written without `https://` (`rapidgator.net/file/…`,
+  `www.site.com/file.zip`), several links glued together without a space,
+  links separated by `|` or between `« »` quotes, and `&amp;` copied from a
+  page are now recognised. The page of a hoster BDownloader does not know is
+  no longer marked offline and unticked: it stays in the grabber as
+  "checked when downloading", and a debrid account is tried on it.
+- About 30 hosters supported by debrid services were added (Uloz.to,
+  Filer.net, File.al, Rapidrar, Upstore, Buzzheavier, Qiwi, Vikingfile…),
+  with many missing mirror domains of known ones (Clicknupload, Katfile,
+  Turbobit, Mixdrop, Easybytez…). Their free mode handles XFileSharing pages
+  and direct files, and hands other pages to the browser. Defunct Zippyshare
+  and Fastupload were removed.
 - A finished download showed thin light lines inside its green progress bar
   (gaps between connection blocks). Finished, paused and failed bars are now
   one solid fill; blocks are only drawn while downloading.
