@@ -153,6 +153,12 @@ Wire it in `hosters.rs`:
 
 ## 3. Premium API
 
+An XFileSharing hoster needs no code: add a `Premium` service to `SERVICES`
+whose `name` is the hoster name in `HOSTERS`. The resolver logs in through the
+site form (`free::xfs_login`) and follows the download page in that session.
+
+For a site with an API:
+
 1. Add a `Service` to `SERVICES` in `accounts.rs` with `kind:
    ServiceKind::Premium`, the secret label ("API key", "Password") and a
    `help` hint telling users where to find it.

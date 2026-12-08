@@ -83,7 +83,9 @@ the ideas that made them great and drops the weight:
 **Hosters and accounts**
 - **8 debrid services**: Real-Debrid, AllDebrid, Premiumize, Debrid-Link,
   TorBox, Offcloud, LinkSnappy, Mega-Debrid.
-- **Premium APIs**: 1fichier and Rapidgator.
+- **Premium accounts**: 1fichier, Rapidgator, Keep2Share, Tezfiles and
+  Fileboom through their official APIs, and 19 XFileSharing hosters (DDownload,
+  Katfile, Uploady, Send.cm, Clicknupload…) by logging in to the site.
 - **Free mode** for 1fichier, Mediafire, Gofile, Google Drive, Krakenfiles,
   Pixeldrain, Dropbox and 30+ XFileSharing-based hosters (DDownload, Katfile,
   Uploady, DataNodes, Clicknupload…). Unknown XFileSharing sites are detected
@@ -169,7 +171,7 @@ BDownloader resolves a hoster link in this order (configurable in
 | Route | Automation | What you need |
 |---|---|---|
 | Debrid service | Fully automatic | A debrid account (API key) |
-| Hoster premium API | Fully automatic | A premium account (1fichier, Rapidgator) |
+| Hoster premium API | Fully automatic | A premium account (1fichier, Rapidgator, Keep2Share, DDownload, Katfile…) |
 | Free mode, no captcha | Fully automatic, waits shown as a countdown | Nothing |
 | Free mode, code or image captcha | You type the code in a small BDownloader dialog | A few seconds of your time |
 | Free mode, "I am not a robot" widget (Turnstile, reCAPTCHA, hCaptcha) | Not automatable: the page opens in your browser | Your browser, or a debrid account |

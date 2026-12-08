@@ -498,7 +498,7 @@ impl HosterResolver {
                 Err(e) => errors.push(e),
             }
         }
-        match self.try_premium(hoster, url).await {
+        match self.try_premium(hoster, free_mode, url, &slot).await {
             Ok(Some(resolved)) => return Ok(resolved),
             Ok(None) => {}
             Err(e) => errors.push(e),
@@ -542,7 +542,13 @@ impl HosterResolver {
         Err(errors.pop().unwrap_or_else(|| format!("{hoster}: add a premium or debrid account, or turn on free mode")))
     }
 
-    async fn try_premium(&self, hoster: &str, url: &Url) -> Result<Option<Resolved>, String> {
+    async fn try_premium(
+        &self,
+        hoster: &str,
+        free_mode: Free,
+        url: &Url,
+        slot: &Arc<ControlSlot>,
+    ) -> Result<Option<Resolved>, String> {
         match hoster {
             "1fichier" => match self.account_for("1fichier") {
                 Some((_, key)) => self.onefichier(url, &key).await.map(Some),
@@ -552,6 +558,19 @@ impl HosterResolver {
                 Some((account, password)) => self.rapidgator(url, &account.username, &password).await.map(Some),
                 None => Ok(None),
             },
+            "Keep2Share" | "Tezfiles" | "Fileboom" => match self.account_for(&hoster.to_ascii_lowercase()) {
+                Some((account, password)) => self.keep2share(hoster, url, &account.username, &password).await.map(Some),
+                None => Ok(None),
+            },
+            _ if free_mode == Free::XFileSharing => {
+                let Some((account, password)) = premium_service_of(hoster).and_then(|s| self.account_for(s.id)) else {
+                    return Ok(None);
+                };
+                slot.set_status(Some(&format!("{hoster}…")));
+                let result = self.xfs_premium(hoster, url, &account.username, &password, slot).await;
+                slot.set_status(None);
+                result.map(Some)
+            }
             _ => Ok(None),
         }
     }
@@ -843,6 +862,69 @@ impl HosterResolver {
         Self::resolved(link, None, "Rapidgator premium")
     }
 
+    /// Keep2Share, Tezfiles and Fileboom share one official API:
+    /// <https://keep2share.github.io/api/>
+    async fn keep2share(&self, hoster: &str, url: &Url, login: &str, password: &str) -> Result<Resolved, String> {
+        let file_id = k2s_file_id(url).ok_or_else(|| format!("this is not a {hoster} file link"))?;
+        let api = k2s_api(hoster);
+        let key = format!("{}:{login}", hoster.to_ascii_lowercase());
+        let token = self.keep2share_token(hoster, login, password).await?;
+        let body = self
+            .json(
+                self.client
+                    .post(format!("{api}/getUrl"))
+                    .json(&serde_json::json!({ "auth_token": token, "file_id": file_id })),
+            )
+            .await?;
+        let Some(link) = body["url"].as_str().filter(|_| body["status"] == "success") else {
+            // The session may have expired: log in again next time.
+            self.tokens.lock().unwrap_or_else(|e| e.into_inner()).remove(&key);
+            return Err(api_error(&body, "message"));
+        };
+        Self::resolved(link, None, &format!("{hoster} premium"))
+    }
+
+    async fn keep2share_token(&self, hoster: &str, login: &str, password: &str) -> Result<String, String> {
+        let key = format!("{}:{login}", hoster.to_ascii_lowercase());
+        if let Some(token) = self.tokens.lock().unwrap_or_else(|e| e.into_inner()).get(&key).cloned() {
+            return Ok(token);
+        }
+        let body = self
+            .json(
+                self.client
+                    .post(format!("{}/login", k2s_api(hoster)))
+                    .json(&serde_json::json!({ "username": login, "password": password })),
+            )
+            .await?;
+        if body["errorCode"] == 33 {
+            return Err(format!("{hoster} asks for a captcha to log in: log in once on the site, then try again"));
+        }
+        let token = body["auth_token"].as_str().ok_or_else(|| api_error(&body, "message"))?.to_owned();
+        self.tokens.lock().unwrap_or_else(|e| e.into_inner()).insert(key, token.clone());
+        Ok(token)
+    }
+
+    /// XFileSharing sites have no common premium API: log in through the
+    /// site's form with the user's own account, then follow the download
+    /// page in that session, which a premium account gets without waits or
+    /// captchas.
+    async fn xfs_premium(
+        &self,
+        hoster: &str,
+        url: &Url,
+        login: &str,
+        password: &str,
+        slot: &Arc<ControlSlot>,
+    ) -> Result<Resolved, String> {
+        let site = Url::parse(&format!("{}://{}/", url.scheme(), url.host_str().unwrap_or_default()))
+            .map_err(|e| e.to_string())?;
+        let via = format!("{hoster} premium");
+        let session = free::xfs_login(&site, login, password).await.map_err(|e| format!("{hoster}: {e}"))?;
+        // No captcha dialog here: a premium download that still asks for
+        // one falls back to the next route.
+        free::xfilesharing_with(&session, url, slot, &via, None).await.map_err(|e| format!("{hoster}: {e}"))
+    }
+
     /// Link grabber check: the hoster's own check first; when it cannot tell,
     /// the link-check API of a configured debrid service.
     pub async fn check_link(&self, url: &Url) -> LinkCheck {
@@ -981,10 +1063,65 @@ impl HosterResolver {
                 let premium = user["is_premium"].as_bool().unwrap_or(false);
                 Ok(AccountCheck { premium, summary: summary(Some(username), premium, None) })
             }
+            "keep2share" | "tezfiles" | "fileboom" => {
+                let hoster = service(service_id).map_or("Keep2Share", |s| s.name);
+                self.tokens.lock().unwrap_or_else(|e| e.into_inner()).remove(&format!("{service_id}:{username}"));
+                let token = self.keep2share_token(hoster, username, secret).await?;
+                let body = self
+                    .json(
+                        self.client
+                            .post(format!("{}/accountInfo", k2s_api(hoster)))
+                            .json(&serde_json::json!({ "auth_token": token })),
+                    )
+                    .await?;
+                if body["status"] != "success" {
+                    return Err(api_error(&body, "message"));
+                }
+                let until = body["account_expires"].as_str().map(|d| d.get(..10).unwrap_or(d).to_owned());
+                let premium = until.is_some();
+                Ok(AccountCheck { premium, summary: summary(Some(username), premium, until) })
+            }
             "1fichier" | "offcloud" => checked_later(),
+            id if service(id)
+                .is_some_and(|s| s.kind == ServiceKind::Premium && premium_service_of(s.name).is_some()) =>
+            {
+                // XFileSharing site: the login is checked, the premium status
+                // is seen on the first download.
+                let name = service(id).map_or(id, |s| s.name);
+                let domain = HOSTERS.iter().find(|(n, _, _)| *n == name).map(|(_, d, _)| d[0]).unwrap_or_default();
+                let site = Url::parse(&format!("https://{domain}/")).map_err(|e| e.to_string())?;
+                free::xfs_login(&site, username, secret).await.map_err(|e| e.to_string())?;
+                checked_later()
+            }
             other => Err(format!("unknown service `{other}`")),
         }
     }
+}
+
+/// The premium account service of an XFileSharing hoster, matched by name.
+fn premium_service_of(hoster: &str) -> Option<&'static crate::accounts::Service> {
+    let xfs = HOSTERS.iter().any(|(name, _, free)| *name == hoster && *free == Free::XFileSharing);
+    SERVICES.iter().find(|s| xfs && s.kind == ServiceKind::Premium && s.name == hoster)
+}
+
+/// API base of the Keep2Share family.
+fn k2s_api(hoster: &str) -> &'static str {
+    match hoster {
+        "Tezfiles" => "https://tezfiles.com/api/v2",
+        "Fileboom" => "https://fboom.me/api/v2",
+        _ => "https://keep2share.cc/api/v2",
+    }
+}
+
+/// `https://k2s.cc/file/<id>/name.rar` → `<id>`.
+fn k2s_file_id(url: &Url) -> Option<String> {
+    let mut segments = url.path_segments()?;
+    while let Some(segment) = segments.next() {
+        if segment == "file" {
+            return segments.next().filter(|id| !id.is_empty()).map(str::to_owned);
+        }
+    }
+    None
 }
 
 fn summary(user: Option<&str>, premium: bool, until: Option<String>) -> String {
@@ -1057,6 +1194,25 @@ mod tests {
         assert_eq!(hoster_of(&url("https://www.turbobit.cloud/download/free/abc")), Some("Turbobit"));
         assert_eq!(free_mode_of(&url("https://uloz.to/file/abc/f-rar")), Some(Free::Auto));
         assert_eq!(hoster_of(&url("https://example.com/a.zip")), None);
+    }
+
+    #[test]
+    fn every_premium_service_has_a_route() {
+        for svc in SERVICES.iter().filter(|s| s.kind == ServiceKind::Premium) {
+            let api = matches!(svc.name, "1fichier" | "Rapidgator" | "Keep2Share" | "Tezfiles" | "Fileboom");
+            assert!(api || premium_service_of(svc.name).is_some(), "{} has no premium route", svc.name);
+            assert!(HOSTERS.iter().any(|(n, _, _)| *n == svc.name), "{} is not in HOSTERS", svc.name);
+        }
+        assert_eq!(premium_service_of("DDownload").map(|s| s.id), Some("ddownload"));
+        assert!(premium_service_of("Rapidgator").is_none());
+    }
+
+    #[test]
+    fn keep2share_file_ids() {
+        assert_eq!(k2s_file_id(&url("https://k2s.cc/file/a1b2c3/f.rar")).as_deref(), Some("a1b2c3"));
+        assert_eq!(k2s_file_id(&url("https://fboom.me/file/x9")).as_deref(), Some("x9"));
+        assert_eq!(k2s_file_id(&url("https://tezfiles.com/")), None);
+        assert_eq!(k2s_api("Tezfiles"), "https://tezfiles.com/api/v2");
     }
 
     #[test]

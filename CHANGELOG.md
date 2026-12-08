@@ -10,6 +10,12 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Added
 
+- 22 more premium accounts in **Settings → Hosters & accounts**: Keep2Share,
+  Tezfiles and Fileboom through their official API, and 19 XFileSharing
+  hosters (DDownload, Katfile, Uploady, Send.cm, Clicknupload, Hexupload,
+  DataNodes, Filespace, Filefox…) by logging in to the site with your own
+  account, so premium downloads skip waits and captchas. A site that asks for
+  a captcha at login is reported, not bypassed.
 - Link grabber lists the files of a magnet or `.torrent` link before it is
   started: the torrent's metadata is fetched (from peers, for a magnet) and
   the link shows its real name, total size and a "N files" chip that opens
