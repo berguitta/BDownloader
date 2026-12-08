@@ -1777,3 +1777,45 @@ msgstr "Пробел"
 
 msgid "Type a command"
 msgstr "Введите команду"
+
+msgid "Public IP address"
+msgstr "Публичный IP-адрес"
+
+msgid "Click to check again."
+msgstr "Нажмите, чтобы проверить снова."
+
+msgid "Country: {}"
+msgstr "Страна: {}"
+
+msgid "Country unknown"
+msgstr "Страна неизвестна"
+
+msgid "Public IP address: {}"
+msgstr "Публичный IP-адрес: {}"
+
+msgid "Checked with {}."
+msgstr "Проверено через {}."
+
+msgid "The last check failed: {}"
+msgstr "Последняя проверка не удалась: {}"
+
+msgid "No network connection."
+msgstr "Нет подключения к сети."
+
+msgid "IP unknown"
+msgstr "IP неизвестен"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "Не удаётся проверить публичный IP-адрес: {}"
+
+msgid "Checking the public IP address…"
+msgstr "Проверка публичного IP-адреса…"
+
+msgid "Show the public IP address"
+msgstr "Показывать публичный IP-адрес"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "В строке состояния, с флагом страны. Удобно, чтобы убедиться, что VPN включён."
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "Строка состояния показывает адрес, который видят сайты загрузки, и флаг его страны. Чтобы узнать его, BDownloader каждые 5 минут и при смене сети спрашивает Cloudflare (one.one.one.one), а если Cloudflare недоступен — country.is. Запрос идёт через настройки прокси и защищённого DNS, как и загрузки. Если выключить, ничего не запрашивается. Нажмите на адрес, чтобы проверить снова."

@@ -1771,3 +1771,45 @@ msgstr "空白鍵"
 
 msgid "Type a command"
 msgstr "輸入命令"
+
+msgid "Public IP address"
+msgstr "公用 IP 位址"
+
+msgid "Click to check again."
+msgstr "按一下以重新檢查。"
+
+msgid "Country: {}"
+msgstr "國家：{}"
+
+msgid "Country unknown"
+msgstr "國家不明"
+
+msgid "Public IP address: {}"
+msgstr "公用 IP 位址：{}"
+
+msgid "Checked with {}."
+msgstr "已透過 {} 檢查。"
+
+msgid "The last check failed: {}"
+msgstr "上次檢查失敗：{}"
+
+msgid "No network connection."
+msgstr "沒有網路連線。"
+
+msgid "IP unknown"
+msgstr "IP 不明"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "無法檢查公用 IP 位址：{}"
+
+msgid "Checking the public IP address…"
+msgstr "正在檢查公用 IP 位址…"
+
+msgid "Show the public IP address"
+msgstr "顯示公用 IP 位址"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "在狀態列中顯示，並附上國旗。方便確認 VPN 是否已開啟。"
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "狀態列會顯示下載網站看到的位址及其所屬國家的國旗。為此，BDownloader 每 5 分鐘以及網路變更時向 Cloudflare (one.one.one.one) 查詢，無法連上 Cloudflare 時改為查詢 country.is。請求與下載一樣遵循 Proxy 與安全 DNS 設定。關閉後不會查詢任何內容。按一下位址即可重新檢查。"

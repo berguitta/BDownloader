@@ -806,6 +806,8 @@ fn wire_window(ui: &AppWindow, app: &Shared) {
     ui.on_update_download(move || run(&|app, ui| crate::update::download(app, ui)));
     let run = with(ui, app);
     ui.on_update_skip(move || run(&|app, ui| crate::update::skip(app, ui)));
+    let run = with(ui, app);
+    ui.on_ip_refresh(move || run(&|app, ui| crate::publicip::refresh_now(app, ui)));
 
     let run = with(ui, app);
     ui.on_palette_search(move |query| run(&|app, ui| crate::commands::fill_palette(app, ui, &query)));

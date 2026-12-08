@@ -1777,3 +1777,45 @@ msgstr "Spațiu"
 
 msgid "Type a command"
 msgstr "Tastați o comandă"
+
+msgid "Public IP address"
+msgstr "Adresă IP publică"
+
+msgid "Click to check again."
+msgstr "Faceți clic pentru a verifica din nou."
+
+msgid "Country: {}"
+msgstr "Țară: {}"
+
+msgid "Country unknown"
+msgstr "Țară necunoscută"
+
+msgid "Public IP address: {}"
+msgstr "Adresă IP publică: {}"
+
+msgid "Checked with {}."
+msgstr "Verificată cu {}."
+
+msgid "The last check failed: {}"
+msgstr "Ultima verificare a eșuat: {}"
+
+msgid "No network connection."
+msgstr "Nicio conexiune la rețea."
+
+msgid "IP unknown"
+msgstr "IP necunoscut"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "Nu se poate verifica adresa IP publică: {}"
+
+msgid "Checking the public IP address…"
+msgstr "Se verifică adresa IP publică…"
+
+msgid "Show the public IP address"
+msgstr "Afișează adresa IP publică"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "În bara de stare, cu steagul țării. Util pentru a verifica dacă un VPN este activ."
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "Bara de stare arată adresa pe care o văd site-urile de descărcare și steagul țării ei. Pentru a o afla, BDownloader întreabă Cloudflare (one.one.one.one) la fiecare 5 minute și când se schimbă rețeaua, sau country.is când Cloudflare nu poate fi contactat. Cererea respectă setările de proxy și DNS securizat, ca descărcările. Dezactivați opțiunea și nu se cere nimic. Faceți clic pe adresă pentru a verifica din nou."

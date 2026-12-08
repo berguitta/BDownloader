@@ -15,6 +15,7 @@ mod launch;
 mod menu;
 mod mini;
 mod platform;
+mod publicip;
 mod scheduler;
 mod schema;
 mod settings_view;
@@ -162,6 +163,7 @@ fn main() -> Result<()> {
         mini: None,
         captchas: Default::default(),
         update: Default::default(),
+        public_ip: Default::default(),
     }));
     {
         let mut a = app.borrow_mut();
@@ -325,6 +327,7 @@ fn apply_snapshot_options(ui: &AppWindow, app: &Rc<RefCell<App>>, snapshot: &sna
     if let Some(page) = snapshot.page {
         ui.set_page(page);
     }
+    publicip::show_demo(&mut app.borrow_mut(), ui);
     if let Some(release) = snapshot::demo_release() {
         update::handle(&mut app.borrow_mut(), ui, Ok(Some(release)), true);
     }
@@ -357,6 +360,7 @@ fn apply_snapshot_options(ui: &AppWindow, app: &Rc<RefCell<App>>, snapshot: &sna
         app.borrow_mut().settings.language = lang.clone();
         settings_view::refresh(&app.borrow(), ui);
         update::retranslate(&app.borrow(), ui);
+        publicip::retranslate(&app.borrow(), ui);
     }
     if let Some((row, x, y)) = std::env::var("BD_SNAPSHOT_MENU").ok().and_then(|v| {
         let mut parts = v.split(',').map(|p| p.trim().parse::<f32>().ok());

@@ -73,6 +73,8 @@ pub enum UiMsg {
         result: Result<Option<bd_core::update::Release>, String>,
         manual: bool,
     },
+    /// Answer of a public IP lookup (see src/publicip.rs).
+    PublicIp(Result<bd_core::publicip::PublicIp, String>),
 }
 
 /// One archive on the Extraction screen.
@@ -146,6 +148,8 @@ pub struct App {
     pub captchas: crate::captcha::Queue,
     /// Update check state and the newer release, if any.
     pub update: crate::update::State,
+    /// Public IP address shown in the status bar.
+    pub public_ip: crate::publicip::State,
 }
 
 impl App {
@@ -519,6 +523,7 @@ impl App {
         self.refresh_extraction(ui, false);
         self.refresh_tool_status(ui);
         self.check_queue_done(ui);
+        crate::publicip::tick(self, ui);
         if let Some(mini) = &self.mini {
             crate::mini::refresh(self, mini);
         }
@@ -1198,6 +1203,7 @@ impl App {
                 }
                 UiMsg::Launch(items) => self.launched(ui, &items),
                 UiMsg::Update { result, manual } => crate::update::handle(self, ui, result, manual),
+                UiMsg::PublicIp(result) => crate::publicip::handle(self, ui, result),
                 UiMsg::Toast(text, false) => self.toast(text),
                 UiMsg::Toast(text, true) => self.toast_error(text),
                 UiMsg::Captcha(request, reply) => crate::captcha::push(self, ui, request, reply),

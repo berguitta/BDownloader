@@ -1774,3 +1774,45 @@ msgstr "Espaço"
 
 msgid "Type a command"
 msgstr "Digite um comando"
+
+msgid "Public IP address"
+msgstr "Endereço IP público"
+
+msgid "Click to check again."
+msgstr "Clique para verificar de novo."
+
+msgid "Country: {}"
+msgstr "País: {}"
+
+msgid "Country unknown"
+msgstr "País desconhecido"
+
+msgid "Public IP address: {}"
+msgstr "Endereço IP público: {}"
+
+msgid "Checked with {}."
+msgstr "Verificado com {}."
+
+msgid "The last check failed: {}"
+msgstr "A última verificação falhou: {}"
+
+msgid "No network connection."
+msgstr "Sem conexão de rede."
+
+msgid "IP unknown"
+msgstr "IP desconhecido"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "Não é possível verificar o endereço IP público: {}"
+
+msgid "Checking the public IP address…"
+msgstr "Verificando o endereço IP público…"
+
+msgid "Show the public IP address"
+msgstr "Mostrar o endereço IP público"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "Na barra de status, com a bandeira do país. Útil para conferir se uma VPN está ativa."
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "A barra de status mostra o endereço que os sites de download veem e a bandeira do país dele. Para descobri-lo, o BDownloader consulta a Cloudflare (one.one.one.one) a cada 5 minutos e quando a rede muda, ou o country.is quando a Cloudflare não responde. A requisição segue as configurações de proxy e DNS seguro, como os downloads. Desative e nada é consultado. Clique no endereço para verificar de novo."
