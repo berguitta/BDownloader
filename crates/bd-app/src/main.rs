@@ -318,6 +318,12 @@ fn apply_snapshot_options(ui: &AppWindow, app: &Rc<RefCell<App>>, snapshot: &sna
         ui.global::<SettingsState>().set_search(search.into());
         settings_view::refresh(&app.borrow(), ui);
     }
+    let history_len = app.borrow().history.len();
+    if let Some(history) = snapshot::demo_history(history_len) {
+        let mut app = app.borrow_mut();
+        app.history = history;
+        app.refresh_grabber(ui, true);
+    }
     if let Some(theme) = snapshot.theme {
         ui.global::<SettingsState>().set_theme_mode(theme);
     }
