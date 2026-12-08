@@ -1840,3 +1840,45 @@ msgstr "狀態列會顯示下載網站看到的位址及其所屬國家的國旗
 
 msgid "Could not delete {}: {}"
 msgstr "無法刪除 {}：{}"
+
+msgid "Browser extension"
+msgstr "瀏覽器擴充功能"
+
+msgid "Browser extension port"
+msgstr "瀏覽器擴充功能連接埠"
+
+msgid "Change it in the extension too."
+msgstr "也請在擴充功能中修改。"
+
+msgid "Forget"
+msgstr "忘記"
+
+msgid "Forget the paired browser"
+msgstr "忘記已配對的瀏覽器"
+
+msgid "Pair"
+msgstr "配對"
+
+msgid "Pair the browser extension"
+msgstr "配對瀏覽器擴充功能"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "配對碼 {} 已複製：請在 2 分鐘內貼到擴充功能中"
+
+msgid "The paired browser was forgotten"
+msgstr "已忘記配對的瀏覽器"
+
+msgid "Turn on the Browser extension module first"
+msgstr "請先開啟「瀏覽器擴充功能」模組"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "開啟「瀏覽器擴充功能」模組，然後將代碼貼到擴充功能中。"
+
+msgid "Waiting for your browser…"
+msgstr "正在等待瀏覽器…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "在 Chrome 或 Edge 中使用 BDownloader 擴充功能時，你在空間頁面上親自完成「我不是機器人」驗證，點選網站的下載按鈕，擴充功能會把下載交回 BDownloader。擴充功能從不回答驗證碼。BDownloader 只在你自己的電腦上監聽（127.0.0.1），且只回應已配對的擴充功能。"
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "搭配適用於 Chrome 和 Edge 的 BDownloader 擴充功能使用：在空間頁面通過驗證後，下載會回到 BDownloader。也可以從瀏覽器傳送連結。僅在本機監聽。"

@@ -1840,3 +1840,45 @@ msgstr "状态栏显示下载网站看到的地址及其所在国家的国旗。
 
 msgid "Could not delete {}: {}"
 msgstr "无法删除 {}：{}"
+
+msgid "Browser extension"
+msgstr "浏览器扩展"
+
+msgid "Browser extension port"
+msgstr "浏览器扩展端口"
+
+msgid "Change it in the extension too."
+msgstr "也请在扩展中修改。"
+
+msgid "Forget"
+msgstr "忘记"
+
+msgid "Forget the paired browser"
+msgstr "忘记已配对的浏览器"
+
+msgid "Pair"
+msgstr "配对"
+
+msgid "Pair the browser extension"
+msgstr "配对浏览器扩展"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "配对码 {} 已复制：请在 2 分钟内粘贴到扩展中"
+
+msgid "The paired browser was forgotten"
+msgstr "已忘记配对的浏览器"
+
+msgid "Turn on the Browser extension module first"
+msgstr "请先开启“浏览器扩展”模块"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "开启“浏览器扩展”模块，然后将代码粘贴到扩展中。"
+
+msgid "Waiting for your browser…"
+msgstr "正在等待浏览器…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "在 Chrome 或 Edge 中使用 BDownloader 扩展时，你在网盘页面上亲自完成“我不是机器人”验证，点击网站的下载按钮，扩展会把下载交回 BDownloader。扩展从不回答验证码。BDownloader 只在你自己的电脑上监听（127.0.0.1），并且只响应已配对的扩展。"
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "配合适用于 Chrome 和 Edge 的 BDownloader 扩展使用：在网盘页面通过验证后，下载会回到 BDownloader。也可以从浏览器发送链接。仅在本机监听。"

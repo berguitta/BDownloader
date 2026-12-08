@@ -166,6 +166,7 @@ pub fn changed(app: &mut App, ui: &AppWindow, id: &str, value: &str) {
         "public-ip" => crate::publicip::setting_changed(app, ui),
         "auto-start-grabbed" => ui.global::<GrabberState>().set_auto_start(app.settings.auto_start_grabbed),
         "clicknload-port" => app.restart_clicknload(),
+        "bridge-port" => app.restart_bridge(),
         "launch-with-windows" => platform::set_launch_with_windows(stored == "true"),
         "magnet-handler" => platform::set_magnet_handler(stored == "true"),
         "torrent-files" => platform::set_torrent_files(stored == "true"),

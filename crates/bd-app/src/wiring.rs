@@ -625,6 +625,7 @@ pub fn set_module(app: &mut App, ui: &AppWindow, id: &str, on: bool) {
     }
     app.apply_config();
     app.sync_clicknload();
+    app.sync_bridge();
     app.save_settings();
     app.refresh_modules(ui);
 }

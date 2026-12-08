@@ -1840,3 +1840,45 @@ msgstr "Bilah status menampilkan alamat yang dilihat situs unduhan, beserta bend
 
 msgid "Could not delete {}: {}"
 msgstr "Tidak dapat menghapus {}: {}"
+
+msgid "Browser extension"
+msgstr "Ekstensi browser"
+
+msgid "Browser extension port"
+msgstr "Port ekstensi browser"
+
+msgid "Change it in the extension too."
+msgstr "Ubah juga di ekstensi."
+
+msgid "Forget"
+msgstr "Lupakan"
+
+msgid "Forget the paired browser"
+msgstr "Lupakan browser yang dipasangkan"
+
+msgid "Pair"
+msgstr "Pasangkan"
+
+msgid "Pair the browser extension"
+msgstr "Pasangkan ekstensi browser"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "Kode pemasangan {} disalin: tempelkan di ekstensi dalam 2 menit"
+
+msgid "The paired browser was forgotten"
+msgstr "Browser yang dipasangkan telah dilupakan"
+
+msgid "Turn on the Browser extension module first"
+msgstr "Aktifkan modul Ekstensi browser terlebih dahulu"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "Aktifkan modul Ekstensi browser, lalu tempelkan kode di ekstensi."
+
+msgid "Waiting for your browser…"
+msgstr "Menunggu browser Anda…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "Dengan ekstensi BDownloader di Chrome atau Edge, Anda sendiri yang melewati pemeriksaan \"Saya bukan robot\" di halaman hoster, mengeklik tombol unduh situs, lalu ekstensi mengembalikan unduhan ke BDownloader. Ekstensi tidak pernah menjawab captcha. BDownloader hanya mendengarkan di komputer Anda sendiri (127.0.0.1) dan hanya menjawab ekstensi yang dipasangkan."
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "Bekerja dengan ekstensi BDownloader untuk Chrome dan Edge: setelah Anda melewati pemeriksaan di halaman hoster, unduhan kembali ke BDownloader. Tautan juga bisa dikirim dari browser. Hanya mendengarkan di komputer ini."

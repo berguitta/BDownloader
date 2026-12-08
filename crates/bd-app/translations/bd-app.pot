@@ -194,6 +194,12 @@ msgstr ""
 msgid "Bring the window to the front"
 msgstr ""
 
+msgid "Browser extension"
+msgstr ""
+
+msgid "Browser extension port"
+msgstr ""
+
 msgid "Browse…"
 msgstr ""
 
@@ -216,6 +222,9 @@ msgid "Captcha: waiting for your answer"
 msgstr ""
 
 msgid "Change folder…"
+msgstr ""
+
+msgid "Change it in the extension too."
 msgstr ""
 
 msgid "Check again"
@@ -629,6 +638,12 @@ msgstr ""
 msgid "Force start"
 msgstr ""
 
+msgid "Forget"
+msgstr ""
+
+msgid "Forget the paired browser"
+msgstr ""
+
 msgid "Format"
 msgstr ""
 
@@ -1005,6 +1020,15 @@ msgid "Package name"
 msgstr ""
 
 msgid "Packages with several files"
+msgstr ""
+
+msgid "Pair"
+msgstr ""
+
+msgid "Pair the browser extension"
+msgstr ""
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
 msgstr ""
 
 msgid "Parallel"
@@ -1493,6 +1517,9 @@ msgstr ""
 msgid "The page shows no file name or size"
 msgstr ""
 
+msgid "The paired browser was forgotten"
+msgstr ""
+
 msgid "The site shows the file only after a captcha or a browser check"
 msgstr ""
 
@@ -1545,6 +1572,12 @@ msgid "Tuesday"
 msgstr ""
 
 msgid "Turn off the computer"
+msgstr ""
+
+msgid "Turn on the Browser extension module first"
+msgstr ""
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr ""
 
 msgid "Type"
@@ -1640,6 +1673,9 @@ msgstr ""
 msgid "Waiting for the server"
 msgstr ""
 
+msgid "Waiting for your browser…"
+msgstr ""
+
 msgid "Warning"
 msgstr ""
 
@@ -1691,7 +1727,13 @@ msgstr ""
 msgid "With both a premium account and a debrid service for the same hoster, use the debrid service first."
 msgstr ""
 
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr ""
+
 msgid "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader."
+msgstr ""
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr ""
 
 msgid "You have version {}."

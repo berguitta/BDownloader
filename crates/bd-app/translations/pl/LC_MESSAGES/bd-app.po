@@ -1846,3 +1846,45 @@ msgstr "Pasek stanu pokazuje adres widziany przez serwisy z plikami oraz flagę 
 
 msgid "Could not delete {}: {}"
 msgstr "Nie można usunąć {}: {}"
+
+msgid "Browser extension"
+msgstr "Rozszerzenie przeglądarki"
+
+msgid "Browser extension port"
+msgstr "Port rozszerzenia przeglądarki"
+
+msgid "Change it in the extension too."
+msgstr "Zmień go także w rozszerzeniu."
+
+msgid "Forget"
+msgstr "Zapomnij"
+
+msgid "Forget the paired browser"
+msgstr "Zapomnij sparowaną przeglądarkę"
+
+msgid "Pair"
+msgstr "Sparuj"
+
+msgid "Pair the browser extension"
+msgstr "Sparuj rozszerzenie przeglądarki"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "Skopiowano kod parowania {}: wklej go w rozszerzeniu w ciągu 2 minut"
+
+msgid "The paired browser was forgotten"
+msgstr "Sparowana przeglądarka została zapomniana"
+
+msgid "Turn on the Browser extension module first"
+msgstr "Najpierw włącz moduł Rozszerzenie przeglądarki"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "Włącz moduł Rozszerzenie przeglądarki, a potem wklej kod w rozszerzeniu."
+
+msgid "Waiting for your browser…"
+msgstr "Czekam na przeglądarkę…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "Z rozszerzeniem BDownloader w Chrome lub Edge sam przechodzisz weryfikację „Nie jestem robotem” na stronie serwisu, klikasz przycisk pobierania na stronie, a rozszerzenie oddaje pobieranie do BDownloadera. Rozszerzenie nigdy nie rozwiązuje captchy. BDownloader nasłuchuje tylko na Twoim komputerze (127.0.0.1) i odpowiada tylko sparowanemu rozszerzeniu."
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "Działa z rozszerzeniem BDownloader dla Chrome i Edge: po przejściu weryfikacji na stronie serwisu pobieranie wraca do BDownloadera. Linki można też wysyłać z przeglądarki. Nasłuchuje tylko na tym komputerze."

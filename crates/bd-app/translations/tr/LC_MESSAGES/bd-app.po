@@ -1843,3 +1843,45 @@ msgstr "Durum çubuğu, indirme sitelerinin gördüğü adresi ve ülkesinin bay
 
 msgid "Could not delete {}: {}"
 msgstr "{} silinemedi: {}"
+
+msgid "Browser extension"
+msgstr "Tarayıcı eklentisi"
+
+msgid "Browser extension port"
+msgstr "Tarayıcı eklentisi portu"
+
+msgid "Change it in the extension too."
+msgstr "Eklentide de değiştirin."
+
+msgid "Forget"
+msgstr "Unut"
+
+msgid "Forget the paired browser"
+msgstr "Eşleştirilmiş tarayıcıyı unut"
+
+msgid "Pair"
+msgstr "Eşleştir"
+
+msgid "Pair the browser extension"
+msgstr "Tarayıcı eklentisini eşleştir"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "Eşleştirme kodu {} kopyalandı: 2 dakika içinde eklentiye yapıştırın"
+
+msgid "The paired browser was forgotten"
+msgstr "Eşleştirilmiş tarayıcı unutuldu"
+
+msgid "Turn on the Browser extension module first"
+msgstr "Önce Tarayıcı eklentisi modülünü açın"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "Tarayıcı eklentisi modülünü açın, ardından kodu eklentiye yapıştırın."
+
+msgid "Waiting for your browser…"
+msgstr "Tarayıcınız bekleniyor…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "Chrome veya Edge'deki BDownloader eklentisiyle, barındırma sitesinin sayfasındaki \"Ben robot değilim\" doğrulamasını kendiniz geçer, sitenin indirme düğmesine tıklarsınız ve eklenti indirmeyi BDownloader'a geri verir. Eklenti hiçbir zaman bir captcha'yı yanıtlamaz. BDownloader yalnızca kendi bilgisayarınızda (127.0.0.1) dinler ve yalnızca eşleştirilmiş eklentiye yanıt verir."
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "Chrome ve Edge için BDownloader eklentisiyle çalışır: bir barındırma sitesinin sayfasında doğrulamayı geçtikten sonra indirme BDownloader'a geri gelir. Tarayıcıdan bağlantı da gönderilebilir. Yalnızca bu bilgisayarda dinler."

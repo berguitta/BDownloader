@@ -1846,3 +1846,45 @@ msgstr "Stavový řádek ukazuje adresu, kterou vidí stahovací weby, a vlajku 
 
 msgid "Could not delete {}: {}"
 msgstr "Nelze smazat {}: {}"
+
+msgid "Browser extension"
+msgstr "Rozšíření prohlížeče"
+
+msgid "Browser extension port"
+msgstr "Port rozšíření prohlížeče"
+
+msgid "Change it in the extension too."
+msgstr "Změňte ho také v rozšíření."
+
+msgid "Forget"
+msgstr "Zapomenout"
+
+msgid "Forget the paired browser"
+msgstr "Zapomenout spárovaný prohlížeč"
+
+msgid "Pair"
+msgstr "Spárovat"
+
+msgid "Pair the browser extension"
+msgstr "Spárovat rozšíření prohlížeče"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "Párovací kód {} zkopírován: vložte ho do rozšíření do 2 minut"
+
+msgid "The paired browser was forgotten"
+msgstr "Spárovaný prohlížeč byl zapomenut"
+
+msgid "Turn on the Browser extension module first"
+msgstr "Nejprve zapněte modul Rozšíření prohlížeče"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "Zapněte modul Rozšíření prohlížeče a pak vložte kód do rozšíření."
+
+msgid "Waiting for your browser…"
+msgstr "Čekám na váš prohlížeč…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "S rozšířením BDownloader v Chrome nebo Edge projdete ověřením „Nejsem robot“ na stránce hostingu sami, kliknete na tlačítko stahování na webu a rozšíření vrátí stahování do BDownloaderu. Rozšíření nikdy neodpovídá na captchu. BDownloader naslouchá jen na vašem počítači (127.0.0.1) a odpovídá jen spárovanému rozšíření."
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "Spolupracuje s rozšířením BDownloader pro Chrome a Edge: po ověření na stránce hostingu se stahování vrátí do BDownloaderu. Z prohlížeče lze posílat i odkazy. Naslouchá jen na tomto počítači."

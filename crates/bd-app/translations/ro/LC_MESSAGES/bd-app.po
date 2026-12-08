@@ -1846,3 +1846,45 @@ msgstr "Bara de stare arată adresa pe care o văd site-urile de descărcare și
 
 msgid "Could not delete {}: {}"
 msgstr "Nu s-a putut șterge {}: {}"
+
+msgid "Browser extension"
+msgstr "Extensie de browser"
+
+msgid "Browser extension port"
+msgstr "Portul extensiei de browser"
+
+msgid "Change it in the extension too."
+msgstr "Schimbați-l și în extensie."
+
+msgid "Forget"
+msgstr "Uită"
+
+msgid "Forget the paired browser"
+msgstr "Uită browserul asociat"
+
+msgid "Pair"
+msgstr "Asociază"
+
+msgid "Pair the browser extension"
+msgstr "Asociază extensia de browser"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "Codul de asociere {} a fost copiat: lipiți-l în extensie în 2 minute"
+
+msgid "The paired browser was forgotten"
+msgstr "Browserul asociat a fost uitat"
+
+msgid "Turn on the Browser extension module first"
+msgstr "Activați mai întâi modulul Extensie de browser"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "Activați modulul Extensie de browser, apoi lipiți codul în extensie."
+
+msgid "Waiting for your browser…"
+msgstr "Se așteaptă browserul…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "Cu extensia BDownloader în Chrome sau Edge, treceți singur verificarea „Nu sunt robot” pe pagina serviciului de găzduire, apăsați butonul de descărcare al site-ului, iar extensia dă descărcarea înapoi către BDownloader. Extensia nu răspunde niciodată la un captcha. BDownloader ascultă doar pe propriul calculator (127.0.0.1) și răspunde doar extensiei asociate."
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "Funcționează cu extensia BDownloader pentru Chrome și Edge: după ce treceți o verificare pe pagina unui serviciu de găzduire, descărcarea revine în BDownloader. Se pot trimite și linkuri din browser. Ascultă doar pe acest calculator."

@@ -1843,3 +1843,45 @@ msgstr "Statusfältet visar adressen som nedladdningssajter ser, och flaggan fö
 
 msgid "Could not delete {}: {}"
 msgstr "Kunde inte ta bort {}: {}"
+
+msgid "Browser extension"
+msgstr "Webbläsartillägg"
+
+msgid "Browser extension port"
+msgstr "Port för webbläsartillägget"
+
+msgid "Change it in the extension too."
+msgstr "Ändra den även i tillägget."
+
+msgid "Forget"
+msgstr "Glöm"
+
+msgid "Forget the paired browser"
+msgstr "Glöm den parkopplade webbläsaren"
+
+msgid "Pair"
+msgstr "Parkoppla"
+
+msgid "Pair the browser extension"
+msgstr "Parkoppla webbläsartillägget"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "Parkopplingskoden {} har kopierats: klistra in den i tillägget inom 2 minuter"
+
+msgid "The paired browser was forgotten"
+msgstr "Den parkopplade webbläsaren har glömts"
+
+msgid "Turn on the Browser extension module first"
+msgstr "Slå först på modulen Webbläsartillägg"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "Slå på modulen Webbläsartillägg och klistra sedan in koden i tillägget."
+
+msgid "Waiting for your browser…"
+msgstr "Väntar på din webbläsare…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "Med BDownloader-tillägget i Chrome eller Edge klarar du själv kontrollen ”Jag är inte en robot” på värdtjänstens sida, klickar på sidans nedladdningsknapp, och tillägget lämnar tillbaka nedladdningen till BDownloader. Tillägget svarar aldrig på en captcha. BDownloader lyssnar bara på din egen dator (127.0.0.1) och svarar bara det parkopplade tillägget."
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "Fungerar med BDownloader-tillägget för Chrome och Edge: när du har klarat en kontroll på en värdtjänsts sida kommer nedladdningen tillbaka till BDownloader. Länkar kan också skickas från webbläsaren. Lyssnar bara på den här datorn."
