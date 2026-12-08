@@ -305,6 +305,7 @@ impl VideoBackend {
                                 final_path = Some(PathBuf::from(path.trim()));
                             } else if let Some(id) = line.strip_prefix("BDID ") {
                                 video_id = Some(id.trim().to_owned());
+                                *control.id.lock().unwrap_or_else(|e| e.into_inner()) = video_id.clone();
                             }
                         }
                     }
@@ -351,6 +352,8 @@ fn newest_file_with(dir: &Path, marker: &str) -> Option<PathBuf> {
 struct VideoControl {
     progress: Mutex<Progress>,
     cancel: CancellationToken,
+    /// Video id, part of every file name yt-dlp writes for this video.
+    id: Mutex<Option<String>>,
 }
 
 impl VideoControl {
@@ -390,6 +393,10 @@ impl TaskControl for VideoControl {
 
     fn cancel(&self) {
         self.cancel.cancel();
+    }
+
+    fn file_marker(&self) -> Option<String> {
+        self.id.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|id| format!("[{id}]"))
     }
 }
 
