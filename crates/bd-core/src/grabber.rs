@@ -443,7 +443,8 @@ impl Grabber {
             }
         }
         if !keep_package {
-            link.package = if link.is_video() { "Videos".to_owned() } else { package_name(&link.name) };
+            // A video is named after its title, so its sub-folder is too.
+            link.package = package_name(&link.name);
         }
         merge_mirrors(&mut inner.links);
         inner.revision += 1;

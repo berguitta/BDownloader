@@ -124,7 +124,11 @@ Releases are tagged `vX.Y.Z` on `main`.
   kept its files, a video kept its partial files (yt-dlp names them after the
   video id), and a file that could not be deleted (open in another program)
   failed silently. These files are now deleted, and a failure shows a
-  message with the reason.
+  message with the reason. The package sub-folder the download was saved in
+  is deleted too once nothing is left in it.
+- Videos from the link grabber all went into one "Videos" package, so their
+  sub-folder was named "Videos". Each video is now its own package named
+  after its title, and so is its sub-folder.
 - A torrent with several files is saved in a folder named after it, as in
   other clients, instead of spreading its files over the download folder.
   **Open file** and **Open folder** now find it.
