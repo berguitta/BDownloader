@@ -410,6 +410,7 @@ pub struct HosterResolver {
     options: RwLock<ResolverOptions>,
     on_captcha: RwLock<Option<CaptchaHandler>>,
     ask_captcha: RwLock<Option<free::CaptchaFn>>,
+    bridge: RwLock<Option<Arc<crate::bridge::Bridge>>>,
     tokens: Mutex<HashMap<String, String>>,
 }
 
@@ -421,6 +422,7 @@ impl HosterResolver {
             options: RwLock::default(),
             on_captcha: RwLock::default(),
             ask_captcha: RwLock::default(),
+            bridge: RwLock::default(),
             tokens: Mutex::default(),
         })
     }
@@ -436,6 +438,13 @@ impl HosterResolver {
     /// Called with the page URL and the hoster name when a captcha is needed.
     pub fn set_captcha_handler(&self, handler: CaptchaHandler) {
         *self.on_captcha.write().unwrap_or_else(|e| e.into_inner()) = Some(handler);
+    }
+
+    /// The browser extension bridge: with a paired extension, a task whose
+    /// hoster page was opened in the browser waits for the download the user
+    /// starts there instead of failing.
+    pub fn set_bridge(&self, bridge: Arc<crate::bridge::Bridge>) {
+        *self.bridge.write().unwrap_or_else(|e| e.into_inner()) = Some(bridge);
     }
 
     /// Shows code and image captchas to the user inside the app.
@@ -530,8 +539,11 @@ impl HosterResolver {
                     };
                     if options.captcha != CaptchaMode::Skip {
                         if let Some(handler) = self.on_captcha.read().unwrap_or_else(|e| e.into_inner()).clone() {
-                            handler(page, hoster.to_owned(), options.captcha);
+                            handler(page.clone(), hoster.to_owned(), options.captcha);
                         }
+                    }
+                    if let Some(resolved) = self.wait_for_browser(&page, hoster, &options, &slot).await {
+                        return Ok(resolved);
                     }
                     errors.push(message);
                 }
@@ -540,6 +552,27 @@ impl HosterResolver {
         }
 
         Err(errors.pop().unwrap_or_else(|| format!("{hoster}: add a premium or debrid account, or turn on free mode")))
+    }
+
+    /// With a paired browser extension, waits for the download the user starts
+    /// on the hoster page after passing the check there. The user does the
+    /// check; this only picks up the link of the download they started.
+    async fn wait_for_browser(
+        &self,
+        page: &Url,
+        hoster: &str,
+        options: &ResolverOptions,
+        slot: &Arc<ControlSlot>,
+    ) -> Option<Resolved> {
+        if options.captcha != CaptchaMode::Browser {
+            return None;
+        }
+        let bridge = self.bridge.read().unwrap_or_else(|e| e.into_inner()).clone().filter(|b| b.is_active())?;
+        slot.set_status(Some(crate::bridge::WAITING_STATUS));
+        let download =
+            bridge.wait_for_download(page, hoster, crate::bridge::BROWSER_WAIT, || slot.is_cancelled()).await;
+        slot.set_status(None);
+        download?.into_resolved(hoster)
     }
 
     async fn try_premium(
