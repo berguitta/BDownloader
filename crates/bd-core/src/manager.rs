@@ -246,6 +246,10 @@ impl Job {
             name: self.name.clone(),
             path: self.path.clone(),
             marker: self.marker.clone(),
+            // Saved in a sub-folder named after its package.
+            package_folder: self.spec.package.as_deref().is_some_and(|p| {
+                self.spec.dest_dir.file_name().is_some_and(|n| n == crate::grabber::subfolder_name(p).as_str())
+            }),
         }
     }
 
@@ -709,7 +713,9 @@ impl DownloadManager {
                 slot.cancel();
             }
             j.generation += 1;
-            let files = (j.files(), j.display_name(), j.waiter.take(), j.generation);
+            // The folder stays: the job downloads into it again.
+            let files =
+                (JobFiles { package_folder: false, ..j.files() }, j.display_name(), j.waiter.take(), j.generation);
             // Paused until the old files are gone: started earlier (when any
             // other job ends), the new run would see its files deleted.
             j.state = JobState::Paused;
@@ -907,6 +913,9 @@ struct JobFiles {
     /// The finished file, or a torrent's folder.
     path: Option<PathBuf>,
     marker: Option<String>,
+    /// The folder is the job's package sub-folder: deleted with the job's
+    /// files once it is empty.
+    package_folder: bool,
 }
 
 impl JobFiles {
@@ -951,6 +960,10 @@ async fn delete_job_files(torrent: Option<&crate::torrent::TorrentBackend>, file
             tracing::warn!(error = %e, path = %target.display(), "could not delete");
             first_error.get_or_insert(e);
         }
+    }
+    if files.package_folder {
+        // Fails, as it should, while other files are left in it.
+        let _ = tokio::fs::remove_dir(&files.dir).await;
     }
     first_error.map_or(Ok(()), Err)
 }

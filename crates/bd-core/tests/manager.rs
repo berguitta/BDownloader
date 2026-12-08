@@ -265,3 +265,28 @@ async fn delete_with_files_reports_a_file_it_could_not_delete() {
     assert_eq!(failed, "locked.bin");
     drop(held);
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn delete_with_files_removes_the_package_sub_folder_once_empty() {
+    let data = Arc::new(vec![4u8; 100_000]);
+    let base = server(data, Duration::ZERO).await;
+    let dir = temp_dir("delete-package");
+    let manager = manager_in(&dir, 2);
+    let spec = |name: &str| bd_core::JobSpec {
+        package: Some("My Pack".into()),
+        ..bd_core::JobSpec::http(Url::parse(&format!("{base}/{name}")).unwrap(), dir.join("My Pack"))
+    };
+    let first = manager.add_spec(spec("one.bin"));
+    let second = manager.add_spec(spec("two.bin"));
+    wait_until(&manager, Duration::from_secs(20), |jobs| jobs.iter().all(|j| j.state == JobState::Finished)).await;
+
+    // Another file is still in the folder: it stays.
+    manager.remove(first, true);
+    wait_gone(&dir.join("My Pack/one.bin")).await;
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    assert_eq!(names_in(&dir.join("My Pack")), vec!["two.bin".to_owned()]);
+
+    manager.remove(second, true);
+    wait_gone(&dir.join("My Pack")).await;
+    assert!(dir.exists(), "the download folder itself stays");
+}
