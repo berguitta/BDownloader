@@ -67,6 +67,12 @@ the ideas that made them great and drops the weight:
   one release end up together): the row shows the folder name, a click turns
   it on or off, and the package can be renamed to change it. A web page link
   becomes a pool of the files it lists.
+- **Browser extension** for Chrome and Edge (`extension/`, optional module):
+  after you pass an "I am not a robot" check on a hoster page yourself, the
+  download you start there comes back to BDownloader's queue; a right-click
+  sends links to the link grabber. It talks to the app on 127.0.0.1 only,
+  after pairing with a code. See
+  [docs/browser-extension.md](docs/browser-extension.md).
 - **Folder decrypters** for 1fichier, Gofile, Mediafire and Pixeldrain lists.
 - **Video and audio sites** through yt-dlp (installed on demand): YouTube,
   Vimeo, Dailymotion, Twitch, TikTok, SoundCloud, Bandcamp, Mixcloud and every
@@ -184,7 +190,7 @@ BDownloader resolves a hoster link in this order (configurable in
 | Hoster premium API | Fully automatic | A premium account (1fichier, Rapidgator, Keep2Share, DDownload, Katfile…) |
 | Free mode, no captcha | Fully automatic, waits shown as a countdown | Nothing |
 | Free mode, code or image captcha | You type the code in a small BDownloader dialog | A few seconds of your time |
-| Free mode, "I am not a robot" widget (Turnstile, reCAPTCHA, hCaptcha) | Not automatable: the page opens in your browser | Your browser, or a debrid account |
+| Free mode, "I am not a robot" widget (Turnstile, reCAPTCHA, hCaptcha) | Not automatable: the page opens in your browser. With the [browser extension](docs/browser-extension.md), you pass the check and click download there, and BDownloader takes the download back | Your browser, or a debrid account |
 
 The last row is the main limit today. Some free hosters (for example
 Rapidgator, and DataNodes or Uploady depending on the day) put an interactive
