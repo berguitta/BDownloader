@@ -1774,3 +1774,6 @@ msgstr "Spazio"
 
 msgid "Type a command"
 msgstr "Digita un comando"
+
+msgid "Could not delete {}: {}"
+msgstr "Impossibile eliminare {}: {}"

@@ -1774,3 +1774,6 @@ msgstr "Leertaste"
 
 msgid "Type a command"
 msgstr "Befehl eingeben"
+
+msgid "Could not delete {}: {}"
+msgstr "{} konnte nicht gelöscht werden: {}"

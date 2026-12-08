@@ -1774,3 +1774,6 @@ msgstr "Boşluk"
 
 msgid "Type a command"
 msgstr "Bir komut yazın"
+
+msgid "Could not delete {}: {}"
+msgstr "{} silinemedi: {}"

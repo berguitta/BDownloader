@@ -1771,3 +1771,6 @@ msgstr "Spasi"
 
 msgid "Type a command"
 msgstr "Ketik perintah"
+
+msgid "Could not delete {}: {}"
+msgstr "Tidak dapat menghapus {}: {}"

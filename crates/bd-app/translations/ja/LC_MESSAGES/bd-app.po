@@ -1771,3 +1771,6 @@ msgstr "Space"
 
 msgid "Type a command"
 msgstr "コマンドを入力"
+
+msgid "Could not delete {}: {}"
+msgstr "{} を削除できませんでした: {}"

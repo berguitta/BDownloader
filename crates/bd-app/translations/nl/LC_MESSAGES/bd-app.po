@@ -1774,3 +1774,6 @@ msgstr "Spatie"
 
 msgid "Type a command"
 msgstr "Typ een opdracht"
+
+msgid "Could not delete {}: {}"
+msgstr "Kan {} niet verwijderen: {}"

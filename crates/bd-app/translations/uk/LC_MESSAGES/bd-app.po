@@ -1777,3 +1777,6 @@ msgstr "Пробіл"
 
 msgid "Type a command"
 msgstr "Введіть команду"
+
+msgid "Could not delete {}: {}"
+msgstr "Не вдалося видалити {}: {}"

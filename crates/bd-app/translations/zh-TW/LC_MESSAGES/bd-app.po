@@ -1771,3 +1771,6 @@ msgstr "空白鍵"
 
 msgid "Type a command"
 msgstr "輸入命令"
+
+msgid "Could not delete {}: {}"
+msgstr "無法刪除 {}：{}"
