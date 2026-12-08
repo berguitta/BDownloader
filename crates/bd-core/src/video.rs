@@ -160,7 +160,7 @@ pub fn parse_info(json: &Value, ffmpeg: bool) -> VideoInfo {
     }
 
     VideoInfo {
-        title: json["title"].as_str().unwrap_or("Video").to_owned(),
+        title: json["title"].as_str().map(str::trim).filter(|t| !t.is_empty()).unwrap_or("Video").to_owned(),
         uploader: json["uploader"].as_str().map(str::to_owned),
         duration: json["duration"].as_f64().map(|d| d as u64),
         choices,
@@ -243,6 +243,8 @@ impl VideoBackend {
                 .args(["--print", "before_dl:BDID %(id)s"])
                 .args(["--print", "after_move:BDPATH %(filepath)s"])
                 .args(["-o", &dest_dir.join("%(title)s [%(id)s].%(ext)s").to_string_lossy()])
+                // Windows-safe characters, and a length that leaves room for the folder path.
+                .args(["--windows-filenames", "--trim-filenames", "180"])
                 .args(format.args(backend.ffmpeg.is_some()));
             if let Some(ffmpeg) = &backend.ffmpeg {
                 cmd.arg("--ffmpeg-location").arg(ffmpeg);

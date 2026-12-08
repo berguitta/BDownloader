@@ -407,7 +407,7 @@ impl Grabber {
     fn apply(&self, id: GrabId, update: Update) {
         let mut inner = self.lock();
         let Some(link) = inner.links.iter_mut().find(|l| l.id == id) else { return };
-        let keep_package = link.package != package_name(&link.name);
+        let keep_package = link.package != default_package(link);
         match update {
             Update::Online { name, size } => {
                 if let Some(name) = name {
@@ -443,8 +443,7 @@ impl Grabber {
             }
         }
         if !keep_package {
-            // A video is named after its title, so its sub-folder is too.
-            link.package = package_name(&link.name);
+            link.package = default_package(link);
         }
         merge_mirrors(&mut inner.links);
         inner.revision += 1;
@@ -652,6 +651,17 @@ impl Grabber {
     }
 }
 
+/// Package a link goes to by default: a video keeps its whole title (a dot in
+/// it is not an extension), a file is grouped with the other parts of its
+/// archive.
+fn default_package(link: &GrabbedLink) -> String {
+    if link.video.is_some() {
+        link.name.clone()
+    } else {
+        package_name(&link.name)
+    }
+}
+
 /// Name of the sub-folder of a package: the package name, made safe for
 /// Windows.
 pub fn subfolder_name(package: &str) -> String {
@@ -766,6 +776,33 @@ mod tests {
         assert_eq!(link.status, LinkStatus::Online);
         assert_eq!(link.torrent_files.len(), 2);
         assert_eq!(link.torrent_files[0].path, "Show/e01.mkv");
+    }
+
+    #[tokio::test]
+    async fn video_title_names_the_package_and_a_safe_subfolder() {
+        let grabber = Grabber::new(Engine::new().unwrap(), Handle::current());
+        let url = "https://www.youtube.com/watch?v=abc";
+        grabber.lock().links = vec![link(1, url, "watch", None)];
+        let title = "Rust 2.0: What's new? <Live> | Q&A.";
+        let info = VideoInfo {
+            title: title.into(),
+            uploader: None,
+            duration: None,
+            choices: vec![crate::video::VideoChoice {
+                format: crate::video::VideoFormat::AudioBest,
+                label: "Audio".into(),
+                size: Some(5),
+                available: true,
+            }],
+        };
+        grabber.apply(1, Update::Video(info));
+        let link = &grabber.snapshot()[0];
+        assert_eq!(link.package, title, "the whole title, dots included");
+        assert_eq!(
+            grabber.package_dir(title, Path::new("D:/dl"), SubfolderRule::Always),
+            Path::new("D:/dl").join("Rust 2.0_ What's new_ _Live_ _ Q&A"),
+            "not a generic folder"
+        );
     }
 
     #[test]

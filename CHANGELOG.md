@@ -129,6 +129,13 @@ Releases are tagged `vX.Y.Z` on `main`.
 - Videos from the link grabber all went into one "Videos" package, so their
   sub-folder was named "Videos". Each video is now its own package named
   after its title, and so is its sub-folder.
+- Names that Windows refuses no longer lose the real title. A video title
+  with a dot keeps all of it as its package name (it was cut like a file
+  extension), and file and folder names are cleaned more carefully:
+  forbidden characters become `_`, every reserved device name (`CON`, `NUL`,
+  `COM1`, `CONIN$`, `COM¹`…) is prefixed, and a long name is shortened by
+  Windows length rules with its extension kept. Video files get Windows-safe
+  names of a bounded length from yt-dlp.
 - A torrent with several files is saved in a folder named after it, as in
   other clients, instead of spreading its files over the download folder.
   **Open file** and **Open folder** now find it.
