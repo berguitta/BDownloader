@@ -191,6 +191,9 @@ msgstr ""
 msgid "Cannot check for updates: {}"
 msgstr ""
 
+msgid "Cannot check the public IP address: {}"
+msgstr ""
+
 msgid "Captcha"
 msgstr ""
 
@@ -227,7 +230,13 @@ msgstr ""
 msgid "Checked on the download folder's drive. 0 turns it off."
 msgstr ""
 
+msgid "Checked with {}."
+msgstr ""
+
 msgid "Checking for updates…"
+msgstr ""
+
+msgid "Checking the public IP address…"
 msgstr ""
 
 msgid "Checking {} links again"
@@ -273,6 +282,9 @@ msgid "Click Add links and paste one or more links, or a whole block of text."
 msgstr ""
 
 msgid "Click Update available in the title bar to see what changed."
+msgstr ""
+
+msgid "Click to check again."
 msgstr ""
 
 msgid "Click to save in a sub-folder named after the package."
@@ -375,6 +387,12 @@ msgid "Could not delete {}: {}"
 msgstr ""
 
 msgid "Could not read the torrent's file list (no peer answered in time)."
+msgstr ""
+
+msgid "Country unknown"
+msgstr ""
+
+msgid "Country: {}"
 msgstr ""
 
 msgid "Ctrl"
@@ -680,6 +698,9 @@ msgstr ""
 msgid "How to get a new IP"
 msgstr ""
 
+msgid "IP unknown"
+msgstr ""
+
 msgid "Icon in the notification area with a quick menu. Close or minimize to it."
 msgstr ""
 
@@ -690,6 +711,9 @@ msgid "In MB/s, any value. 0 removes the limit."
 msgstr ""
 
 msgid "In the link grabber you choose per video."
+msgstr ""
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
 msgstr ""
 
 msgid "Info"
@@ -852,6 +876,9 @@ msgid "No link found in the text"
 msgstr ""
 
 msgid "No matching command"
+msgstr ""
+
+msgid "No network connection."
 msgstr ""
 
 msgid "No setting matches. Try \"speed\", \"captcha\" or \"folder\"."
@@ -1070,6 +1097,12 @@ msgstr ""
 msgid "Proxy address"
 msgstr ""
 
+msgid "Public IP address"
+msgstr ""
+
+msgid "Public IP address: {}"
+msgstr ""
+
 msgid "Queue started"
 msgstr ""
 
@@ -1277,6 +1310,9 @@ msgstr ""
 msgid "Show speed in the window title"
 msgstr ""
 
+msgid "Show the public IP address"
+msgstr ""
+
 msgid "Shut down"
 msgstr ""
 
@@ -1430,6 +1466,9 @@ msgstr ""
 msgid "The installer replaces this version and keeps your settings, queue and accounts."
 msgstr ""
 
+msgid "The last check failed: {}"
+msgstr ""
+
 msgid "The link grabber is empty"
 msgstr ""
 
@@ -1440,6 +1479,9 @@ msgid "The page shows no file name or size"
 msgstr ""
 
 msgid "The site shows the file only after a captcha or a browser check"
+msgstr ""
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
 msgstr ""
 
 msgid "Theme"

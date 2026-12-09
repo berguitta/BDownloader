@@ -1772,5 +1772,47 @@ msgstr "Space"
 msgid "Type a command"
 msgstr "コマンドを入力"
 
+msgid "Public IP address"
+msgstr "パブリック IP アドレス"
+
+msgid "Click to check again."
+msgstr "クリックして再確認します。"
+
+msgid "Country: {}"
+msgstr "国: {}"
+
+msgid "Country unknown"
+msgstr "国は不明"
+
+msgid "Public IP address: {}"
+msgstr "パブリック IP アドレス: {}"
+
+msgid "Checked with {}."
+msgstr "{} で確認しました。"
+
+msgid "The last check failed: {}"
+msgstr "前回の確認に失敗しました: {}"
+
+msgid "No network connection."
+msgstr "ネットワークに接続されていません。"
+
+msgid "IP unknown"
+msgstr "IP 不明"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "パブリック IP アドレスを確認できません: {}"
+
+msgid "Checking the public IP address…"
+msgstr "パブリック IP アドレスを確認中…"
+
+msgid "Show the public IP address"
+msgstr "パブリック IP アドレスを表示"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "ステータスバーに国旗と一緒に表示します。VPN が有効か確認するのに便利です。"
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "ステータスバーには、ダウンロードサイトから見えるアドレスとその国の国旗が表示されます。これを調べるため、BDownloader は 5 分ごとと、ネットワークが変わったときに Cloudflare (one.one.one.one) に問い合わせ、Cloudflare に接続できない場合は country.is に問い合わせます。リクエストはダウンロードと同じくプロキシとセキュア DNS の設定に従います。オフにすると何も問い合わせません。アドレスをクリックすると再確認します。"
+
 msgid "Could not delete {}: {}"
 msgstr "{} を削除できませんでした: {}"

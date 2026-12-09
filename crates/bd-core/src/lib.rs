@@ -9,6 +9,7 @@
 //! - [`extract`]: automatic extraction of finished packages.
 //! - [`clicknload`]: the local Click'n'Load listener.
 //! - [`update`]: the check for a new BDownloader release on GitHub.
+//! - [`publicip`]: the public IP address and country shown in the status bar.
 
 pub mod accounts;
 pub mod checksum;
@@ -22,6 +23,7 @@ pub mod links;
 pub mod manager;
 pub mod modules;
 pub mod packages;
+pub mod publicip;
 pub mod reconnect;
 pub mod settings;
 pub mod task;

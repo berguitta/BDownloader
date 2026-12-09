@@ -14,6 +14,8 @@
 //! `BD_SNAPSHOT_KEYS` (keys pressed halfway through, comma-separated: a chord
 //! such as `Control+K` or `Down`, or plain text to type, e.g. `Control+K,pau`),
 //! `BD_SNAPSHOT_UPDATE` (the "Update available" dialog with a sample release).
+//! The status bar always shows a sample public IP address (203.0.113.7, CH)
+//! when that setting is on; nothing is looked up.
 
 use std::path::PathBuf;
 use std::rc::Rc;
