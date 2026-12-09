@@ -1774,3 +1774,6 @@ msgstr "Blanksteg"
 
 msgid "Type a command"
 msgstr "Skriv ett kommando"
+
+msgid "Could not delete {}: {}"
+msgstr "Kunde inte ta bort {}: {}"

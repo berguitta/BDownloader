@@ -1777,3 +1777,6 @@ msgstr "Пробел"
 
 msgid "Type a command"
 msgstr "Введите команду"
+
+msgid "Could not delete {}: {}"
+msgstr "Не удалось удалить {}: {}"

@@ -1771,3 +1771,6 @@ msgstr "Space"
 
 msgid "Type a command"
 msgstr "명령 입력"
+
+msgid "Could not delete {}: {}"
+msgstr "{}을(를) 삭제할 수 없습니다: {}"

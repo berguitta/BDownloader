@@ -1777,3 +1777,6 @@ msgstr "Mezerník"
 
 msgid "Type a command"
 msgstr "Zadejte příkaz"
+
+msgid "Could not delete {}: {}"
+msgstr "Nelze smazat {}: {}"

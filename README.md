@@ -73,7 +73,8 @@ the ideas that made them great and drops the weight:
 - **BitTorrent and magnet links** next to the DDL queue, with a detail pane
   showing the piece map, speeds, seeds, peers, ratio and the fastest peers.
   In the link grabber, a magnet or `.torrent` link lists the files it will
-  download (name, folder and size), read from the torrent's metadata.
+  download (name, folder and size), read from the torrent's metadata. A
+  torrent with several files is saved in a folder named after it.
   BDownloader can open
   magnet links and `.torrent` files from the browser or Explorer (opt-in in
   **Settings → Torrent**); links clicked while it runs go to the open window.

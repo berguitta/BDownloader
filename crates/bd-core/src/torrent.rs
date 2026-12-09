@@ -5,7 +5,7 @@
 use std::collections::HashMap;
 use std::net::SocketAddr;
 use std::num::NonZeroU32;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -187,11 +187,34 @@ pub struct TorrentBackend {
     options: TorrentOptions,
     session: OnceCell<Arc<Session>>,
     base_dir: PathBuf,
+    /// Torrents in the session by job link, with where their data goes, so a
+    /// paused or removed job can be found again.
+    managed: Mutex<HashMap<Url, (usize, PathBuf)>>,
 }
 
 impl TorrentBackend {
     pub fn new(options: TorrentOptions, base_dir: PathBuf) -> Arc<Self> {
-        Arc::new(TorrentBackend { options, session: OnceCell::new(), base_dir })
+        Arc::new(TorrentBackend { options, session: OnceCell::new(), base_dir, managed: Mutex::default() })
+    }
+
+    fn managed(&self) -> std::sync::MutexGuard<'_, HashMap<Url, (usize, PathBuf)>> {
+        self.managed.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// Takes the torrent of a job out of the session: a paused torrent stays
+    /// there and keeps its files open. With `delete_files`, librqbit also
+    /// deletes what it downloaded. Returns false when the session did not
+    /// hold it (finished, or the app restarted since).
+    pub async fn forget(&self, url: &Url, delete_files: bool) -> bool {
+        let Some((id, _)) = self.managed().remove(url) else { return false };
+        let Some(session) = self.session.get() else { return false };
+        match session.delete(id.into(), delete_files).await {
+            Ok(()) => true,
+            Err(e) => {
+                tracing::warn!(error = %e, "could not remove the torrent from the session");
+                false
+            }
+        }
     }
 
     pub fn options(&self) -> &TorrentOptions {
@@ -254,21 +277,56 @@ impl TorrentBackend {
             let session = backend.session().await.map_err(RunError::Failed)?;
             tokio::fs::create_dir_all(&dest_dir).await.map_err(|e| RunError::Failed(e.to_string()))?;
             let source = torrent_source(&url).await.map_err(RunError::Failed)?;
-            let added = session
-                .add_torrent(
-                    source,
-                    Some(AddTorrentOptions {
-                        output_folder: Some(dest_dir.to_string_lossy().into_owned()),
-                        overwrite: true,
-                        ..Default::default()
-                    }),
-                )
+            // Read the metadata first: a torrent with several files goes into
+            // a folder named after it, as in other clients. Given the download
+            // folder itself, librqbit would spread the files over it.
+            let listed = session
+                .add_torrent(source, Some(AddTorrentOptions { list_only: true, ..Default::default() }))
                 .await
                 .map_err(|e| RunError::Failed(e.to_string()))?;
-            let handle = match added {
-                AddTorrentResponse::Added(_, handle) | AddTorrentResponse::AlreadyManaged(_, handle) => handle,
-                AddTorrentResponse::ListOnly(_) => return Err(RunError::Failed("torrent could not be started".into())),
+            let (handle, output) = match listed {
+                AddTorrentResponse::ListOnly(list) => {
+                    let files = list.info.iter_file_details().count();
+                    let output = output_path(&dest_dir, list.info.name().as_deref(), files);
+                    let folder = if files > 1 { &output } else { &dest_dir };
+                    let added = session
+                        .add_torrent(
+                            AddTorrent::from_bytes(list.torrent_bytes),
+                            Some(AddTorrentOptions {
+                                output_folder: Some(folder.to_string_lossy().into_owned()),
+                                overwrite: true,
+                                initial_peers: Some(list.seen_peers),
+                                ..Default::default()
+                            }),
+                        )
+                        .await
+                        .map_err(|e| RunError::Failed(e.to_string()))?;
+                    match added {
+                        AddTorrentResponse::Added(_, handle) | AddTorrentResponse::AlreadyManaged(_, handle) => {
+                            (handle, output)
+                        }
+                        AddTorrentResponse::ListOnly(_) => {
+                            return Err(RunError::Failed("torrent could not be started".into()))
+                        }
+                    }
+                }
+                // Already in the session: paused by the user, or still there
+                // from an earlier run.
+                AddTorrentResponse::Added(_, handle) | AddTorrentResponse::AlreadyManaged(_, handle) => {
+                    let known = backend.managed().get(&url).map(|(_, path)| path.clone());
+                    let output = known.unwrap_or_else(|| {
+                        let files = handle.with_metadata(|m| m.info.iter_file_details().count()).unwrap_or(1);
+                        output_path(&dest_dir, handle.name().as_deref(), files)
+                    });
+                    (handle, output)
+                }
             };
+            backend.managed().insert(url.clone(), (handle.id(), output.clone()));
+            // Pausing a job pauses its torrent, and adding it again does not
+            // start it: without this, a resumed torrent never moved again.
+            if handle.is_paused() {
+                session.unpause(&handle).await.map_err(|e| RunError::Failed(e.to_string()))?;
+            }
             slot.set_status(None);
             let control = Arc::new(TorrentControl {
                 handle: handle.clone(),
@@ -300,10 +358,21 @@ impl TorrentBackend {
                     _ = tokio::time::sleep(Duration::from_secs(5)) => {}
                 }
             }
-            let name = handle.name().unwrap_or_else(|| "torrent".to_owned());
+            backend.managed().remove(&url);
             let _ = session.delete(handle.id().into(), false).await;
-            Ok(dest_dir.join(name))
+            Ok(output)
         })
+    }
+}
+
+/// Where a torrent's data ends up: a folder named after the torrent when it
+/// has several files, else its single file, which librqbit names after it.
+fn output_path(dest_dir: &Path, name: Option<&str>, files: usize) -> PathBuf {
+    let name = name.map(str::trim).filter(|n| !n.is_empty()).unwrap_or("torrent");
+    if files > 1 {
+        dest_dir.join(bd_net::sanitize_file_name(name))
+    } else {
+        dest_dir.join(name)
     }
 }
 
@@ -414,6 +483,15 @@ mod tests {
         assert_eq!(magnet_name(&magnet).as_deref(), Some("debian-13.iso"));
         assert!(is_torrent_url(&Url::parse("https://example.com/x.torrent").unwrap()));
         assert!(!is_torrent_url(&Url::parse("https://example.com/x.zip").unwrap()));
+    }
+
+    #[test]
+    fn a_torrent_with_several_files_gets_its_own_folder() {
+        let dir = Path::new("C:/dl");
+        assert_eq!(output_path(dir, Some("Album: Live"), 3), Path::new("C:/dl/Album_ Live"));
+        assert_eq!(output_path(dir, Some("debian.iso"), 1), Path::new("C:/dl/debian.iso"));
+        assert_eq!(output_path(dir, None, 2), Path::new("C:/dl/torrent"));
+        assert_eq!(output_path(dir, Some("  "), 1), Path::new("C:/dl/torrent"));
     }
 
     #[test]

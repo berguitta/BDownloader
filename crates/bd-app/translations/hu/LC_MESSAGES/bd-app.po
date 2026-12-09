@@ -1774,3 +1774,6 @@ msgstr "Szóköz"
 
 msgid "Type a command"
 msgstr "Írjon be egy parancsot"
+
+msgid "Could not delete {}: {}"
+msgstr "{} nem törölhető: {}"
