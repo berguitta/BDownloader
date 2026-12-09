@@ -1874,9 +1874,6 @@ msgstr "Codul de asociere {} a fost copiat: lipiți-l în extensie în 2 minute"
 msgid "The paired browser was forgotten"
 msgstr "Browserul asociat a fost uitat"
 
-msgid "Turn on the Browser extension module first"
-msgstr "Activați mai întâi modulul Extensie de browser"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "Activați modulul Extensie de browser, apoi lipiți codul în extensie."
 
@@ -1888,3 +1885,6 @@ msgstr "Cu extensia BDownloader în Chrome sau Edge, treceți singur verificarea
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "Funcționează cu extensia BDownloader pentru Chrome și Edge: după ce treceți o verificare pe pagina unui serviciu de găzduire, descărcarea revine în BDownloader. Se pot trimite și linkuri din browser. Ascultă doar pe acest calculator."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Terminați pe pagină, apoi apăsați butonul ei de descărcare: BDownloader preia descărcarea."

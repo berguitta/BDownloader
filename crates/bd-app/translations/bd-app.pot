@@ -617,6 +617,9 @@ msgstr ""
 msgid "Filters · {} hidden"
 msgstr ""
 
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr ""
+
 msgid "Finished"
 msgstr ""
 
@@ -1572,9 +1575,6 @@ msgid "Tuesday"
 msgstr ""
 
 msgid "Turn off the computer"
-msgstr ""
-
-msgid "Turn on the Browser extension module first"
 msgstr ""
 
 msgid "Turn on the Browser extension module, then paste the code in the extension."

@@ -1868,9 +1868,6 @@ msgstr "配對碼 {} 已複製：請在 2 分鐘內貼到擴充功能中"
 msgid "The paired browser was forgotten"
 msgstr "已忘記配對的瀏覽器"
 
-msgid "Turn on the Browser extension module first"
-msgstr "請先開啟「瀏覽器擴充功能」模組"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "開啟「瀏覽器擴充功能」模組，然後將代碼貼到擴充功能中。"
 
@@ -1882,3 +1879,6 @@ msgstr "在 Chrome 或 Edge 中使用 BDownloader 擴充功能時，你在空間
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "搭配適用於 Chrome 和 Edge 的 BDownloader 擴充功能使用：在空間頁面通過驗證後，下載會回到 BDownloader。也可以從瀏覽器傳送連結。僅在本機監聽。"
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "在頁面上完成操作，然後點選其下載按鈕：BDownloader 會接手下載。"

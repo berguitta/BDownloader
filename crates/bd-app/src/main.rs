@@ -193,11 +193,19 @@ fn main() -> Result<()> {
                 let _ = sender.send(app::UiMsg::ClickNLoad(r));
             }));
         }
+        let bridge = a.bridge.clone();
         a.resolver.set_captcha_handler(std::sync::Arc::new(move |page, hoster, mode| {
-            if mode == bd_core::hosters::CaptchaMode::Browser {
+            let browser = mode == bd_core::hosters::CaptchaMode::Browser;
+            if browser {
                 platform::open_url(page.as_str());
             }
-            platform::notify(&format!("{hoster}: captcha"), page.as_str());
+            // With the paired extension, say what to do on the page.
+            let body = if browser && bridge.is_active() {
+                i18n::t("Finish on the page, then click its download button: BDownloader takes the download over.")
+            } else {
+                page.to_string()
+            };
+            platform::notify(&format!("{hoster}: captcha"), &body);
         }));
         if a.settings.flag("update-yt-dlp", true) {
             if let Some(path) = bd_core::tools::find(bd_core::tools::Tool::YtDlp) {

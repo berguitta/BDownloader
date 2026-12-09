@@ -23,13 +23,18 @@ in [free-mode-and-captchas.md](free-mode-and-captchas.md).
 ## Install and pair
 
 1. In BDownloader, turn on the **Browser extension** module (Settings →
-   Modules).
+   Modules). Clicking **Pair** below also turns it on.
 2. Install the extension. Until it is published in the stores: open
    `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**,
    click **Load unpacked** and pick the `extension` folder.
 3. In BDownloader, **Settings → Captcha → Pair the browser extension → Pair**.
    An 8-character code is copied to the clipboard; it is valid for 2 minutes.
 4. Click the extension icon and paste the code.
+
+When BDownloader opens a hoster page, follow the page's own steps (a wait,
+a "Continue" button, a check if one is shown) and click its download button.
+Many free hosters open ad tabs on the first clicks: close them and click the
+button again. The Windows notification says the same.
 
 Keep **Settings → Captcha → When a site asks "I am not a robot"** on **Open
 the page in my browser** (the default): that is the mode that waits for the

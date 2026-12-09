@@ -1874,9 +1874,6 @@ msgstr "Párovací kód {} zkopírován: vložte ho do rozšíření do 2 minut"
 msgid "The paired browser was forgotten"
 msgstr "Spárovaný prohlížeč byl zapomenut"
 
-msgid "Turn on the Browser extension module first"
-msgstr "Nejprve zapněte modul Rozšíření prohlížeče"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "Zapněte modul Rozšíření prohlížeče a pak vložte kód do rozšíření."
 
@@ -1888,3 +1885,6 @@ msgstr "S rozšířením BDownloader v Chrome nebo Edge projdete ověřením „
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "Spolupracuje s rozšířením BDownloader pro Chrome a Edge: po ověření na stránce hostingu se stahování vrátí do BDownloaderu. Z prohlížeče lze posílat i odkazy. Naslouchá jen na tomto počítači."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Dokončete kroky na stránce a pak klikněte na její tlačítko stahování: BDownloader stahování převezme."

@@ -1871,9 +1871,6 @@ msgstr "Codice di associazione {} copiato: incollalo nell'estensione entro 2 min
 msgid "The paired browser was forgotten"
 msgstr "Il browser associato è stato dimenticato"
 
-msgid "Turn on the Browser extension module first"
-msgstr "Attiva prima il modulo Estensione del browser"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "Attiva il modulo Estensione del browser, poi incolla il codice nell'estensione."
 
@@ -1885,3 +1882,6 @@ msgstr "Con l'estensione BDownloader in Chrome o Edge, superi tu stesso la verif
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "Funziona con l'estensione BDownloader per Chrome ed Edge: dopo aver superato una verifica sulla pagina di un hosting, il download torna in BDownloader. Si possono anche inviare link dal browser. Ascolta solo su questo computer."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Completa la pagina, poi fai clic sul suo pulsante di download: BDownloader prende in carico il download."

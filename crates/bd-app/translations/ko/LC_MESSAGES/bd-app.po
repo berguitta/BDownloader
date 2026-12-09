@@ -1868,9 +1868,6 @@ msgstr "페어링 코드 {}를 복사했습니다: 2분 안에 확장 프로그�
 msgid "The paired browser was forgotten"
 msgstr "페어링된 브라우저를 삭제했습니다"
 
-msgid "Turn on the Browser extension module first"
-msgstr "먼저 브라우저 확장 프로그램 모듈을 켜세요"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "브라우저 확장 프로그램 모듈을 켠 다음 코드를 확장 프로그램에 붙여 넣으세요."
 
@@ -1882,3 +1879,6 @@ msgstr "Chrome 또는 Edge의 BDownloader 확장 프로그램을 사용하면 �
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "Chrome 및 Edge용 BDownloader 확장 프로그램과 함께 작동합니다: 호스터 페이지에서 확인을 통과하면 다운로드가 BDownloader로 돌아옵니다. 브라우저에서 링크를 보낼 수도 있습니다. 이 컴퓨터에서만 수신합니다."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "페이지에서 단계를 마친 다음 다운로드 버튼을 누르세요: BDownloader가 다운로드를 이어받습니다."

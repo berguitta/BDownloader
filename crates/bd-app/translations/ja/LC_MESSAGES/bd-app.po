@@ -1868,9 +1868,6 @@ msgstr "ペアリングコード {} をコピーしました：2 分以内に拡
 msgid "The paired browser was forgotten"
 msgstr "ペアリング済みのブラウザーを削除しました"
 
-msgid "Turn on the Browser extension module first"
-msgstr "先にブラウザー拡張機能モジュールをオンにしてください"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "ブラウザー拡張機能モジュールをオンにしてから、コードを拡張機能に貼り付けます。"
 
@@ -1882,3 +1879,6 @@ msgstr "Chrome または Edge の BDownloader 拡張機能を使うと、ホス�
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "Chrome と Edge 用の BDownloader 拡張機能と連携します：ホスターのページで確認を済ませると、ダウンロードが BDownloader に戻ります。ブラウザーからリンクを送ることもできます。このコンピューターでのみ待ち受けます。"
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "ページで手順を済ませてから、ダウンロードボタンを押してください：ダウンロードは BDownloader が引き継ぎます。"

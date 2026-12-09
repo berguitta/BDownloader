@@ -1874,9 +1874,6 @@ msgstr "Код прив'язки {} скопійовано: вставте йо�
 msgid "The paired browser was forgotten"
 msgstr "Прив'язаний браузер забуто"
 
-msgid "Turn on the Browser extension module first"
-msgstr "Спершу увімкніть модуль «Розширення браузера»"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "Увімкніть модуль «Розширення браузера», потім вставте код у розширення."
 
@@ -1888,3 +1885,6 @@ msgstr "З розширенням BDownloader у Chrome або Edge ви сам�
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "Працює з розширенням BDownloader для Chrome і Edge: після того як ви пройшли перевірку на сторінці файлообмінника, завантаження повертається в BDownloader. З браузера також можна надсилати посилання. Слухає лише на цьому комп'ютері."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Завершіть кроки на сторінці, потім натисніть її кнопку завантаження: BDownloader перебере завантаження."

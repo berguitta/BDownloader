@@ -1874,9 +1874,6 @@ msgstr "Skopiowano kod parowania {}: wklej go w rozszerzeniu w ciągu 2 minut"
 msgid "The paired browser was forgotten"
 msgstr "Sparowana przeglądarka została zapomniana"
 
-msgid "Turn on the Browser extension module first"
-msgstr "Najpierw włącz moduł Rozszerzenie przeglądarki"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "Włącz moduł Rozszerzenie przeglądarki, a potem wklej kod w rozszerzeniu."
 
@@ -1888,3 +1885,6 @@ msgstr "Z rozszerzeniem BDownloader w Chrome lub Edge sam przechodzisz weryfikac
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "Działa z rozszerzeniem BDownloader dla Chrome i Edge: po przejściu weryfikacji na stronie serwisu pobieranie wraca do BDownloadera. Linki można też wysyłać z przeglądarki. Nasłuchuje tylko na tym komputerze."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Dokończ na stronie, a potem kliknij jej przycisk pobierania: BDownloader przejmie pobieranie."

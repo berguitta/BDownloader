@@ -10,12 +10,12 @@ use crate::i18n::{t, tf};
 use crate::AppWindow;
 
 /// "Button" options in Settings.
-pub fn button(app: &mut App, _ui: &AppWindow, id: &str) {
+pub fn button(app: &mut App, ui: &AppWindow, id: &str) {
     match id {
         "reconnect-now" => reconnect(app),
         "event-test" => send_event(app, "test", "BDownloader", "", "", true),
         "check-updates-now" => crate::update::check(app, true),
-        "bridge-pair" => pair_browser(app),
+        "bridge-pair" => pair_browser(app, ui),
         "bridge-forget" => {
             app.bridge.unpair();
             app.toast(t("The paired browser was forgotten"));
@@ -25,11 +25,10 @@ pub fn button(app: &mut App, _ui: &AppWindow, id: &str) {
 }
 
 /// Shows a pairing code for the browser extension and copies it, so the
-/// user can paste it in the extension.
-fn pair_browser(app: &mut App) {
+/// user can paste it in the extension. Turns the module on if needed.
+fn pair_browser(app: &mut App, ui: &AppWindow) {
     if !app.modules.is_enabled("browser-extension") {
-        app.toast_error(t("Turn on the Browser extension module first"));
-        return;
+        crate::wiring::set_module(app, ui, "browser-extension", true);
     }
     let code = app.bridge.start_pairing();
     if crate::platform::copy_text(&code) {

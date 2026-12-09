@@ -12,7 +12,7 @@
   "pairWrongCode": { "message": "Code incorrect. Vérifiez-le et réessayez." },
   "pairLocked": { "message": "Trop de codes incorrects. Cliquez de nouveau sur Appairer dans BDownloader." },
   "waitingTitle": { "message": "En attente de votre navigateur" },
-  "waitingHint": { "message": "Passez vous-même la vérification sur la page de l'hébergeur, puis cliquez sur son bouton de téléchargement : le téléchargement part dans BDownloader." },
+  "waitingHint": { "message": "Sur la page de l'hébergeur, suivez ses étapes (attente, vérification si demandée) et cliquez sur son bouton de téléchargement. Des publicités peuvent ouvrir des onglets : fermez-les et recliquez sur le bouton. Le téléchargement part alors dans BDownloader." },
   "cookiesLabel": { "message": "Envoyer les cookies du site avec le téléchargement" },
   "cookiesHint": { "message": "Certains hébergeurs n'acceptent le téléchargement qu'avec votre session. Demande l'accès à tous les sites ; les cookies ne vont qu'à BDownloader sur cet ordinateur, et seulement pour un téléchargement qu'il attend." },
   "advanced": { "message": "Avancé" },

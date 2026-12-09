@@ -1871,9 +1871,6 @@ msgstr "Eşleştirme kodu {} kopyalandı: 2 dakika içinde eklentiye yapıştır
 msgid "The paired browser was forgotten"
 msgstr "Eşleştirilmiş tarayıcı unutuldu"
 
-msgid "Turn on the Browser extension module first"
-msgstr "Önce Tarayıcı eklentisi modülünü açın"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "Tarayıcı eklentisi modülünü açın, ardından kodu eklentiye yapıştırın."
 
@@ -1885,3 +1882,6 @@ msgstr "Chrome veya Edge'deki BDownloader eklentisiyle, barındırma sitesinin s
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "Chrome ve Edge için BDownloader eklentisiyle çalışır: bir barındırma sitesinin sayfasında doğrulamayı geçtikten sonra indirme BDownloader'a geri gelir. Tarayıcıdan bağlantı da gönderilebilir. Yalnızca bu bilgisayarda dinler."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Sayfadaki adımları bitirin, ardından indirme düğmesine tıklayın: indirmeyi BDownloader devralır."

@@ -12,7 +12,7 @@
   "pairWrongCode": { "message": "Wrong code. Check it and try again." },
   "pairLocked": { "message": "Too many wrong codes. Click Pair in BDownloader again." },
   "waitingTitle": { "message": "Waiting for your browser" },
-  "waitingHint": { "message": "Pass the check on the hoster page yourself, then click its download button: the download goes to BDownloader." },
+  "waitingHint": { "message": "On the hoster page, follow its steps (wait, check if asked) and click its download button. Ads may open new tabs: close them and click the button again. The download then goes to BDownloader." },
   "cookiesLabel": { "message": "Send the site's cookies with the download" },
   "cookiesHint": { "message": "Some hosters only accept the download with your session. Needs access to all sites; cookies only go to BDownloader on this computer, and only for a download it waits for." },
   "advanced": { "message": "Advanced" },

@@ -468,12 +468,24 @@ fn route(bridge: &Bridge, port: u16, request: &Request) -> (&'static str, Value)
         },
         _ if !bridge.authorized(token) => ("401 Unauthorized", json!({ "error": "token" })),
         ("GET", "/v1/status") => {
+            tracing::debug!("browser extension status call");
             let waiting: Vec<Value> =
                 bridge.waiting().iter().map(|(hoster, page)| json!({ "hoster": hoster, "page": page })).collect();
             ("200 OK", json!({ "waiting": waiting }))
         }
         ("POST", "/v1/handoff") => match serde_json::from_value::<BrowserDownload>(body) {
-            Ok(download) => ("200 OK", json!({ "accepted": bridge.deliver(download) })),
+            Ok(download) => {
+                // Hosts only: the full links and cookies may carry secrets.
+                let host = |link: Option<&str>| {
+                    link.and_then(|l| Url::parse(l).ok())
+                        .and_then(|u| u.host_str().map(str::to_owned))
+                        .unwrap_or_default()
+                };
+                let (url_host, referrer_host) = (host(Some(&download.url)), host(download.referrer.as_deref()));
+                let accepted = bridge.deliver(download);
+                tracing::info!(url_host, referrer_host, accepted, "browser download offered");
+                ("200 OK", json!({ "accepted": accepted }))
+            }
             Err(_) => ("400 Bad Request", json!({ "error": "body" })),
         },
         ("POST", "/v1/links") => {

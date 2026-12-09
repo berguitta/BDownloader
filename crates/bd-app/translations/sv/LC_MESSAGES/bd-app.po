@@ -1871,9 +1871,6 @@ msgstr "Parkopplingskoden {} har kopierats: klistra in den i tillägget inom 2 m
 msgid "The paired browser was forgotten"
 msgstr "Den parkopplade webbläsaren har glömts"
 
-msgid "Turn on the Browser extension module first"
-msgstr "Slå först på modulen Webbläsartillägg"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "Slå på modulen Webbläsartillägg och klistra sedan in koden i tillägget."
 
@@ -1885,3 +1882,6 @@ msgstr "Med BDownloader-tillägget i Chrome eller Edge klarar du själv kontroll
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "Fungerar med BDownloader-tillägget för Chrome och Edge: när du har klarat en kontroll på en värdtjänsts sida kommer nedladdningen tillbaka till BDownloader. Länkar kan också skickas från webbläsaren. Lyssnar bara på den här datorn."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Slutför på sidan och klicka sedan på dess nedladdningsknapp: BDownloader tar över nedladdningen."

@@ -1871,9 +1871,6 @@ msgstr "Koppelcode {} gekopieerd: plak hem binnen 2 minuten in de extensie"
 msgid "The paired browser was forgotten"
 msgstr "De gekoppelde browser is vergeten"
 
-msgid "Turn on the Browser extension module first"
-msgstr "Zet eerst de module Browserextensie aan"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "Zet de module Browserextensie aan en plak dan de code in de extensie."
 
@@ -1885,3 +1882,6 @@ msgstr "Met de BDownloader-extensie in Chrome of Edge doorloop je zelf de contro
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "Werkt met de BDownloader-extensie voor Chrome en Edge: nadat je een controle op de pagina van een hoster hebt doorlopen, komt de download terug in BDownloader. Ook links kunnen vanuit de browser worden verstuurd. Luistert alleen op deze computer."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Rond de pagina af en klik dan op de downloadknop: BDownloader neemt de download over."

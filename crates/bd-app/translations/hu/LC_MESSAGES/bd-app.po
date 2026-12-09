@@ -1871,9 +1871,6 @@ msgstr "A(z) {} párosítókód másolva: 2 percen belül illessze be a bővítm
 msgid "The paired browser was forgotten"
 msgstr "A párosított böngésző elfelejtve"
 
-msgid "Turn on the Browser extension module first"
-msgstr "Előbb kapcsolja be a Böngészőbővítmény modult"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "Kapcsolja be a Böngészőbővítmény modult, majd illessze be a kódot a bővítménybe."
 
@@ -1885,3 +1882,6 @@ msgstr "A BDownloader bővítménnyel Chrome-ban vagy Edge-ben Ön maga teljesí
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "A BDownloader Chrome- és Edge-bővítményével működik: miután teljesített egy ellenőrzést egy tárhely oldalán, a letöltés visszakerül a BDownloaderbe. A böngészőből linkek is küldhetők. Csak ezen a gépen figyel."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Fejezze be az oldalon, majd kattintson a letöltés gombjára: a BDownloader átveszi a letöltést."

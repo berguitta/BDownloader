@@ -1868,9 +1868,6 @@ msgstr "Kode pemasangan {} disalin: tempelkan di ekstensi dalam 2 menit"
 msgid "The paired browser was forgotten"
 msgstr "Browser yang dipasangkan telah dilupakan"
 
-msgid "Turn on the Browser extension module first"
-msgstr "Aktifkan modul Ekstensi browser terlebih dahulu"
-
 msgid "Turn on the Browser extension module, then paste the code in the extension."
 msgstr "Aktifkan modul Ekstensi browser, lalu tempelkan kode di ekstensi."
 
@@ -1882,3 +1879,6 @@ msgstr "Dengan ekstensi BDownloader di Chrome atau Edge, Anda sendiri yang melew
 
 msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
 msgstr "Bekerja dengan ekstensi BDownloader untuk Chrome dan Edge: setelah Anda melewati pemeriksaan di halaman hoster, unduhan kembali ke BDownloader. Tautan juga bisa dikirim dari browser. Hanya mendengarkan di komputer ini."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Selesaikan di halaman, lalu klik tombol unduhnya: BDownloader mengambil alih unduhan."
