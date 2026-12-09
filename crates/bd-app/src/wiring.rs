@@ -946,13 +946,16 @@ pub fn job_action(app: &mut App, ui: &AppWindow, job: &JobSnapshot, action: &str
             }
         }
         "open-folder" => {
-            // The finished file, else the partial file, else the folder.
+            // The finished file, else the partial file (a torrent writes
+            // under its own name), else the folder.
             let part = job.dest_dir.join(format!("{}.part", job.name));
+            let named = job.dest_dir.join(&job.name);
             let target = job
                 .path
                 .clone()
                 .filter(|p| p.exists())
                 .or_else(|| part.exists().then_some(part))
+                .or_else(|| (!job.name.is_empty() && named.exists()).then_some(named))
                 .unwrap_or_else(|| job.dest_dir.clone());
             platform::reveal(&target);
         }

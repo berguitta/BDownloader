@@ -19,6 +19,11 @@ pub trait TaskControl: Send + Sync {
     fn torrent_detail(&self) -> Option<crate::torrent::TorrentDetail> {
         None
     }
+    /// Text in the name of every file the job writes, when the names are
+    /// not known in advance (yt-dlp: "[video id]"). Used to clean up.
+    fn file_marker(&self) -> Option<String> {
+        None
+    }
 }
 
 impl TaskControl for DownloadControl {
@@ -92,6 +97,11 @@ impl ControlSlot {
     /// Live swarm details of a torrent job (pieces, peers), on demand.
     pub fn torrent_detail(&self) -> Option<crate::torrent::TorrentDetail> {
         self.control.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|c| c.torrent_detail())
+    }
+
+    /// See [`TaskControl::file_marker`].
+    pub fn file_marker(&self) -> Option<String> {
+        self.control.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|c| c.file_marker())
     }
 
     pub fn is_cancelled(&self) -> bool {

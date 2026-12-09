@@ -138,6 +138,9 @@ pub struct JobRecord {
     pub downloaded: u64,
     #[serde(default)]
     pub path: Option<PathBuf>,
+    /// See [`crate::task::TaskControl::file_marker`].
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub marker: Option<String>,
 }
 
 /// Something the application may want to react to.
@@ -159,6 +162,12 @@ pub enum ManagerEvent {
         dir: PathBuf,
         files: Vec<PathBuf>,
         password: Option<String>,
+    },
+    /// "Delete with files" or a reset could not delete some files (open in
+    /// another program, no permission).
+    DeleteFailed {
+        name: String,
+        error: String,
     },
 }
 
@@ -195,6 +204,8 @@ struct Job {
     resumed: bool,
     /// Start even when all parallel slots are taken.
     force: bool,
+    /// See [`crate::task::TaskControl::file_marker`].
+    marker: Option<String>,
 }
 
 impl Job {
@@ -216,6 +227,7 @@ impl Job {
             path: None,
             resumed: false,
             force: false,
+            marker: None,
         }
     }
 
@@ -224,6 +236,28 @@ impl Job {
             .clone()
             .or_else(|| bd_net::file_name_from_url(&self.spec.url))
             .unwrap_or_else(|| self.spec.url.to_string())
+    }
+
+    /// Everything on disk that belongs to the job.
+    fn files(&self) -> JobFiles {
+        JobFiles {
+            dir: self.spec.dest_dir.clone(),
+            torrent: (self.spec.kind == JobKind::Torrent).then(|| self.spec.url.clone()),
+            name: self.name.clone(),
+            path: self.path.clone(),
+            marker: self.marker.clone(),
+            // Saved in a sub-folder named after its package.
+            package_folder: self.spec.package.as_deref().is_some_and(|p| {
+                self.spec.dest_dir.file_name().is_some_and(|n| n == crate::grabber::subfolder_name(p).as_str())
+            }),
+        }
+    }
+
+    /// Takes the latest marker from the running task, if any.
+    fn note_marker(&mut self) {
+        if let Some(marker) = self.slot.as_ref().and_then(|s| s.file_marker()) {
+            self.marker = Some(marker);
+        }
     }
 }
 
@@ -393,20 +427,33 @@ impl DownloadManager {
             inner.revision += 1;
             inner.jobs.remove(pos)
         };
+        let mut removed = removed;
+        removed.note_marker();
         if let Some(slot) = &removed.slot {
             slot.cancel();
         }
-        if delete_files {
-            let name = removed.name.clone();
-            let dir = removed.spec.dest_dir.clone();
-            let path = removed.path.clone();
-            let waiter = removed.waiter;
+        let (torrent, events) = {
+            let inner = self.lock();
+            (inner.torrent.clone(), inner.events.clone())
+        };
+        if delete_files || removed.spec.kind == JobKind::Torrent {
+            let files = removed.files();
+            let name = removed.display_name();
+            let waiter = removed.waiter.take();
             self.runtime.spawn(async move {
                 // Let the cancelled task release its file handles first.
                 if let Some(waiter) = waiter {
                     let _ = tokio::time::timeout(Duration::from_secs(5), waiter).await;
                 }
-                delete_job_files(&dir, name.as_deref(), path.as_deref()).await;
+                if delete_files {
+                    if let Err(error) = delete_job_files(torrent.as_deref(), files).await {
+                        let _ = events.send(ManagerEvent::DeleteFailed { name, error });
+                    }
+                } else if let (Some(backend), Some(url)) = (torrent, files.torrent) {
+                    // Out of the list, out of the session too: a paused
+                    // torrent kept its files open. The files stay.
+                    backend.forget(&url, false).await;
+                }
             });
         }
         self.schedule();
@@ -424,6 +471,7 @@ impl DownloadManager {
         let mut inner = self.lock();
         let now = Instant::now();
         for job in inner.jobs.iter_mut() {
+            job.note_marker();
             let Some(p) = job.slot.as_ref().and_then(|s| s.progress()) else { continue };
             job.name = p.file_name.clone().or(job.name.take());
             job.total = p.total;
@@ -482,6 +530,7 @@ impl DownloadManager {
                 total: j.total,
                 downloaded: j.downloaded,
                 path: j.path.clone(),
+                marker: j.marker.clone(),
             })
             .collect()
     }
@@ -504,6 +553,7 @@ impl DownloadManager {
                 job.total = record.total;
                 job.downloaded = record.downloaded;
                 job.path = record.path;
+                job.marker = record.marker;
                 if let Some(package) = &job.spec.package {
                     if job.state == JobState::Finished {
                         // Do not report old packages again.
@@ -654,35 +704,51 @@ impl DownloadManager {
         .unwrap_or_else(|| Err("unknown download".to_owned()))
     }
 
-    /// Stops a job and throws its partial data away. With `start`, it starts
-    /// again from zero; otherwise it stays paused.
+    /// Stops a job and throws its data away, a finished file included. With
+    /// `start`, it starts again from zero; otherwise it stays paused.
     pub fn reset(&self, id: JobId, start: bool) {
         let cleanup = self.with_job(id, |j| {
+            j.note_marker();
             if let Some(slot) = j.slot.take() {
                 slot.cancel();
             }
             j.generation += 1;
-            let files = (j.spec.dest_dir.clone(), j.name.clone(), j.waiter.take());
-            j.state = if start { JobState::Queued } else { JobState::Paused };
+            // The folder stays: the job downloads into it again.
+            let files =
+                (JobFiles { package_folder: false, ..j.files() }, j.display_name(), j.waiter.take(), j.generation);
+            // Paused until the old files are gone: started earlier (when any
+            // other job ends), the new run would see its files deleted.
+            j.state = JobState::Paused;
             j.downloaded = 0;
             j.total = None;
             j.segments.clear();
             j.speed = 0.0;
             j.path = None;
+            j.marker = None;
             files
         });
-        if let Some((dir, name, waiter)) = cleanup {
-            let manager = self.clone();
-            self.runtime.spawn(async move {
-                if let Some(waiter) = waiter {
-                    let _ = tokio::time::timeout(Duration::from_secs(5), waiter).await;
-                }
-                delete_job_files(&dir, name.as_deref(), None).await;
-                if start {
-                    manager.schedule();
-                }
-            });
-        }
+        let Some((files, name, waiter, generation)) = cleanup else { return };
+        let (torrent, events) = {
+            let inner = self.lock();
+            (inner.torrent.clone(), inner.events.clone())
+        };
+        let manager = self.clone();
+        self.runtime.spawn(async move {
+            if let Some(waiter) = waiter {
+                let _ = tokio::time::timeout(Duration::from_secs(5), waiter).await;
+            }
+            if let Err(error) = delete_job_files(torrent.as_deref(), files).await {
+                let _ = events.send(ManagerEvent::DeleteFailed { name, error });
+            }
+            if start {
+                manager.with_job(id, |j| {
+                    if j.generation == generation && j.state == JobState::Paused {
+                        j.state = JobState::Queued;
+                    }
+                });
+                manager.schedule();
+            }
+        });
     }
 
     /// Starts queued jobs while there are free slots.
@@ -747,6 +813,7 @@ impl DownloadManager {
             let mut inner = self.lock();
             let inner = &mut *inner;
             let Some(job) = inner.jobs.iter_mut().find(|j| j.id == id && j.generation == generation) else { return };
+            job.note_marker();
             if let Some(p) = job.slot.take().and_then(|s| s.progress()) {
                 job.name = p.file_name.or(job.name.take());
                 job.total = p.total;
@@ -836,14 +903,90 @@ fn run_http(
     })
 }
 
-async fn delete_job_files(dir: &Path, name: Option<&str>, path: Option<&Path>) {
-    if let Some(path) = path {
-        let _ = tokio::fs::remove_file(path).await;
-    }
-    if let Some(name) = name {
-        for suffix in [".part", ".part.json"] {
-            let _ = tokio::fs::remove_file(dir.join(format!("{name}{suffix}"))).await;
+/// What a job may have on disk.
+#[derive(Clone, Debug, Default)]
+struct JobFiles {
+    dir: PathBuf,
+    /// Link of a torrent job, to take it out of the librqbit session.
+    torrent: Option<Url>,
+    name: Option<String>,
+    /// The finished file, or a torrent's folder.
+    path: Option<PathBuf>,
+    marker: Option<String>,
+    /// The folder is the job's package sub-folder: deleted with the job's
+    /// files once it is empty.
+    package_folder: bool,
+}
+
+impl JobFiles {
+    /// Paths to delete, given the names found in the folder (used with a
+    /// marker). The data of a torrent still in the session is deleted by
+    /// librqbit instead.
+    fn targets(&self, names_in_dir: &[String]) -> Vec<PathBuf> {
+        let mut targets: Vec<PathBuf> = self.path.iter().cloned().collect();
+        if let Some(name) = self.name.as_deref().filter(|n| !n.is_empty()) {
+            if self.torrent.is_some() {
+                // No longer in the session (finished, or the app restarted
+                // since): its file or folder carries its name.
+                targets.push(self.dir.join(name));
+            } else {
+                targets.extend([".part", ".part.json"].iter().map(|s| self.dir.join(format!("{name}{s}"))));
+            }
         }
+        if let Some(marker) = self.marker.as_deref().filter(|m| !m.is_empty()) {
+            targets.extend(names_in_dir.iter().filter(|n| n.contains(marker)).map(|n| self.dir.join(n)));
+        }
+        let mut seen = HashSet::new();
+        targets.retain(|t| seen.insert(t.clone()));
+        targets
+    }
+}
+
+/// Deletes the files of a removed or reset job. Missing files are fine; the
+/// first other error is returned once everything was tried.
+async fn delete_job_files(torrent: Option<&crate::torrent::TorrentBackend>, files: JobFiles) -> Result<(), String> {
+    if let (Some(backend), Some(url)) = (torrent, &files.torrent) {
+        backend.forget(url, true).await;
+    }
+    let names = match &files.marker {
+        Some(_) => std::fs::read_dir(&files.dir)
+            .map(|r| r.filter_map(|e| e.ok()).map(|e| e.file_name().to_string_lossy().into_owned()).collect())
+            .unwrap_or_default(),
+        None => Vec::new(),
+    };
+    let mut first_error = None;
+    for target in files.targets(&names) {
+        if let Err(e) = remove_path(&target, &files.dir, files.torrent.is_some()).await {
+            tracing::warn!(error = %e, path = %target.display(), "could not delete");
+            first_error.get_or_insert(e);
+        }
+    }
+    if files.package_folder {
+        // Fails, as it should, while other files are left in it.
+        let _ = tokio::fs::remove_dir(&files.dir).await;
+    }
+    first_error.map_or(Ok(()), Err)
+}
+
+/// Deletes a file, or with `folders` a torrent's own folder: only one right
+/// inside the download folder, never that folder itself.
+async fn remove_path(path: &Path, dir: &Path, folders: bool) -> Result<(), String> {
+    let meta = match tokio::fs::symlink_metadata(path).await {
+        Ok(meta) => meta,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(e) => return Err(e.to_string()),
+    };
+    let result = if meta.is_dir() {
+        if !folders || path.parent() != Some(dir) {
+            return Ok(());
+        }
+        tokio::fs::remove_dir_all(path).await
+    } else {
+        tokio::fs::remove_file(path).await
+    };
+    match result {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.to_string()),
+        _ => Ok(()),
     }
 }
 
@@ -906,6 +1049,7 @@ mod tests {
                 name: Some("f.rar".into()),
                 total: Some(10),
                 downloaded: 4,
+                marker: None,
                 path: None,
             },
             JobRecord {
@@ -917,11 +1061,75 @@ mod tests {
                 name: None,
                 total: None,
                 downloaded: 0,
+                marker: Some("[x]".into()),
                 path: None,
             },
         ];
         let json = serde_json::to_string(&records).unwrap();
         let back: Vec<JobRecord> = serde_json::from_str(&json).unwrap();
         assert_eq!(back, records);
+    }
+
+    fn names(targets: Vec<PathBuf>) -> Vec<String> {
+        targets.iter().map(|t| t.file_name().unwrap().to_string_lossy().into_owned()).collect()
+    }
+
+    #[test]
+    fn http_files_are_the_file_and_its_resume_data() {
+        let files = JobFiles {
+            dir: PathBuf::from("C:/dl"),
+            name: Some("a.rar".into()),
+            path: Some(PathBuf::from("C:/dl/a.rar")),
+            ..JobFiles::default()
+        };
+        assert_eq!(names(files.targets(&[])), ["a.rar", "a.rar.part", "a.rar.part.json"]);
+    }
+
+    #[test]
+    fn video_files_are_found_by_their_id() {
+        let files = JobFiles {
+            dir: PathBuf::from("C:/dl"),
+            name: Some("Demo".into()),
+            marker: Some("[abc]".into()),
+            ..JobFiles::default()
+        };
+        let in_dir = ["Demo [abc].f137.mp4.part", "Demo [abc].f140.m4a", "Other [xyz].mp4", "Demo [abc].en.vtt"]
+            .map(String::from);
+        assert_eq!(
+            names(files.targets(&in_dir)),
+            ["Demo.part", "Demo.part.json", "Demo [abc].f137.mp4.part", "Demo [abc].f140.m4a", "Demo [abc].en.vtt"]
+        );
+    }
+
+    #[test]
+    fn torrent_files_are_its_folder_without_resume_data() {
+        let files = JobFiles {
+            dir: PathBuf::from("C:/dl"),
+            torrent: Some(Url::parse("magnet:?xt=urn:btih:abc").unwrap()),
+            name: Some("Album".into()),
+            path: Some(PathBuf::from("C:/dl/Album")),
+            ..JobFiles::default()
+        };
+        assert_eq!(files.targets(&[]), [PathBuf::from("C:/dl/Album")]);
+    }
+
+    #[tokio::test]
+    async fn only_a_torrent_folder_inside_the_download_folder_is_deleted() {
+        let dir = std::env::temp_dir().join(format!("bd-core-remove-path-{}", std::process::id()));
+        let folder = dir.join("Album");
+        std::fs::create_dir_all(folder.join("CD1")).unwrap();
+        std::fs::write(folder.join("CD1/01.flac"), b"x").unwrap();
+
+        // Not a torrent: folders are left alone.
+        remove_path(&folder, &dir, false).await.unwrap();
+        assert!(folder.exists());
+        // The download folder itself is never deleted.
+        remove_path(&dir, &dir, true).await.unwrap();
+        assert!(dir.exists());
+        remove_path(&folder, &dir, true).await.unwrap();
+        assert!(!folder.exists());
+        // Missing is fine.
+        remove_path(&dir.join("gone.bin"), &dir, false).await.unwrap();
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

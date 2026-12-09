@@ -1777,3 +1777,6 @@ msgstr "Spațiu"
 
 msgid "Type a command"
 msgstr "Tastați o comandă"
+
+msgid "Could not delete {}: {}"
+msgstr "Nu s-a putut șterge {}: {}"
