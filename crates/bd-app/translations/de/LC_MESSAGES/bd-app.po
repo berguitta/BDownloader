@@ -1775,6 +1775,30 @@ msgstr "Leertaste"
 msgid "Type a command"
 msgstr "Befehl eingeben"
 
+msgid "Audio only (M4A/AAC)"
+msgstr "Nur Audio (M4A/AAC)"
+
+msgid "Audio only (Opus)"
+msgstr "Nur Audio (Opus)"
+
+msgid "unsupported video link"
+msgstr "Videolink wird nicht unterstützt"
+
+msgid "empty playlist"
+msgstr "leere Playlist"
+
+msgid "Audio quality for conversions"
+msgstr "Audioqualität bei Umwandlungen"
+
+msgid "MP3, M4A and Opus. Needs ffmpeg."
+msgstr "MP3, M4A und Opus. Benötigt ffmpeg."
+
+msgid "Best (variable bitrate)"
+msgstr "Beste (variable Bitrate)"
+
+msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
+msgstr "Wird verwendet, wenn ein Video oder ein Titel als MP3, M4A oder Opus gespeichert wird. Umwandeln verbessert die Qualität nie: Eine Seite, die mit 128 kbit/s streamt, ergibt eine Datei, die wie 128 kbit/s klingt, egal was Sie wählen. Beste hält die Größe passend zur Quelle."
+
 msgid "Public IP address"
 msgstr "Öffentliche IP-Adresse"
 

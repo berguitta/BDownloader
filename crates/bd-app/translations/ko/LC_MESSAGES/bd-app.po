@@ -1772,6 +1772,30 @@ msgstr "Space"
 msgid "Type a command"
 msgstr "명령 입력"
 
+msgid "Audio only (M4A/AAC)"
+msgstr "오디오만 (M4A/AAC)"
+
+msgid "Audio only (Opus)"
+msgstr "오디오만 (Opus)"
+
+msgid "unsupported video link"
+msgstr "지원되지 않는 동영상 링크"
+
+msgid "empty playlist"
+msgstr "빈 재생목록"
+
+msgid "Audio quality for conversions"
+msgstr "변환 시 오디오 품질"
+
+msgid "MP3, M4A and Opus. Needs ffmpeg."
+msgstr "MP3, M4A, Opus. ffmpeg가 필요합니다."
+
+msgid "Best (variable bitrate)"
+msgstr "최고 (가변 비트레이트)"
+
+msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
+msgstr "동영상이나 트랙을 MP3, M4A, Opus로 저장할 때 사용됩니다. 변환해도 품질은 절대 좋아지지 않습니다. 128 kbit/s로 스트리밍하는 사이트에서는 무엇을 선택하든 128 kbit/s처럼 들리는 파일이 됩니다. 최고는 원본에 맞는 적당한 크기를 유지합니다."
+
 msgid "Public IP address"
 msgstr "공인 IP 주소"
 

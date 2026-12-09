@@ -9,6 +9,7 @@ agents: short sections, real file paths, and explicit rules.
 | [building.md](building.md) | Build, run, test, debug and take headless screenshots |
 | [adding-a-hoster.md](adding-a-hoster.md) | Add or fix a file hoster (free mode, premium API, folders) |
 | [adding-a-debrid-service.md](adding-a-debrid-service.md) | Add a debrid / multi-hoster service |
+| [video-and-audio.md](video-and-audio.md) | Understand how video, audio, playlists and podcasts are handled, or add a site |
 | [free-mode-and-captchas.md](free-mode-and-captchas.md) | Understand what can be automated, what cannot, and why |
 | [translations.md](translations.md) | Translate the interface or add a language |
 | [keyboard-shortcuts.md](keyboard-shortcuts.md) | Use the app from the keyboard, or add a shortcut or a palette command |

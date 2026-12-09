@@ -3,7 +3,9 @@
 //! packages with their mirrors, and only start once the user picked which
 //! files to download and where to save them. Magnet and .torrent links get
 //! their file list from the torrent's metadata, so the user sees what they
-//! will download.
+//! will download. Playlists, albums and channels of video and audio sites,
+//! and podcast feeds, become one package with an entry per video, track or
+//! episode.
 //!
 //! Checks run in the background with a global limit and a smaller limit per
 //! host, so a big paste does not hammer one hoster.
@@ -22,7 +24,7 @@ use crate::hosters::{hoster_of, HosterResolver, LinkCheck};
 use crate::manager::{JobKind, JobSpec};
 use crate::packages::{links_in_page, package_name};
 use crate::torrent::{TorrentBackend, TorrentFile, TorrentListing};
-use crate::video::{is_video_url, VideoBackend, VideoInfo};
+use crate::video::{is_video_url, ProbeError, VideoBackend, VideoInfo, VideoProbe};
 
 pub type GrabId = u64;
 
@@ -69,6 +71,8 @@ pub struct GrabbedLink {
     pub video_choice: usize,
     /// Files of a torrent, read from its metadata (empty until known).
     pub torrent_files: Vec<TorrentFile>,
+    /// Name to save under instead of the server's (podcast episode titles).
+    pub save_name: Option<String>,
 }
 
 impl GrabbedLink {
@@ -76,8 +80,10 @@ impl GrabbedLink {
         hoster_of(&self.url).map(str::to_owned).unwrap_or_else(|| self.url.host_str().unwrap_or_default().to_owned())
     }
 
+    /// A link of a video or audio site: a known domain, or a page yt-dlp
+    /// recognised.
     pub fn is_video(&self) -> bool {
-        is_video_url(&self.url)
+        self.video.is_some() || is_video_url(&self.url)
     }
 }
 
@@ -220,6 +226,7 @@ impl Grabber {
                     video: None,
                     video_choice: 0,
                     torrent_files: Vec::new(),
+                    save_name: None,
                 });
                 ids.push(id);
             }
@@ -304,14 +311,17 @@ impl Grabber {
 
         if is_video_url(&url) {
             let backend = self.video.lock().unwrap_or_else(|e| e.into_inner()).clone();
-            let update = match backend {
-                Some(backend) => match backend.info(&url).await {
-                    Ok(info) => Update::Video(info),
-                    Err(e) => Update::Offline(e),
+            match backend {
+                Some(backend) => match backend.probe(&url, false).await {
+                    Ok(probe) => self.apply_probe(id, probe),
+                    Err(ProbeError::Failed(e)) => self.apply(id, Update::Offline(e)),
+                    Err(ProbeError::Unsupported) => self.apply(id, Update::Offline("unsupported video link".into())),
                 },
-                None => Update::Offline("video link: turn on the video module and install yt-dlp in Settings".into()),
-            };
-            self.apply(id, update);
+                None => self.apply(
+                    id,
+                    Update::Offline("video link: turn on the video module and install yt-dlp in Settings".into()),
+                ),
+            }
             return;
         }
 
@@ -336,6 +346,13 @@ impl Grabber {
         match self.engine.probe(&url).await {
             Ok(remote) => {
                 let is_page = remote.content_type.as_deref().is_some_and(|t| t.starts_with("text/html"));
+                let maybe_feed = remote.content_type.as_deref().is_some_and(crate::podcast::is_feed_type);
+                if maybe_feed && self.podcast_feed(id, &remote.url).await {
+                    return;
+                }
+                if is_page && self.known_site(id, &url).await {
+                    return;
+                }
                 if is_page && self.page_scan.load(std::sync::atomic::Ordering::Relaxed) {
                     self.scan_page(id, &remote.url).await;
                 } else if is_page {
@@ -345,6 +362,10 @@ impl Grabber {
                 }
             }
             Err(e) => {
+                // Video sites often refuse plain clients too.
+                if self.known_site(id, &url).await {
+                    return;
+                }
                 // Some unknown hosters refuse plain clients: look at the page
                 // like a browser before calling the link offline.
                 let update = match crate::free::page_info(&url).await {
@@ -360,6 +381,48 @@ impl Grabber {
                 self.apply(id, update);
             }
         }
+    }
+
+    /// A page of a site yt-dlp knows (not in our list of domains): handled
+    /// as a video or a playlist. False when yt-dlp is missing or does not
+    /// know the site, so the caller goes on with the page.
+    async fn known_site(&self, id: GrabId, url: &Url) -> bool {
+        let Some(backend) = self.video.lock().unwrap_or_else(|e| e.into_inner()).clone() else { return false };
+        match backend.probe(url, true).await {
+            Ok(probe) => {
+                self.apply_probe(id, probe);
+                true
+            }
+            Err(ProbeError::Failed(e)) => {
+                self.apply(id, Update::Offline(e));
+                true
+            }
+            Err(ProbeError::Unsupported) => false,
+        }
+    }
+
+    fn apply_probe(&self, id: GrabId, probe: VideoProbe) {
+        match probe {
+            VideoProbe::Single(info) => self.apply(id, Update::Video(info)),
+            VideoProbe::Playlist { entries, .. } if entries.is_empty() => {
+                self.apply(id, Update::Offline("empty playlist".into()))
+            }
+            VideoProbe::Playlist { title, entries } => {
+                let items = entries.into_iter().map(|url| (url, None)).collect();
+                self.replace_with_named(id, items, &title);
+            }
+        }
+    }
+
+    /// A podcast feed: one package with its episodes. False when the answer
+    /// is not a feed after all.
+    async fn podcast_feed(&self, id: GrabId, url: &Url) -> bool {
+        let Ok(xml) = fetch_text(&self.engine, url).await else { return false };
+        let Some(feed) = crate::podcast::parse_feed(&xml) else { return false };
+        let package = feed.title.unwrap_or_else(|| url.host_str().unwrap_or("Podcast").to_owned());
+        let items = feed.episodes.into_iter().map(|e| (e.url, e.file_name)).collect();
+        self.replace_with_named(id, items, &package);
+        true
     }
 
     /// A web page: replace it by the file links it contains, as one package.
@@ -390,7 +453,13 @@ impl Grabber {
     /// Replaces a link (page, folder) by the links it stands for, grouped in
     /// one package.
     fn replace_with_pool(&self, id: GrabId, links: Vec<Url>, package: &str) {
+        self.replace_with_named(id, links.into_iter().map(|url| (url, None)).collect(), package);
+    }
+
+    /// Like [`Self::replace_with_pool`], with a file name for some links.
+    fn replace_with_named(&self, id: GrabId, items: Vec<(Url, Option<String>)>, package: &str) {
         let package = package.to_owned();
+        let links: Vec<Url> = items.iter().map(|(url, _)| url.clone()).collect();
         {
             let mut inner = self.lock();
             inner.links.retain(|l| l.id != id);
@@ -402,6 +471,10 @@ impl Grabber {
         let mut inner = self.lock();
         for link in inner.links.iter_mut().filter(|l| l.id >= before) {
             link.package = package.clone();
+            if let Some((_, Some(name))) = items.iter().find(|(url, _)| *url == link.url) {
+                link.name = name.clone();
+                link.save_name = Some(name.clone());
+            }
         }
         inner.revision += 1;
     }
@@ -412,7 +485,7 @@ impl Grabber {
         let keep_package = link.package != default_package(link);
         match update {
             Update::Online { name, size } => {
-                if let Some(name) = name {
+                if let Some(name) = name.filter(|_| link.save_name.is_none()) {
                     link.name = name;
                 }
                 link.size = size;
@@ -643,6 +716,7 @@ impl Grabber {
                 package: Some(link.package.clone()),
                 password: inner.passwords.iter().find(|(p, _)| p == &link.package).map(|(_, pw)| pw.clone()),
                 kind,
+                name: link.save_name.clone(),
                 ..JobSpec::http(link.url.clone(), dir)
             });
             taken.push(link.id);
@@ -761,6 +835,7 @@ mod tests {
             video: None,
             video_choice: 0,
             torrent_files: Vec::new(),
+            save_name: None,
         }
     }
 

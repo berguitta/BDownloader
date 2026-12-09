@@ -1778,6 +1778,30 @@ msgstr "Mezerník"
 msgid "Type a command"
 msgstr "Zadejte příkaz"
 
+msgid "Audio only (M4A/AAC)"
+msgstr "Pouze zvuk (M4A/AAC)"
+
+msgid "Audio only (Opus)"
+msgstr "Pouze zvuk (Opus)"
+
+msgid "unsupported video link"
+msgstr "nepodporovaný odkaz na video"
+
+msgid "empty playlist"
+msgstr "prázdný playlist"
+
+msgid "Audio quality for conversions"
+msgstr "Kvalita zvuku při převodu"
+
+msgid "MP3, M4A and Opus. Needs ffmpeg."
+msgstr "MP3, M4A a Opus. Vyžaduje ffmpeg."
+
+msgid "Best (variable bitrate)"
+msgstr "Nejlepší (proměnný datový tok)"
+
+msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
+msgstr "Používá se, když se video nebo skladba ukládá jako MP3, M4A nebo Opus. Převod nikdy nepřidá kvalitu: web, který vysílá ve 128 kbit/s, dá soubor, který zní jako 128 kbit/s, ať zvolíte cokoli. Nejlepší drží velikost přiměřenou zdroji."
+
 msgid "Public IP address"
 msgstr "Veřejná IP adresa"
 

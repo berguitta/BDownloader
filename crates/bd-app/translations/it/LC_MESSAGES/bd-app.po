@@ -1775,6 +1775,30 @@ msgstr "Spazio"
 msgid "Type a command"
 msgstr "Digita un comando"
 
+msgid "Audio only (M4A/AAC)"
+msgstr "Solo audio (M4A/AAC)"
+
+msgid "Audio only (Opus)"
+msgstr "Solo audio (Opus)"
+
+msgid "unsupported video link"
+msgstr "link video non supportato"
+
+msgid "empty playlist"
+msgstr "playlist vuota"
+
+msgid "Audio quality for conversions"
+msgstr "Qualità audio delle conversioni"
+
+msgid "MP3, M4A and Opus. Needs ffmpeg."
+msgstr "MP3, M4A e Opus. Richiede ffmpeg."
+
+msgid "Best (variable bitrate)"
+msgstr "Migliore (bitrate variabile)"
+
+msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
+msgstr "Usata quando un video o una traccia viene salvato in MP3, M4A o Opus. La conversione non aggiunge mai qualità: un sito che trasmette a 128 kbit/s dà un file che suona come 128 kbit/s, qualunque cosa scegli. Migliore mantiene una dimensione ragionevole per la sorgente."
+
 msgid "Public IP address"
 msgstr "Indirizzo IP pubblico"
 

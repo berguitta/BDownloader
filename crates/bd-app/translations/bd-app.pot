@@ -128,10 +128,19 @@ msgstr ""
 msgid "Audio only"
 msgstr ""
 
+msgid "Audio only (M4A/AAC)"
+msgstr ""
+
 msgid "Audio only (MP3)"
 msgstr ""
 
+msgid "Audio only (Opus)"
+msgstr ""
+
 msgid "Audio only (original, M4A/Opus)"
+msgstr ""
+
+msgid "Audio quality for conversions"
 msgstr ""
 
 msgid "Automatic extraction"
@@ -150,6 +159,9 @@ msgid "BDownloader runs as administrator, so FancyZones and other tools cannot m
 msgstr ""
 
 msgid "BDownloader {} is available"
+msgstr ""
+
+msgid "Best (variable bitrate)"
 msgstr ""
 
 msgid "Best available"
@@ -807,6 +819,9 @@ msgid "Low"
 msgstr ""
 
 msgid "Lowest"
+msgstr ""
+
+msgid "MP3, M4A and Opus. Needs ffmpeg."
 msgstr ""
 
 msgid "Mini mode"
@@ -1577,6 +1592,9 @@ msgstr ""
 msgid "Use the default folder"
 msgstr ""
 
+msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
+msgstr ""
+
 msgid "Used when the hoster or account allows it."
 msgstr ""
 
@@ -1709,6 +1727,9 @@ msgstr ""
 msgid "empty folder"
 msgstr ""
 
+msgid "empty playlist"
+msgstr ""
+
 msgid "file offline: {}"
 msgstr ""
 
@@ -1749,6 +1770,9 @@ msgid "s"
 msgstr ""
 
 msgid "times"
+msgstr ""
+
+msgid "unsupported video link"
 msgstr ""
 
 msgid "video link: turn on the video module and install yt-dlp in Settings"

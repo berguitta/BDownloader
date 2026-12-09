@@ -23,6 +23,7 @@ pub mod links;
 pub mod manager;
 pub mod modules;
 pub mod packages;
+pub mod podcast;
 pub mod publicip;
 pub mod reconnect;
 pub mod settings;

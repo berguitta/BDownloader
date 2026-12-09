@@ -14,7 +14,7 @@ use bd_core::hosters::{AccountCheck, CaptchaMode, HosterResolver, ResolverOption
 use bd_core::manager::{save_records, ManagerConfig, ManagerEvent};
 use bd_core::task::ControlSlot;
 use bd_core::tools::{self, Tool};
-use bd_core::video::{is_video_url, VideoBackend, VideoFormat, VideoOptions};
+use bd_core::video::{is_video_url, AudioQuality, VideoBackend, VideoFormat, VideoOptions};
 use bd_core::{DownloadManager, JobId, JobKind, JobSnapshot, JobSpec, JobState, ModuleRegistry, Settings};
 use slint::winit_030::WinitWindowAccessor;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
@@ -281,6 +281,7 @@ impl App {
                 .flag("subtitles", false)
                 .then(|| self.settings.text("subtitle-langs", "en, fr").to_owned()),
             embed_metadata: self.settings.flag("embed-metadata", true),
+            audio_quality: AudioQuality::from_setting(self.settings.text("audio-quality", "best")),
         };
         Some(VideoBackend { yt_dlp: tools::find(Tool::YtDlp)?, ffmpeg: tools::find(Tool::Ffmpeg), options })
     }
@@ -314,6 +315,8 @@ impl App {
             "720" => VideoFormat::MaxHeight { height: 720 },
             "audio" => VideoFormat::AudioBest,
             "mp3" => VideoFormat::AudioMp3,
+            "m4a" => VideoFormat::AudioM4a,
+            "opus" => VideoFormat::AudioOpus,
             _ => VideoFormat::Best,
         }
     }
@@ -1352,9 +1355,7 @@ impl App {
             JobState::Failed(e) => (short_error(e), 5),
         };
         let tag = match job.spec.kind {
-            JobKind::Video { ref format } if matches!(format, VideoFormat::AudioBest | VideoFormat::AudioMp3) => {
-                "AUDIO"
-            }
+            JobKind::Video { ref format } if format.is_audio() => "AUDIO",
             JobKind::Video { .. } => "VIDEO",
             JobKind::Torrent => "TORRENT",
             JobKind::Http => match bd_core::hosters::hoster_of(&job.url) {

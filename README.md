@@ -68,8 +68,13 @@ the ideas that made them great and drops the weight:
   it on or off, and the package can be renamed to change it. A web page link
   becomes a pool of the files it lists.
 - **Folder decrypters** for 1fichier, Gofile, Mediafire and Pixeldrain lists.
-- **Video sites** through yt-dlp (installed on demand): pick the quality, or
-  audio only (original or MP3 with ffmpeg).
+- **Video and audio sites** through yt-dlp (installed on demand): YouTube,
+  Vimeo, Dailymotion, Twitch, TikTok, SoundCloud, Bandcamp, Mixcloud and every
+  other site yt-dlp supports. Pick the quality, or audio only (original, or
+  MP3, M4A or Opus at the bitrate you choose, with ffmpeg). Playlists, albums
+  and channels become one package with a line per video or track.
+- **Podcasts**: paste a podcast's RSS feed and get one package with its
+  episodes, saved under their titles.
 - **BitTorrent and magnet links** next to the DDL queue, with a detail pane
   showing the piece map, speeds, seeds, peers, ratio and the fastest peers.
   In the link grabber, a magnet or `.torrent` link lists the files it will

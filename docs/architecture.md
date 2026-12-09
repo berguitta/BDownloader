@@ -58,7 +58,8 @@ Dependencies only point down: `bd-net` knows nothing about hosters,
 | `accounts.rs` | `SERVICES` table, account list (`accounts.toml`) and secrets in the Windows Credential Manager |
 | `decrypt.rs` | Folder / list links expanded into files |
 | `clicknload.rs` | Local Click'n'Load listener |
-| `video.rs`, `tools.rs` | yt-dlp and ffmpeg, installed on demand |
+| `video.rs`, `tools.rs` | yt-dlp and ffmpeg, installed on demand; format picker, playlists, audio conversions (see [video-and-audio.md](video-and-audio.md)) |
+| `podcast.rs` | Podcast RSS feeds read into episode links and titles |
 | `torrent.rs` | BitTorrent and magnets through librqbit |
 | `extract.rs` | ZIP, 7z and RAR extraction with password lists |
 | `checksum.rs` | CRC / MD5 / SHA verification |

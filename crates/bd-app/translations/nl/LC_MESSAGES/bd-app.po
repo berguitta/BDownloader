@@ -1775,6 +1775,30 @@ msgstr "Spatie"
 msgid "Type a command"
 msgstr "Typ een opdracht"
 
+msgid "Audio only (M4A/AAC)"
+msgstr "Alleen audio (M4A/AAC)"
+
+msgid "Audio only (Opus)"
+msgstr "Alleen audio (Opus)"
+
+msgid "unsupported video link"
+msgstr "videolink niet ondersteund"
+
+msgid "empty playlist"
+msgstr "lege afspeellijst"
+
+msgid "Audio quality for conversions"
+msgstr "Audiokwaliteit bij omzetten"
+
+msgid "MP3, M4A and Opus. Needs ffmpeg."
+msgstr "MP3, M4A en Opus. Vereist ffmpeg."
+
+msgid "Best (variable bitrate)"
+msgstr "Beste (variabele bitrate)"
+
+msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
+msgstr "Gebruikt wanneer een video of nummer als MP3, M4A of Opus wordt opgeslagen. Omzetten voegt nooit kwaliteit toe: een site die streamt op 128 kbit/s geeft een bestand dat klinkt als 128 kbit/s, wat u ook kiest. Beste houdt de grootte redelijk voor de bron."
+
 msgid "Public IP address"
 msgstr "Openbaar IP-adres"
 
