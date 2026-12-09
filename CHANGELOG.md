@@ -10,6 +10,23 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Added
 
+- Video and audio from every site yt-dlp supports, not only a fixed list:
+  a web page link is offered to yt-dlp (generic extractor off) before the
+  page scan, so Mixcloud, Arte, Kick, PeerTube and the 1,800 other supported
+  sites work from the link grabber. Mixcloud, Audiomack, Apple Podcasts, Kick,
+  Streamable, Arte, France.tv, TED, Niconico and VK are also recognised by
+  their domain.
+- Playlists, albums and channels (a YouTube playlist, a Bandcamp album, a
+  SoundCloud set…) become one package in the link grabber with a line per
+  video or track, up to 1,000 entries. A link to one video inside a playlist
+  still gives that video only.
+- Podcast feeds: an RSS feed link becomes one package with its episodes,
+  saved under the episode titles.
+- Audio only as M4A (AAC) or Opus, next to the original stream and MP3
+  (needs ffmpeg), in the link grabber and for automatic starts.
+- **Settings → Video → Audio quality for conversions**: best variable bitrate
+  (default) or 320, 256, 192 or 128 kbit/s for MP3, M4A and Opus.
+
 - Link grabber lists the files of a magnet or `.torrent` link before it is
   started: the torrent's metadata is fetched (from peers, for a magnet) and
   the link shows its real name, total size and a "N files" chip that opens
