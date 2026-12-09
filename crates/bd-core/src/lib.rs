@@ -22,6 +22,7 @@ pub mod links;
 pub mod manager;
 pub mod modules;
 pub mod packages;
+pub mod podcast;
 pub mod reconnect;
 pub mod settings;
 pub mod task;
