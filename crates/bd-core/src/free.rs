@@ -543,7 +543,19 @@ pub async fn xfilesharing(
     via: &str,
     captcha: Option<&CaptchaAsk>,
 ) -> FreeResult<Resolved> {
-    let client = session_client();
+    xfilesharing_with(&session_client(), url, slot, via, captcha).await
+}
+
+/// The XFileSharing flow with a given client: [`xfilesharing`] uses a fresh
+/// session, a premium account uses the session it logged in with
+/// ([`xfs_login`]), so the site skips the waits and the captchas.
+pub async fn xfilesharing_with(
+    client: &reqwest::Client,
+    url: &Url,
+    slot: &Arc<ControlSlot>,
+    via: &str,
+    captcha: Option<&CaptchaAsk>,
+) -> FreeResult<Resolved> {
     let mut get = client.get(url.clone());
     if url.host_str().is_some_and(|h| h.ends_with("datanodes.to")) {
         // Simple referer protection (same trick as JDownloader).
@@ -554,6 +566,10 @@ pub async fn xfilesharing(
         return Err(FreeError::Offline(format!("HTTP {}", response.status().as_u16())));
     }
     let page = response.url().clone();
+    if !is_html(&response) {
+        // Premium accounts set to direct downloads get the file at once.
+        return Ok(direct(page, via));
+    }
     let mut html = response.text().await.map_err(other)?;
     if looks_offline(&html) {
         return Err(FreeError::Offline("removed".into()));
@@ -708,6 +724,48 @@ pub async fn xfilesharing(
         tracing::debug!(step, hoster = via, "free mode step done");
     }
     Err(other(format!("{via}: no download link after the wait")))
+}
+
+fn is_html(response: &reqwest::Response) -> bool {
+    response
+        .headers()
+        .get(reqwest::header::CONTENT_TYPE)
+        .is_none_or(|v| v.to_str().unwrap_or_default().to_ascii_lowercase().starts_with("text/html"))
+}
+
+/// Logs in to an XFileSharing site with the user's own account, through the
+/// site's login form, and returns the logged-in session. A login form with a
+/// captcha is not filled in: the user is told to use another way.
+pub async fn xfs_login(site: &Url, login: &str, password: &str) -> FreeResult<reqwest::Client> {
+    let client = session_client();
+    let login_page = site.join("/login.html").map_err(other)?;
+    let (page, html) = get_text(&client, &login_page).await?;
+    let mut form = login_form(&html).ok_or_else(|| other("login page not recognised"))?;
+    if captcha_on(&form.html).is_some() {
+        return Err(other("the site asks for a captcha to log in"));
+    }
+    form.set("login", login);
+    form.set("password", password);
+    let action =
+        form.action.as_deref().filter(|a| !a.is_empty()).and_then(|a| page.join(a).ok()).unwrap_or(page.clone());
+    let response = client.post(action).header(REFERER, page.as_str()).form(&form.fields).send().await.map_err(net)?;
+    let html = response.text().await.map_err(other)?;
+    if !logged_in(&html) {
+        return Err(other("login refused: check the user name and password"));
+    }
+    Ok(client)
+}
+
+/// The login form of an XFileSharing site (`op=login`).
+fn login_form(html: &str) -> Option<Form> {
+    forms(html).into_iter().find(|f| f.field("op") == Some("login") || f.field("password").is_some())
+}
+
+/// Whether a page is shown to a logged-in user: a logout link, and no login
+/// form left.
+fn logged_in(html: &str) -> bool {
+    let lower = html.to_ascii_lowercase();
+    (lower.contains("op=logout") || lower.contains("/logout")) && login_form(html).is_none()
 }
 
 fn free_button_disabled(form_html: &str) -> bool {
@@ -1139,6 +1197,17 @@ mod tests {
         assert!(fuckingfast_link(&page, "<p>nothing</p>").is_none());
         assert!(is_browser_check(403, "<html><head><title>Just a moment...</title>"));
         assert!(!is_browser_check(200, "<title>Just a moment</title>"));
+    }
+
+    #[test]
+    fn recognises_xfs_login_pages() {
+        let login = r#"<form method="POST" action="/"><input type="hidden" name="op" value="login">
+            <input name="login"><input type="password" name="password"><button>Login</button></form>"#;
+        let form = login_form(login).unwrap();
+        assert_eq!(form.field("op"), Some("login"));
+        assert!(!logged_in(login));
+        assert!(logged_in(r#"<a href="/?op=my_account">My account</a> <a href="/logout">Logout</a>"#));
+        assert!(!logged_in("<p>Incorrect Login or Password</p>"));
     }
 
     #[test]

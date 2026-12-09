@@ -10,6 +10,12 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Added
 
+- 22 more premium accounts in **Settings → Hosters & accounts**: Keep2Share,
+  Tezfiles and Fileboom through their official API, and 19 XFileSharing
+  hosters (DDownload, Katfile, Uploady, Send.cm, Clicknupload, Hexupload,
+  DataNodes, Filespace, Filefox…) by logging in to the site with your own
+  account, so premium downloads skip waits and captchas. A site that asks for
+  a captcha at login is reported, not bypassed.
 - Status bar: the public IP address that download sites see, with the flag
   of its country, to check at a glance that a VPN is on. It is looked up
   every 5 minutes and as soon as the network changes (a VPN connecting, a new
@@ -130,6 +136,19 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Fixed
 
+- Hoster links were often not caught or were dropped from the link grabber.
+  Links written without `https://` (`rapidgator.net/file/…`,
+  `www.site.com/file.zip`), several links glued together without a space,
+  links separated by `|` or between `« »` quotes, and `&amp;` copied from a
+  page are now recognised. The page of a hoster BDownloader does not know is
+  no longer marked offline and unticked: it stays in the grabber as
+  "checked when downloading", and a debrid account is tried on it.
+- About 30 hosters supported by debrid services were added (Uloz.to,
+  Filer.net, File.al, Rapidrar, Upstore, Buzzheavier, Qiwi, Vikingfile…),
+  with many missing mirror domains of known ones (Clicknupload, Katfile,
+  Turbobit, Mixdrop, Easybytez…). Their free mode handles XFileSharing pages
+  and direct files, and hands other pages to the browser. Defunct Zippyshare
+  and Fastupload were removed.
 - Download menu, **Delete with files**: a finished torrent with several files
   kept its files, a video kept its partial files (yt-dlp names them after the
   video id), and a file that could not be deleted (open in another program)

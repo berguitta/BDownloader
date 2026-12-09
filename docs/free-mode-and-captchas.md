@@ -66,7 +66,7 @@ to answer the widget). Please do not open pull requests that reintroduce it.
 | Need | Answer |
 |---|---|
 | Zero interaction, any hoster | A **debrid account** (Real-Debrid, AllDebrid, Premiumize, Debrid-Link, TorBox, Offcloud, LinkSnappy, Mega-Debrid) |
-| Zero interaction, one hoster | That hoster's **premium account** (1fichier, Rapidgator APIs today) |
+| Zero interaction, one hoster | That hoster's **premium account** (1fichier, Rapidgator, Keep2Share family APIs; XFileSharing hosters by logging in) |
 | Free, no account | Hosters without interactive captchas are already automatic; for the others, one click in the browser per file |
 
 ## Ideas we are exploring (help welcome)

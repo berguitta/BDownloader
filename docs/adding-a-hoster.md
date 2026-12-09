@@ -29,6 +29,11 @@ bypass captchas, or defeat a site's anti-bot protection, are not accepted.**
    reCAPTCHA, hCaptcha): add it with `Free::Browser`. Users with a debrid or
    premium account still get full automation, and free users are handed the
    page in their browser.
+6. **You only know the site's domains** (a debrid service supports it, its free
+   flow is not written yet): add it with `Free::Auto`. Its links are caught,
+   checked and sent to debrid services; in free mode an XFileSharing page is
+   handled as one, a direct file is downloaded, anything else goes to the
+   browser.
 
 ## 1. Register the hoster
 
@@ -147,6 +152,12 @@ Wire it in `hosters.rs`:
   browser") and `debug` for steps. Never log secrets or full cookies.
 
 ## 3. Premium API
+
+An XFileSharing hoster needs no code: add a `Premium` service to `SERVICES`
+whose `name` is the hoster name in `HOSTERS`. The resolver logs in through the
+site form (`free::xfs_login`) and follows the download page in that session.
+
+For a site with an API:
 
 1. Add a `Service` to `SERVICES` in `accounts.rs` with `kind:
    ServiceKind::Premium`, the secret label ("API key", "Password") and a

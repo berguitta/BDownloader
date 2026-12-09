@@ -29,6 +29,11 @@ pub enum Free {
     FuckingFast,
     Pixeldrain,
     Dropbox,
+    /// No flow written for this site yet: an XFileSharing page is handled
+    /// as one, a direct file is downloaded, anything else is handed to the
+    /// browser. Listing the site still gets its links caught, checked and
+    /// sent to debrid services.
+    Auto,
     /// The site always asks for a captcha or uses encryption: the page is
     /// opened in the browser (or a debrid/premium account is used).
     Browser,
@@ -54,25 +59,52 @@ pub const HOSTERS: &[(&str, &[&str], Free)] = &[
         Free::OneFichier,
     ),
     ("Rapidgator", &["rapidgator.net", "rapidgator.asia", "rg.to"], Free::Browser),
-    ("Turbobit", &["turbobit.net", "turbobit.cc", "turbo.to", "turb.to", "turbobit.pw", "trbbt.net"], Free::Browser),
+    (
+        "Turbobit",
+        &[
+            "turbobit.net",
+            "turbobit.cc",
+            "turbo.to",
+            "turb.to",
+            "turbobit.pw",
+            "trbbt.net",
+            "turbobit.cloud",
+            "turbobit5.net",
+            "turbobita.net",
+            "turbobif.com",
+            "torbobit.net",
+            "trbt.cc",
+            "turb.cc",
+            "tbit.to",
+            "wayupload.com",
+        ],
+        Free::Browser,
+    ),
     ("Nitroflare", &["nitroflare.com", "nitro.download"], Free::Browser),
     ("Uploaded", &["uploaded.net", "uploaded.to", "ul.to"], Free::Browser),
-    ("Hitfile", &["hitfile.net", "hil.to"], Free::Browser),
+    ("Hitfile", &["hitfile.net", "hil.to", "hitf.cc", "hitf.to", "htfl.net"], Free::Browser),
     ("Mega", &["mega.nz", "mega.co.nz", "mega.io"], Free::Browser),
-    ("Uptobox", &["uptobox.com", "uptobox.eu", "uptostream.com"], Free::Browser),
+    (
+        "Uptobox",
+        &["uptobox.com", "uptobox.eu", "uptostream.com", "uptobox.fr", "uptostream.eu", "uptostream.fr"],
+        Free::Browser,
+    ),
     ("Fileboom", &["fileboom.me", "fboom.me"], Free::Browser),
-    ("Keep2Share", &["k2s.cc", "keep2share.cc", "keep2s.cc"], Free::Browser),
+    ("Keep2Share", &["k2s.cc", "keep2share.cc", "keep2s.cc", "k2share.cc"], Free::Browser),
     ("Tezfiles", &["tezfiles.com"], Free::Browser),
     ("Filefactory", &["filefactory.com"], Free::Browser),
     ("Wupfile", &["wupfile.com"], Free::XFileSharing),
     ("DataNodes", &["datanodes.to"], Free::XFileSharing),
     ("Filekeeper", &["filekeeper.net"], Free::XFileSharing),
-    ("Fastupload", &["fastupload.io"], Free::XFileSharing),
     ("Nelion", &["nelion.me"], Free::XFileSharing),
     ("DDownload", &["ddownload.com", "ddl.to"], Free::XFileSharing),
-    ("Katfile", &["katfile.com", "katfile.cloud"], Free::XFileSharing),
+    (
+        "Katfile",
+        &["katfile.com", "katfile.cloud", "katfile.co", "katfile.online", "katfile.space", "katfile.vip", "katfile.ws"],
+        Free::XFileSharing,
+    ),
     ("Uploady", &["uploady.io", "uploady.to"], Free::XFileSharing),
-    ("Dailyuploads", &["dailyuploads.net", "dailyupload.io", "dailyuploads.io"], Free::XFileSharing),
+    ("Dailyuploads", &["dailyuploads.net", "dailyupload.io", "dailyuploads.io", "dailyuploads.im"], Free::XFileSharing),
     ("Hexupload", &["hexupload.net", "hexload.com"], Free::XFileSharing),
     ("Uploadrar", &["uploadrar.com", "uploadrar.net"], Free::XFileSharing),
     ("Usersdrive", &["usersdrive.com"], Free::XFileSharing),
@@ -80,21 +112,41 @@ pub const HOSTERS: &[(&str, &[&str], Free)] = &[
     ("Drop.download", &["drop.download"], Free::XFileSharing),
     (
         "Clicknupload",
-        &["clicknupload.click", "clicknupload.to", "clicknupload.org", "clickndownload.click"],
+        &[
+            "clicknupload.click",
+            "clicknupload.to",
+            "clicknupload.org",
+            "clicknupload.cc",
+            "clicknupload.co",
+            "clicknupload.com",
+            "clicknupload.download",
+            "clicknupload.link",
+            "clicknupload.me",
+            "clicknupload.one",
+            "clicknupload.online",
+            "clicknupload.space",
+            "clicknupload.xyz",
+            "clickndownload.click",
+            "clickndownload.link",
+            "clickndownload.name",
+            "clickndownload.org",
+            "clickndownload.space",
+            "clickndownload.xyz",
+        ],
         Free::XFileSharing,
     ),
-    ("Filerio", &["filerio.in"], Free::XFileSharing),
-    ("Send.cm", &["send.cm", "send.now"], Free::XFileSharing),
+    ("Filerio", &["filerio.in", "filerio.com"], Free::XFileSharing),
+    ("Send.cm", &["send.cm", "send.now", "tusfiles.com", "tusfiles.net"], Free::XFileSharing),
     ("File-upload", &["file-upload.org", "file-upload.com"], Free::XFileSharing),
     ("Upload-4ever", &["upload-4ever.com"], Free::XFileSharing),
-    ("Worldbytez", &["worldbytez.com"], Free::XFileSharing),
+    ("Worldbytez", &["worldbytez.com", "worldbytez.net", "worldbytez.xyz"], Free::XFileSharing),
     ("Frdl", &["frdl.io", "frdl.to"], Free::XFileSharing),
     ("Uploadev", &["uploadev.org"], Free::XFileSharing),
     ("Filespace", &["filespace.com"], Free::XFileSharing),
     ("Rapidcloud", &["rapidcloud.cc"], Free::XFileSharing),
     ("Up-load", &["up-load.io"], Free::XFileSharing),
     ("Userload", &["userload.co"], Free::XFileSharing),
-    ("Vidoza", &["vidoza.net"], Free::XFileSharing),
+    ("Vidoza", &["vidoza.net", "vidoza.co", "vidoza.org"], Free::XFileSharing),
     ("Filefox", &["filefox.cc"], Free::XFileSharing),
     ("Isra.cloud", &["isra.cloud"], Free::XFileSharing),
     ("Fikper", &["fikper.com"], Free::Browser),
@@ -111,18 +163,57 @@ pub const HOSTERS: &[(&str, &[&str], Free)] = &[
     ("Icedrive", &["icedrive.net"], Free::Browser),
     ("Terabox", &["terabox.com", "1024terabox.com", "teraboxapp.com"], Free::Browser),
     ("Sendspace", &["sendspace.com"], Free::Browser),
-    ("Zippyshare", &["zippyshare.com"], Free::Browser),
-    ("Depositfiles", &["depositfiles.com", "dfiles.eu"], Free::Browser),
-    ("Easybytez", &["easybytez.com"], Free::Browser),
-    ("Mixdrop", &["mixdrop.co", "mixdrop.ag"], Free::Browser),
-    ("Streamtape", &["streamtape.com"], Free::Browser),
+    ("Depositfiles", &["depositfiles.com", "dfiles.eu", "depositfiles.org", "dfiles.ru"], Free::Browser),
+    ("Easybytez", &["easybytez.com", "easybytez.eu", "easybytez.me"], Free::Browser),
+    (
+        "Mixdrop",
+        &["mixdrop.co", "mixdrop.ag", "mixdrop.to", "mixdrop.sx", "mixdrop.club", "mixdrop.cfd"],
+        Free::Browser,
+    ),
+    (
+        "Streamtape",
+        &["streamtape.com", "streamtape.to", "watchadsontape.com", "adblockeronstreamtape.com"],
+        Free::Browser,
+    ),
     ("Doodstream", &["dood.la", "doodstream.com", "dood.wf"], Free::Browser),
-    ("Filestore", &["filestore.to"], Free::Browser),
+    ("Filestore", &["filestore.to", "filestore.me"], Free::Browser),
     ("Uploadgig", &["uploadgig.com"], Free::Browser),
     ("Alfafile", &["alfafile.net"], Free::Browser),
     ("Ex-load", &["ex-load.com"], Free::Browser),
     ("Prefiles", &["prefiles.com"], Free::Browser),
     ("Darkibox", &["darkibox.com"], Free::Browser),
+    // Free flow not written yet: handled by [`Free::Auto`].
+    ("Filer.net", &["filer.net"], Free::Auto),
+    ("Uloz.to", &["uloz.to", "ulozto.cz", "ulozto.net", "ulozto.sk"], Free::Auto),
+    ("File.al", &["file.al"], Free::Auto),
+    ("Rapidrar", &["rapidrar.com"], Free::Auto),
+    ("Upstore", &["upstore.net"], Free::Auto),
+    ("Filenext", &["filenext.com"], Free::Auto),
+    ("Hotlink.cc", &["hotlink.cc"], Free::Auto),
+    ("Uploadboy", &["uploadboy.com", "uploadboy.me"], Free::Auto),
+    ("Rockfile", &["rockfile.co", "rockfile.eu"], Free::Auto),
+    ("Takefile", &["takefile.link"], Free::Auto),
+    ("Wipfiles", &["wipfiles.net"], Free::Auto),
+    ("Xubster", &["xubster.com"], Free::Auto),
+    ("Ubiqfile", &["ubiqfile.com"], Free::Auto),
+    ("Daofile", &["daofile.com"], Free::Auto),
+    ("Fireget", &["fireget.com"], Free::Auto),
+    ("Wdupload", &["wdupload.com"], Free::Auto),
+    ("Uploadbox", &["uploadbox.io"], Free::Auto),
+    ("Solidfiles", &["solidfiles.com"], Free::Auto),
+    ("Simfileshare", &["simfileshare.net"], Free::Auto),
+    ("Gigapeta", &["gigapeta.com"], Free::Auto),
+    ("4shared", &["4shared.com"], Free::Auto),
+    ("Fshare", &["fshare.vn"], Free::Auto),
+    ("Free.fr", &["dl.free.fr"], Free::Auto),
+    ("Voe", &["voe.sx"], Free::Auto),
+    ("Mp4upload", &["mp4upload.com"], Free::Auto),
+    ("Upstream", &["upstream.to"], Free::Auto),
+    ("Buzzheavier", &["buzzheavier.com"], Free::Auto),
+    ("Qiwi", &["qiwi.gg"], Free::Auto),
+    ("Vikingfile", &["vikingfile.com"], Free::Auto),
+    ("1cloudfile", &["1cloudfile.com"], Free::Auto),
+    ("Akirabox", &["akirabox.com", "akirabox.to"], Free::Auto),
 ];
 
 fn entry_of(url: &Url) -> Option<&'static (&'static str, &'static [&'static str], Free)> {
@@ -179,6 +270,11 @@ async fn free_flow(
         Free::Krakenfiles => free::krakenfiles(url).await,
         Free::FuckingFast => free::fuckingfast(url).await,
         Free::Pixeldrain | Free::Dropbox => Err(FreeError::Other("this link is not a file link".into())),
+        Free::Auto => match free::sniff(url).await {
+            free::Sniff::Xfs => free::xfilesharing(url, slot, &format!("{hoster} (free)"), ask).await,
+            free::Sniff::File => Ok(Resolved { via: format!("{hoster} (free)"), ..Resolved::direct(url.clone()) }),
+            free::Sniff::Page | free::Sniff::Unknown => Err(FreeError::Captcha(url.clone())),
+        },
         Free::Browser => Err(FreeError::Captcha(url.clone())),
     }
 }
@@ -379,7 +475,13 @@ impl HosterResolver {
                         .await
                         .map_err(|e| format!("{name}: {e}"))
                 }
-                free::Sniff::Page => Err("this link is a web page, not a file".to_owned()),
+                // A hoster missing from `HOSTERS`: debrid services know far
+                // more hosters than this table, so let them try it.
+                free::Sniff::Page => match self.try_debrid(url, &slot).await {
+                    Ok(Some(resolved)) => Ok(resolved),
+                    Ok(None) => Err("this link is a web page, not a file".to_owned()),
+                    Err(e) => Err(e),
+                },
                 _ => Ok(Resolved::direct(url.clone())),
             };
         };
@@ -396,7 +498,7 @@ impl HosterResolver {
                 Err(e) => errors.push(e),
             }
         }
-        match self.try_premium(hoster, url).await {
+        match self.try_premium(hoster, free_mode, url, &slot).await {
             Ok(Some(resolved)) => return Ok(resolved),
             Ok(None) => {}
             Err(e) => errors.push(e),
@@ -440,7 +542,13 @@ impl HosterResolver {
         Err(errors.pop().unwrap_or_else(|| format!("{hoster}: add a premium or debrid account, or turn on free mode")))
     }
 
-    async fn try_premium(&self, hoster: &str, url: &Url) -> Result<Option<Resolved>, String> {
+    async fn try_premium(
+        &self,
+        hoster: &str,
+        free_mode: Free,
+        url: &Url,
+        slot: &Arc<ControlSlot>,
+    ) -> Result<Option<Resolved>, String> {
         match hoster {
             "1fichier" => match self.account_for("1fichier") {
                 Some((_, key)) => self.onefichier(url, &key).await.map(Some),
@@ -450,6 +558,19 @@ impl HosterResolver {
                 Some((account, password)) => self.rapidgator(url, &account.username, &password).await.map(Some),
                 None => Ok(None),
             },
+            "Keep2Share" | "Tezfiles" | "Fileboom" => match self.account_for(&hoster.to_ascii_lowercase()) {
+                Some((account, password)) => self.keep2share(hoster, url, &account.username, &password).await.map(Some),
+                None => Ok(None),
+            },
+            _ if free_mode == Free::XFileSharing => {
+                let Some((account, password)) = premium_service_of(hoster).and_then(|s| self.account_for(s.id)) else {
+                    return Ok(None);
+                };
+                slot.set_status(Some(&format!("{hoster}…")));
+                let result = self.xfs_premium(hoster, url, &account.username, &password, slot).await;
+                slot.set_status(None);
+                result.map(Some)
+            }
             _ => Ok(None),
         }
     }
@@ -741,6 +862,69 @@ impl HosterResolver {
         Self::resolved(link, None, "Rapidgator premium")
     }
 
+    /// Keep2Share, Tezfiles and Fileboom share one official API:
+    /// <https://keep2share.github.io/api/>
+    async fn keep2share(&self, hoster: &str, url: &Url, login: &str, password: &str) -> Result<Resolved, String> {
+        let file_id = k2s_file_id(url).ok_or_else(|| format!("this is not a {hoster} file link"))?;
+        let api = k2s_api(hoster);
+        let key = format!("{}:{login}", hoster.to_ascii_lowercase());
+        let token = self.keep2share_token(hoster, login, password).await?;
+        let body = self
+            .json(
+                self.client
+                    .post(format!("{api}/getUrl"))
+                    .json(&serde_json::json!({ "auth_token": token, "file_id": file_id })),
+            )
+            .await?;
+        let Some(link) = body["url"].as_str().filter(|_| body["status"] == "success") else {
+            // The session may have expired: log in again next time.
+            self.tokens.lock().unwrap_or_else(|e| e.into_inner()).remove(&key);
+            return Err(api_error(&body, "message"));
+        };
+        Self::resolved(link, None, &format!("{hoster} premium"))
+    }
+
+    async fn keep2share_token(&self, hoster: &str, login: &str, password: &str) -> Result<String, String> {
+        let key = format!("{}:{login}", hoster.to_ascii_lowercase());
+        if let Some(token) = self.tokens.lock().unwrap_or_else(|e| e.into_inner()).get(&key).cloned() {
+            return Ok(token);
+        }
+        let body = self
+            .json(
+                self.client
+                    .post(format!("{}/login", k2s_api(hoster)))
+                    .json(&serde_json::json!({ "username": login, "password": password })),
+            )
+            .await?;
+        if body["errorCode"] == 33 {
+            return Err(format!("{hoster} asks for a captcha to log in: log in once on the site, then try again"));
+        }
+        let token = body["auth_token"].as_str().ok_or_else(|| api_error(&body, "message"))?.to_owned();
+        self.tokens.lock().unwrap_or_else(|e| e.into_inner()).insert(key, token.clone());
+        Ok(token)
+    }
+
+    /// XFileSharing sites have no common premium API: log in through the
+    /// site's form with the user's own account, then follow the download
+    /// page in that session, which a premium account gets without waits or
+    /// captchas.
+    async fn xfs_premium(
+        &self,
+        hoster: &str,
+        url: &Url,
+        login: &str,
+        password: &str,
+        slot: &Arc<ControlSlot>,
+    ) -> Result<Resolved, String> {
+        let site = Url::parse(&format!("{}://{}/", url.scheme(), url.host_str().unwrap_or_default()))
+            .map_err(|e| e.to_string())?;
+        let via = format!("{hoster} premium");
+        let session = free::xfs_login(&site, login, password).await.map_err(|e| format!("{hoster}: {e}"))?;
+        // No captcha dialog here: a premium download that still asks for
+        // one falls back to the next route.
+        free::xfilesharing_with(&session, url, slot, &via, None).await.map_err(|e| format!("{hoster}: {e}"))
+    }
+
     /// Link grabber check: the hoster's own check first; when it cannot tell,
     /// the link-check API of a configured debrid service.
     pub async fn check_link(&self, url: &Url) -> LinkCheck {
@@ -879,10 +1063,65 @@ impl HosterResolver {
                 let premium = user["is_premium"].as_bool().unwrap_or(false);
                 Ok(AccountCheck { premium, summary: summary(Some(username), premium, None) })
             }
+            "keep2share" | "tezfiles" | "fileboom" => {
+                let hoster = service(service_id).map_or("Keep2Share", |s| s.name);
+                self.tokens.lock().unwrap_or_else(|e| e.into_inner()).remove(&format!("{service_id}:{username}"));
+                let token = self.keep2share_token(hoster, username, secret).await?;
+                let body = self
+                    .json(
+                        self.client
+                            .post(format!("{}/accountInfo", k2s_api(hoster)))
+                            .json(&serde_json::json!({ "auth_token": token })),
+                    )
+                    .await?;
+                if body["status"] != "success" {
+                    return Err(api_error(&body, "message"));
+                }
+                let until = body["account_expires"].as_str().map(|d| d.get(..10).unwrap_or(d).to_owned());
+                let premium = until.is_some();
+                Ok(AccountCheck { premium, summary: summary(Some(username), premium, until) })
+            }
             "1fichier" | "offcloud" => checked_later(),
+            id if service(id)
+                .is_some_and(|s| s.kind == ServiceKind::Premium && premium_service_of(s.name).is_some()) =>
+            {
+                // XFileSharing site: the login is checked, the premium status
+                // is seen on the first download.
+                let name = service(id).map_or(id, |s| s.name);
+                let domain = HOSTERS.iter().find(|(n, _, _)| *n == name).map(|(_, d, _)| d[0]).unwrap_or_default();
+                let site = Url::parse(&format!("https://{domain}/")).map_err(|e| e.to_string())?;
+                free::xfs_login(&site, username, secret).await.map_err(|e| e.to_string())?;
+                checked_later()
+            }
             other => Err(format!("unknown service `{other}`")),
         }
     }
+}
+
+/// The premium account service of an XFileSharing hoster, matched by name.
+fn premium_service_of(hoster: &str) -> Option<&'static crate::accounts::Service> {
+    let xfs = HOSTERS.iter().any(|(name, _, free)| *name == hoster && *free == Free::XFileSharing);
+    SERVICES.iter().find(|s| xfs && s.kind == ServiceKind::Premium && s.name == hoster)
+}
+
+/// API base of the Keep2Share family.
+fn k2s_api(hoster: &str) -> &'static str {
+    match hoster {
+        "Tezfiles" => "https://tezfiles.com/api/v2",
+        "Fileboom" => "https://fboom.me/api/v2",
+        _ => "https://keep2share.cc/api/v2",
+    }
+}
+
+/// `https://k2s.cc/file/<id>/name.rar` → `<id>`.
+fn k2s_file_id(url: &Url) -> Option<String> {
+    let mut segments = url.path_segments()?;
+    while let Some(segment) = segments.next() {
+        if segment == "file" {
+            return segments.next().filter(|id| !id.is_empty()).map(str::to_owned);
+        }
+    }
+    None
 }
 
 fn summary(user: Option<&str>, premium: bool, until: Option<String>) -> String {
@@ -950,7 +1189,30 @@ mod tests {
         assert_eq!(hoster_of(&url("https://uploady.to/abc/file.zip")), Some("Uploady"));
         assert_eq!(hoster_of(&url("https://dailyuploads.net/abc")), Some("Dailyuploads"));
         assert_eq!(free_mode_of(&url("https://uploady.io/abc")), Some(Free::XFileSharing));
+        assert_eq!(hoster_of(&url("https://clicknupload.cc/abc")), Some("Clicknupload"));
+        assert_eq!(hoster_of(&url("https://tusfiles.com/abc")), Some("Send.cm"));
+        assert_eq!(hoster_of(&url("https://www.turbobit.cloud/download/free/abc")), Some("Turbobit"));
+        assert_eq!(free_mode_of(&url("https://uloz.to/file/abc/f-rar")), Some(Free::Auto));
         assert_eq!(hoster_of(&url("https://example.com/a.zip")), None);
+    }
+
+    #[test]
+    fn every_premium_service_has_a_route() {
+        for svc in SERVICES.iter().filter(|s| s.kind == ServiceKind::Premium) {
+            let api = matches!(svc.name, "1fichier" | "Rapidgator" | "Keep2Share" | "Tezfiles" | "Fileboom");
+            assert!(api || premium_service_of(svc.name).is_some(), "{} has no premium route", svc.name);
+            assert!(HOSTERS.iter().any(|(n, _, _)| *n == svc.name), "{} is not in HOSTERS", svc.name);
+        }
+        assert_eq!(premium_service_of("DDownload").map(|s| s.id), Some("ddownload"));
+        assert!(premium_service_of("Rapidgator").is_none());
+    }
+
+    #[test]
+    fn keep2share_file_ids() {
+        assert_eq!(k2s_file_id(&url("https://k2s.cc/file/a1b2c3/f.rar")).as_deref(), Some("a1b2c3"));
+        assert_eq!(k2s_file_id(&url("https://fboom.me/file/x9")).as_deref(), Some("x9"));
+        assert_eq!(k2s_file_id(&url("https://tezfiles.com/")), None);
+        assert_eq!(k2s_api("Tezfiles"), "https://tezfiles.com/api/v2");
     }
 
     #[test]

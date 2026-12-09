@@ -339,7 +339,7 @@ impl Grabber {
                 if is_page && self.page_scan.load(std::sync::atomic::Ordering::Relaxed) {
                     self.scan_page(id, &remote.url).await;
                 } else if is_page {
-                    self.apply(id, Update::Offline("web page, not a file (turn on Web page scan)".into()));
+                    self.apply(id, Update::Unknown("web page, not a file (turn on Web page scan)".into()));
                 } else {
                     self.apply(id, Update::Online { name: remote.file_name, size: remote.size });
                 }
@@ -379,7 +379,9 @@ impl Grabber {
         }
         let (title, links) = links_in_page(page, &html);
         if links.is_empty() {
-            return self.apply(id, Update::Offline("web page without file links".into()));
+            // Most likely the file page of a hoster missing from `HOSTERS`:
+            // keep it, a debrid service may know it when downloading.
+            return self.apply(id, Update::Unknown(crate::hosters::UNKNOWN_HOSTER.to_owned()));
         }
         let package = title.clone().unwrap_or_else(|| page.host_str().unwrap_or("Page").to_owned());
         self.replace_with_pool(id, links, &package);
