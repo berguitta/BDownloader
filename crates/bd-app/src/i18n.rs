@@ -87,6 +87,8 @@ pub const CORE_TEXTS: &[&str] = &[
     "TorBox is preparing the file…",
     "empty folder",
     "video link: turn on the video module and install yt-dlp in Settings",
+    "unsupported video link",
+    "empty playlist",
     "web page, not a file (turn on Web page scan)",
     "web page without file links",
     "file removed",
@@ -105,6 +107,8 @@ pub const CORE_TEXTS: &[&str] = &[
     "Best quality (video + audio)",
     "Audio only (original, M4A/Opus)",
     "Audio only (MP3)",
+    "Audio only (M4A/AAC)",
+    "Audio only (Opus)",
 ];
 
 /// Texts passed through [`t`] that stay the same in every language (formats,
@@ -121,6 +125,10 @@ pub const UNTRANSLATED: &[&str] = &[
     "Quad9 (9.9.9.9)",
     "Click'n'Load",
     "Debrid",
+    "320 kbit/s",
+    "256 kbit/s",
+    "192 kbit/s",
+    "128 kbit/s",
 ];
 
 static CURRENT: AtomicUsize = AtomicUsize::new(0);

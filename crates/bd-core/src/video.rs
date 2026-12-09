@@ -1,5 +1,12 @@
-//! Video sites through yt-dlp: list the available formats, then download the
-//! one the user picked (video with audio, a maximum height, or audio only).
+//! Video and audio sites through yt-dlp: list the available formats, then
+//! download the one the user picked (video with audio, a maximum height, or
+//! audio only, as is or converted to MP3, M4A or Opus).
+//!
+//! Well-known sites are recognised by their domain ([`is_video_url`]). Any
+//! other web page is offered to yt-dlp with its generic extractor turned off
+//! ([`VideoBackend::probe`] with `known_only`), so every site yt-dlp supports
+//! works without listing it here, and plain pages still go to the page scan.
+//! Playlists, albums and channels come back as their list of entries.
 
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
@@ -28,6 +35,10 @@ pub enum VideoFormat {
     AudioBest,
     /// Audio only converted to MP3 (needs ffmpeg).
     AudioMp3,
+    /// Audio only converted to M4A / AAC (needs ffmpeg).
+    AudioM4a,
+    /// Audio only converted to Opus (needs ffmpeg).
+    AudioOpus,
 }
 
 impl VideoFormat {
@@ -37,14 +48,31 @@ impl VideoFormat {
             VideoFormat::MaxHeight { height } => format!("{}p video + audio", height),
             VideoFormat::AudioBest => "Audio only (original, M4A/Opus)".to_owned(),
             VideoFormat::AudioMp3 => "Audio only (MP3)".to_owned(),
+            VideoFormat::AudioM4a => "Audio only (M4A/AAC)".to_owned(),
+            VideoFormat::AudioOpus => "Audio only (Opus)".to_owned(),
         }
     }
 
     pub fn needs_ffmpeg(&self) -> bool {
-        matches!(self, VideoFormat::AudioMp3)
+        self.codec().is_some()
     }
 
-    fn args(&self, ffmpeg: bool) -> Vec<String> {
+    /// Whether the result is a sound file, without video.
+    pub fn is_audio(&self) -> bool {
+        matches!(self, VideoFormat::AudioBest) || self.codec().is_some()
+    }
+
+    /// yt-dlp `--audio-format` of a conversion.
+    fn codec(&self) -> Option<&'static str> {
+        match self {
+            VideoFormat::AudioMp3 => Some("mp3"),
+            VideoFormat::AudioM4a => Some("m4a"),
+            VideoFormat::AudioOpus => Some("opus"),
+            _ => None,
+        }
+    }
+
+    fn args(&self, ffmpeg: bool, quality: AudioQuality) -> Vec<String> {
         let s = |v: &str| v.to_owned();
         match self {
             VideoFormat::Best if ffmpeg => vec![s("-f"), s("bv*+ba/b")],
@@ -54,9 +82,39 @@ impl VideoFormat {
             }
             VideoFormat::MaxHeight { height } => vec![s("-f"), format!("b[height<={height}]/b")],
             VideoFormat::AudioBest => vec![s("-f"), s("ba[ext=m4a]/ba")],
-            VideoFormat::AudioMp3 => {
-                vec![s("-f"), s("ba"), s("-x"), s("--audio-format"), s("mp3"), s("--audio-quality"), s("0")]
+            VideoFormat::AudioMp3 | VideoFormat::AudioM4a | VideoFormat::AudioOpus => {
+                let codec = self.codec().unwrap_or("mp3");
+                // Sites without a separate audio stream (some podcasts, clips)
+                // only have combined files: take the best one and drop the video.
+                vec![s("-f"), s("ba/b"), s("-x"), s("--audio-format"), s(codec), s("--audio-quality"), quality.arg()]
             }
+        }
+    }
+}
+
+/// Bitrate of audio conversions (MP3, M4A, Opus).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum AudioQuality {
+    /// Best variable bitrate.
+    #[default]
+    Best,
+    /// Constant bitrate in kbit/s.
+    Kbps(u32),
+}
+
+impl AudioQuality {
+    /// Reads the `audio-quality` setting value ("best", "320", "192"…).
+    pub fn from_setting(value: &str) -> Self {
+        match value.trim().parse::<u32>() {
+            Ok(kbps) if kbps > 0 => AudioQuality::Kbps(kbps),
+            _ => AudioQuality::Best,
+        }
+    }
+
+    fn arg(self) -> String {
+        match self {
+            AudioQuality::Best => "0".to_owned(),
+            AudioQuality::Kbps(kbps) => format!("{kbps}K"),
         }
     }
 }
@@ -90,6 +148,16 @@ const VIDEO_HOSTS: &[&str] = &[
     "tiktok.com",
     "soundcloud.com",
     "bandcamp.com",
+    "mixcloud.com",
+    "audiomack.com",
+    "podcasts.apple.com",
+    "kick.com",
+    "streamable.com",
+    "arte.tv",
+    "france.tv",
+    "ted.com",
+    "nicovideo.jp",
+    "vk.com",
     "x.com",
     "twitter.com",
     "instagram.com",
@@ -151,12 +219,9 @@ pub fn parse_info(json: &Value, ffmpeg: bool) -> VideoInfo {
             size: audio_size,
             available: true,
         });
-        choices.push(VideoChoice {
-            format: VideoFormat::AudioMp3,
-            label: VideoFormat::AudioMp3.label(),
-            size: audio_size,
-            available: ffmpeg,
-        });
+        for format in [VideoFormat::AudioMp3, VideoFormat::AudioM4a, VideoFormat::AudioOpus] {
+            choices.push(VideoChoice { label: format.label(), format, size: audio_size, available: ffmpeg });
+        }
     }
 
     VideoInfo {
@@ -165,6 +230,59 @@ pub fn parse_info(json: &Value, ffmpeg: bool) -> VideoInfo {
         duration: json["duration"].as_f64().map(|d| d as u64),
         choices,
     }
+}
+
+/// What yt-dlp found behind a link.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum VideoProbe {
+    /// One video or track, with its format picker.
+    Single(VideoInfo),
+    /// A playlist, album or channel: the links of its entries, in order.
+    Playlist { title: String, entries: Vec<Url> },
+}
+
+/// Why yt-dlp could not read a link.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ProbeError {
+    /// No yt-dlp extractor knows this site (only with `known_only`).
+    Unsupported,
+    /// yt-dlp knows the site but failed (private, removed, network…).
+    Failed(String),
+}
+
+/// Most entries taken from one playlist or channel.
+pub const MAX_PLAYLIST_ENTRIES: usize = 1000;
+
+/// Reads `yt-dlp -J --flat-playlist` output: one video, or a playlist.
+pub fn parse_probe(json: &Value, ffmpeg: bool) -> VideoProbe {
+    let kind = json["_type"].as_str().unwrap_or("video");
+    if kind != "playlist" && kind != "multi_video" {
+        return VideoProbe::Single(parse_info(json, ffmpeg));
+    }
+    let mut entries: Vec<Url> = Vec::new();
+    for entry in json["entries"].as_array().into_iter().flatten() {
+        // Flat entries carry their page in `url` (sometimes `webpage_url`);
+        // ids alone ("dQw4w9WgXcQ") are not links and are skipped.
+        let link = ["webpage_url", "url"]
+            .iter()
+            .filter_map(|key| entry[*key].as_str())
+            .find_map(|s| Url::parse(s).ok().filter(|u| matches!(u.scheme(), "http" | "https")));
+        if let Some(link) = link.filter(|l| !entries.contains(l)) {
+            entries.push(link);
+            if entries.len() >= MAX_PLAYLIST_ENTRIES {
+                break;
+            }
+        }
+    }
+    let title = json["title"]
+        .as_str()
+        .or_else(|| json["playlist_title"].as_str())
+        .or_else(|| json["uploader"].as_str())
+        .filter(|t| !t.trim().is_empty())
+        .unwrap_or("Playlist")
+        .trim()
+        .to_owned();
+    VideoProbe::Playlist { title, entries }
 }
 
 /// yt-dlp (and optionally ffmpeg) found on this machine.
@@ -184,11 +302,18 @@ pub struct VideoOptions {
     pub subtitles: Option<String>,
     /// Thumbnail and metadata embedded in the file (needs ffmpeg).
     pub embed_metadata: bool,
+    /// Bitrate of audio conversions.
+    pub audio_quality: AudioQuality,
 }
 
 impl Default for VideoOptions {
     fn default() -> Self {
-        VideoOptions { container: "mp4".to_owned(), subtitles: None, embed_metadata: true }
+        VideoOptions {
+            container: "mp4".to_owned(),
+            subtitles: None,
+            embed_metadata: true,
+            audio_quality: AudioQuality::Best,
+        }
     }
 }
 
@@ -204,19 +329,28 @@ fn command(program: &Path) -> Command {
 }
 
 impl VideoBackend {
-    pub async fn info(&self, url: &Url) -> Result<VideoInfo, String> {
-        let output = command(&self.yt_dlp)
-            .args(["-J", "--no-playlist", "--no-warnings", url.as_str()])
-            .output()
-            .await
-            .map_err(|e| format!("cannot run yt-dlp: {e}"))?;
+    /// Asks yt-dlp what is behind `url`. With `known_only`, the generic
+    /// extractor (which looks for any embedded video in any page) is off:
+    /// a site without a dedicated extractor gives [`ProbeError::Unsupported`].
+    ///
+    /// A link to a video inside a playlist gives the video; a link to the
+    /// playlist itself gives its entries.
+    pub async fn probe(&self, url: &Url, known_only: bool) -> Result<VideoProbe, ProbeError> {
+        let mut cmd = command(&self.yt_dlp);
+        cmd.env("PYTHONIOENCODING", "utf-8").args(["-J", "--flat-playlist", "--no-playlist", "--no-warnings"]);
+        if known_only {
+            cmd.args(["--ies", "default,-generic"]);
+        }
+        let output =
+            cmd.arg(url.as_str()).output().await.map_err(|e| ProbeError::Failed(format!("cannot run yt-dlp: {e}")))?;
         if !output.status.success() {
             let err = String::from_utf8_lossy(&output.stderr);
             let line = err.lines().rev().find(|l| l.contains("ERROR")).unwrap_or("yt-dlp failed");
-            return Err(line.trim_start_matches("ERROR: ").to_owned());
+            return Err(probe_error(line));
         }
-        let json: Value = serde_json::from_slice(&output.stdout).map_err(|e| format!("invalid yt-dlp output: {e}"))?;
-        Ok(parse_info(&json, self.ffmpeg.is_some()))
+        let json: Value = serde_json::from_slice(&output.stdout)
+            .map_err(|e| ProbeError::Failed(format!("invalid yt-dlp output: {e}")))?;
+        Ok(parse_probe(&json, self.ffmpeg.is_some()))
     }
 
     /// Downloads `url` in `format` into `dest_dir`. Progress goes to `slot`.
@@ -243,18 +377,19 @@ impl VideoBackend {
                 .args(["--print", "before_dl:BDID %(id)s"])
                 .args(["--print", "after_move:BDPATH %(filepath)s"])
                 .args(["-o", &dest_dir.join("%(title)s [%(id)s].%(ext)s").to_string_lossy()])
-                .args(format.args(backend.ffmpeg.is_some()));
+                .args(format.args(backend.ffmpeg.is_some(), backend.options.audio_quality));
             if let Some(ffmpeg) = &backend.ffmpeg {
                 cmd.arg("--ffmpeg-location").arg(ffmpeg);
-                let audio_only = matches!(format, VideoFormat::AudioBest | VideoFormat::AudioMp3);
-                if !audio_only {
+                if !format.is_audio() {
                     cmd.args(["--merge-output-format", &backend.options.container]);
                 }
                 if backend.options.embed_metadata {
                     cmd.args(["--embed-metadata", "--embed-thumbnail"]);
                 }
             }
-            if let Some(langs) = backend.options.subtitles.as_deref().filter(|l| !l.trim().is_empty()) {
+            // Subtitles make no sense next to a sound file.
+            let subtitles = backend.options.subtitles.as_deref().filter(|l| !l.trim().is_empty() && !format.is_audio());
+            if let Some(langs) = subtitles {
                 cmd.args(["--write-subs", "--sub-langs", &langs.replace(' ', "")]);
                 if backend.ffmpeg.is_some() {
                     cmd.arg("--embed-subs");
@@ -327,6 +462,17 @@ impl VideoBackend {
                 (false, _) => Err(RunError::Failed(error.unwrap_or_else(|| format!("yt-dlp exited with {status}")))),
             }
         })
+    }
+}
+
+/// Sorts a yt-dlp error line: unknown site, or a real failure.
+fn probe_error(line: &str) -> ProbeError {
+    // "No suitable extractor" with --ies default,-generic, "Unsupported URL"
+    // from the generic extractor.
+    if line.contains("No suitable extractor") || line.contains("Unsupported URL") {
+        ProbeError::Unsupported
+    } else {
+        ProbeError::Failed(line.trim().trim_start_matches("ERROR: ").to_owned())
     }
 }
 
@@ -431,11 +577,93 @@ mod tests {
                 VideoFormat::MaxHeight { height: 360 },
                 VideoFormat::AudioBest,
                 VideoFormat::AudioMp3,
+                VideoFormat::AudioM4a,
+                VideoFormat::AudioOpus,
             ]
         );
         assert_eq!(info.choices[1].size, Some(51_200));
         assert_eq!(info.choices[4].size, Some(1_200));
-        assert!(!info.choices[5].available, "MP3 needs ffmpeg");
+        assert!(info.choices[5..].iter().all(|c| !c.available), "conversions need ffmpeg");
+    }
+
+    #[test]
+    fn audio_only_sites_offer_no_video_heights() {
+        let json = serde_json::json!({
+            "title": "Track",
+            "formats": [{"format_id": "mp3-128", "vcodec": "none", "acodec": "mp3", "abr": 128.0, "filesize": 3_000}]
+        });
+        let info = parse_info(&json, true);
+        let formats: Vec<_> = info.choices.iter().map(|c| c.format.clone()).collect();
+        assert_eq!(formats[0], VideoFormat::Best);
+        assert!(formats[1..].iter().all(VideoFormat::is_audio));
+        assert!(info.choices.iter().all(|c| c.available));
+    }
+
+    #[test]
+    fn reads_playlists_as_their_entries() {
+        let json = serde_json::json!({
+            "_type": "playlist",
+            "title": "Album",
+            "entries": [
+                {"_type": "url", "url": "https://artist.bandcamp.com/track/one"},
+                {"_type": "url", "url": "https://www.youtube.com/watch?v=abc", "webpage_url": "https://www.youtube.com/watch?v=abc"},
+                {"_type": "url", "url": "abc123"},
+                {"_type": "url", "url": "https://artist.bandcamp.com/track/one"}
+            ]
+        });
+        let VideoProbe::Playlist { title, entries } = parse_probe(&json, true) else { panic!("not a playlist") };
+        assert_eq!(title, "Album");
+        let entries: Vec<_> = entries.iter().map(Url::as_str).collect();
+        assert_eq!(entries, ["https://artist.bandcamp.com/track/one", "https://www.youtube.com/watch?v=abc"]);
+
+        let single = serde_json::json!({"title": "Clip", "formats": []});
+        assert!(matches!(parse_probe(&single, false), VideoProbe::Single(_)));
+    }
+
+    #[test]
+    fn caps_long_channels() {
+        let entries: Vec<_> = (0..MAX_PLAYLIST_ENTRIES + 10)
+            .map(|i| serde_json::json!({"url": format!("https://www.youtube.com/watch?v={i}")}))
+            .collect();
+        let json = serde_json::json!({"_type": "playlist", "entries": entries});
+        let VideoProbe::Playlist { title, entries } = parse_probe(&json, true) else { panic!("not a playlist") };
+        assert_eq!(title, "Playlist");
+        assert_eq!(entries.len(), MAX_PLAYLIST_ENTRIES);
+    }
+
+    #[test]
+    fn tells_unknown_sites_from_failures() {
+        assert_eq!(probe_error("ERROR: Unsupported URL: https://example.com/"), ProbeError::Unsupported);
+        assert_eq!(
+            probe_error("ERROR: No suitable extractor found for URL https://example.com/"),
+            ProbeError::Unsupported
+        );
+        assert_eq!(
+            probe_error("ERROR: [vimeo] 123: This video is private"),
+            ProbeError::Failed("[vimeo] 123: This video is private".to_owned())
+        );
+    }
+
+    #[test]
+    fn converts_audio_at_the_chosen_bitrate() {
+        assert_eq!(AudioQuality::from_setting("best"), AudioQuality::Best);
+        assert_eq!(AudioQuality::from_setting("192"), AudioQuality::Kbps(192));
+        let args = VideoFormat::AudioOpus.args(true, AudioQuality::Kbps(160));
+        assert_eq!(args, ["-f", "ba/b", "-x", "--audio-format", "opus", "--audio-quality", "160K"]);
+        let args = VideoFormat::AudioMp3.args(true, AudioQuality::Best);
+        assert!(args.windows(2).any(|w| w == ["--audio-quality", "0"]));
+        assert!(VideoFormat::AudioM4a.needs_ffmpeg() && VideoFormat::AudioM4a.is_audio());
+        assert!(!VideoFormat::AudioBest.needs_ffmpeg() && VideoFormat::AudioBest.is_audio());
+        assert!(!VideoFormat::Best.is_audio());
+    }
+
+    #[test]
+    fn knows_more_audio_and_video_sites() {
+        for link in
+            ["https://www.mixcloud.com/dj/set/", "https://podcasts.apple.com/fr/podcast/x/id1", "https://kick.com/x"]
+        {
+            assert!(is_video_url(&Url::parse(link).unwrap()), "{link}");
+        }
     }
 
     #[test]

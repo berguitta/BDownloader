@@ -1774,3 +1774,27 @@ msgstr "Szóköz"
 
 msgid "Type a command"
 msgstr "Írjon be egy parancsot"
+
+msgid "Audio only (M4A/AAC)"
+msgstr "Csak hang (M4A/AAC)"
+
+msgid "Audio only (Opus)"
+msgstr "Csak hang (Opus)"
+
+msgid "unsupported video link"
+msgstr "nem támogatott videólink"
+
+msgid "empty playlist"
+msgstr "üres lejátszási lista"
+
+msgid "Audio quality for conversions"
+msgstr "Hangminőség átalakításkor"
+
+msgid "MP3, M4A and Opus. Needs ffmpeg."
+msgstr "MP3, M4A és Opus. ffmpeg szükséges."
+
+msgid "Best (variable bitrate)"
+msgstr "Legjobb (változó bitráta)"
+
+msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
+msgstr "Akkor használja, ha egy videót vagy számot MP3, M4A vagy Opus formátumban ment. Az átalakítás soha nem javít a minőségen: egy 128 kbit/s-mal sugárzó oldalból 128 kbit/s-osnak hangzó fájl lesz, bármit választ. A Legjobb a forráshoz illő méretet tart."

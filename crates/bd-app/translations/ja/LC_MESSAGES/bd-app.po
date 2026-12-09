@@ -1771,3 +1771,27 @@ msgstr "Space"
 
 msgid "Type a command"
 msgstr "コマンドを入力"
+
+msgid "Audio only (M4A/AAC)"
+msgstr "音声のみ (M4A/AAC)"
+
+msgid "Audio only (Opus)"
+msgstr "音声のみ (Opus)"
+
+msgid "unsupported video link"
+msgstr "対応していない動画リンク"
+
+msgid "empty playlist"
+msgstr "空のプレイリスト"
+
+msgid "Audio quality for conversions"
+msgstr "変換時の音質"
+
+msgid "MP3, M4A and Opus. Needs ffmpeg."
+msgstr "MP3、M4A、Opus。ffmpeg が必要です。"
+
+msgid "Best (variable bitrate)"
+msgstr "最高 (可変ビットレート)"
+
+msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
+msgstr "動画や曲を MP3、M4A、Opus で保存するときに使います。変換で音質が上がることはありません。128 kbit/s で配信しているサイトからは、何を選んでも 128 kbit/s 相当の音のファイルになります。「最高」は元の音源に見合ったサイズを保ちます。"

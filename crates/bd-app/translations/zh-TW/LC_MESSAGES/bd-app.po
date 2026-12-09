@@ -1771,3 +1771,27 @@ msgstr "空白鍵"
 
 msgid "Type a command"
 msgstr "輸入命令"
+
+msgid "Audio only (M4A/AAC)"
+msgstr "僅音訊 (M4A/AAC)"
+
+msgid "Audio only (Opus)"
+msgstr "僅音訊 (Opus)"
+
+msgid "unsupported video link"
+msgstr "不支援的影片連結"
+
+msgid "empty playlist"
+msgstr "播放清單為空"
+
+msgid "Audio quality for conversions"
+msgstr "轉換音質"
+
+msgid "MP3, M4A and Opus. Needs ffmpeg."
+msgstr "MP3、M4A 和 Opus。需要 ffmpeg。"
+
+msgid "Best (variable bitrate)"
+msgstr "最佳（可變位元率）"
+
+msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
+msgstr "將影片或曲目儲存為 MP3、M4A 或 Opus 時使用。轉換永遠不會提升音質：以 128 kbit/s 串流的網站，無論你選擇什麼，得到的檔案聽起來都是 128 kbit/s。「最佳」會讓檔案大小與來源相稱。"
