@@ -1802,5 +1802,47 @@ msgstr "Nejlepší (proměnný datový tok)"
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Používá se, když se video nebo skladba ukládá jako MP3, M4A nebo Opus. Převod nikdy nepřidá kvalitu: web, který vysílá ve 128 kbit/s, dá soubor, který zní jako 128 kbit/s, ať zvolíte cokoli. Nejlepší drží velikost přiměřenou zdroji."
 
+msgid "Public IP address"
+msgstr "Veřejná IP adresa"
+
+msgid "Click to check again."
+msgstr "Klikněte pro novou kontrolu."
+
+msgid "Country: {}"
+msgstr "Země: {}"
+
+msgid "Country unknown"
+msgstr "Země neznámá"
+
+msgid "Public IP address: {}"
+msgstr "Veřejná IP adresa: {}"
+
+msgid "Checked with {}."
+msgstr "Ověřeno přes {}."
+
+msgid "The last check failed: {}"
+msgstr "Poslední kontrola selhala: {}"
+
+msgid "No network connection."
+msgstr "Žádné síťové připojení."
+
+msgid "IP unknown"
+msgstr "IP neznámá"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "Veřejnou IP adresu nelze ověřit: {}"
+
+msgid "Checking the public IP address…"
+msgstr "Ověřování veřejné IP adresy…"
+
+msgid "Show the public IP address"
+msgstr "Zobrazit veřejnou IP adresu"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "Ve stavovém řádku, s vlajkou země. Hodí se ke kontrole, že je VPN zapnutá."
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "Stavový řádek ukazuje adresu, kterou vidí stahovací weby, a vlajku její země. Aby ji zjistil, BDownloader se každých 5 minut a při změně sítě ptá Cloudflare (one.one.one.one), nebo country.is, když Cloudflare není dostupný. Dotaz se řídí nastavením proxy a zabezpečeného DNS, stejně jako stahování. Po vypnutí se nic neposílá. Kliknutím na adresu ji ověříte znovu."
+
 msgid "Could not delete {}: {}"
 msgstr "Nelze smazat {}: {}"

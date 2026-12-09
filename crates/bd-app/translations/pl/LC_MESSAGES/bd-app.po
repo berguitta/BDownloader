@@ -1802,5 +1802,47 @@ msgstr "Najlepsza (zmienna przepływność)"
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Używana, gdy wideo lub utwór jest zapisywany jako MP3, M4A lub Opus. Konwersja nigdy nie poprawia jakości: strona nadająca w 128 kbit/s daje plik brzmiący jak 128 kbit/s, niezależnie od wyboru. Najlepsza zachowuje rozsądny rozmiar względem źródła."
 
+msgid "Public IP address"
+msgstr "Publiczny adres IP"
+
+msgid "Click to check again."
+msgstr "Kliknij, aby sprawdzić ponownie."
+
+msgid "Country: {}"
+msgstr "Kraj: {}"
+
+msgid "Country unknown"
+msgstr "Kraj nieznany"
+
+msgid "Public IP address: {}"
+msgstr "Publiczny adres IP: {}"
+
+msgid "Checked with {}."
+msgstr "Sprawdzono przez {}."
+
+msgid "The last check failed: {}"
+msgstr "Ostatnie sprawdzenie nie powiodło się: {}"
+
+msgid "No network connection."
+msgstr "Brak połączenia sieciowego."
+
+msgid "IP unknown"
+msgstr "IP nieznany"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "Nie można sprawdzić publicznego adresu IP: {}"
+
+msgid "Checking the public IP address…"
+msgstr "Sprawdzanie publicznego adresu IP…"
+
+msgid "Show the public IP address"
+msgstr "Pokazuj publiczny adres IP"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "Na pasku stanu, z flagą kraju. Przydatne, aby sprawdzić, czy VPN jest włączony."
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "Pasek stanu pokazuje adres widziany przez serwisy z plikami oraz flagę jego kraju. Aby go ustalić, BDownloader pyta Cloudflare (one.one.one.one) co 5 minut i przy każdej zmianie sieci, albo country.is, gdy Cloudflare jest nieosiągalny. Zapytanie korzysta z ustawień proxy i bezpiecznego DNS, tak jak pobieranie. Po wyłączeniu nic nie jest wysyłane. Kliknij adres, aby sprawdzić ponownie."
+
 msgid "Could not delete {}: {}"
 msgstr "Nie można usunąć {}: {}"

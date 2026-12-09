@@ -161,7 +161,9 @@ pub fn changed(app: &mut App, ui: &AppWindow, id: &str, value: &str) {
             app.refresh_grabber(ui, true);
             app.rebuild_tray();
             crate::update::retranslate(app, ui);
+            crate::publicip::retranslate(app, ui);
         }
+        "public-ip" => crate::publicip::setting_changed(app, ui),
         "auto-start-grabbed" => ui.global::<GrabberState>().set_auto_start(app.settings.auto_start_grabbed),
         "clicknload-port" => app.restart_clicknload(),
         "launch-with-windows" => platform::set_launch_with_windows(stored == "true"),

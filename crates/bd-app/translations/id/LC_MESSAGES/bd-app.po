@@ -1796,5 +1796,47 @@ msgstr "Terbaik (bitrate variabel)"
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Dipakai saat video atau lagu disimpan sebagai MP3, M4A, atau Opus. Konversi tidak pernah menambah kualitas: situs yang mengalirkan 128 kbit/s menghasilkan berkas yang terdengar seperti 128 kbit/s, apa pun pilihan Anda. Terbaik menjaga ukuran tetap wajar untuk sumbernya."
 
+msgid "Public IP address"
+msgstr "Alamat IP publik"
+
+msgid "Click to check again."
+msgstr "Klik untuk memeriksa lagi."
+
+msgid "Country: {}"
+msgstr "Negara: {}"
+
+msgid "Country unknown"
+msgstr "Negara tidak diketahui"
+
+msgid "Public IP address: {}"
+msgstr "Alamat IP publik: {}"
+
+msgid "Checked with {}."
+msgstr "Diperiksa dengan {}."
+
+msgid "The last check failed: {}"
+msgstr "Pemeriksaan terakhir gagal: {}"
+
+msgid "No network connection."
+msgstr "Tidak ada koneksi jaringan."
+
+msgid "IP unknown"
+msgstr "IP tidak diketahui"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "Tidak dapat memeriksa alamat IP publik: {}"
+
+msgid "Checking the public IP address…"
+msgstr "Memeriksa alamat IP publik…"
+
+msgid "Show the public IP address"
+msgstr "Tampilkan alamat IP publik"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "Di bilah status, dengan bendera negara. Berguna untuk memastikan VPN aktif."
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "Bilah status menampilkan alamat yang dilihat situs unduhan, beserta bendera negaranya. Untuk mengetahuinya, BDownloader bertanya ke Cloudflare (one.one.one.one) setiap 5 menit dan saat jaringan berubah, atau ke country.is bila Cloudflare tidak bisa dihubungi. Permintaan mengikuti pengaturan proxy dan DNS aman, sama seperti unduhan. Matikan ini dan tidak ada yang ditanyakan. Klik alamat untuk memeriksa lagi."
+
 msgid "Could not delete {}: {}"
 msgstr "Tidak dapat menghapus {}: {}"

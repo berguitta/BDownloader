@@ -1799,5 +1799,47 @@ msgstr "En iyi (değişken bit hızı)"
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Bir video veya parça MP3, M4A ya da Opus olarak kaydedilirken kullanılır. Dönüştürme asla kalite katmaz: 128 kbit/s yayın yapan bir site, ne seçerseniz seçin 128 kbit/s gibi duyulan bir dosya verir. En iyi, kaynağa uygun makul bir boyut tutar."
 
+msgid "Public IP address"
+msgstr "Genel IP adresi"
+
+msgid "Click to check again."
+msgstr "Yeniden denetlemek için tıklayın."
+
+msgid "Country: {}"
+msgstr "Ülke: {}"
+
+msgid "Country unknown"
+msgstr "Ülke bilinmiyor"
+
+msgid "Public IP address: {}"
+msgstr "Genel IP adresi: {}"
+
+msgid "Checked with {}."
+msgstr "{} ile denetlendi."
+
+msgid "The last check failed: {}"
+msgstr "Son denetim başarısız oldu: {}"
+
+msgid "No network connection."
+msgstr "Ağ bağlantısı yok."
+
+msgid "IP unknown"
+msgstr "IP bilinmiyor"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "Genel IP adresi denetlenemiyor: {}"
+
+msgid "Checking the public IP address…"
+msgstr "Genel IP adresi denetleniyor…"
+
+msgid "Show the public IP address"
+msgstr "Genel IP adresini göster"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "Durum çubuğunda, ülke bayrağıyla. Bir VPN'in açık olduğunu denetlemek için kullanışlı."
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "Durum çubuğu, indirme sitelerinin gördüğü adresi ve ülkesinin bayrağını gösterir. Bunu bulmak için BDownloader her 5 dakikada bir ve ağ değiştiğinde Cloudflare'e (one.one.one.one), Cloudflare'e ulaşılamazsa country.is'e sorar. İstek, indirmeler gibi proxy ve güvenli DNS ayarlarını izler. Kapatırsanız hiçbir şey sorulmaz. Yeniden denetlemek için adrese tıklayın."
+
 msgid "Could not delete {}: {}"
 msgstr "{} silinemedi: {}"

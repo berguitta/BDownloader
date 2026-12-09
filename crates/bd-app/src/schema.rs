@@ -210,6 +210,13 @@ pub const DEFS: &[Def] = &[
         "DNS over HTTPS address, like https://dns.example/dns-query",
         Kind::Text(""),
     )),
+    d(
+        1,
+        "public-ip",
+        "Show the public IP address",
+        "In the status bar, with the country flag. Handy to check that a VPN is on.",
+        Kind::Toggle(true),
+    ),
     restart(adv(d(1, "timeout", "Connection timeout", "", num(30, 5, 300, "s")))),
     restart(adv(d(1, "retries", "Retries before an error", "", num(5, 0, 50, "times")))),
     // Downloads
@@ -518,6 +525,7 @@ pub fn info(id: &str) -> Option<&'static str> {
         "connections" => "A file is cut into parts downloaded at the same time, which is often much faster. Free hosters usually allow only one.",
         "preallocate" => "The full file size is reserved on disk at the start: the file is not fragmented and you know at once if there is enough space.",
         "secure-dns" => "To open a site, BDownloader first asks a DNS server for its address. Some internet providers answer with a block page for some file hosters. With secure DNS, BDownloader asks the server you choose, encrypted (DNS over HTTPS). Only BDownloader's downloads use it: Windows, your network card and your other programs keep their DNS. Turn it off to go back. Videos (yt-dlp) and torrents keep the system DNS.",
+        "public-ip" => "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again.",
         "prefer-debrid" => "With both a premium account and a debrid service for the same hoster, use the debrid service first.",
         "free-fallback" => "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader.",
         "captcha-mode" => "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them.",

@@ -1799,5 +1799,47 @@ msgstr "Bästa (variabel bithastighet)"
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Används när en video eller ett spår sparas som MP3, M4A eller Opus. Konvertering ger aldrig bättre kvalitet: en webbplats som strömmar i 128 kbit/s ger en fil som låter som 128 kbit/s, vad du än väljer. Bästa håller storleken rimlig för källan."
 
+msgid "Public IP address"
+msgstr "Offentlig IP-adress"
+
+msgid "Click to check again."
+msgstr "Klicka för att kontrollera igen."
+
+msgid "Country: {}"
+msgstr "Land: {}"
+
+msgid "Country unknown"
+msgstr "Okänt land"
+
+msgid "Public IP address: {}"
+msgstr "Offentlig IP-adress: {}"
+
+msgid "Checked with {}."
+msgstr "Kontrollerad med {}."
+
+msgid "The last check failed: {}"
+msgstr "Den senaste kontrollen misslyckades: {}"
+
+msgid "No network connection."
+msgstr "Ingen nätverksanslutning."
+
+msgid "IP unknown"
+msgstr "Okänd IP"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "Kan inte kontrollera den offentliga IP-adressen: {}"
+
+msgid "Checking the public IP address…"
+msgstr "Kontrollerar den offentliga IP-adressen…"
+
+msgid "Show the public IP address"
+msgstr "Visa den offentliga IP-adressen"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "I statusfältet, med landets flagga. Praktiskt för att kontrollera att en VPN är på."
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "Statusfältet visar adressen som nedladdningssajter ser, och flaggan för dess land. För att ta reda på den frågar BDownloader Cloudflare (one.one.one.one) var 5:e minut och när nätverket ändras, eller country.is om Cloudflare inte kan nås. Förfrågan följer inställningarna för proxy och säker DNS, precis som nedladdningar. Stäng av detta så frågas ingenting. Klicka på adressen för att kontrollera igen."
+
 msgid "Could not delete {}: {}"
 msgstr "Kunde inte ta bort {}: {}"
