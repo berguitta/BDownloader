@@ -1795,3 +1795,6 @@ msgstr "Terbaik (bitrate variabel)"
 
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Dipakai saat video atau lagu disimpan sebagai MP3, M4A, atau Opus. Konversi tidak pernah menambah kualitas: situs yang mengalirkan 128 kbit/s menghasilkan berkas yang terdengar seperti 128 kbit/s, apa pun pilihan Anda. Terbaik menjaga ukuran tetap wajar untuk sumbernya."
+
+msgid "Could not delete {}: {}"
+msgstr "Tidak dapat menghapus {}: {}"

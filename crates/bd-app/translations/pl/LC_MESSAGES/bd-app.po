@@ -1801,3 +1801,6 @@ msgstr "Najlepsza (zmienna przepływność)"
 
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Używana, gdy wideo lub utwór jest zapisywany jako MP3, M4A lub Opus. Konwersja nigdy nie poprawia jakości: strona nadająca w 128 kbit/s daje plik brzmiący jak 128 kbit/s, niezależnie od wyboru. Najlepsza zachowuje rozsądny rozmiar względem źródła."
+
+msgid "Could not delete {}: {}"
+msgstr "Nie można usunąć {}: {}"

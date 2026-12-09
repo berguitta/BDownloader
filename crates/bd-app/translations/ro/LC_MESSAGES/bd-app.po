@@ -1801,3 +1801,6 @@ msgstr "Cea mai bună (bitrate variabil)"
 
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Folosită când un videoclip sau o piesă este salvată ca MP3, M4A sau Opus. Conversia nu adaugă niciodată calitate: un site care transmite la 128 kbit/s dă un fișier care sună ca 128 kbit/s, orice ai alege. Cea mai bună păstrează o dimensiune rezonabilă pentru sursă."
+
+msgid "Could not delete {}: {}"
+msgstr "Nu s-a putut șterge {}: {}"

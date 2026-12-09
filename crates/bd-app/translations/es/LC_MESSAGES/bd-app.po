@@ -1798,3 +1798,6 @@ msgstr "Mejor (tasa de bits variable)"
 
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Se usa cuando un vídeo o una pista se guarda como MP3, M4A u Opus. Convertir nunca añade calidad: un sitio que emite a 128 kbit/s da un archivo que suena a 128 kbit/s, elija lo que elija. Mejor mantiene un tamaño razonable para la fuente."
+
+msgid "Could not delete {}: {}"
+msgstr "No se pudo eliminar {}: {}"

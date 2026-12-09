@@ -225,7 +225,7 @@ pub fn parse_info(json: &Value, ffmpeg: bool) -> VideoInfo {
     }
 
     VideoInfo {
-        title: json["title"].as_str().unwrap_or("Video").to_owned(),
+        title: json["title"].as_str().map(str::trim).filter(|t| !t.is_empty()).unwrap_or("Video").to_owned(),
         uploader: json["uploader"].as_str().map(str::to_owned),
         duration: json["duration"].as_f64().map(|d| d as u64),
         choices,
@@ -377,6 +377,8 @@ impl VideoBackend {
                 .args(["--print", "before_dl:BDID %(id)s"])
                 .args(["--print", "after_move:BDPATH %(filepath)s"])
                 .args(["-o", &dest_dir.join("%(title)s [%(id)s].%(ext)s").to_string_lossy()])
+                // Windows-safe characters, and a length that leaves room for the folder path.
+                .args(["--windows-filenames", "--trim-filenames", "180"])
                 .args(format.args(backend.ffmpeg.is_some(), backend.options.audio_quality));
             if let Some(ffmpeg) = &backend.ffmpeg {
                 cmd.arg("--ffmpeg-location").arg(ffmpeg);
@@ -440,6 +442,7 @@ impl VideoBackend {
                                 final_path = Some(PathBuf::from(path.trim()));
                             } else if let Some(id) = line.strip_prefix("BDID ") {
                                 video_id = Some(id.trim().to_owned());
+                                *control.id.lock().unwrap_or_else(|e| e.into_inner()) = video_id.clone();
                             }
                         }
                     }
@@ -497,6 +500,8 @@ fn newest_file_with(dir: &Path, marker: &str) -> Option<PathBuf> {
 struct VideoControl {
     progress: Mutex<Progress>,
     cancel: CancellationToken,
+    /// Video id, part of every file name yt-dlp writes for this video.
+    id: Mutex<Option<String>>,
 }
 
 impl VideoControl {
@@ -536,6 +541,10 @@ impl TaskControl for VideoControl {
 
     fn cancel(&self) {
         self.cancel.cancel();
+    }
+
+    fn file_marker(&self) -> Option<String> {
+        self.id.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|id| format!("[{id}]"))
     }
 }
 

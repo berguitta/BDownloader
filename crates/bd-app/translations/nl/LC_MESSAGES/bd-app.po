@@ -1798,3 +1798,6 @@ msgstr "Beste (variabele bitrate)"
 
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Gebruikt wanneer een video of nummer als MP3, M4A of Opus wordt opgeslagen. Omzetten voegt nooit kwaliteit toe: een site die streamt op 128 kbit/s geeft een bestand dat klinkt als 128 kbit/s, wat u ook kiest. Beste houdt de grootte redelijk voor de bron."
+
+msgid "Could not delete {}: {}"
+msgstr "Kan {} niet verwijderen: {}"

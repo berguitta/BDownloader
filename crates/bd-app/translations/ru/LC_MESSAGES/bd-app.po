@@ -1801,3 +1801,6 @@ msgstr "Лучшее (переменный битрейт)"
 
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Используется, когда видео или трек сохраняется в MP3, M4A или Opus. Конвертация никогда не улучшает качество: сайт, вещающий в 128 кбит/с, даст файл, звучащий как 128 кбит/с, что бы вы ни выбрали. «Лучшее» сохраняет разумный размер для источника."
+
+msgid "Could not delete {}: {}"
+msgstr "Не удалось удалить {}: {}"

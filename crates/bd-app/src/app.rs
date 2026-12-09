@@ -1065,6 +1065,9 @@ impl App {
                     crate::actions::send_event(self, "failed", &name, &error, "", false);
                     self.notify(true, &t("Download failed"), &format!("{name}\n{error}"));
                 }
+                ManagerEvent::DeleteFailed { name, error } => {
+                    self.toast_error(crate::i18n::tf("Could not delete {}: {}", &[&name, &error]));
+                }
                 ManagerEvent::JobFinished { name, path, .. } => {
                     crate::actions::send_event(self, "finished", &name, &path.display().to_string(), "", false);
                     if self.settings.text("notifications", "finished-errors") == "all" {

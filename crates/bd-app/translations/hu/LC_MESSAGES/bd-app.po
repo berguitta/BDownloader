@@ -1798,3 +1798,6 @@ msgstr "Legjobb (változó bitráta)"
 
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "Akkor használja, ha egy videót vagy számot MP3, M4A vagy Opus formátumban ment. Az átalakítás soha nem javít a minőségen: egy 128 kbit/s-mal sugárzó oldalból 128 kbit/s-osnak hangzó fájl lesz, bármit választ. A Legjobb a forráshoz illő méretet tart."
+
+msgid "Could not delete {}: {}"
+msgstr "{} nem törölhető: {}"

@@ -1795,3 +1795,6 @@ msgstr "最高 (可変ビットレート)"
 
 msgid "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source."
 msgstr "動画や曲を MP3、M4A、Opus で保存するときに使います。変換で音質が上がることはありません。128 kbit/s で配信しているサイトからは、何を選んでも 128 kbit/s 相当の音のファイルになります。「最高」は元の音源に見合ったサイズを保ちます。"
+
+msgid "Could not delete {}: {}"
+msgstr "{} を削除できませんでした: {}"
