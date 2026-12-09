@@ -93,6 +93,10 @@ the ideas that made them great and drops the weight:
   Manager, never in a plain file.
 - **Secure DNS** (DNS over HTTPS) for BDownloader's own connections, when your
   provider's DNS blocks a hoster.
+- **Public IP and country flag** in the status bar, to check at a glance that
+  a VPN is on. BDownloader asks Cloudflare (country.is as a fallback) every 5
+  minutes and when the network changes; turn it off in **Settings →
+  Connection** and nothing is asked. Flags are bundled, never fetched.
 
 **After the download**
 - **Automatic extraction** of ZIP, 7z and RAR (multi-part) packages with the

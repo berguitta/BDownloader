@@ -1778,5 +1778,47 @@ msgstr "Пробіл"
 msgid "Type a command"
 msgstr "Введіть команду"
 
+msgid "Public IP address"
+msgstr "Публічна IP-адреса"
+
+msgid "Click to check again."
+msgstr "Натисніть, щоб перевірити знову."
+
+msgid "Country: {}"
+msgstr "Країна: {}"
+
+msgid "Country unknown"
+msgstr "Країна невідома"
+
+msgid "Public IP address: {}"
+msgstr "Публічна IP-адреса: {}"
+
+msgid "Checked with {}."
+msgstr "Перевірено через {}."
+
+msgid "The last check failed: {}"
+msgstr "Остання перевірка не вдалася: {}"
+
+msgid "No network connection."
+msgstr "Немає підключення до мережі."
+
+msgid "IP unknown"
+msgstr "IP невідома"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "Не вдається перевірити публічну IP-адресу: {}"
+
+msgid "Checking the public IP address…"
+msgstr "Перевірка публічної IP-адреси…"
+
+msgid "Show the public IP address"
+msgstr "Показувати публічну IP-адресу"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "У рядку стану, з прапором країни. Зручно, щоб переконатися, що VPN увімкнено."
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "Рядок стану показує адресу, яку бачать сайти завантаження, і прапор її країни. Щоб дізнатися її, BDownloader кожні 5 хвилин і під час зміни мережі запитує Cloudflare (one.one.one.one), а якщо Cloudflare недоступний — country.is. Запит іде через налаштування проксі й захищеного DNS, як і завантаження. Якщо вимкнути, нічого не запитується. Натисніть на адресу, щоб перевірити знову."
+
 msgid "Could not delete {}: {}"
 msgstr "Не вдалося видалити {}: {}"

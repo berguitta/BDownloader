@@ -1775,5 +1775,47 @@ msgstr "Szóköz"
 msgid "Type a command"
 msgstr "Írjon be egy parancsot"
 
+msgid "Public IP address"
+msgstr "Nyilvános IP-cím"
+
+msgid "Click to check again."
+msgstr "Kattintson az újbóli ellenőrzéshez."
+
+msgid "Country: {}"
+msgstr "Ország: {}"
+
+msgid "Country unknown"
+msgstr "Ismeretlen ország"
+
+msgid "Public IP address: {}"
+msgstr "Nyilvános IP-cím: {}"
+
+msgid "Checked with {}."
+msgstr "Ellenőrizve: {}."
+
+msgid "The last check failed: {}"
+msgstr "Az utolsó ellenőrzés sikertelen: {}"
+
+msgid "No network connection."
+msgstr "Nincs hálózati kapcsolat."
+
+msgid "IP unknown"
+msgstr "Ismeretlen IP"
+
+msgid "Cannot check the public IP address: {}"
+msgstr "A nyilvános IP-cím nem ellenőrizhető: {}"
+
+msgid "Checking the public IP address…"
+msgstr "A nyilvános IP-cím ellenőrzése…"
+
+msgid "Show the public IP address"
+msgstr "Nyilvános IP-cím megjelenítése"
+
+msgid "In the status bar, with the country flag. Handy to check that a VPN is on."
+msgstr "Az állapotsorban, az ország zászlajával. Hasznos annak ellenőrzésére, hogy a VPN be van-e kapcsolva."
+
+msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
+msgstr "Az állapotsor azt a címet mutatja, amelyet a letöltőoldalak látnak, és az ország zászlaját. A cím megállapításához a BDownloader 5 percenként és minden hálózatváltáskor a Cloudflare-t (one.one.one.one) kérdezi, vagy a country.is-t, ha a Cloudflare nem érhető el. A kérés a proxy- és biztonságos DNS-beállításokat követi, akárcsak a letöltések. Kikapcsolva semmit sem kérdez le. Kattintson a címre az újbóli ellenőrzéshez."
+
 msgid "Could not delete {}: {}"
 msgstr "{} nem törölhető: {}"

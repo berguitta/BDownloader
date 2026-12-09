@@ -10,6 +10,16 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Added
 
+- Status bar: the public IP address that download sites see, with the flag
+  of its country, to check at a glance that a VPN is on. It is looked up
+  every 5 minutes and as soon as the network changes (a VPN connecting, a new
+  Wi-Fi), through the proxy and secure DNS settings. BDownloader asks
+  Cloudflare (`one.one.one.one/cdn-cgi/trace`) and, when it cannot be
+  reached, country.is; nothing else is sent. Without a network it says
+  "Offline"; click the address to check again. On narrow windows only the
+  flag stays, with the address in its tooltip. Turn it off in **Settings →
+  Connection → Show the public IP address**. The flags (country-flag-icons,
+  MIT) are bundled in the app.
 - Link grabber lists the files of a magnet or `.torrent` link before it is
   started: the torrent's metadata is fetched (from peers, for a magnet) and
   the link shows its real name, total size and a "N files" chip that opens

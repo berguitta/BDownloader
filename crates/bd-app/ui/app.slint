@@ -530,6 +530,14 @@ export component AppWindow inherits Window {
     in property <string> status-active;
     in property <string> status-queued;
     in property <string> status-folder;
+    // Public IP address and country flag (src/publicip.rs).
+    in property <bool> ip-shown;
+    in property <string> ip-text;
+    in property <string> ip-tip;
+    in property <bool> ip-problem;
+    in property <image> ip-flag;
+    in property <bool> ip-has-flag;
+    callback ip-refresh();
     in property <string> speed-limit-label;
     in property <bool> speed-limited;
     in-out property <string> speed-input;
@@ -834,6 +842,50 @@ export component AppWindow inherits Window {
                     HorizontalLayout { spacing: 4px; Text { text: @tr("Down"); font-size: 12.5px; color: Theme.mut; vertical-alignment: center; } Text { text: root.status-down; font-size: 12.5px; font-weight: 600; color: Theme.ink; vertical-alignment: center; } }
                     HorizontalLayout { spacing: 4px; Text { text: @tr("Active"); font-size: 12.5px; color: Theme.mut; vertical-alignment: center; } Text { text: root.status-active; font-size: 12.5px; font-weight: 600; color: Theme.ink; vertical-alignment: center; } }
                     HorizontalLayout { spacing: 4px; Text { text: @tr("Queued"); font-size: 12.5px; color: Theme.mut; vertical-alignment: center; } Text { text: root.status-queued; font-size: 12.5px; font-weight: 600; color: Theme.ink; vertical-alignment: center; } }
+                    // Public IP: the address with the country flag, or only the
+                    // flag on narrow windows (the address is in the tooltip).
+                    if root.ip-shown: VerticalLayout {
+                        alignment: center;
+                        ip-button := Rectangle {
+                            height: 26px;
+                            width: ip-row.preferred-width;
+                            border-radius: 6px;
+                            background: ip-ta.pressed ? Theme.ln : ip-ta.has-hover ? Theme.trk : transparent;
+                            accessible-role: button;
+                            accessible-label: @tr("Public IP address");
+                            accessible-value: root.ip-text;
+                            ip-ta := TipArea {
+                                tip: root.ip-tip;
+                                mouse-cursor: pointer;
+                                clicked => { root.ip-refresh(); }
+                            }
+                            ip-row := HorizontalLayout {
+                                padding-left: 6px;
+                                padding-right: 6px;
+                                spacing: 6px;
+                                if root.ip-has-flag: VerticalLayout {
+                                    alignment: center;
+                                    Rectangle {
+                                        width: 21px;
+                                        height: 14px;
+                                        border-radius: 2px;
+                                        border-width: 1px;
+                                        border-color: Theme.ln;
+                                        clip: true;
+                                        Image { width: parent.width; height: parent.height; source: root.ip-flag; image-fit: fill; }
+                                    }
+                                }
+                                if !root.rail || !root.ip-has-flag: Text {
+                                    text: root.ip-text;
+                                    font-size: 12.5px;
+                                    color: root.ip-problem ? Theme.mut : Theme.ink;
+                                    vertical-alignment: center;
+                                    max-width: 170px;
+                                    overflow: elide;
+                                }
+                            }
+                        }
+                    }
                     HorizontalLayout {
                         spacing: 4px;
                         horizontal-stretch: 1;
