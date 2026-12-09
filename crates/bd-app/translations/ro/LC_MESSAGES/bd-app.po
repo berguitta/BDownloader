@@ -1819,3 +1819,6 @@ msgstr "În bara de stare, cu steagul țării. Util pentru a verifica dacă un V
 
 msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
 msgstr "Bara de stare arată adresa pe care o văd site-urile de descărcare și steagul țării ei. Pentru a o afla, BDownloader întreabă Cloudflare (one.one.one.one) la fiecare 5 minute și când se schimbă rețeaua, sau country.is când Cloudflare nu poate fi contactat. Cererea respectă setările de proxy și DNS securizat, ca descărcările. Dezactivați opțiunea și nu se cere nimic. Faceți clic pe adresă pentru a verifica din nou."
+
+msgid "Could not delete {}: {}"
+msgstr "Nu s-a putut șterge {}: {}"

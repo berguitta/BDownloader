@@ -1816,3 +1816,6 @@ msgstr "In der Statusleiste, mit der Landesflagge. Praktisch, um zu prüfen, ob 
 
 msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
 msgstr "Die Statusleiste zeigt die Adresse, die Download-Seiten sehen, und die Flagge ihres Landes. Um sie zu ermitteln, fragt BDownloader alle 5 Minuten und bei jedem Netzwerkwechsel Cloudflare (one.one.one.one), oder country.is, wenn Cloudflare nicht erreichbar ist. Die Anfrage nutzt die Proxy- und Secure-DNS-Einstellungen, wie die Downloads. Ausgeschaltet wird nichts abgefragt. Klicken Sie auf die Adresse, um erneut zu prüfen."
+
+msgid "Could not delete {}: {}"
+msgstr "{} konnte nicht gelöscht werden: {}"

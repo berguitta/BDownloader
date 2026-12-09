@@ -383,6 +383,9 @@ msgstr ""
 msgid "Core"
 msgstr ""
 
+msgid "Could not delete {}: {}"
+msgstr ""
+
 msgid "Could not read the torrent's file list (no peer answered in time)."
 msgstr ""
 

@@ -1819,3 +1819,6 @@ msgstr "Ve stavovém řádku, s vlajkou země. Hodí se ke kontrole, že je VPN 
 
 msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
 msgstr "Stavový řádek ukazuje adresu, kterou vidí stahovací weby, a vlajku její země. Aby ji zjistil, BDownloader se každých 5 minut a při změně sítě ptá Cloudflare (one.one.one.one), nebo country.is, když Cloudflare není dostupný. Dotaz se řídí nastavením proxy a zabezpečeného DNS, stejně jako stahování. Po vypnutí se nic neposílá. Kliknutím na adresu ji ověříte znovu."
+
+msgid "Could not delete {}: {}"
+msgstr "Nelze smazat {}: {}"

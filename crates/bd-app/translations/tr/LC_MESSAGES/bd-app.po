@@ -1816,3 +1816,6 @@ msgstr "Durum çubuğunda, ülke bayrağıyla. Bir VPN'in açık olduğunu denet
 
 msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
 msgstr "Durum çubuğu, indirme sitelerinin gördüğü adresi ve ülkesinin bayrağını gösterir. Bunu bulmak için BDownloader her 5 dakikada bir ve ağ değiştiğinde Cloudflare'e (one.one.one.one), Cloudflare'e ulaşılamazsa country.is'e sorar. İstek, indirmeler gibi proxy ve güvenli DNS ayarlarını izler. Kapatırsanız hiçbir şey sorulmaz. Yeniden denetlemek için adrese tıklayın."
+
+msgid "Could not delete {}: {}"
+msgstr "{} silinemedi: {}"

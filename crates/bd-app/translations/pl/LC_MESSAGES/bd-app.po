@@ -1819,3 +1819,6 @@ msgstr "Na pasku stanu, z flagą kraju. Przydatne, aby sprawdzić, czy VPN jest 
 
 msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
 msgstr "Pasek stanu pokazuje adres widziany przez serwisy z plikami oraz flagę jego kraju. Aby go ustalić, BDownloader pyta Cloudflare (one.one.one.one) co 5 minut i przy każdej zmianie sieci, albo country.is, gdy Cloudflare jest nieosiągalny. Zapytanie korzysta z ustawień proxy i bezpiecznego DNS, tak jak pobieranie. Po wyłączeniu nic nie jest wysyłane. Kliknij adres, aby sprawdzić ponownie."
+
+msgid "Could not delete {}: {}"
+msgstr "Nie można usunąć {}: {}"

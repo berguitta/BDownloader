@@ -1816,3 +1816,6 @@ msgstr "Dans la barre d'état, avec le drapeau du pays. Pratique pour vérifier 
 
 msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
 msgstr "La barre d'état affiche l'adresse que voient les sites de téléchargement, et le drapeau de son pays. Pour la trouver, BDownloader interroge Cloudflare (one.one.one.one) toutes les 5 minutes et quand le réseau change, ou country.is si Cloudflare est injoignable. La requête passe par les réglages de proxy et de DNS sécurisé, comme les téléchargements. Désactivez cette option et rien n'est demandé. Cliquez sur l'adresse pour vérifier à nouveau."
+
+msgid "Could not delete {}: {}"
+msgstr "Impossible de supprimer {} : {}"

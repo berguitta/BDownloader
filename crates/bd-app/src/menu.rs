@@ -222,8 +222,10 @@ pub fn job_items(ui: &AppWindow, job: &bd_core::JobSnapshot) -> Vec<Item> {
     };
     let priority =
         |value: i32, label: String| Item::new(&format!("priority:{value}"), label).checked(job.spec.priority == value);
-    let connections =
-        [1, 2, 4, 8, 16].iter().map(|n| Item::new(&format!("connections:{n}"), n.to_string())).collect::<Vec<_>>();
+    let connections = [1, 2, 4, 8, 16]
+        .iter()
+        .map(|&n| Item::new(&format!("connections:{n}"), n.to_string()).checked(job.spec.connections == Some(n)))
+        .collect::<Vec<_>>();
     vec![
         // Space toggles: it starts a paused or failed download, pauses the others.
         Item::new("start", t("Start"))

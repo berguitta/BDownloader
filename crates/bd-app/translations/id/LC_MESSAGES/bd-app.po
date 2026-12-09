@@ -1813,3 +1813,6 @@ msgstr "Di bilah status, dengan bendera negara. Berguna untuk memastikan VPN akt
 
 msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
 msgstr "Bilah status menampilkan alamat yang dilihat situs unduhan, beserta bendera negaranya. Untuk mengetahuinya, BDownloader bertanya ke Cloudflare (one.one.one.one) setiap 5 menit dan saat jaringan berubah, atau ke country.is bila Cloudflare tidak bisa dihubungi. Permintaan mengikuti pengaturan proxy dan DNS aman, sama seperti unduhan. Matikan ini dan tidak ada yang ditanyakan. Klik alamat untuk memeriksa lagi."
+
+msgid "Could not delete {}: {}"
+msgstr "Tidak dapat menghapus {}: {}"

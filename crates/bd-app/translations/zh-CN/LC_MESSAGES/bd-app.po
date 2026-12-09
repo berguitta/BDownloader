@@ -1813,3 +1813,6 @@ msgstr "在状态栏中显示，并附带国旗。便于确认 VPN 是否已开�
 
 msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
 msgstr "状态栏显示下载网站看到的地址及其所在国家的国旗。为此，BDownloader 每 5 分钟以及网络变化时向 Cloudflare (one.one.one.one) 查询，Cloudflare 无法访问时改为查询 country.is。请求与下载一样遵循代理和安全 DNS 设置。关闭后不会查询任何内容。点击地址可重新检查。"
+
+msgid "Could not delete {}: {}"
+msgstr "无法删除 {}：{}"

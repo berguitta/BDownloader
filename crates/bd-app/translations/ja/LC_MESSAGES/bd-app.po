@@ -1813,3 +1813,6 @@ msgstr "ステータスバーに国旗と一緒に表示します。VPN が有�
 
 msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
 msgstr "ステータスバーには、ダウンロードサイトから見えるアドレスとその国の国旗が表示されます。これを調べるため、BDownloader は 5 分ごとと、ネットワークが変わったときに Cloudflare (one.one.one.one) に問い合わせ、Cloudflare に接続できない場合は country.is に問い合わせます。リクエストはダウンロードと同じくプロキシとセキュア DNS の設定に従います。オフにすると何も問い合わせません。アドレスをクリックすると再確認します。"
+
+msgid "Could not delete {}: {}"
+msgstr "{} を削除できませんでした: {}"

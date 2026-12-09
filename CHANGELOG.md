@@ -130,6 +130,27 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ### Fixed
 
+- Download menu, **Delete with files**: a finished torrent with several files
+  kept its files, a video kept its partial files (yt-dlp names them after the
+  video id), and a file that could not be deleted (open in another program)
+  failed silently. These files are now deleted, and a failure shows a
+  message with the reason. The package sub-folder the download was saved in
+  is deleted too once nothing is left in it.
+- Videos from the link grabber all went into one "Videos" package, so their
+  sub-folder was named "Videos". Each video is now its own package named
+  after its title, and so is its sub-folder.
+- A torrent with several files is saved in a folder named after it, as in
+  other clients, instead of spreading its files over the download folder.
+  **Open file** and **Open folder** now find it.
+- A paused torrent never started again with **Start** or **Force start**.
+- **Remove from list** on a paused torrent left it in the torrent session,
+  which kept its files open.
+- **Restart from zero** on a finished download now deletes the old file
+  first, so the new copy keeps its name instead of becoming `name (1)`. It
+  also deletes the partial files of a video or a torrent, and a restarted
+  download can no longer lose its new files to the cleanup of the old run.
+- The **Connections** submenu shows a check mark on the value set for the
+  download.
 - A finished download showed thin light lines inside its green progress bar
   (gaps between connection blocks). Finished, paused and failed bars are now
   one solid fill; blocks are only drawn while downloading.

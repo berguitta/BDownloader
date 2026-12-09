@@ -1816,3 +1816,6 @@ msgstr "Az állapotsorban, az ország zászlajával. Hasznos annak ellenőrzés�
 
 msgid "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again."
 msgstr "Az állapotsor azt a címet mutatja, amelyet a letöltőoldalak látnak, és az ország zászlaját. A cím megállapításához a BDownloader 5 percenként és minden hálózatváltáskor a Cloudflare-t (one.one.one.one) kérdezi, vagy a country.is-t, ha a Cloudflare nem érhető el. A kérés a proxy- és biztonságos DNS-beállításokat követi, akárcsak a letöltések. Kikapcsolva semmit sem kérdez le. Kattintson a címre az újbóli ellenőrzéshez."
+
+msgid "Could not delete {}: {}"
+msgstr "{} nem törölhető: {}"
