@@ -24,6 +24,8 @@ pub struct Received {
     pub package: Option<String>,
     pub source: Option<String>,
     pub passwords: Option<String>,
+    /// Where the links came from, shown to the user.
+    pub via: &'static str,
 }
 
 pub type OnLinks = Arc<dyn Fn(Received) + Send + Sync>;
@@ -124,7 +126,13 @@ fn deliver(on_links: &OnLinks, links: Vec<Url>, form: &[(String, String)]) {
         return;
     }
     let opt = |k: &str| Some(field(form, k)).filter(|v| !v.is_empty());
-    on_links(Received { links, package: opt("package"), source: opt("source"), passwords: opt("passwords") });
+    on_links(Received {
+        links,
+        package: opt("package"),
+        source: opt("source"),
+        passwords: opt("passwords"),
+        via: "Click'n'Load",
+    });
 }
 
 fn parse_form(body: &[u8]) -> Vec<(String, String)> {

@@ -1,0 +1,21 @@
+{
+  "extDescription": { "message": "Companion of the BDownloader download manager: hands downloads back after you pass a check on a hoster page, and sends links to BDownloader." },
+  "menuSendLink": { "message": "Send link to BDownloader" },
+  "menuSendSelection": { "message": "Send selected links to BDownloader" },
+  "statusOffline": { "message": "BDownloader is not running, or the Browser extension module is off." },
+  "statusUnpaired": { "message": "Not paired with BDownloader yet." },
+  "statusConnected": { "message": "Connected to BDownloader $1", "placeholders": { "version": { "content": "$1" } } },
+  "statusWaiting": { "message": "BDownloader waits for a download from a hoster page" },
+  "pairHint": { "message": "In BDownloader, open Settings, Captcha, and click Pair. The code is copied: paste it here." },
+  "pairButton": { "message": "Pair" },
+  "pairNoCode": { "message": "No code is waiting, or it expired. Click Pair in BDownloader again." },
+  "pairWrongCode": { "message": "Wrong code. Check it and try again." },
+  "pairLocked": { "message": "Too many wrong codes. Click Pair in BDownloader again." },
+  "waitingTitle": { "message": "Waiting for your browser" },
+  "waitingHint": { "message": "On the hoster page, follow its steps (wait, check if asked) and click its download button. Ads may open new tabs: close them and click the button again. The download then goes to BDownloader." },
+  "cookiesLabel": { "message": "Send the site's cookies with the download" },
+  "cookiesHint": { "message": "Some hosters only accept the download with your session. Needs access to all sites; cookies only go to BDownloader on this computer, and only for a download it waits for." },
+  "advanced": { "message": "Advanced" },
+  "portLabel": { "message": "BDownloader port" },
+  "forgetButton": { "message": "Forget the pairing" }
+}

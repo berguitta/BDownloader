@@ -116,6 +116,15 @@ pub const BUILTIN_MODULES: &[ModuleInfo] = &[
         requires: &["http"],
     },
     ModuleInfo {
+        id: "browser-extension",
+        name: "Browser extension",
+        description: "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only.",
+        category: Category::LinkSource,
+        status: ModuleStatus::Available,
+        default_enabled: false,
+        requires: &["http"],
+    },
+    ModuleInfo {
         id: "page-scan",
         name: "Web page scan",
         description: "A link to a web page becomes a pool of the file and hoster links it contains.",

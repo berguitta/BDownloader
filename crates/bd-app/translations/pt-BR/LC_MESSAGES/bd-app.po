@@ -1843,3 +1843,45 @@ msgstr "A barra de status mostra o endereço que os sites de download veem e a b
 
 msgid "Could not delete {}: {}"
 msgstr "Não foi possível excluir {}: {}"
+
+msgid "Browser extension"
+msgstr "Extensão do navegador"
+
+msgid "Browser extension port"
+msgstr "Porta da extensão do navegador"
+
+msgid "Change it in the extension too."
+msgstr "Altere também na extensão."
+
+msgid "Forget"
+msgstr "Esquecer"
+
+msgid "Forget the paired browser"
+msgstr "Esquecer o navegador pareado"
+
+msgid "Pair"
+msgstr "Parear"
+
+msgid "Pair the browser extension"
+msgstr "Parear a extensão do navegador"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "Código de pareamento {} copiado: cole na extensão em até 2 minutos"
+
+msgid "The paired browser was forgotten"
+msgstr "O navegador pareado foi esquecido"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "Ative o módulo Extensão do navegador e cole o código na extensão."
+
+msgid "Waiting for your browser…"
+msgstr "Aguardando o seu navegador…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "Com a extensão do BDownloader no Chrome ou no Edge, você mesmo passa pela verificação \"Não sou um robô\" na página do servidor, clica no botão de download do site e a extensão devolve o download ao BDownloader. A extensão nunca responde a um captcha. O BDownloader escuta apenas no seu próprio computador (127.0.0.1) e só responde à extensão pareada."
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "Funciona com a extensão do BDownloader para Chrome e Edge: depois de passar por uma verificação na página de um servidor, o download volta para o BDownloader. Links também podem ser enviados pelo navegador. Escuta apenas neste computador."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Conclua na página e clique no botão de download dela: o BDownloader assume o download."

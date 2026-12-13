@@ -11,6 +11,7 @@ agents: short sections, real file paths, and explicit rules.
 | [adding-a-debrid-service.md](adding-a-debrid-service.md) | Add a debrid / multi-hoster service |
 | [video-and-audio.md](video-and-audio.md) | Understand how video, audio, playlists and podcasts are handled, or add a site |
 | [free-mode-and-captchas.md](free-mode-and-captchas.md) | Understand what can be automated, what cannot, and why |
+| [browser-extension.md](browser-extension.md) | Install, pair or change the Chrome/Edge extension (captcha hand-off, send links) |
 | [translations.md](translations.md) | Translate the interface or add a language |
 | [keyboard-shortcuts.md](keyboard-shortcuts.md) | Use the app from the keyboard, or add a shortcut or a palette command |
 | [releasing.md](releasing.md) | Publish a release (installer, portable zip, code signing) and understand the in-app update check |

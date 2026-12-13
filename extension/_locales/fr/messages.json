@@ -1,0 +1,21 @@
+{
+  "extDescription": { "message": "Compagnon du gestionnaire de téléchargements BDownloader : rend le téléchargement à BDownloader après une vérification passée sur la page d'un hébergeur, et lui envoie des liens." },
+  "menuSendLink": { "message": "Envoyer le lien à BDownloader" },
+  "menuSendSelection": { "message": "Envoyer les liens sélectionnés à BDownloader" },
+  "statusOffline": { "message": "BDownloader n'est pas lancé, ou le module Extension navigateur est désactivé." },
+  "statusUnpaired": { "message": "Pas encore appairé avec BDownloader." },
+  "statusConnected": { "message": "Connecté à BDownloader $1", "placeholders": { "version": { "content": "$1" } } },
+  "statusWaiting": { "message": "BDownloader attend un téléchargement depuis la page d'un hébergeur" },
+  "pairHint": { "message": "Dans BDownloader, ouvrez Réglages, Captcha, et cliquez sur Appairer. Le code est copié : collez-le ici." },
+  "pairButton": { "message": "Appairer" },
+  "pairNoCode": { "message": "Aucun code en attente, ou il a expiré. Cliquez de nouveau sur Appairer dans BDownloader." },
+  "pairWrongCode": { "message": "Code incorrect. Vérifiez-le et réessayez." },
+  "pairLocked": { "message": "Trop de codes incorrects. Cliquez de nouveau sur Appairer dans BDownloader." },
+  "waitingTitle": { "message": "En attente de votre navigateur" },
+  "waitingHint": { "message": "Sur la page de l'hébergeur, suivez ses étapes (attente, vérification si demandée) et cliquez sur son bouton de téléchargement. Des publicités peuvent ouvrir des onglets : fermez-les et recliquez sur le bouton. Le téléchargement part alors dans BDownloader." },
+  "cookiesLabel": { "message": "Envoyer les cookies du site avec le téléchargement" },
+  "cookiesHint": { "message": "Certains hébergeurs n'acceptent le téléchargement qu'avec votre session. Demande l'accès à tous les sites ; les cookies ne vont qu'à BDownloader sur cet ordinateur, et seulement pour un téléchargement qu'il attend." },
+  "advanced": { "message": "Avancé" },
+  "portLabel": { "message": "Port de BDownloader" },
+  "forgetButton": { "message": "Oublier l'appairage" }
+}

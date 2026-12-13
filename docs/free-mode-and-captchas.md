@@ -49,7 +49,7 @@ When free mode meets such a widget, the resolver returns
 
 | Setting | Behaviour |
 |---|---|
-| Open the page in my browser (default) | The hoster page opens in the user's default browser; they finish there |
+| Open the page in my browser (default) | The hoster page opens in the user's default browser; they finish there. With the paired [browser extension](browser-extension.md), the task waits and the download the user starts on the page comes back to BDownloader |
 | Notify me only | A notification says which file needs a browser |
 | Skip the file | The file is skipped, nothing interrupts the user |
 
@@ -83,9 +83,10 @@ user.
 - **Clear status in the queue**: "needs your browser" as its own state, with a
   button to open the page again later, and automatic retry of the free flow
   once the per-IP limit has passed.
-- **A companion browser extension (to discuss)**: after the user finishes the
-  check in their own browser, the extension sends the final file link back to
-  BDownloader, the way Click'n'Load already sends links.
+- **The companion browser extension** ([browser-extension.md](browser-extension.md),
+  first version done): after the user finishes the check in their own
+  browser and clicks download, the extension hands the download back to
+  BDownloader. Next: batch hand-off from the extension popup.
 - **Keeping flows alive**: sites change their pages often. Fixtures and live
   tests per hoster make breakages visible fast; see
   [adding-a-hoster.md](adding-a-hoster.md).

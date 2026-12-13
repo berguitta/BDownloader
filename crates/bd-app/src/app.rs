@@ -49,6 +49,8 @@ pub enum UiMsg {
     },
     ClickNLoad(Received),
     ClickNLoadStopped(String),
+    /// The browser extension listener stopped (port taken).
+    BridgeStopped(String),
     Extracted {
         package: String,
         report: ExtractReport,
@@ -131,6 +133,9 @@ pub struct App {
     pub ignore_clipboard: Option<String>,
     pub clicknload: Option<CancellationToken>,
     pub clicknload_status: String,
+    /// Browser extension bridge and its running listener.
+    pub bridge: Arc<bd_core::bridge::Bridge>,
+    pub bridge_server: Option<CancellationToken>,
     pub tool_slot: Option<(Tool, Arc<ControlSlot>)>,
     pub quitting: bool,
     pub favicons: HashMap<String, Option<slint::Image>>,
@@ -1155,11 +1160,8 @@ impl App {
                 }
                 UiMsg::ClickNLoad(received) => {
                     let count = received.links.len();
-                    let source = received
-                        .package
-                        .clone()
-                        .or(received.source.clone())
-                        .unwrap_or_else(|| "Click'n'Load".to_owned());
+                    let source =
+                        received.package.clone().or(received.source.clone()).unwrap_or_else(|| received.via.to_owned());
                     let before: HashSet<u64> = self.grabber.snapshot().iter().map(|l| l.id).collect();
                     self.add_links(received.links, &source, true);
                     if let Some(package) = &received.package {
@@ -1172,13 +1174,17 @@ impl App {
                             self.grabber.set_package_password(package, pw);
                         }
                     }
-                    self.toast(format!("Click'n'Load: {count}"));
-                    self.notify(false, "Click'n'Load", &format!("{count} · {source}"));
+                    self.toast(format!("{}: {count}", received.via));
+                    self.notify(false, received.via, &format!("{count} · {source}"));
                 }
                 UiMsg::ClickNLoadStopped(error) => {
                     self.clicknload = None;
                     self.clicknload_status = error;
                     self.refresh_modules(ui);
+                }
+                UiMsg::BridgeStopped(error) => {
+                    self.bridge_server = None;
+                    self.toast_error(format!("{}: {error}", t("Browser extension")));
                 }
                 UiMsg::Favicon { host, image } => {
                     let icon = image.map(|(rgba, w, h)| {
@@ -1285,6 +1291,38 @@ impl App {
             }
             _ => {}
         }
+    }
+
+    /// Starts or stops the browser extension listener to match the module.
+    pub fn sync_bridge(&mut self) {
+        let wanted = self.modules.is_enabled("browser-extension");
+        match (wanted, &self.bridge_server) {
+            (true, None) => {
+                let cancel = CancellationToken::new();
+                let sender = self.sender.clone();
+                let port =
+                    self.settings.number("bridge-port", bd_core::bridge::DEFAULT_PORT as i64).clamp(1024, 65535) as u16;
+                let (bridge, token) = (self.bridge.clone(), cancel.clone());
+                self.runtime.spawn(async move {
+                    if let Err(e) = bd_core::bridge::serve(bridge, port, token).await {
+                        let _ = sender.send(UiMsg::BridgeStopped(tf("Port {}: {}", &[&port, &e])));
+                    }
+                });
+                self.bridge_server = Some(cancel);
+            }
+            (false, Some(cancel)) => {
+                cancel.cancel();
+                self.bridge_server = None;
+            }
+            _ => {}
+        }
+    }
+
+    pub fn restart_bridge(&mut self) {
+        if let Some(cancel) = self.bridge_server.take() {
+            cancel.cancel();
+        }
+        self.sync_bridge();
     }
 
     /// Reacts to clipboard changes (sequence number) and grabs new links.

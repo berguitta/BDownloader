@@ -1846,3 +1846,45 @@ msgstr "Строка состояния показывает адрес, кот�
 
 msgid "Could not delete {}: {}"
 msgstr "Не удалось удалить {}: {}"
+
+msgid "Browser extension"
+msgstr "Расширение браузера"
+
+msgid "Browser extension port"
+msgstr "Порт расширения браузера"
+
+msgid "Change it in the extension too."
+msgstr "Измените его и в расширении."
+
+msgid "Forget"
+msgstr "Забыть"
+
+msgid "Forget the paired browser"
+msgstr "Забыть привязанный браузер"
+
+msgid "Pair"
+msgstr "Привязать"
+
+msgid "Pair the browser extension"
+msgstr "Привязать расширение браузера"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "Код привязки {} скопирован: вставьте его в расширение в течение 2 минут"
+
+msgid "The paired browser was forgotten"
+msgstr "Привязанный браузер забыт"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "Включите модуль «Расширение браузера», затем вставьте код в расширение."
+
+msgid "Waiting for your browser…"
+msgstr "Ожидание браузера…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "С расширением BDownloader в Chrome или Edge вы сами проходите проверку «Я не робот» на странице файлообменника, нажимаете кнопку загрузки на сайте, и расширение передаёт загрузку обратно в BDownloader. Расширение никогда не отвечает на капчу. BDownloader слушает только на вашем компьютере (127.0.0.1) и отвечает только привязанному расширению."
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "Работает с расширением BDownloader для Chrome и Edge: после того как вы прошли проверку на странице файлообменника, загрузка возвращается в BDownloader. Из браузера также можно отправлять ссылки. Слушает только на этом компьютере."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Завершите шаги на странице, затем нажмите её кнопку загрузки: BDownloader заберёт загрузку."

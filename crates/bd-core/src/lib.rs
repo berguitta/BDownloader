@@ -8,10 +8,12 @@
 //! - [`video`] and [`tools`]: video sites through yt-dlp and ffmpeg.
 //! - [`extract`]: automatic extraction of finished packages.
 //! - [`clicknload`]: the local Click'n'Load listener.
+//! - [`bridge`]: the local endpoint of the browser extension (captcha hand-off).
 //! - [`update`]: the check for a new BDownloader release on GitHub.
 //! - [`publicip`]: the public IP address and country shown in the status bar.
 
 pub mod accounts;
+pub mod bridge;
 pub mod checksum;
 pub mod clicknload;
 pub mod decrypt;

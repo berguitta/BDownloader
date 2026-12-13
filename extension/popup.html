@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" alt="" width="20" height="20">
+    <h1>BDownloader</h1>
+  </header>
+
+  <p id="status" class="status"></p>
+
+  <section id="pairing" hidden>
+    <p class="hint" data-i18n="pairHint"></p>
+    <form id="pair-form">
+      <input id="code" autocomplete="off" spellcheck="false" maxlength="9" placeholder="ABCD-EFGH">
+      <button type="submit" data-i18n="pairButton"></button>
+    </form>
+    <p id="pair-error" class="error" hidden></p>
+  </section>
+
+  <section id="waiting" hidden>
+    <h2 data-i18n="waitingTitle"></h2>
+    <p class="hint" data-i18n="waitingHint"></p>
+    <ul id="waiting-list"></ul>
+  </section>
+
+  <section id="options">
+    <label class="check">
+      <input type="checkbox" id="cookies">
+      <span data-i18n="cookiesLabel"></span>
+    </label>
+    <p class="hint" data-i18n="cookiesHint"></p>
+    <details>
+      <summary data-i18n="advanced"></summary>
+      <label class="field">
+        <span data-i18n="portLabel"></span>
+        <input id="port" type="number" min="1024" max="65535">
+      </label>
+      <button id="forget" type="button" data-i18n="forgetButton"></button>
+    </details>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
