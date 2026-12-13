@@ -1843,3 +1843,45 @@ msgstr "La barra de estado muestra la dirección que ven los sitios de descarga 
 
 msgid "Could not delete {}: {}"
 msgstr "No se pudo eliminar {}: {}"
+
+msgid "Browser extension"
+msgstr "Extensión del navegador"
+
+msgid "Browser extension port"
+msgstr "Puerto de la extensión del navegador"
+
+msgid "Change it in the extension too."
+msgstr "Cámbielo también en la extensión."
+
+msgid "Forget"
+msgstr "Olvidar"
+
+msgid "Forget the paired browser"
+msgstr "Olvidar el navegador vinculado"
+
+msgid "Pair"
+msgstr "Vincular"
+
+msgid "Pair the browser extension"
+msgstr "Vincular la extensión del navegador"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "Código de vinculación {} copiado: péguelo en la extensión antes de 2 minutos"
+
+msgid "The paired browser was forgotten"
+msgstr "Se ha olvidado el navegador vinculado"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "Active el módulo Extensión del navegador y pegue el código en la extensión."
+
+msgid "Waiting for your browser…"
+msgstr "Esperando a su navegador…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "Con la extensión de BDownloader en Chrome o Edge, usted mismo supera la comprobación «No soy un robot» en la página del alojamiento, hace clic en el botón de descarga del sitio y la extensión devuelve la descarga a BDownloader. La extensión nunca responde a un captcha. BDownloader solo escucha en su propio equipo (127.0.0.1) y solo responde a la extensión vinculada."
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "Funciona con la extensión de BDownloader para Chrome y Edge: tras superar una comprobación en la página de un alojamiento, la descarga vuelve a BDownloader. También se pueden enviar enlaces desde el navegador. Solo escucha en este equipo."
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "Termine en la página y luego haga clic en su botón de descarga: BDownloader se hace cargo de la descarga."

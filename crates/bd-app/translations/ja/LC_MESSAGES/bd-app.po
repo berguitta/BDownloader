@@ -1840,3 +1840,45 @@ msgstr "ステータスバーには、ダウンロードサイトから見える
 
 msgid "Could not delete {}: {}"
 msgstr "{} を削除できませんでした: {}"
+
+msgid "Browser extension"
+msgstr "ブラウザー拡張機能"
+
+msgid "Browser extension port"
+msgstr "ブラウザー拡張機能のポート"
+
+msgid "Change it in the extension too."
+msgstr "拡張機能側でも変更してください。"
+
+msgid "Forget"
+msgstr "削除"
+
+msgid "Forget the paired browser"
+msgstr "ペアリング済みのブラウザーを削除"
+
+msgid "Pair"
+msgstr "ペアリング"
+
+msgid "Pair the browser extension"
+msgstr "ブラウザー拡張機能とペアリング"
+
+msgid "Pairing code {} copied: paste it in the extension within 2 minutes"
+msgstr "ペアリングコード {} をコピーしました：2 分以内に拡張機能に貼り付けてください"
+
+msgid "The paired browser was forgotten"
+msgstr "ペアリング済みのブラウザーを削除しました"
+
+msgid "Turn on the Browser extension module, then paste the code in the extension."
+msgstr "ブラウザー拡張機能モジュールをオンにしてから、コードを拡張機能に貼り付けます。"
+
+msgid "Waiting for your browser…"
+msgstr "ブラウザーを待っています…"
+
+msgid "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension."
+msgstr "Chrome または Edge の BDownloader 拡張機能を使うと、ホスターのページの「私はロボットではありません」の確認はご自身で行い、サイトのダウンロードボタンを押すと、拡張機能がダウンロードを BDownloader に戻します。拡張機能が CAPTCHA に答えることはありません。BDownloader はお使いのコンピューター (127.0.0.1) でのみ待ち受け、ペアリング済みの拡張機能にだけ応答します。"
+
+msgid "Works with the BDownloader extension for Chrome and Edge: after you pass a check on a hoster page, the download comes back to BDownloader. Links can also be sent from the browser. Listens on this computer only."
+msgstr "Chrome と Edge 用の BDownloader 拡張機能と連携します：ホスターのページで確認を済ませると、ダウンロードが BDownloader に戻ります。ブラウザーからリンクを送ることもできます。このコンピューターでのみ待ち受けます。"
+
+msgid "Finish on the page, then click its download button: BDownloader takes the download over."
+msgstr "ページで手順を済ませてから、ダウンロードボタンを押してください：ダウンロードは BDownloader が引き継ぎます。"

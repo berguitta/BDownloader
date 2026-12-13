@@ -7,13 +7,15 @@
 //! ```text
 //! BD_SNAPSHOT=out.png BD_SNAPSHOT_SECONDS=6 BD_SNAPSHOT_LINKS="https://…" bdownloader
 //! ```
-//! Optional: `BD_SNAPSHOT_PAGE` (0 downloads, 3 settings), `BD_SNAPSHOT_THEME`
+//! Optional: `BD_SNAPSHOT_PAGE` (0 downloads, 1 link grabber, 4 settings), `BD_SNAPSHOT_THEME`
 //! (1 light, 2 dark), `BD_SNAPSHOT_SELECT` (row index to select),
 //! `BD_SNAPSHOT_SIZE` (`1440x900`), `BD_SNAPSHOT_TORRENT` (sample swarm details
 //! for a selected torrent job, so the detail pane can be checked offline),
 //! `BD_SNAPSHOT_KEYS` (keys pressed halfway through, comma-separated: a chord
 //! such as `Control+K` or `Down`, or plain text to type, e.g. `Control+K,pau`),
-//! `BD_SNAPSHOT_UPDATE` (the "Update available" dialog with a sample release).
+//! `BD_SNAPSHOT_UPDATE` (the "Update available" dialog with a sample release),
+//! `BD_SNAPSHOT_DEMO` (a sample queue and link grabber instead of the real
+//! ones, for the README screenshots; see `docs/images/README.md`).
 //! The status bar always shows a sample public IP address (203.0.113.7, CH)
 //! when that setting is on; nothing is looked up.
 
@@ -221,4 +223,251 @@ pub fn demo_release() -> Option<bd_core::update::Release> {
         installer: None,
         portable: None,
     })
+}
+
+/// Sample queue shown instead of the real one when `BD_SNAPSHOT_DEMO` is set,
+/// so README screenshots are reproducible and hold no personal data.
+pub fn demo_jobs() -> Option<Vec<bd_core::JobSnapshot>> {
+    use bd_core::{JobKind, JobSnapshot, JobSpec, JobState};
+    std::env::var_os("BD_SNAPSHOT_DEMO")?;
+    const MB: u64 = 1_048_576;
+    let dest = PathBuf::from(r"D:\Downloads");
+    let job = |id: u64, url: &str, name: &str, package: &str, kind: JobKind, state: JobState, total: u64, done: u64| {
+        let url = url::Url::parse(url).expect("static url");
+        let mut spec = JobSpec::http(url.clone(), dest.clone());
+        spec.name = Some(name.to_owned());
+        spec.package = (!package.is_empty()).then(|| package.to_owned());
+        spec.kind = kind;
+        spec.added = 1_765_000_000 + id * 60;
+        JobSnapshot {
+            id,
+            spec,
+            url,
+            name: name.to_owned(),
+            state,
+            total: Some(total),
+            downloaded: done,
+            speed: 0.0,
+            segments: Vec::new(),
+            connections: 0,
+            dest_dir: dest.clone(),
+            path: None,
+            resumed: false,
+            status: None,
+            wait: None,
+        }
+    };
+    // Progress of each connection of a segmented download.
+    let segments = |total: u64, parts: &[f64]| {
+        let len = total / parts.len().max(1) as u64;
+        parts
+            .iter()
+            .map(|p| bd_net::SegmentProgress { done: (len as f64 * p) as u64, len: Some(len) })
+            .collect::<Vec<_>>()
+    };
+    let http = || JobKind::Http;
+    let mut jobs = vec![
+        job(
+            1,
+            "https://1fichier.com/?a1b2c3d4e5",
+            "debian-12.8.0-amd64-DVD-1.iso",
+            "Debian 12.8",
+            http(),
+            JobState::Downloading,
+            3_900 * MB,
+            2_480 * MB,
+        ),
+        job(
+            2,
+            "https://pixeldrain.com/u/aB3dE5fG",
+            "Blender-4.3-windows-x64.zip",
+            "",
+            http(),
+            JobState::Downloading,
+            372 * MB,
+            97 * MB,
+        ),
+        job(
+            3,
+            "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=big_buck_bunny_4k",
+            "big_buck_bunny_4k",
+            "",
+            JobKind::Torrent,
+            JobState::Downloading,
+            6_250_000_000,
+            3_520_000_000,
+        ),
+        job(
+            4,
+            "https://gofile.io/d/xYz123",
+            "photo-archive-2025.part1.rar",
+            "Photo archive 2025",
+            http(),
+            JobState::Downloading,
+            1_024 * MB,
+            0,
+        ),
+        job(
+            5,
+            "https://gofile.io/d/xYz123",
+            "photo-archive-2025.part2.rar",
+            "Photo archive 2025",
+            http(),
+            JobState::Queued,
+            1_024 * MB,
+            0,
+        ),
+        job(
+            6,
+            "https://www.mediafire.com/file/q1w2e3r4/LibreOffice_24.8_Win_x86-64.msi",
+            "LibreOffice_24.8_Win_x86-64.msi",
+            "",
+            http(),
+            JobState::Paused,
+            352 * MB,
+            141 * MB,
+        ),
+        job(
+            7,
+            "https://example.org/files/sintel-2010-1080p.mkv",
+            "sintel-2010-1080p.mkv",
+            "",
+            http(),
+            JobState::Finished,
+            1_190 * MB,
+            1_190 * MB,
+        ),
+        job(
+            8,
+            "https://example.org/files/tears-of-steel-sources.zip",
+            "tears-of-steel-sources.zip",
+            "",
+            http(),
+            JobState::Failed("server answered with status 404".to_owned()),
+            0,
+            0,
+        ),
+    ];
+    let live = [
+        (0, 18.6, 8, vec![0.9, 0.8, 0.7, 0.75, 0.6, 0.55, 0.5, 0.45]),
+        (1, 9.4, 4, vec![0.4, 0.3, 0.2, 0.15]),
+        (2, 7.4, 0, Vec::new()),
+    ];
+    for (index, speed, connections, parts) in live {
+        let job = &mut jobs[index];
+        job.speed = speed * MB as f64;
+        job.connections = connections;
+        job.segments = segments(job.total.unwrap_or(0), &parts);
+    }
+    jobs[3].wait = Some((42, 60));
+    jobs[3].status = Some("Free mode, Gofile wait: 42 s".to_owned());
+    jobs[2].connections = 21;
+    jobs[6].path = Some(PathBuf::from(r"D:\Downloads\sintel-2010-1080p.mkv"));
+    jobs[7].total = None;
+    Some(jobs)
+}
+
+/// Sample link grabber content shown when `BD_SNAPSHOT_DEMO` is set.
+pub fn demo_links() -> Option<Vec<bd_core::grabber::GrabbedLink>> {
+    use bd_core::grabber::{GrabbedLink, LinkStatus};
+    std::env::var_os("BD_SNAPSHOT_DEMO")?;
+    const MB: u64 = 1_048_576;
+    let link =
+        |id: u64, url: &str, mirrors: &[&str], name: &str, size: u64, status: LinkStatus, package: &str| GrabbedLink {
+            id,
+            url: url::Url::parse(url).expect("static url"),
+            mirrors: mirrors.iter().map(|m| url::Url::parse(m).expect("static url")).collect(),
+            name: name.to_owned(),
+            size: (size > 0).then_some(size),
+            status,
+            selected: true,
+            package: package.to_owned(),
+            source: "Clipboard".to_owned(),
+            video: None,
+            video_choice: 0,
+            torrent_files: Vec::new(),
+            save_name: None,
+        };
+    let online = || LinkStatus::Online;
+    Some(vec![
+        link(
+            1,
+            "https://1fichier.com/?k9j8h7g6f5",
+            &["https://pixeldrain.com/u/Kj8Hg7Fd"],
+            "nature-timelapse-collection.part1.rar",
+            2_000 * MB,
+            online(),
+            "Nature timelapse collection",
+        ),
+        link(
+            2,
+            "https://1fichier.com/?p0o9i8u7y6",
+            &["https://pixeldrain.com/u/Lm9Nb8Vc"],
+            "nature-timelapse-collection.part2.rar",
+            2_000 * MB,
+            online(),
+            "Nature timelapse collection",
+        ),
+        link(
+            3,
+            "https://1fichier.com/?t5r4e3w2q1",
+            &[],
+            "nature-timelapse-collection.part3.rar",
+            1_240 * MB,
+            online(),
+            "Nature timelapse collection",
+        ),
+        link(
+            4,
+            "https://www.mediafire.com/file/z1x2c3v4/open-fonts-pack.zip",
+            &[],
+            "open-fonts-pack.zip",
+            86 * MB,
+            online(),
+            "open-fonts-pack",
+        ),
+        link(
+            5,
+            "https://krakenfiles.com/view/AbC123dEf4/file.html",
+            &[],
+            "podcast-season-3.zip",
+            1_430 * MB,
+            online(),
+            "podcast-season-3",
+        ),
+        link(
+            6,
+            "https://ddownload.com/a1s2d3f4g5h6",
+            &[],
+            "music-samples-vol2.7z",
+            0,
+            LinkStatus::Unknown("The hoster asks for a captcha before it shows the file.".to_owned()),
+            "music-samples-vol2",
+        ),
+        link(
+            7,
+            "https://gofile.io/d/Qw3Er4",
+            &[],
+            "old-backup.zip",
+            0,
+            LinkStatus::Offline("File not found".to_owned()),
+            "old-backup",
+        ),
+    ])
+}
+
+/// Speed history for the sparkline in demo mode: a few minutes of a busy
+/// queue instead of a flat line.
+pub fn demo_history(len: usize) -> Option<std::collections::VecDeque<f64>> {
+    std::env::var_os("BD_SNAPSHOT_DEMO")?;
+    let mb = 1_048_576.0;
+    Some(
+        (0..len)
+            .map(|i| {
+                let t = i as f64 / len as f64;
+                let ramp = (t * 4.0).min(1.0);
+                ramp * (30.0 + 6.0 * (t * 23.0).sin() + 3.0 * (t * 61.0).cos()) * mb
+            })
+            .collect(),
+    )
 }

@@ -277,6 +277,21 @@ pub const DEFS: &[Def] = &[
     ),
     d(4, "captcha-timeout", "Wait for my answer", "After that, the download is retried later.", num(120, 20, 900, "s")),
     d(4, "captcha-front", "Bring the window to the front", "", Kind::Toggle(true)),
+    d(
+        4,
+        "bridge-pair",
+        "Pair the browser extension",
+        "Turn on the Browser extension module, then paste the code in the extension.",
+        Kind::Button("Pair"),
+    ),
+    d(4, "bridge-forget", "Forget the paired browser", "", Kind::Button("Forget")),
+    adv(d(
+        4,
+        "bridge-port",
+        "Browser extension port",
+        "Change it in the extension too.",
+        num(bd_core::bridge::DEFAULT_PORT as i64, 1024, 65535, ""),
+    )),
     // Extraction
     d(
         5,
@@ -528,6 +543,7 @@ pub fn info(id: &str) -> Option<&'static str> {
         "public-ip" => "The status bar shows the address that download sites see, and the flag of its country. To find it, BDownloader asks Cloudflare (one.one.one.one) every 5 minutes and when the network changes, or country.is when Cloudflare cannot be reached. The request goes through the proxy and secure DNS settings, like downloads. Turn this off and nothing is asked. Click the address to check again.",
         "prefer-debrid" => "With both a premium account and a debrid service for the same hoster, use the debrid service first.",
         "free-fallback" => "Without an account, BDownloader downloads like a visitor of the site, in the background: it clicks through the free download pages and waits the timers the site imposes (the countdown shows in the list). When the site asks to copy a code, a small window lets you type it in BDownloader.",
+        "bridge-pair" => "With the BDownloader extension in Chrome or Edge, you pass the \"I am not a robot\" check on the hoster page yourself, click the site's download button, and the extension gives the download back to BDownloader. The extension never answers a captcha. BDownloader listens only on your own computer (127.0.0.1) and only answers the paired extension.",
         "captcha-mode" => "BDownloader never solves a captcha for you. Codes and images to copy are shown in BDownloader. The \"I am not a robot\" boxes (reCAPTCHA, hCaptcha, Turnstile) only work in a browser: BDownloader opens the page, notifies you, or skips the file. A debrid account avoids them.",
         "audio-quality" => "Used when a video or a track is saved as MP3, M4A or Opus. Converting never adds quality: a site that streams at 128 kbit/s gives a file that sounds like 128 kbit/s, whatever you choose. Best keeps the size reasonable for the source.",
         "video-container" => "The file format of merged videos. mp4 plays everywhere; mkv supports more audio and subtitle tracks.",

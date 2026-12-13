@@ -51,6 +51,7 @@ runs in one process; there is no web server.
 | Context menus | `crates/bd-app/src/menu.rs` (entries), `ui/menu.slint` (drawing) |
 | Keyboard shortcuts, command palette | `crates/bd-app/ui/app.slint` (`KeyBinding` lines of `shortcuts`), `crates/bd-app/src/commands.rs` (table, palette, Rust commands), [docs/keyboard-shortcuts.md](docs/keyboard-shortcuts.md) |
 | Update check | `crates/bd-core/src/update.rs` (GitHub API, versions), `crates/bd-app/src/update.rs` (UI) |
+| Browser extension (captcha hand-off) | `extension/` (MV3, plain JS), `crates/bd-core/src/bridge.rs` (local endpoint, pairing), [docs/browser-extension.md](docs/browser-extension.md) |
 | Releases, installer | `.github/workflows/release.yml`, `packaging/windows/bdownloader.wxs`, [docs/releasing.md](docs/releasing.md) |
 
 ## Commands

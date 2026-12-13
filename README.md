@@ -12,6 +12,7 @@ One small executable. No Java, no Python, no web server, no browser extension.
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6.svg)
 ![Version: 0.1](https://img.shields.io/badge/version-0.1-blue.svg)
 
+[Screenshots](#screenshots) ·
 [Features](#features) ·
 [Getting started](#getting-started) ·
 [Full-auto downloads](#full-auto-downloads-what-works-today) ·
@@ -19,6 +20,13 @@ One small executable. No Java, no Python, no web server, no browser extension.
 [Changelog](CHANGELOG.md) ·
 [Contributing](CONTRIBUTING.md) ·
 [Documentation](docs/README.md)
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/downloads-light.png">
+  <img src="docs/images/downloads-dark.png" width="900" alt="BDownloader's download list: three files downloading at 35 MB/s in total, one waiting for a hoster timer, then a queued, a paused, a finished and a failed download, with the eight connections of the selected file in the detail pane.">
+</picture>
 
 </div>
 
@@ -44,6 +52,34 @@ the ideas that made them great and drops the weight:
   adding a hoster is usually a few lines of Rust. See
   [how to add a hoster](docs/adding-a-hoster.md).
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/link-grabber.png"><img src="docs/images/link-grabber.png" alt="Link grabber: copied links checked online and grouped into packages, with mirrors, sizes, archive passwords and filters by hoster and status."></a>
+      <p align="center"><b>Link grabber</b><br><sub>Links checked online, grouped into packages with their mirrors.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/torrent.png"><img src="docs/images/torrent.png" alt="A torrent selected in the download list, with its piece map, speeds, seeds, peers and ratio in the detail pane."></a>
+      <p align="center"><b>BitTorrent</b><br><sub>Magnet links next to the DDL queue, with a live piece map.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/command-palette.png"><img src="docs/images/command-palette.png" alt="Command palette opened with Ctrl+K over the download list, listing commands with their keyboard shortcuts."></a>
+      <p align="center"><b>Command palette</b><br><sub>Every action one Ctrl+K away, with its shortcut.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/settings.png"><img src="docs/images/settings.png" alt="Settings page: the General section, with the list of sections on the left and a search box on top."></a>
+      <p align="center"><b>Settings</b><br><sub>Searchable, one page per topic, light and dark themes.</sub></p>
+    </td>
+  </tr>
+</table>
+
+<sub>The screenshots show sample data and are rendered by the app itself;
+see [docs/images](docs/images/README.md) to make them again.</sub>
+
 ## Features
 
 **Downloads**
@@ -67,6 +103,12 @@ the ideas that made them great and drops the weight:
   one release end up together): the row shows the folder name, a click turns
   it on or off, and the package can be renamed to change it. A web page link
   becomes a pool of the files it lists.
+- **Browser extension** for Chrome and Edge (`extension/`, optional module):
+  after you pass an "I am not a robot" check on a hoster page yourself, the
+  download you start there comes back to BDownloader's queue; a right-click
+  sends links to the link grabber. It talks to the app on 127.0.0.1 only,
+  after pairing with a code. See
+  [docs/browser-extension.md](docs/browser-extension.md).
 - **Folder decrypters** for 1fichier, Gofile, Mediafire and Pixeldrain lists.
 - **Video and audio sites** through yt-dlp (installed on demand): YouTube,
   Vimeo, Dailymotion, Twitch, TikTok, SoundCloud, Bandcamp, Mixcloud and every
@@ -184,7 +226,7 @@ BDownloader resolves a hoster link in this order (configurable in
 | Hoster premium API | Fully automatic | A premium account (1fichier, Rapidgator, Keep2Share, DDownload, Katfile…) |
 | Free mode, no captcha | Fully automatic, waits shown as a countdown | Nothing |
 | Free mode, code or image captcha | You type the code in a small BDownloader dialog | A few seconds of your time |
-| Free mode, "I am not a robot" widget (Turnstile, reCAPTCHA, hCaptcha) | Not automatable: the page opens in your browser | Your browser, or a debrid account |
+| Free mode, "I am not a robot" widget (Turnstile, reCAPTCHA, hCaptcha) | Not automatable: the page opens in your browser. With the [browser extension](docs/browser-extension.md), you pass the check and click download there, and BDownloader takes the download back | Your browser, or a debrid account |
 
 The last row is the main limit today. Some free hosters (for example
 Rapidgator, and DataNodes or Uploady depending on the day) put an interactive

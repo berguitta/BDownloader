@@ -82,6 +82,7 @@ pub const DYNAMIC: &[&str] = &[
 #[cfg(test)]
 pub const CORE_TEXTS: &[&str] = &[
     "Free mode…",
+    bd_core::bridge::WAITING_STATUS,
     "Getting a new IP…",
     "Captcha: waiting for your answer",
     "TorBox is preparing the file…",

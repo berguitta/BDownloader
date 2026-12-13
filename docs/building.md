@@ -109,7 +109,7 @@ see a screen:
 
 ```powershell
 $env:BD_SNAPSHOT = "out.png"
-$env:BD_SNAPSHOT_PAGE = "3"      # 0 downloads, 3 settings
+$env:BD_SNAPSHOT_PAGE = "4"      # 0 downloads, 1 link grabber, 4 settings
 $env:BD_SNAPSHOT_THEME = "2"     # 1 light, 2 dark
 cargo run --release -p bd-app --features snapshot
 ```
@@ -121,7 +121,8 @@ Other variables: `BD_SNAPSHOT_SECONDS`, `BD_SNAPSHOT_LINKS`,
 for the column header) with `BD_SNAPSHOT_SUBMENU` (entry index),
 `BD_SNAPSHOT_TIP` (`x,y,text`: show the tooltip), `BD_SNAPSHOT_TORRENT`
 (sample swarm details), `BD_SNAPSHOT_UPDATE` (the "Update available" dialog
-with a sample release) and `BD_SNAPSHOT_KEYS` (keys pressed halfway through,
+with a sample release), `BD_SNAPSHOT_DEMO` (a sample queue and link grabber
+instead of the real ones, as in the README screenshots) and `BD_SNAPSHOT_KEYS` (keys pressed halfway through,
 comma-separated: chords such as `Control+K` or `Down`, or text to type, e.g.
 `Control+K,pause` to show the palette). The log line
 `snapshot layout min_width=…` gives the narrowest width the page allows;
@@ -129,6 +130,9 @@ keep it near 600 px so the window still fits half a screen and FancyZones
 zones. See `crates/bd-app/src/snapshot.rs` and `apply_snapshot_options` in
 `main.rs`. Use a temporary settings file (`BD_SETTINGS`) so screenshots do
 not show your own folders.
+
+The README screenshots in `docs/images` are made this way; the exact commands
+are in [images/README.md](images/README.md).
 
 ## Icons
 

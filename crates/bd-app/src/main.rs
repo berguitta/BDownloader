@@ -148,6 +148,8 @@ fn main() -> Result<()> {
         ignore_clipboard: None,
         clicknload: None,
         clicknload_status: String::new(),
+        bridge: bd_core::bridge::Bridge::new(Box::new(bd_core::accounts::SystemKeyring)),
+        bridge_server: None,
         tool_slot: None,
         quitting: false,
         favicons: Default::default(),
@@ -169,6 +171,7 @@ fn main() -> Result<()> {
         let mut a = app.borrow_mut();
         a.apply_config();
         a.sync_clicknload();
+        a.sync_bridge();
         if let Some(path) = &queue_path {
             manager.restore(load_records(path), start_on_launch);
         }
@@ -183,11 +186,26 @@ fn main() -> Result<()> {
     {
         let a = app.borrow();
         a.resolver.set_captcha_ask(captcha::ask_fn(a.sender.clone()));
+        a.resolver.set_bridge(a.bridge.clone());
+        {
+            let sender = a.sender.clone();
+            a.bridge.set_on_links(std::sync::Arc::new(move |r| {
+                let _ = sender.send(app::UiMsg::ClickNLoad(r));
+            }));
+        }
+        let bridge = a.bridge.clone();
         a.resolver.set_captcha_handler(std::sync::Arc::new(move |page, hoster, mode| {
-            if mode == bd_core::hosters::CaptchaMode::Browser {
+            let browser = mode == bd_core::hosters::CaptchaMode::Browser;
+            if browser {
                 platform::open_url(page.as_str());
             }
-            platform::notify(&format!("{hoster}: captcha"), page.as_str());
+            // With the paired extension, say what to do on the page.
+            let body = if browser && bridge.is_active() {
+                i18n::t("Finish on the page, then click its download button: BDownloader takes the download over.")
+            } else {
+                page.to_string()
+            };
+            platform::notify(&format!("{hoster}: captcha"), &body);
         }));
         if a.settings.flag("update-yt-dlp", true) {
             if let Some(path) = bd_core::tools::find(bd_core::tools::Tool::YtDlp) {
@@ -317,6 +335,12 @@ fn apply_snapshot_options(ui: &AppWindow, app: &Rc<RefCell<App>>, snapshot: &sna
     if let Ok(search) = std::env::var("BD_SNAPSHOT_SEARCH") {
         ui.global::<SettingsState>().set_search(search.into());
         settings_view::refresh(&app.borrow(), ui);
+    }
+    let history_len = app.borrow().history.len();
+    if let Some(history) = snapshot::demo_history(history_len) {
+        let mut app = app.borrow_mut();
+        app.history = history;
+        app.refresh_grabber(ui, true);
     }
     if let Some(theme) = snapshot.theme {
         ui.global::<SettingsState>().set_theme_mode(theme);

@@ -44,6 +44,16 @@ Releases are tagged `vX.Y.Z` on `main`.
   flag stays, with the address in its tooltip. Turn it off in **Settings →
   Connection → Show the public IP address**. The flags (country-flag-icons,
   MIT) are bundled in the app.
+- Browser extension for Chrome and Edge (`extension/`), with the new
+  **Browser extension** module: when free mode needs an "I am not a robot"
+  check, the hoster page opens in the browser and the download waits ("Waiting
+  for your browser…"); after you pass the check and click download there, the
+  extension hands the download back to BDownloader. The extension never
+  answers a captcha. It can also send a link or selected links to the link
+  grabber from the context menu, and its badge shows the files waiting. It
+  talks to BDownloader on 127.0.0.1 only, after pairing with a short code
+  (**Settings → Captcha → Pair the browser extension**); the token is kept in
+  the Windows Credential Manager.
 - Link grabber lists the files of a magnet or `.torrent` link before it is
   started: the torrent's metadata is fetched (from peers, for a magnet) and
   the link shows its real name, total size and a "N files" chip that opens
