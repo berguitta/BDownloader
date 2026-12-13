@@ -8,7 +8,7 @@ publish = false
 
 [dependencies]
 anyhow.workspace = true
-ico = "0.4"
+ico = "0.6"
 resvg = "0.45"
 
 [lints]
