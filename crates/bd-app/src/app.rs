@@ -550,6 +550,10 @@ impl App {
 
     fn refresh_downloads(&mut self, ui: &AppWindow) {
         self.jobs = self.manager.snapshot();
+        #[cfg(feature = "snapshot")]
+        if let Some(jobs) = crate::snapshot::demo_jobs() {
+            self.jobs = jobs;
+        }
         let state = ui.global::<DownloadsState>();
         let count = |f: &dyn Fn(&JobState) -> bool| self.jobs.iter().filter(|j| f(&j.state)).count();
         let active = count(&|s| *s == JobState::Downloading);
@@ -798,6 +802,8 @@ impl App {
         }
         self.grab_revision = revision;
         let links = self.grabber.snapshot();
+        #[cfg(feature = "snapshot")]
+        let links = crate::snapshot::demo_links().unwrap_or(links);
         for link in &links {
             self.favicon(&favicon_host(&link.url));
         }

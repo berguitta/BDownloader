@@ -12,6 +12,7 @@ One small executable. No Java, no Python, no web server, no browser extension.
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6.svg)
 ![Version: 0.1](https://img.shields.io/badge/version-0.1-blue.svg)
 
+[Screenshots](#screenshots) ·
 [Features](#features) ·
 [Getting started](#getting-started) ·
 [Full-auto downloads](#full-auto-downloads-what-works-today) ·
@@ -19,6 +20,13 @@ One small executable. No Java, no Python, no web server, no browser extension.
 [Changelog](CHANGELOG.md) ·
 [Contributing](CONTRIBUTING.md) ·
 [Documentation](docs/README.md)
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/downloads-light.png">
+  <img src="docs/images/downloads-dark.png" width="900" alt="BDownloader's download list: three files downloading at 35 MB/s in total, one waiting for a hoster timer, then a queued, a paused, a finished and a failed download, with the eight connections of the selected file in the detail pane.">
+</picture>
 
 </div>
 
@@ -43,6 +51,34 @@ the ideas that made them great and drops the weight:
 - **Open and modular.** Every feature is a module you can switch off, and
   adding a hoster is usually a few lines of Rust. See
   [how to add a hoster](docs/adding-a-hoster.md).
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/link-grabber.png"><img src="docs/images/link-grabber.png" alt="Link grabber: copied links checked online and grouped into packages, with mirrors, sizes, archive passwords and filters by hoster and status."></a>
+      <p align="center"><b>Link grabber</b><br><sub>Links checked online, grouped into packages with their mirrors.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/torrent.png"><img src="docs/images/torrent.png" alt="A torrent selected in the download list, with its piece map, speeds, seeds, peers and ratio in the detail pane."></a>
+      <p align="center"><b>BitTorrent</b><br><sub>Magnet links next to the DDL queue, with a live piece map.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/command-palette.png"><img src="docs/images/command-palette.png" alt="Command palette opened with Ctrl+K over the download list, listing commands with their keyboard shortcuts."></a>
+      <p align="center"><b>Command palette</b><br><sub>Every action one Ctrl+K away, with its shortcut.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/settings.png"><img src="docs/images/settings.png" alt="Settings page: the General section, with the list of sections on the left and a search box on top."></a>
+      <p align="center"><b>Settings</b><br><sub>Searchable, one page per topic, light and dark themes.</sub></p>
+    </td>
+  </tr>
+</table>
+
+<sub>The screenshots show sample data and are rendered by the app itself;
+see [docs/images](docs/images/README.md) to make them again.</sub>
 
 ## Features
 
