@@ -8,6 +8,8 @@ Releases are tagged `vX.Y.Z` on `main`.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-13
+
 ### Added
 
 - Video and audio from every site yt-dlp supports, not only a fixed list:
@@ -216,3 +218,6 @@ Releases are tagged `vX.Y.Z` on `main`.
   modules, account fields, units).
 - Error toasts no longer depend on English or French words to get the error
   style.
+
+[Unreleased]: https://github.com/berguitta/BDownloader/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/berguitta/BDownloader/releases/tag/v0.1.0
