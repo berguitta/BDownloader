@@ -33,7 +33,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
@@ -47,7 +47,7 @@ jobs:
           BD_HOSTER_ONLY: ${{ inputs.only }}
           BD_HOSTER_REPORT: ${{ runner.temp }}/hoster-report.json
         run: cargo test -p bd-core --test hosters_live --locked -- --ignored --nocapture
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: hoster-report
           path: ${{ runner.temp }}/hoster-report.json
@@ -62,10 +62,10 @@ jobs:
     permissions:
       issues: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: hoster-report
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
